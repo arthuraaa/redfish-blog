@@ -10,7 +10,7 @@ draft: false
     .rs-container h1 {color: #00ff00; margin-bottom: 30px; font-size: 32px;}
     .rs-container h3 {color: #00ff00; margin-bottom: 15px; font-size: 16px;}
     .rs-container #input-form {background: #1e1e1e; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #444;}
-    .rs-container #input-form div:first-child {display: flex; gap: 15px; flex-wrap: wrap; align-items: center;}
+    .rs-container #input-form > div {display: flex; gap: 15px; flex-wrap: wrap; align-items: center;}
     .rs-container #input-form > div > div {display: flex; flex-direction: column;}
     .rs-container label {color: #aaa; display: block; margin-bottom: 5px; font-size: 14px;}
     .rs-container input, .rs-container select {padding: 10px; border: 1px solid #555; background: #2a2a2a; color: #fff; border-radius: 4px; font-family: monospace; transition: all 0.2s ease;}
@@ -95,11 +95,11 @@ draft: false
             alert('Please enter both IP and Port');
             return;
         }
-        if (!/^\d+\.\d+\.\d+\.\d+$/.test(ip)) {
+        if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip) || ip.split('.').some(o => Number(o) > 255)) {
             alert('Invalid IP format');
             return;
         }
-        if (isNaN(port) || port < 1 || port > 65535) {
+        if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
             alert('Invalid port (1-65535)');
             return;
         }
@@ -140,7 +140,7 @@ draft: false
                 </div>
                 <div class="shell-output" id="shell-oneliner">${oneLiner}</div>
                 <button class="copy-btn" onclick="copyToClipboard('shell-oneliner', this)">Copy</button>
-                <p class="info">💡 Commandes Linux enchaînées avec <code>||</code> — chaque échec passe à la suivante, le premier shell qui fonctionne stoppe tout.</p>
+                <p class="info">💡 Linux commands chained with <code>||</code> — each failure falls through to the next one; the first working shell stops everything.</p>
             `;
             output.insertBefore(oneLinerBox, output.firstChild);
         }
