@@ -1,0 +1,8 @@
+name = "redfish-r-payload"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+routes = [
+    { pattern = "axolol.fr/r*", zone_name = "axolol.fr" },
+    { pattern = "www.axolol.fr/r*", zone_name = "axolol.fr" },
+]
