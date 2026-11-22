@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <title>
@@ -22,11 +22,11 @@
 	<meta name="twitter:title" content="PWN d&#39;une caméra connectée">
 	<meta name="twitter:description" content="Analyse et root d&#39;une caméra IP low-cost">
 
-<meta property="og:url" content="http://www.axolol.fr/posts/pwn-camera-connectee/">
+<meta property="og:url" content="https://www.axolol.fr/posts/pwn-camera-connectee/">
 	<meta property="og:site_name" content="RedFish">
 	<meta property="og:title" content="PWN d&#39;une caméra connectée">
 	<meta property="og:description" content="Analyse et root d&#39;une caméra IP low-cost">
-	<meta property="og:locale" content="en">
+	<meta property="og:locale" content="fr">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-10-02T00:00:00+02:00">
@@ -39,7 +39,7 @@
 
 
 
-<link rel="canonical" href="http://www.axolol.fr/posts/pwn-camera-connectee/">
+<link rel="canonical" href="https://www.axolol.fr/posts/pwn-camera-connectee/">
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -49,7 +49,7 @@
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.022594d625780e2edf64581b893d32cb35c11de5d88953ea4ad3c2e45451e214.css" integrity="sha256-AiWU1iV4Di7fZFgbiT0yyzXBHeXYiVPqStPC5FRR4hQ=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.93bb7bae61530330efdd59944e5685127287cde4d4ba6837ae7f7dda27109818.css" integrity="sha256-k7t7rmFTAzDv3VmUTlaFEnKHzeTUumg3rn992icQmBg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -74,9 +74,9 @@
 
 
 
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
 
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -112,7 +112,7 @@
     <nav class="navigation">
   <section class="container">
     
-    <a class="navigation-title" href="http://www.axolol.fr/">
+    <a class="navigation-title" href="https://www.axolol.fr/">
       RedFish
     </a>
     
@@ -155,7 +155,7 @@
       <header>
         <div class="post-title">
           <h1 class="title">
-            <a class="title-link" href="http://www.axolol.fr/posts/pwn-camera-connectee/">
+            <a class="title-link" href="https://www.axolol.fr/posts/pwn-camera-connectee/">
               PWN d&#39;une caméra connectée
             </a>
           </h1>
@@ -165,12 +165,12 @@
             <span class="posted-on">
               <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2026-10-02T00:00:00&#43;02:00">
-                October 2, 2026
+                octobre 2, 2026
               </time>
             </span>
             <span class="reading-time">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              11-minute read
+              12 minutes de lecture
             </span>
           </div>
           <div class="authors">
@@ -230,7 +230,7 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
-<p>Nouvelles approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.</p>
+<p>Nouvelle approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.</p>
 <p>Pour ce faire, on se connecte à la puce mémoire flash à l&rsquo;aide d&rsquo;un programmateur <strong>XGecu T56</strong>, puis on utilise le logiciel <strong>Xgpro</strong> pour effectuer un &ldquo;Read&rdquo; complet de la puce. Cela permet de récupérer l&rsquo;image binaire complète du firmware.</p>
 <p><img src="/images/camera/xgpro_read.png" alt=""></p>
 <p>Ici, on arrive bien à dumper le firmware de la caméra. C&rsquo;est un fichier binaire difficilement exploitable tel quel, mais on va pouvoir le manipuler.</p>
@@ -247,15 +247,17 @@
 <p>En fouillant le dump, j&rsquo;ai identifié un script manifestement exécuté au boot de la caméra : on y voit notamment le montage du &ldquo;usr file system&rdquo;.</p>
 <p><img src="/images/camera/firmware_boot_script.png" alt=""></p>
 <p>Ce script contient des commentaires, parfait pour y dissimuler le payload.</p>
-<p>Le principe tient en une ligne : on remplace une partie d&rsquo;un commentaire existant par notre commande, suivie d&rsquo;un <code>#</code> qui re-commente la fin de la ligne. Le nombre de caractères reste identique, donc la taille du firmware aussi :</p>
-<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># AVANT — commentaire d&#39;origine</span>
+<p>Le principe : on remplace une partie d&rsquo;un commentaire existant par notre commande. Une ligne commençant par <code>#</code> reste un commentaire quoi qu&rsquo;il arrive — insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (<code>\n</code>, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un <code>#</code> suivi du reste des tirets pour re-commenter la fin de la ligne d&rsquo;origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :</p>
+<div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># AVANT — commentaire d&#39;origine (44 octets)</span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># mount usr file system --------------------</span>
 </span></span><span style="display:flex;"><span>/bin/mount -t squashfs /dev/mtdblock3 /mnt/usr
 </span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># APRÈS — même taille exactement, le payload se cache dans le commentaire</span>
-</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># mount usr file system echo hello#---------</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># APRÈS — même taille exactement : un &#34;\n&#34; remplace l&#39;espace avant les tirets,</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># le payload s&#39;exécute, le reste de la ligne d&#39;origine est re-commenté</span>
+</span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># mount usr file system</span>
+</span></span><span style="display:flex;"><span>echo hello <span style="color:#8b949e;font-style:italic">#--------</span>
 </span></span><span style="display:flex;"><span>/bin/mount -t squashfs /dev/mtdblock3 /mnt/usr
-</span></span></code></pre></div><p>Pour valider l&rsquo;idée, j&rsquo;ai d&rsquo;abord remplacé le début d&rsquo;un commentaire par une simple commande <code>echo hello#</code> (le <code>#</code> permettant de commenter la suite de la ligne).</p>
+</span></span></code></pre></div><p>Pour valider l&rsquo;idée, j&rsquo;ai d&rsquo;abord remplacé un commentaire par une simple commande <code>echo hello</code> isolée sur sa propre ligne (le <code>#</code> final re-commentant la fin de la ligne d&rsquo;origine).</p>
 <p><img src="/images/camera/firmware_patch_hello.png" alt=""></p>
 <p>Cependant, après réécriture du firmware sur la puce et redémarrage : la caméra refuse de booter.</p>
 <p>Il y a donc visiblement une vérification d&rsquo;intégrité (checksum, signature ou hash) qui empêche toute modification directe du firmware. Retour à la case départ&hellip;</p>
@@ -564,9 +566,12 @@ last_id=ABCDEF123456
 <p>On entre donc dans le else :</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>...
 </span></span><span style="display:flex;"><span>        local_c <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#d2a8ff;font-weight:bold">was_update_patch_had_already_used</span>(<span style="color:#a5d6ff">0</span>);
-</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> (local_c <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>)
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>		<span style="color:#ff7b72">else</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#8b949e;font-style:italic">// Cette fois retourne 1 : last_id == DEV_ID
+</span></span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">if</span> (local_c <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>)
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#8b949e;font-style:italic">// On n&#39;entre PAS ici...
+</span></span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>        <span style="color:#ff7b72">else</span>
 </span></span><span style="display:flex;"><span>        { <span style="color:#8b949e;font-style:italic">// On entre ici
 </span></span></span><span style="display:flex;"><span>            local_14 <span style="color:#ff7b72;font-weight:bold">=</span> <span style="color:#d2a8ff;font-weight:bold">access</span>(<span style="color:#a5d6ff">&#34;/mnt/sdcard/auth_exshell.sh&#34;</span>, <span style="color:#a5d6ff">0</span>);
 </span></span><span style="display:flex;"><span>            <span style="color:#ff7b72">if</span> (local_14 <span style="color:#ff7b72;font-weight:bold">==</span> <span style="color:#a5d6ff">0</span>)
@@ -613,30 +618,7 @@ last_id=ABCDEF123456
         
 
 
-        <div id="disqus_thread"></div>
-<script>
-  window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "yourdiscussshortname" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-    
-    document.addEventListener('themeChanged', function (e) { 
-        if (document.readyState == 'complete') {
-          DISQUS.reset({ reload: true, config: disqus_config });
-        }
-    });
-</script>
+        
         
         
         
@@ -661,7 +643,7 @@ last_id=ABCDEF123456
      RedFish 
     ·
     
-    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    Propulsé par <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>

@@ -24,7 +24,7 @@ Après inspection visuelle de la carte et tests au multimètre : rien. Aucun pin
 Il va donc falloir trouver une autre porte d'entrée.
 
 ### Dump du firmware
-Nouvelles approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.
+Nouvelle approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.
 
 Pour ce faire, on se connecte à la puce mémoire flash à l'aide d'un programmateur **XGecu T56**, puis on utilise le logiciel **Xgpro** pour effectuer un "Read" complet de la puce. Cela permet de récupérer l'image binaire complète du firmware.
 
@@ -46,19 +46,21 @@ En fouillant le dump, j'ai identifié un script manifestement exécuté au boot 
 
 Ce script contient des commentaires, parfait pour y dissimuler le payload.
 
-Le principe tient en une ligne : on remplace une partie d'un commentaire existant par notre commande, suivie d'un `#` qui re-commente la fin de la ligne. Le nombre de caractères reste identique, donc la taille du firmware aussi :
+Le principe : on remplace une partie d'un commentaire existant par notre commande. Une ligne commençant par `#` reste un commentaire quoi qu'il arrive — insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (`\n`, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un `#` suivi du reste des tirets pour re-commenter la fin de la ligne d'origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :
 
 ```bash
-# AVANT — commentaire d'origine
+# AVANT — commentaire d'origine (44 octets)
 # mount usr file system --------------------
 /bin/mount -t squashfs /dev/mtdblock3 /mnt/usr
 
-# APRÈS — même taille exactement, le payload se cache dans le commentaire
-# mount usr file system echo hello#---------
+# APRÈS — même taille exactement : un "\n" remplace l'espace avant les tirets,
+# le payload s'exécute, le reste de la ligne d'origine est re-commenté
+# mount usr file system
+echo hello #--------
 /bin/mount -t squashfs /dev/mtdblock3 /mnt/usr
 ```
 
-Pour valider l'idée, j'ai d'abord remplacé le début d'un commentaire par une simple commande `echo hello#` (le `#` permettant de commenter la suite de la ligne).
+Pour valider l'idée, j'ai d'abord remplacé un commentaire par une simple commande `echo hello` isolée sur sa propre ligne (le `#` final re-commentant la fin de la ligne d'origine).
 
 ![](/images/camera/firmware_patch_hello.png)
 
@@ -413,9 +415,12 @@ On entre donc dans le else :
 ```c
 ...
         local_c = was_update_patch_had_already_used(0);
+        // Cette fois retourne 1 : last_id == DEV_ID
         if (local_c == 0)
-
-		else
+        {
+            // On n'entre PAS ici...
+        }
+        else
         { // On entre ici
             local_14 = access("/mnt/sdcard/auth_exshell.sh", 0);
             if (local_14 == 0)

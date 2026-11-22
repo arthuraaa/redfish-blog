@@ -1,15 +1,11 @@
-baseurl = "http://www.axolol.fr/"
+baseurl = "https://www.axolol.fr/"
 title = "RedFish"
 theme = "hugo-coder"
-languagecode = "en"
-defaultcontentlanguage = "en"
+languagecode = "fr"
+defaultcontentlanguage = "fr"
 
 [pagination]
 pagerSize = 20
-
-[services]
-[services.disqus]
-shortname = "yourdiscussshortname"
 
 [markup.highlight]
 style = "github-dark"
@@ -27,10 +23,6 @@ style = "github-dark"
   description = "RedFish's personal website and cybersecurity journey"
   keywords = "blog,cybersecurity,ctf,personal"
   avatarurl = "images/avatar3.jpg"
-
-  faviconSVG = "/img/favicon.svg"
-  favicon_32 = "/img/favicon-32x32.png"
-  favicon_16 = "/img/favicon-16x16.png"
 
   since = 2025
 
@@ -107,4 +99,4 @@ url = "fingerprint/"
     isPlainText = true
 
 [outputs]
-  home = ["HTML", "raw"]
+  home = ["HTML", "RSS", "raw"]

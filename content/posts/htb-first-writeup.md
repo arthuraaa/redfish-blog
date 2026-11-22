@@ -2,7 +2,7 @@
 title: "HTB - First Writeup"
 date: 2025-04-17
 tags: ["htb", "web", "pwn"]
-draft: false
+draft: true
 ---
 
 # Introduction

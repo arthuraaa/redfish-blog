@@ -126,7 +126,7 @@ draft: false
             output.appendChild(shellBox);
         });
         const linuxCmds = displayed
-            .filter(shell => (shell.meta || []).includes('linux'))
+            .filter(shell => (shell.meta || []).includes('linux') && shell.raw !== false)
             .map(shell => shell.command.replace(/{ip}/g, ip).replace(/{port}/g, port));
         if (linuxCmds.length) {
             const liarsLast = (a, b) => (/^php -r |use Socket/.test(b) ? 1 : 0) - (/^php -r |use Socket/.test(a) ? 1 : 0);

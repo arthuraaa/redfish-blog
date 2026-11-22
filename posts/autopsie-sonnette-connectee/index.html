@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <title>
@@ -22,11 +22,11 @@
 	<meta name="twitter:title" content="Autopsie d&#39;une sonnette connectée">
 	<meta name="twitter:description" content="Analyse et root d&#39;une sonnette DiO Bell B01">
 
-<meta property="og:url" content="http://www.axolol.fr/posts/autopsie-sonnette-connectee/">
+<meta property="og:url" content="https://www.axolol.fr/posts/autopsie-sonnette-connectee/">
 	<meta property="og:site_name" content="RedFish">
 	<meta property="og:title" content="Autopsie d&#39;une sonnette connectée">
 	<meta property="og:description" content="Analyse et root d&#39;une sonnette DiO Bell B01">
-	<meta property="og:locale" content="en">
+	<meta property="og:locale" content="fr">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="posts">
 		<meta property="article:published_time" content="2026-01-07T00:25:35+01:00">
@@ -38,7 +38,7 @@
 
 
 
-<link rel="canonical" href="http://www.axolol.fr/posts/autopsie-sonnette-connectee/">
+<link rel="canonical" href="https://www.axolol.fr/posts/autopsie-sonnette-connectee/">
 
 
 <link rel="preload" href="/fonts/fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,7 +48,7 @@
 
   
   
-  <link rel="stylesheet" href="/css/coder.min.022594d625780e2edf64581b893d32cb35c11de5d88953ea4ad3c2e45451e214.css" integrity="sha256-AiWU1iV4Di7fZFgbiT0yyzXBHeXYiVPqStPC5FRR4hQ=" crossorigin="anonymous" media="screen" />
+  <link rel="stylesheet" href="/css/coder.min.93bb7bae61530330efdd59944e5685127287cde4d4ba6837ae7f7dda27109818.css" integrity="sha256-k7t7rmFTAzDv3VmUTlaFEnKHzeTUumg3rn992icQmBg=" crossorigin="anonymous" media="screen" />
 
 
 
@@ -73,9 +73,9 @@
 
 
 
-<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" sizes="any">
-<link rel="icon" type="image/png" href="/img/favicon-32x32.png" sizes="32x32">
-<link rel="icon" type="image/png" href="/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg" sizes="any">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="/images/favicon-16x16.png" sizes="16x16">
 
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -111,7 +111,7 @@
     <nav class="navigation">
   <section class="container">
     
-    <a class="navigation-title" href="http://www.axolol.fr/">
+    <a class="navigation-title" href="https://www.axolol.fr/">
       RedFish
     </a>
     
@@ -154,7 +154,7 @@
       <header>
         <div class="post-title">
           <h1 class="title">
-            <a class="title-link" href="http://www.axolol.fr/posts/autopsie-sonnette-connectee/">
+            <a class="title-link" href="https://www.axolol.fr/posts/autopsie-sonnette-connectee/">
               Autopsie d&#39;une sonnette connectée
             </a>
           </h1>
@@ -164,12 +164,12 @@
             <span class="posted-on">
               <i class="fa-solid fa-calendar" aria-hidden="true"></i>
               <time datetime="2026-01-07T00:25:35&#43;01:00">
-                January 7, 2026
+                janvier 7, 2026
               </time>
             </span>
             <span class="reading-time">
               <i class="fa-solid fa-clock" aria-hidden="true"></i>
-              14-minute read
+              14 minutes de lecture
             </span>
           </div>
           <div class="authors">
@@ -234,7 +234,7 @@
 </h4>
 <p>Pour cela, nous allons utiliser un multimètre en mode <strong>&ldquo;Continuité&rdquo;</strong>. Dans ce mode, le multimètre sonne lorsque la résistance entre les connecteurs est à 0.</p>
 <ul>
-<li>On place la sonde noire du multimètre sur une masse connue de l&rsquo;appareil par exemple  le pôle négatif de l&rsquo;alimentation).</li>
+<li>On place la sonde noire du multimètre sur une masse connue de l&rsquo;appareil, par exemple le pôle négatif de l&rsquo;alimentation.</li>
 <li>Avec la sonde rouge, on teste les 4 broches inconnues une par une.</li>
 </ul>
 <p>Dès que le multimètre émet un bip, nous avons trouvé le GND.</p>
@@ -290,7 +290,7 @@
 <p>La ligne suivante nous donne plus d&rsquo;informations sur l&rsquo;os et la puce de la sonnette:</p>
 <p><img src="/images/sonnette/Pasted_image_20260103090756.png" alt=""></p>
 <p>Le processeur est identifié comme un <strong>Hi3518EV300</strong>. Il s&rsquo;agit d&rsquo;une puce fabriquée par <strong>HiSilicon</strong> (une filiale de Huawei), très courante dans le monde des caméras IP.</p>
-<p>En  cherchant les mots de passe couramment utilisé par la marque HiSillicon, je suis tombé sur le github suivant:</p>
+<p>En  cherchant les mots de passe couramment utilisé par la marque HiSilicon, je suis tombé sur le github suivant:</p>
 <p><a href="https://gist.github.com/gabonator/74cdd6ab4f733ff047356198c781f27d"  class="external-link" target="_blank" rel="noopener">https://gist.github.com/gabonator/74cdd6ab4f733ff047356198c781f27d</a></p>
 <p>Plus d&rsquo;une cinquantaine de mots de passe y sont répertoriés pour les appareils HiSilicon. Malheureusement, après les avoir testés un par un, aucun ne fonctionne sur la sonnette.</p>
 <h3 id="la-méthode-fault-injection">
@@ -302,7 +302,7 @@
 </h3>
 <p>En cherchant d&rsquo;autres vecteurs d&rsquo;attaque  je suis tombé sur une vidéo de <strong>Matt Brown</strong>: <a href="https://www.youtube.com/watch?v=F-G-7-qo7Xg"  class="external-link" target="_blank" rel="noopener">https://www.youtube.com/watch?v=F-G-7-qo7Xg</a> . Il y démontre comment contourner le prompt de mot de passe U-Boot via une attaque par <strong>Fault Injection</strong> (injection de fautes).</p>
 <p><strong>Le principe :</strong>
-L&rsquo;objectif est de corrompre la lecture des données pile au moment où U-Boot tente de charger le noyau Linux (Kernel) depuis la mémoire Flash vers la RAM.  Si U-boot n&rsquo;arrive pas a lire le noyau correctement, il se met en mode sécurité et permet d&rsquo;accéder à la console interactive que l&rsquo;on cherche a atteindre.</p>
+L&rsquo;objectif est de corrompre la lecture des données pile au moment où U-Boot tente de charger le noyau Linux (Kernel) depuis la mémoire Flash vers la RAM.  Si U-boot n&rsquo;arrive pas à lire le noyau correctement, il se met en mode sécurité et permet d&rsquo;accéder à la console interactive que l&rsquo;on cherche à atteindre.</p>
 <p><strong>La pratique :</strong>
 Pour ce faire, il relie la pin Data Out (DO) de la puce mémoire flash au GND pile au moment du chargement du noyau.</p>
 <p>Sur ma sonnette, la mémoire flash est la QH64A.
@@ -344,7 +344,7 @@ En regardant la datasheet, on identifie la pin Data Out (pin 2).</p>
 <p>Binwalk permet également d&rsquo;extraire automatiquement ces partitions pour nous permettre de les analyser individuellement via la commande : <code>binwalk -e XM25QH64A@SOIC8.BIN</code></p>
 <p>Une fois l&rsquo;extraction terminée, nous obtenons un dossier <code>_XM25QH64A@SOIC8.BIN.extracted</code> contenant les différentes partitions.</p>
 <p><img src="/images/sonnette/Pasted_image_20260103095926.png" alt=""></p>
-<p>La partition qui nous intéresse en priorité est <strong>u-boot.bin</strong>. C&rsquo;&rsquo;est le bootloader,qui nous demande le mot de passe.</p>
+<p>La partition qui nous intéresse en priorité est <strong>u-boot.bin</strong>. C&rsquo;est le bootloader, qui nous demande le mot de passe.</p>
 <p>Pour l&rsquo;analyser, j&rsquo;utilise l&rsquo;outil <strong>Ghidra</strong></p>
 <p>Avant toute chose, il est important de voir <strong>l&rsquo;importance de la Base Address</strong> !</p>
 <p>Pour que Ghidra puisse comprendre les sauts  et les références aux variables, il est crucial de définir la &ldquo;Base Address&rdquo; (l&rsquo;adresse virtuelle de départ).
@@ -378,7 +378,7 @@ Le système charge donc le noyau à l&rsquo;adresse 0x40000000, c&rsquo;est donc
 <p><img src="/images/sonnette/Pasted_image_20260103111121.png" alt=""></p>
 <p>En double-cliquant dessus, j&rsquo;atterris dans le désassembleur, et Ghidra me génère une vue décompilée en C</p>
 <p><img src="/images/sonnette/Pasted_image_20260103115520.png" alt=""></p>
-<p>La chaine semble être dans un printf.
+<p>La chaîne semble être dans un printf.
 On suppose donc que la comparaison avec l&rsquo;entrée utilisateur et le mot de passe s’effectue juste avant.</p>
 <p>Après un peu de nettoyage et de renommage des variables pour rendre le code lisible, la logique de la fonction apparaît clairement :</p>
 <p><img src="/images/sonnette/Pasted_image_20260103115815.png" alt=""></p>
@@ -441,7 +441,7 @@ Pour déchiffrer le mot de passe, il suffit d&rsquo;effectuer l&rsquo;opération
 </h3>
 <p>On a donc toujours pas de réel shell sur l&rsquo;appareil! Il faut aller plus loin!</p>
 <p><img src="/images/sonnette/agl7ze.jpg" alt=""></p>
-<p>Je branche ma sonnette connecté et je la configure sur mon réseau WIFI.
+<p>Je branche ma sonnette connectée et je la configure sur mon réseau WIFI.
 Une fois connectée à mon point d&rsquo;accès Wi-Fi, je récupère son adresse IP et lance un scan de ports complet.</p>
 <p><img src="/images/sonnette/Pasted_image_20260105222315.png" alt=""></p>
 <p>Un port  est ouvert dessus : le  <strong>8090</strong>. Dans la documentation rien n&rsquo;y fait mention.
@@ -521,30 +521,7 @@ Ce plugin transforme l&rsquo;instance de Ghidra en un serveur local. L&rsquo;IA 
         
 
 
-        <div id="disqus_thread"></div>
-<script>
-  window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "yourdiscussshortname" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-    
-    document.addEventListener('themeChanged', function (e) { 
-        if (document.readyState == 'complete') {
-          DISQUS.reset({ reload: true, config: disqus_config });
-        }
-    });
-</script>
+        
         
         
         
@@ -569,7 +546,7 @@ Ce plugin transforme l&rsquo;instance de Ghidra en un serveur local. L&rsquo;IA 
      RedFish 
     ·
     
-    Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
+    Propulsé par <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> & <a href="https://github.com/luizdepra/hugo-coder/" target="_blank" rel="noopener">Coder</a>.
     
   </section>
 </footer>

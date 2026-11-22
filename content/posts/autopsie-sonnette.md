@@ -36,7 +36,7 @@ En observant la carte, on remarque 4 trous alignés qui semblent correspondre à
 #### Identifier la masse (GND)
 
 Pour cela, nous allons utiliser un multimètre en mode **"Continuité"**. Dans ce mode, le multimètre sonne lorsque la résistance entre les connecteurs est à 0.
-- On place la sonde noire du multimètre sur une masse connue de l'appareil par exemple  le pôle négatif de l'alimentation).
+- On place la sonde noire du multimètre sur une masse connue de l'appareil, par exemple le pôle négatif de l'alimentation.
 - Avec la sonde rouge, on teste les 4 broches inconnues une par une.
 
 Dès que le multimètre émet un bip, nous avons trouvé le GND.
@@ -103,7 +103,7 @@ La ligne suivante nous donne plus d'informations sur l'os et la puce de la sonne
 
 Le processeur est identifié comme un **Hi3518EV300**. Il s'agit d'une puce fabriquée par **HiSilicon** (une filiale de Huawei), très courante dans le monde des caméras IP.
 
-En  cherchant les mots de passe couramment utilisé par la marque HiSillicon, je suis tombé sur le github suivant: 
+En  cherchant les mots de passe couramment utilisé par la marque HiSilicon, je suis tombé sur le github suivant: 
 
 https://gist.github.com/gabonator/74cdd6ab4f733ff047356198c781f27d
 
@@ -114,7 +114,7 @@ Plus d'une cinquantaine de mots de passe y sont répertoriés pour les appareils
 En cherchant d'autres vecteurs d'attaque  je suis tombé sur une vidéo de **Matt Brown**: https://www.youtube.com/watch?v=F-G-7-qo7Xg . Il y démontre comment contourner le prompt de mot de passe U-Boot via une attaque par **Fault Injection** (injection de fautes).
 
 **Le principe :**
-L'objectif est de corrompre la lecture des données pile au moment où U-Boot tente de charger le noyau Linux (Kernel) depuis la mémoire Flash vers la RAM.  Si U-boot n'arrive pas a lire le noyau correctement, il se met en mode sécurité et permet d'accéder à la console interactive que l'on cherche a atteindre.
+L'objectif est de corrompre la lecture des données pile au moment où U-Boot tente de charger le noyau Linux (Kernel) depuis la mémoire Flash vers la RAM.  Si U-boot n'arrive pas à lire le noyau correctement, il se met en mode sécurité et permet d'accéder à la console interactive que l'on cherche à atteindre.
 
 **La pratique :**
 Pour ce faire, il relie la pin Data Out (DO) de la puce mémoire flash au GND pile au moment du chargement du noyau.
@@ -182,7 +182,7 @@ Une fois l'extraction terminée, nous obtenons un dossier `_XM25QH64A@SOIC8.BIN.
 ![](/images/sonnette/Pasted_image_20260103095926.png)
 
 
-La partition qui nous intéresse en priorité est **u-boot.bin**. C''est le bootloader,qui nous demande le mot de passe.
+La partition qui nous intéresse en priorité est **u-boot.bin**. C'est le bootloader, qui nous demande le mot de passe.
 
 Pour l'analyser, j'utilise l'outil **Ghidra**
 
@@ -223,7 +223,7 @@ En double-cliquant dessus, j'atterris dans le désassembleur, et Ghidra me gén�
 
 ![](/images/sonnette/Pasted_image_20260103115520.png)
 
-La chaine semble être dans un printf.
+La chaîne semble être dans un printf.
 On suppose donc que la comparaison avec l'entrée utilisateur et le mot de passe s’effectue juste avant.
 
 
@@ -305,7 +305,7 @@ On a donc toujours pas de réel shell sur l'appareil! Il faut aller plus loin!
 
 ![](/images/sonnette/agl7ze.jpg)
 
-Je branche ma sonnette connecté et je la configure sur mon réseau WIFI.
+Je branche ma sonnette connectée et je la configure sur mon réseau WIFI.
 Une fois connectée à mon point d'accès Wi-Fi, je récupère son adresse IP et lance un scan de ports complet.
 
 ![](/images/sonnette/Pasted_image_20260105222315.png)
