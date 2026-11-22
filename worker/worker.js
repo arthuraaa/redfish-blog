@@ -12,6 +12,10 @@
 // L'argument reste prioritaire : bash -s 1.2.3.4:9999 écrase la query.
 
 const PAYLOAD_PATH = "/r";
+// Origine unique = www : GitHub Pages ne sert que www.axolol.fr et renvoie
+// une 301 SANS query string pour toute autre URL (donc l'apex). Passer par
+// www dans le sous-fetch évite la redirection et garde la query du client.
+const ORIGIN = "https://www.axolol.fr";
 const DEFAULT_TARGET = "A=${1:-127.0.0.1}";
 
 function parseTarget(search) {
@@ -32,7 +36,7 @@ export default {
 
         // Sous-requête vers la même route : Cloudflare ne ré-exécute pas ce
         // Worker (pas de boucle), elle part directement vers l'origine.
-        const origin = await fetch(new Request(new URL(PAYLOAD_PATH, url.origin), request));
+        const origin = await fetch(new Request(new URL(PAYLOAD_PATH, ORIGIN), request));
         if (!origin.ok) return origin;
 
         const target = parseTarget(url.search);
