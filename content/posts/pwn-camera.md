@@ -11,22 +11,20 @@ externalLink = ""
 series = []
 +++
 
-### **Avant-propos**
-Après m'être attaqué à une sonnette connectée, j'ai décidé de récidiver sur une **caméra IP low-cost** achetée quelques euros. L'objectif était simple : obtenir un accès shell sur l'appareil.
+### Avant-propos
+Après m'être attaqué à une sonnette connectée, j'ai décidé de récidiver sur une caméra IP low-cost achetée quelques euros. L'objectif était simple : obtenir un accès shell sur l'appareil.
 
 ***Ce rapport est avant tout un journal d'expérimentation avec ses réussites et ses ratés. Il existe sûrement des méthodes plus optimisées pour arriver au même résultat, mais l'essentiel ici était d'apprendre.***
 
 ### Recherche d'un port série (UART)
 Comme pour la sonnette, le réflexe naturel est de chercher des pins d'interface série (UART) sur la carte mère de la caméra, afin d'obtenir un accès direct au shell.
 
-Après inspection visuelle de la carte et tests au multimètre : rien. Aucun pin UART exploitable n'a été trouvé sur ce modèle...
-
-Il va donc falloir trouver une autre porte d'entrée.
+Après inspection visuelle de la carte et tests au multimètre : rien. Aucun pin UART exploitable n'a été trouvé sur ce modèle... Il va donc falloir trouver une autre porte d'entrée.
 
 ### Dump du firmware
 Nouvelle approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.
 
-Pour ce faire, on se connecte à la puce mémoire flash à l'aide d'un programmateur **XGecu T56**, puis on utilise le logiciel **Xgpro** pour effectuer un "Read" complet de la puce. Cela permet de récupérer l'image binaire complète du firmware.
+Pour ce faire, on se connecte à la puce mémoire flash à l'aide d'un programmateur XGecu T56, puis on utilise le logiciel Xgpro pour effectuer un "Read" complet de la puce. Cela permet de récupérer l'image binaire complète du firmware.
 
 ![](/images/camera/xgpro_read.png)
 
@@ -46,7 +44,7 @@ En fouillant le dump, j'ai identifié un script manifestement exécuté au boot 
 
 Ce script contient des commentaires, parfait pour y dissimuler le payload.
 
-Le principe : on remplace une partie d'un commentaire existant par notre commande. Une ligne commençant par `#` reste un commentaire quoi qu'il arrive — insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (`\n`, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un `#` suivi du reste des tirets pour re-commenter la fin de la ligne d'origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :
+Le principe : on remplace une partie d'un commentaire existant par notre commande. Une ligne commençant par `#` reste un commentaire quoi qu'il arrive : insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (`\n`, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un `#` suivi du reste des tirets pour re-commenter la fin de la ligne d'origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :
 
 ```bash
 # AVANT — commentaire d'origine (44 octets)
@@ -70,28 +68,28 @@ Il y a donc visiblement une vérification d'intégrité (checksum, signature ou 
 
 #### Tentative 2 : modifier le SquashFS et reconstruire le firmware
 
-Une autre solution consiste à extraire complètement le contenu du firmware, modifier les fichiers qui nous intéressent, puis **repacker** le tout avant de le réinjecter dans la puce.
+Une autre solution consiste à extraire complètement le contenu du firmware, modifier les fichiers qui nous intéressent, puis repacker le tout avant de le réinjecter dans la puce.
 
 En effet, sur ce type de caméra, l'intégralité du système Linux embarqué (scripts de démarrage, binaires, configurations, etc.) est stockée dans une partition compressée au format **SquashFS**. Ce SquashFS contient tout le root filesystem : on y retrouve par exemple `/etc`, `/bin`, `/usr`, ainsi que les scripts d'initialisation exécutés au démarrage.
 
 Voici comment ça fonctionne concrètement :
 
-**1️⃣ Extraction du SquashFS :**
+**1. Extraction du SquashFS :**
 On utilise l'outil `binwalk` pour analyser le firmware. Binwalk est capable de repérer les signatures connues (comme celles de SquashFS) et d'extraire automatiquement le contenu du système de fichiers compressé.
 
 ![](/images/camera/binwalk_squashfs_offset.png)
 
 On observe que le firmware contient plusieurs partitions, dont un SquashFS à l'offset `2490368` (0x260000). C'est cette valeur qui nous servira pour la réinjection.
 
-**2️⃣ Modification :**
+**2. Modification :**
 Une fois le système de fichiers extrait, on peut naviguer dedans comme dans n'importe quel Linux : éditer des scripts (`/etc/init.d/` ou `/etc/rcS`, etc.), remplacer des binaires ou ajouter des fichiers (comme un script de reverse shell par exemple).
 
-**3️⃣ Repack / reconstruction :**
+**3. Repack / reconstruction :**
 Après modification, il faut reconstruire le SquashFS (en gardant le même format et la même taille globale si possible) avec `mksquashfs`. Ensuite, on réinjecte cette nouvelle image SquashFS exactement à l'offset d'origine dans le firmware (grâce à `dd`), pour reconstruire un firmware complet prêt à être flashé de nouveau sur la caméra.
 
 ![](/images/camera/firmware_repack.svg)
 
-⚙️ Le script suivant permet d'automatiser toutes ces étapes (merci ChatGPT !) :
+Le script suivant permet d'automatiser toutes ces étapes (merci ChatGPT !) :
 
 - `--extract` : extrait et décompresse le SquashFS
 - `--rebuild` : reconstruit le SquashFS modifié et le replace dans le firmware
@@ -213,7 +211,7 @@ Pour ce faire, on regarde quelles applications lisent et utilisent le contenu de
 
 Parmi toutes les applications, le binaire `prerun` attire l'attention. Son nom semble indiquer qu'il doit être lancé au démarrage de la caméra.
 
-Ni une, ni deux, on passe le binaire dans **Ghidra**, pour un coup de reverse.
+Ni une, ni deux, on passe le binaire dans Ghidra, pour un coup de reverse.
 
 ### Analyse du code
 Dans la fonction main, une partie du code saute aux yeux :
@@ -224,7 +222,7 @@ system("/mnt/sdcard/auth_exshell.sh");
 
 ![](/images/camera/ghidra_auth_exshell.png)
 
-Cela veut dire qu'en passant certaines conditions, il est possible d'exécuter automatiquement un script stocké sur la carte SD !
+Cela veut dire que si certaines conditions sont réunies, il est possible d'exécuter automatiquement un script stocké sur la carte SD !
 
 Les conditions pour arriver au `system("/mnt/sdcard/auth_exshell.sh");` sont les suivantes :
 
@@ -262,12 +260,12 @@ undefined4 main(void)
 Donc, pour exécuter notre script `auth_exshell.sh`, il faut que :
 
 - Le fichier `/mnt/sdcard/local_update.conf` existe
-- La fonction `was_update_patch_had_already_used(0)` retourne **1**
+- La fonction `was_update_patch_had_already_used(0)` retourne 1
 - Et bien sûr, que le script `auth_exshell.sh` soit présent sur la carte SD
 
 La fonction à regarder en détail est `was_update_patch_had_already_used`. Dans le main, cette fonction est appelée à deux endroits différents avec deux paramètres différents : 0 et 1.
 
-Cette fonction a **deux comportements distincts selon le paramètre `mode`** :
+Cette fonction a deux comportements distincts selon le paramètre `mode` :
 
 - Si `mode == 0` :
 
@@ -319,7 +317,7 @@ undefined4 was_update_patch_had_already_used(int param_1)
 Ici la fonction lit la valeur de `DEV_ID` stockée dans `/mnt/mtd/network_Info.ini` puis l'écrit dans le champ "last_id" de `/mnt/sdcard/update_record`.
 
 #### La faille
-C'est ici que réside la vulnérabilité : le firmware **fournit lui-même la valeur qu'il exige pour autoriser l'exécution de notre script**.
+Le firmware fournit lui-même la valeur qu'il exige pour autoriser l'exécution de notre script.
 
 Il suffit de forcer un appel à `was_update_patch_had_already_used(1)` pour que le bon `DEV_ID` soit écrit sur la carte SD.
 
@@ -408,7 +406,7 @@ Après un reboot de la caméra :
 
 - `was_update_patch_had_already_used(0)` lit `last_id=ABCDEF123456` dans le fichier `update_record`
 - `DEV_ID` est toujours égal à `ABCDEF123456`
-- `strcmp()` retourne 0 → **la fonction retourne 1**
+- `strcmp()` retourne 0 → la fonction retourne 1
 
 On entre donc dans le else :
 
@@ -453,7 +451,7 @@ On a donc bien un accès shell sur la caméra, obtenu uniquement en insérant un
 
 Maintenant qu'on a un accès complet à la caméra (et au réseau qu'elle utilise), autant en profiter pour observer à qui elle cause.
 
-Un petit passage à la **Wireshark** nous apprend que la caméra résout le domaine `ak802.av380.net`, qui répond l'adresse `47.91.75.122`.
+Un petit passage à la Wireshark nous apprend que la caméra résout le domaine `ak802.av380.net`, qui répond l'adresse `47.91.75.122`.
 
 ![](/images/camera/wireshark_dns_ak802.png)
 
@@ -463,4 +461,4 @@ On la voit ensuite échanger des paquets UDP avec ce serveur, mais également av
 
 De quoi s'agit-il ? Télémétrie ? Serveur de mise à jour ? Canal C2 dans le cas où l'appareil serait compromis ? C'est une piste que je garde pour un prochain article...
 
-A suivre...
+À suivre...

@@ -205,13 +205,13 @@
       <div class="post-content">
         
         <h3 id="avant-propos">
-  <strong>Avant-propos</strong>
+  Avant-propos
   <a class="heading-link" href="#avant-propos">
     <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
     <span class="sr-only">Link to heading</span>
   </a>
 </h3>
-<p>Après m&rsquo;être attaqué à une sonnette connectée, j&rsquo;ai décidé de récidiver sur une <strong>caméra IP low-cost</strong> achetée quelques euros. L&rsquo;objectif était simple : obtenir un accès shell sur l&rsquo;appareil.</p>
+<p>Après m&rsquo;être attaqué à une sonnette connectée, j&rsquo;ai décidé de récidiver sur une caméra IP low-cost achetée quelques euros. L&rsquo;objectif était simple : obtenir un accès shell sur l&rsquo;appareil.</p>
 <p><em><strong>Ce rapport est avant tout un journal d&rsquo;expérimentation avec ses réussites et ses ratés. Il existe sûrement des méthodes plus optimisées pour arriver au même résultat, mais l&rsquo;essentiel ici était d&rsquo;apprendre.</strong></em></p>
 <h3 id="recherche-dun-port-série-uart">
   Recherche d&rsquo;un port série (UART)
@@ -221,8 +221,7 @@
   </a>
 </h3>
 <p>Comme pour la sonnette, le réflexe naturel est de chercher des pins d&rsquo;interface série (UART) sur la carte mère de la caméra, afin d&rsquo;obtenir un accès direct au shell.</p>
-<p>Après inspection visuelle de la carte et tests au multimètre : rien. Aucun pin UART exploitable n&rsquo;a été trouvé sur ce modèle&hellip;</p>
-<p>Il va donc falloir trouver une autre porte d&rsquo;entrée.</p>
+<p>Après inspection visuelle de la carte et tests au multimètre : rien. Aucun pin UART exploitable n&rsquo;a été trouvé sur ce modèle&hellip; Il va donc falloir trouver une autre porte d&rsquo;entrée.</p>
 <h3 id="dump-du-firmware">
   Dump du firmware
   <a class="heading-link" href="#dump-du-firmware">
@@ -231,7 +230,7 @@
   </a>
 </h3>
 <p>Nouvelle approche : on va dumper le firmware de la caméra et essayer de le modifier pour y injecter un accès shell.</p>
-<p>Pour ce faire, on se connecte à la puce mémoire flash à l&rsquo;aide d&rsquo;un programmateur <strong>XGecu T56</strong>, puis on utilise le logiciel <strong>Xgpro</strong> pour effectuer un &ldquo;Read&rdquo; complet de la puce. Cela permet de récupérer l&rsquo;image binaire complète du firmware.</p>
+<p>Pour ce faire, on se connecte à la puce mémoire flash à l&rsquo;aide d&rsquo;un programmateur XGecu T56, puis on utilise le logiciel Xgpro pour effectuer un &ldquo;Read&rdquo; complet de la puce. Cela permet de récupérer l&rsquo;image binaire complète du firmware.</p>
 <p><img src="/images/camera/xgpro_read.png" alt=""></p>
 <p>Ici, on arrive bien à dumper le firmware de la caméra. C&rsquo;est un fichier binaire difficilement exploitable tel quel, mais on va pouvoir le manipuler.</p>
 <h4 id="tentative-1--modifier-directement-le-firmware">
@@ -247,7 +246,7 @@
 <p>En fouillant le dump, j&rsquo;ai identifié un script manifestement exécuté au boot de la caméra : on y voit notamment le montage du &ldquo;usr file system&rdquo;.</p>
 <p><img src="/images/camera/firmware_boot_script.png" alt=""></p>
 <p>Ce script contient des commentaires, parfait pour y dissimuler le payload.</p>
-<p>Le principe : on remplace une partie d&rsquo;un commentaire existant par notre commande. Une ligne commençant par <code>#</code> reste un commentaire quoi qu&rsquo;il arrive — insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (<code>\n</code>, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un <code>#</code> suivi du reste des tirets pour re-commenter la fin de la ligne d&rsquo;origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :</p>
+<p>Le principe : on remplace une partie d&rsquo;un commentaire existant par notre commande. Une ligne commençant par <code>#</code> reste un commentaire quoi qu&rsquo;il arrive : insérer la commande au milieu de la ligne ne suffit donc pas. Il faut aussi sacrifier un caractère du commentaire pour y glisser un saut de ligne (<code>\n</code>, un seul octet), afin que la commande se retrouve sur sa propre ligne. On termine par un <code>#</code> suivi du reste des tirets pour re-commenter la fin de la ligne d&rsquo;origine. Le nombre de caractères reste identique, donc la taille du firmware aussi :</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># AVANT — commentaire d&#39;origine (44 octets)</span>
 </span></span><span style="display:flex;"><span><span style="color:#8b949e;font-style:italic"># mount usr file system --------------------</span>
 </span></span><span style="display:flex;"><span>/bin/mount -t squashfs /dev/mtdblock3 /mnt/usr
@@ -268,19 +267,19 @@
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
-<p>Une autre solution consiste à extraire complètement le contenu du firmware, modifier les fichiers qui nous intéressent, puis <strong>repacker</strong> le tout avant de le réinjecter dans la puce.</p>
+<p>Une autre solution consiste à extraire complètement le contenu du firmware, modifier les fichiers qui nous intéressent, puis repacker le tout avant de le réinjecter dans la puce.</p>
 <p>En effet, sur ce type de caméra, l&rsquo;intégralité du système Linux embarqué (scripts de démarrage, binaires, configurations, etc.) est stockée dans une partition compressée au format <strong>SquashFS</strong>. Ce SquashFS contient tout le root filesystem : on y retrouve par exemple <code>/etc</code>, <code>/bin</code>, <code>/usr</code>, ainsi que les scripts d&rsquo;initialisation exécutés au démarrage.</p>
 <p>Voici comment ça fonctionne concrètement :</p>
-<p><strong>1️⃣ Extraction du SquashFS :</strong>
+<p><strong>1. Extraction du SquashFS :</strong>
 On utilise l&rsquo;outil <code>binwalk</code> pour analyser le firmware. Binwalk est capable de repérer les signatures connues (comme celles de SquashFS) et d&rsquo;extraire automatiquement le contenu du système de fichiers compressé.</p>
 <p><img src="/images/camera/binwalk_squashfs_offset.png" alt=""></p>
 <p>On observe que le firmware contient plusieurs partitions, dont un SquashFS à l&rsquo;offset <code>2490368</code> (0x260000). C&rsquo;est cette valeur qui nous servira pour la réinjection.</p>
-<p><strong>2️⃣ Modification :</strong>
+<p><strong>2. Modification :</strong>
 Une fois le système de fichiers extrait, on peut naviguer dedans comme dans n&rsquo;importe quel Linux : éditer des scripts (<code>/etc/init.d/</code> ou <code>/etc/rcS</code>, etc.), remplacer des binaires ou ajouter des fichiers (comme un script de reverse shell par exemple).</p>
-<p><strong>3️⃣ Repack / reconstruction :</strong>
+<p><strong>3. Repack / reconstruction :</strong>
 Après modification, il faut reconstruire le SquashFS (en gardant le même format et la même taille globale si possible) avec <code>mksquashfs</code>. Ensuite, on réinjecte cette nouvelle image SquashFS exactement à l&rsquo;offset d&rsquo;origine dans le firmware (grâce à <code>dd</code>), pour reconstruire un firmware complet prêt à être flashé de nouveau sur la caméra.</p>
 <p><img src="/images/camera/firmware_repack.svg" alt=""></p>
-<p>⚙️ Le script suivant permet d&rsquo;automatiser toutes ces étapes (merci ChatGPT !) :</p>
+<p>Le script suivant permet d&rsquo;automatiser toutes ces étapes (merci ChatGPT !) :</p>
 <ul>
 <li><code>--extract</code> : extrait et décompresse le SquashFS</li>
 <li><code>--rebuild</code> : reconstruit le SquashFS modifié et le replace dans le firmware</li>
@@ -387,7 +386,7 @@ Après modification, il faut reconstruire le SquashFS (en gardant le même forma
 <p>Pour ce faire, on regarde quelles applications lisent et utilisent le contenu de la carte SD (&ldquo;sdcard&rdquo;). Un simple <code>grep -r -a 'sdcard'</code> dans le firmware nous donne déjà de bonnes pistes.</p>
 <p><img src="/images/camera/grep_sdcard_prerun.png" alt=""></p>
 <p>Parmi toutes les applications, le binaire <code>prerun</code> attire l&rsquo;attention. Son nom semble indiquer qu&rsquo;il doit être lancé au démarrage de la caméra.</p>
-<p>Ni une, ni deux, on passe le binaire dans <strong>Ghidra</strong>, pour un coup de reverse.</p>
+<p>Ni une, ni deux, on passe le binaire dans Ghidra, pour un coup de reverse.</p>
 <h3 id="analyse-du-code">
   Analyse du code
   <a class="heading-link" href="#analyse-du-code">
@@ -398,7 +397,7 @@ Après modification, il faut reconstruire le SquashFS (en gardant le même forma
 <p>Dans la fonction main, une partie du code saute aux yeux :</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span><span style="color:#d2a8ff;font-weight:bold">system</span>(<span style="color:#a5d6ff">&#34;/mnt/sdcard/auth_exshell.sh&#34;</span>);
 </span></span></code></pre></div><p><img src="/images/camera/ghidra_auth_exshell.png" alt=""></p>
-<p>Cela veut dire qu&rsquo;en passant certaines conditions, il est possible d&rsquo;exécuter automatiquement un script stocké sur la carte SD !</p>
+<p>Cela veut dire que si certaines conditions sont réunies, il est possible d&rsquo;exécuter automatiquement un script stocké sur la carte SD !</p>
 <p>Les conditions pour arriver au <code>system(&quot;/mnt/sdcard/auth_exshell.sh&quot;);</code> sont les suivantes :</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>undefined4 <span style="color:#d2a8ff;font-weight:bold">main</span>(<span style="color:#ff7b72">void</span>)
 </span></span><span style="display:flex;"><span>{
@@ -431,11 +430,11 @@ Après modification, il faut reconstruire le SquashFS (en gardant le même forma
 </span></span></code></pre></div><p>Donc, pour exécuter notre script <code>auth_exshell.sh</code>, il faut que :</p>
 <ul>
 <li>Le fichier <code>/mnt/sdcard/local_update.conf</code> existe</li>
-<li>La fonction <code>was_update_patch_had_already_used(0)</code> retourne <strong>1</strong></li>
+<li>La fonction <code>was_update_patch_had_already_used(0)</code> retourne 1</li>
 <li>Et bien sûr, que le script <code>auth_exshell.sh</code> soit présent sur la carte SD</li>
 </ul>
 <p>La fonction à regarder en détail est <code>was_update_patch_had_already_used</code>. Dans le main, cette fonction est appelée à deux endroits différents avec deux paramètres différents : 0 et 1.</p>
-<p>Cette fonction a <strong>deux comportements distincts selon le paramètre <code>mode</code></strong> :</p>
+<p>Cette fonction a deux comportements distincts selon le paramètre <code>mode</code> :</p>
 <ul>
 <li>Si <code>mode == 0</code> :</li>
 </ul>
@@ -486,7 +485,7 @@ Après modification, il faut reconstruire le SquashFS (en gardant le même forma
     <span class="sr-only">Link to heading</span>
   </a>
 </h4>
-<p>C&rsquo;est ici que réside la vulnérabilité : le firmware <strong>fournit lui-même la valeur qu&rsquo;il exige pour autoriser l&rsquo;exécution de notre script</strong>.</p>
+<p>Le firmware fournit lui-même la valeur qu&rsquo;il exige pour autoriser l&rsquo;exécution de notre script.</p>
 <p>Il suffit de forcer un appel à <code>was_update_patch_had_already_used(1)</code> pour que le bon <code>DEV_ID</code> soit écrit sur la carte SD.</p>
 <h3 id="exploitation">
   Exploitation
@@ -561,7 +560,7 @@ last_id=ABCDEF123456
 <ul>
 <li><code>was_update_patch_had_already_used(0)</code> lit <code>last_id=ABCDEF123456</code> dans le fichier <code>update_record</code></li>
 <li><code>DEV_ID</code> est toujours égal à <code>ABCDEF123456</code></li>
-<li><code>strcmp()</code> retourne 0 → <strong>la fonction retourne 1</strong></li>
+<li><code>strcmp()</code> retourne 0 → la fonction retourne 1</li>
 </ul>
 <p>On entre donc dans le else :</p>
 <div class="highlight"><pre tabindex="0" style="color:#e6edf3;background-color:#0d1117;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-c" data-lang="c"><span style="display:flex;"><span>...
@@ -604,12 +603,12 @@ last_id=ABCDEF123456
   </a>
 </h3>
 <p>Maintenant qu&rsquo;on a un accès complet à la caméra (et au réseau qu&rsquo;elle utilise), autant en profiter pour observer à qui elle cause.</p>
-<p>Un petit passage à la <strong>Wireshark</strong> nous apprend que la caméra résout le domaine <code>ak802.av380.net</code>, qui répond l&rsquo;adresse <code>47.91.75.122</code>.</p>
+<p>Un petit passage à la Wireshark nous apprend que la caméra résout le domaine <code>ak802.av380.net</code>, qui répond l&rsquo;adresse <code>47.91.75.122</code>.</p>
 <p><img src="/images/camera/wireshark_dns_ak802.png" alt=""></p>
 <p>On la voit ensuite échanger des paquets UDP avec ce serveur, mais également avec une autre adresse : <code>143.42.204.40</code>.</p>
 <p><img src="/images/camera/wireshark_servers.png" alt=""></p>
 <p>De quoi s&rsquo;agit-il ? Télémétrie ? Serveur de mise à jour ? Canal C2 dans le cas où l&rsquo;appareil serait compromis ? C&rsquo;est une piste que je garde pour un prochain article&hellip;</p>
-<p>A suivre&hellip;</p>
+<p>À suivre&hellip;</p>
 
       </div>
 
