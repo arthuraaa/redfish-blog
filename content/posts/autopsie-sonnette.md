@@ -175,9 +175,9 @@ On observe que le firmware est composé de 3 grandes sections :
 * **jffs2** : Un système de fichiers compressé.
 
 
-Binwalk permet également d'extraire automatiquement ces partitions pour les analyser individuellement via la commande : <code>binwalk -e XM25QH64A&#64;SOIC8.BIN</code>
+Binwalk permet également d'extraire automatiquement ces partitions pour les analyser individuellement via la commande : <code>binwalk -e XM25QH64A<span>@</span>SOIC8.BIN</code>
 
-Une fois l'extraction terminée, nous obtenons un dossier `_XM25QH64A@SOIC8.BIN.extracted` contenant les différentes partitions. 
+Une fois l'extraction terminée, nous obtenons un dossier <code>_XM25QH64A<span>@</span>SOIC8.BIN.extracted</code> contenant les différentes partitions.
 
 ![](/images/sonnette/Pasted_image_20260103095926.png)
 

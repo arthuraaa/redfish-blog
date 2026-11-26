@@ -341,8 +341,8 @@ En regardant la datasheet, on identifie la pin Data Out (pin 2).</p>
 <li><strong>app.img</strong> : Le noyau ou l&rsquo;application principale.</li>
 <li><strong>jffs2</strong> : Un système de fichiers compressé.</li>
 </ul>
-<p>Binwalk permet également d&rsquo;extraire automatiquement ces partitions pour les analyser individuellement via la commande : <code>binwalk -e XM25QH64A@SOIC8.BIN</code></p>
-<p>Une fois l&rsquo;extraction terminée, nous obtenons un dossier <code>_XM25QH64A@SOIC8.BIN.extracted</code> contenant les différentes partitions.</p>
+<p>Binwalk permet également d&rsquo;extraire automatiquement ces partitions pour les analyser individuellement via la commande : <code>binwalk -e XM25QH64A<span>@</span>SOIC8.BIN</code></p>
+<p>Une fois l&rsquo;extraction terminée, nous obtenons un dossier <code>_XM25QH64A<span>@</span>SOIC8.BIN.extracted</code> contenant les différentes partitions.</p>
 <p><img src="/images/sonnette/Pasted_image_20260103095926.png" alt=""></p>
 <p>La partition qui nous intéresse en priorité est <strong>u-boot.bin</strong>. C&rsquo;est le bootloader, qui nous demande le mot de passe.</p>
 <p>Pour l&rsquo;analyser, j&rsquo;utilise l&rsquo;outil Ghidra.</p>
