@@ -113,7 +113,7 @@ présent mais muet).
 | Message | Cause | Correction |
 |---|---|---|
 | YAML invalide — could not find expected `:` | Ligne d'un bloc `>` mal indentée | Indenter toutes les lignes du bloc pareil |
-| caractères non autorisés (étiquette) | Esperluette, guillemet, crochet ouvrant | Garder lettres, chiffres, espace et `.·:/_+-=→←` |
+| caractères non autorisés (étiquette) | Esperluette, guillemet, accolade, barre oblique inverse | Garder lettres, chiffres, espace et `.·:/_+-=→←$` |
 | Étiquette trop longue pour la flèche | Une ligne de vie passe au milieu | Raccourcir l'étiquette |
 | Encart trop long / traverse la ligne de vie | Plus de ~55 caractères | Raccourcir, ou `encart:` en liste de 2 lignes |
 | incompatible avec un encart | `rapproche: true` sur un message à encart | Retirer `rapproche` |

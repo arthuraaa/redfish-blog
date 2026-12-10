@@ -47,7 +47,7 @@ FOND_VIE = "rgba(218,218,218,0.22)"
 LARGEUR = 960
 HAUTEUR_MIN = 480
 PREMIER_Y = 168
-ETIQUETTE = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .·:/_+\-\[\]→←%#*='’]+$")
+ETIQUETTE = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .·:/_+\-\[\]→←%#*='’$]+$")
 SLUG = re.compile(r"^[a-z0-9-]+$")
 MONO = "'Geist Mono', monospace"
 SANS = "'Geist', sans-serif"
