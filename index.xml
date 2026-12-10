@@ -18,7 +18,7 @@
 				<link>https://www.axolol.fr/attaques-ad/</link>
 				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://www.axolol.fr/attaques-ad/</guid>
-				<description>&lt;p&gt;Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&amp;rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&amp;rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.&lt;/p&gt;&#xA;&lt;p&gt;Choisis une famille, puis une attaque. Le lien dans la barre d&amp;rsquo;adresse (&lt;code&gt;#golden-ticket&lt;/code&gt; par exemple) ouvre directement une fiche.&lt;/p&gt;</description>
+				<description>&lt;p&gt;Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&amp;rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&amp;rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.&lt;/p&gt;&#xA;&lt;p&gt;Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche. Le lien dans la barre d&amp;rsquo;adresse (&lt;code&gt;#golden-ticket&lt;/code&gt; par exemple) ouvre directement une fiche.&lt;/p&gt;</description>
 			</item>
 			<item>
 				<title>PWN d&#39;une caméra connectée</title>
