@@ -1,0 +1,93 @@
+nom: ESC1
+accroche: >
+  Un modèle de certificat mal configuré laisse l'inscrit écrire lui-même son identité dans la
+  demande. On demande donc un certificat au nom de l'administrateur du domaine, la CA le signe, et
+  ce bout de papier ouvre toutes les portes — y compris Kerberos.
+diagramme:
+  titre: ESC1 — un certificat au nom de l'admin
+  description: >
+    Séquence d'une attaque ESC1 : l'attaquant repère un modèle de certificat vulnérable, envoie une
+    demande avec le nom de l'administrateur dans le SAN, reçoit le certificat signé par la CA, puis
+    l'utilise en PKINIT pour obtenir un TGT de l'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "poste offensif", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "ADCS · enrollment", tag: CA, type: backend}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC · PKINIT", tag: KDC, type: backend}
+  légende:
+    butin: "TGT de l'admin"
+    locale: "Suite de l'attaque"
+  etapes:
+    - etape: 1
+      de: A
+      a: CA
+      message: "GET /CERTSRV"
+      type: http
+      encart: "modèle où l'inscrit fournit le SAN, EKU Client Auth"
+      note: "énumération des modèles — repérage d'un modèle où l'inscrit fournit le SAN, avec l'EKU Client Auth"
+    - etape: 1
+      de: CA
+      a: A
+      message: TEMPLATE VULNÉRABLE
+      type: reponse
+      rapproche: true
+      note: "un modèle vulnérable est identifié"
+    - etape: 2
+      de: A
+      a: CA
+      message: "CSR · SAN = UPN ADMIN"
+      type: http
+      encart: "la CA signe l'identité qu'on lui donne, sans la vérifier"
+      note: "demande de certificat avec l'UPN de l'administrateur dans le SAN — la CA signe l'identité qu'on lui donne, sans la vérifier"
+    - etape: 3
+      de: CA
+      a: A
+      message: CERTIFICAT ADMIN
+      type: reponse
+      rapproche: true
+      note: "la CA émet un certificat au nom de l'administrateur"
+    - etape: 4
+      de: A
+      a: DC
+      message: "AS-REQ · PKINIT"
+      encart: "le certificat remplace le mot de passe dans la pré-auth"
+      note: "PKINIT — le certificat remplace le mot de passe dans la pré-authentification"
+    - etape: 5
+      de: DC
+      a: A
+      message: "AS-REP · TGT ADMIN"
+      type: butin
+      rapproche: true
+      note: "le KDC délivre un TGT pour l'administrateur"
+    - etape: 6
+      local: A
+      message: UTILISER LE TGT
+      encart: "de là, un TGS pour n'importe quel service, comme l'admin"
+      note: "à partir de ce TGT, un ticket de service pour n'importe quel service, comme le ferait l'administrateur"
+sections:
+  - titre: Le modèle fautif
+    texte: >
+      ESC1 ne dépend pas d'un bug mais de quatre cases cochées dans un même modèle de certificat,
+      et accessibles à un compte ordinaire.
+    points:
+      - "**Le nom est fourni par l'inscrit** : drapeau `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT` (`msPKI-Certificate-Name-Flag`)."
+      - "**L'EKU autorise l'authentification** : Client Authentication, Any Purpose, ou pas d'EKU du tout."
+      - "**N'importe qui peut s'inscrire** : `Domain Users` ou `Authenticated Users` dans les droits d'inscription."
+      - "**Aucun garde-fou** : ni approbation par un responsable, ni nombre de signatures autorisées requis."
+  - titre: Pourquoi ça marche — et quand ça ne marche plus
+    texte: >
+      La CA appose sa signature sur l'identité inscrite dans la demande. Elle ne compare pas le nom
+      demandé avec l'identité de l'inscrit : c'est le rôle du modèle, et il a été configuré pour
+      laisser faire.
+    points:
+      - "Sur un domaine **à jour**, le KDC s'appuie en priorité sur le SID embossé dans le certificat — celui de l'attaquant. ESC1 ne passe alors que si la correspondance forte n'est pas appliquée (`StrongCertificateBindingEnforcement`), ou si le compte visé autorise encore **RC4** : le KDC retombe sur l'UPN."
+      - "À défaut, le certificat reste utilisable en **Schannel** : LDAPS, RDP avec certificat, ou authentification IIS."
+      - "C'est le même schéma pour **ESC2** (EKU trop large) et **ESC3** (agent d'inscription) ; seul le levier change."
+  - titre: Comment le détecter
+    points:
+      - "Audit des modèles : `certipy find -vulnerable`, ou Locksmith côté Windows. Un seul modèle fautif suffit."
+      - "**4886 / 4887** sur la CA : demandes et émissions de certificats par un modèle donné, à comparer avec les usages attendus."
+      - "**Parade** : retirer `CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT`, exiger une approbation, resserrer les droits d'inscription, et appliquer `StrongCertificateBindingEnforcement`."
+  - titre: Outils
+    points:
+      - "`certipy find -dc-ip 10.0.0.10 -u user -p mdp -vulnerable`."
+      - "`certipy req -ca REDFISH-CA -template ModeleVulnerable -upn administrateur -dc-ip 10.0.0.10` puis `certipy auth -pfx administrateur.pfx -dc-ip 10.0.0.10`."

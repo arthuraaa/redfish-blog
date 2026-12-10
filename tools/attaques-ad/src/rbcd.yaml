@@ -1,0 +1,82 @@
+nom: RBCD
+accroche: >
+  Resource-Based Constrained Delegation. Aucun mot de passe en poche, mais un droit d'écriture sur
+  un serveur : on y inscrit l'autorisation « ce compte peut agir au nom de n'importe qui ». Le KDC
+  s'exécute et délivre un ticket d'administrateur pour cette machine.
+diagramme:
+  titre: RBCD — la délégation s'écrit sur la cible
+  description: >
+    Séquence d'une attaque RBCD : l'attaquant ayant un droit d'écriture sur SRV01 modifie l'attribut
+    msDS-AllowedToActOnBehalfOfOtherIdentity via LDAP, demande avec son propre compte un ticket pour
+    un administrateur par S4U2Self puis S4U2Proxy, et accède au serveur en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte à SPN", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · KDC", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Ticket d'admin pour la cible"
+  etapes:
+    - etape: 1
+      de: A
+      a: DC
+      message: "LDAP · ÉCRITURE RBCD"
+      encart:
+        - "prérequis : un droit d'écriture sur SRV01"
+        - "et un compte à SPN (ex. MachineAccountQuota)"
+      note: "écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV01 — prérequis : un droit d'écriture sur SRV01 et un compte à SPN"
+    - etape: 2
+      de: A
+      a: DC
+      message: S4U2SELF
+      encart: "ticket pour « admin » vers mon compte, sans mot de passe"
+      note: "S4U2Self — mon compte demande un ticket pour l'administrateur vers lui-même, sans mot de passe"
+    - etape: 2
+      de: DC
+      a: A
+      message: "TICKET ADMIN → MOI"
+      type: reponse
+      rapproche: true
+      note: "le KDC répond : un ticket de l'administrateur vers mon propre compte"
+    - etape: 3
+      de: A
+      a: DC
+      message: S4U2PROXY
+      encart: "le KDC regarde l'attribut de SRV01 : mon SID y est"
+      note: "S4U2Proxy — le KDC vérifie l'attribut de SRV01 : mon SID y est, il accepte"
+    - etape: 3
+      de: DC
+      a: A
+      message: "TICKET ADMIN → SRV01"
+      type: butin
+      rapproche: true
+      note: "le KDC délivre un ticket de l'administrateur pour SRV01"
+    - etape: 4
+      de: A
+      a: SRV
+      message: "CIFS · ADMIN"
+      note: "accès au partage de SRV01 en tant qu'administrateur"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Dans une délégation contrainte classique, c'est l'**administrateur du domaine** qui déclare,
+      sur un compte de service, vers quels services il peut déléguer. Le RBCD inverse la logique :
+      c'est l'objet **cible** qui porte la liste des comptes autorisés à agir en son nom. Et cet
+      attribut se modifie par LDAP, comme n'importe quelle propriété.
+    points:
+      - "**Prérequis 1** : un droit d'écriture sur le compte machine ou serveur visé (`GenericWrite`, `GenericAll`, `WriteProperty`, propriété de l'objet, `WriteDACL`)."
+      - "**Prérequis 2** : un compte dont on possède le mot de passe ou la clé **et qui porte un SPN**. Le plus simple : créer un compte machine, l'`MachineAccountQuota` par défaut en autorise dix."
+      - "**Butin** : un ticket de service pour n'importe quel utilisateur (administrateur du domaine compris) sur la seule machine ciblée."
+  - titre: Pourquoi le SPN est obligatoire
+    texte: >
+      S4U est un service qui agit au nom d'un utilisateur : il faut donc être un service. Le KDC
+      refuse S4U2Self pour un compte sans SPN. Un compte machine en a un par défaut, un utilisateur
+      lambda non.
+  - titre: Comment le détecter
+    points:
+      - "**5136** : modification de l'attribut `msDS-AllowedToActOnBehalfOfOtherIdentity` d'un ordinateur — le signal le plus fiable, et rare en usage légitime."
+      - "**4769** avec l'option `0x40810000` (S4U) pour un ticket vers une machine, alors que le compte demandeur n'est pas un service connu."
+      - "**Parade** : `MachineAccountQuota` à 0, audits sur les écritures d'attributs de délégation, et revue des droits `GenericWrite` / `GenericAll` remis aux comptes du service desk."
+  - titre: Outils
+    points:
+      - "`impacket-rbcd domaine/user -delegate-from PC-MALVEILLANT$ -delegate-to SRV01$ -action write`."
+      - "`impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur domaine/PC-MALVEILLANT$ -hashes :<hash>` — puis `export KRB5CCNAME` et `impacket-psexec -k -no-pass`."

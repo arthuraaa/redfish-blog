@@ -1,0 +1,101 @@
+nom: Relais NTLM vers LDAP
+accroche: >
+  Pas besoin de casser un hash : on le fait passer ailleurs. On force une machine à s'authentifier
+  chez nous, et on relaie sa négociation NTLM telle quelle vers le LDAP du contrôleur de domaine.
+  La session qui s'ouvre est la sienne — et une machine a le droit d'écrire son propre objet.
+diagramme:
+  titre: Relais NTLM vers LDAP — jusqu'au RBCD
+  description: >
+    Séquence d'un relais NTLM vers LDAP : l'attaquant force SRV02 à s'authentifier (PetitPotam),
+    relaie les messages NEGOTIATE, CHALLENGE et AUTHENTICATE vers le LDAP du contrôleur de domaine,
+    puis profite de la session ouverte au nom de SRV02 pour écrire un RBCD en sa faveur.
+  acteurs:
+    - {id: V, nom: SRV02, sous: "machine victime", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "relais NTLM", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · 389", tag: KDC, type: backend}
+  légende:
+    butin: "Écriture dans la session volée"
+    locale: "Suite de l'attaque"
+  etapes:
+    - etape: 1
+      de: A
+      a: V
+      message: "COERCE · PETITPOTAM"
+      encart: "on force la machine à s'authentifier chez nous"
+      note: "coercition — PetitPotam force SRV02 à s'authentifier chez l'attaquant"
+    - etape: 2
+      de: V
+      a: A
+      message: NEGOTIATE
+      note: "SRV02 entame une authentification NTLM : NEGOTIATE"
+    - etape: 2
+      de: A
+      a: DC
+      message: "NEGOTIATE · RELAYÉ"
+      note: "l'attaquant relaie le NEGOTIATE au LDAP du contrôleur de domaine"
+    - etape: 3
+      de: DC
+      a: A
+      message: CHALLENGE
+      type: reponse
+      note: "le contrôleur de domaine répond avec un CHALLENGE"
+    - etape: 3
+      de: A
+      a: V
+      message: CHALLENGE
+      type: reponse
+      note: "le CHALLENGE est relayé à SRV02"
+    - etape: 4
+      de: V
+      a: A
+      message: AUTHENTICATE
+      note: "SRV02 calcule sa réponse : AUTHENTICATE"
+    - etape: 4
+      de: A
+      a: DC
+      message: "AUTHENTICATE · RELAYÉ"
+      encart: "la réponse NTLMv2 de SRV02 part telle quelle au DC"
+      note: "l'AUTHENTICATE est relayé au DC : la réponse NTLMv2 de SRV02 part telle quelle"
+    - etape: 5
+      de: DC
+      a: A
+      message: "LDAP BIND OK"
+      type: reponse
+      note: "le DC valide : la session LDAP de l'attaquant est authentifiée comme SRV02"
+    - etape: 6
+      de: A
+      a: DC
+      message: "LDAP · ÉCRITURE RBCD"
+      type: butin
+      note: "écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV02 depuis la session relayée"
+    - etape: 7
+      local: A
+      message: "S4U · ADMIN"
+      encart: "puis S4U2Self et S4U2Proxy : voir l'attaque RBCD"
+      note: "suite : S4U2Self puis S4U2Proxy pour obtenir un ticket d'administrateur sur SRV02"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      NTLM est un échange en trois messages. Rien n'oblige les trois à passer par la même machine :
+      celui qui se trouve au milieu peut transmettre NEGOTIATE et AUTHENTICATE au serveur de son
+      choix. Le contrôleur de domaine croit parler à SRV02 — et il parle bien à SRV02, par
+      l'intermédiaire de l'attaquant.
+    points:
+      - "**Prérequis 1** : forcer une machine à s'authentifier (PetitPotam, PrinterBug, DFSCoerce…) sur un hôte de l'attaquant."
+      - "**Prérequis 2** : LDAP **sans signature obligatoire** ni liaison de canal (`LDAP channel binding` non exigé). C'est le défaut avant les mises à jour de 2020-2022 ; Windows Server 2025 impose la signature d'office."
+      - "**Butin** : une session LDAP au nom d'un compte machine. Un compte machine peut écrire `msDS-AllowedToActOnBehalfOfOtherIdentity` sur **son propre** objet : d'où l'écriture du RBCD."
+  - titre: Pourquoi pas le mot de passe
+    texte: >
+      Le relais ne casse rien. La réponse NTLMv2 contient un hash du CHALLENGE scellé avec la clé
+      du compte : impossible à inverser, mais parfaitement réjouable auprès du bon serveur. C'est
+      toute la différence avec un empoisonnement LLMNR/NBT-NS simple, où l'on ne récolte qu'un
+      hash à casser.
+  - titre: Comment le détecter
+    points:
+      - "**4776** (validation d'identifiants NTLM) sur le DC, pour un compte machine, en provenance d'un hôte qui n'est pas cette machine."
+      - "Négociations NTLM vers LDAP sans signature (`LDAP` en clair, port 389) depuis un poste de travail ordinaire."
+      - "**Parade** : exiger la signature LDAP et la liaison de canal LDAP, activer la signature SMB, ETFD (Extended Protection for Authentication) sur les services HTTP, et couper la coercition (arrêter le spooler sur les DC)."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py -t ldap://dc.domaine.lab --delegate-access --no-dump`."
+      - "Côté coercition : `PetitPotam.py -d domaine.lab -u user -p mdp attacker.domaine.lab dc.domaine.lab`, ou `printerbug.py`."

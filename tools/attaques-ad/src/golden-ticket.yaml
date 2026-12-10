@@ -1,0 +1,74 @@
+nom: Golden Ticket
+accroche: >
+  Avec le hash du compte `krbtgt`, on ne vole plus de ticket : on les fabrique. Un Golden Ticket est
+  un TGT forgé pour n'importe quel utilisateur, avec n'importe quels groupes, valable dix ans. Le KDC
+  le déchiffre avec sa propre clé et le reconnaît comme légitime.
+diagramme:
+  titre: Golden Ticket — forger le sésame du domaine
+  description: >
+    Séquence d'une attaque Golden Ticket : l'attaquant récupère le hash du compte krbtgt par DCSync,
+    forge un TGT pour un administrateur, le présente au contrôleur de domaine qui accepte de délivrer
+    un ticket de service, puis accède au service en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "poste offensif", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · Kerberos", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cifs · svc-web", tag: CIBLE, type: cible}
+  légende:
+    butin: "La clé du domaine"
+  etapes:
+    - etape: 1
+      de: A
+      a: DC
+      message: DCSYNC · DRSUAPI
+      encart: "une réplication légitime : le DC croit parler à un autre DC"
+      note: "DCSync — l'attaquant se fait passer pour un contrôleur de domaine et réplique les hashes"
+    - etape: 1
+      de: DC
+      a: A
+      message: HASH KRBTGT
+      type: butin
+      rapproche: true
+      note: "le hash du compte krbtgt arrive : c'est la clé du domaine"
+    - etape: 2
+      local: A
+      message: FORGE TGT
+      encart: "n'importe quel nom, n'importe quels groupes, dix ans de validité"
+      note: "forge du TGT avec la clé krbtgt — n'importe quel nom, n'importe quels groupes, dix ans de validité"
+    - etape: 3
+      de: A
+      a: DC
+      message: TGS-REQ
+      encart: "le KDC déchiffre un TGT qu'il n'a jamais émis, et le valide"
+      note: "demande de ticket de service avec le TGT forgé — le KDC le valide sans se poser de question"
+    - etape: 3
+      de: DC
+      a: A
+      message: TGS-REP
+      type: reponse
+      rapproche: true
+      note: "le contrôleur de domaine délivre un vrai ticket de service"
+    - etape: 4
+      de: A
+      a: SRV
+      message: "CIFS · ADMIN"
+      note: "accès au service en tant qu'administrateur, avec un ticket de service parfaitement valide"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le KDC ne garde aucune trace des tickets qu'il émet. Pour vérifier un TGT, il le déchiffre avec
+      la clé `krbtgt` et fait confiance à ce qui est écrit dedans. Celui qui possède cette clé peut
+      donc écrire ce qu'il veut : nom, RID, groupes, durées.
+    points:
+      - "**Prérequis** : le hash NTLM ou la clé AES du compte `krbtgt` (DSSync, dump d'un DC, sauvegarde de la base)."
+      - "**Portée** : tout le domaine, tous les services, y compris ceux qui ne sont pas encore installés."
+      - "**Durée de vie** : le ticket est valable tant que le mot de passe `krbtgt` avec lequel il a été scellé n'a pas changé — resetter le mot de passe de « l'utilisateur » forgé ne sert à rien."
+  - titre: Comment le détecter
+    points:
+      - "**4769 sans 4768** : demandes de tickets de service sans demande de TGT correspondante pour le même compte."
+      - "**4769 avec un TGT anormalement ancien** : champ `Ticket Start` ou âge du ticket très supérieur à la durée de vie par défaut (10 heures)."
+      - "Comptes qui n'existent pas, ou appartiennent à des groupes incohérents, vus côté services (4624, 4672)."
+      - "**Parade** : réinitialiser `krbtgt` **deux fois** à chaque compromission (mot de passe actuel puis historique), et limiter l'accès à DCSync (droit `Replicating Directory Changes`)."
+  - titre: Outils
+    points:
+      - "`impacket-ticketer -domain domaine.lab -nthash <hash_krbtgt> -domain-sid S-1-5-21-… administrateur` puis `export KRB5CCNAME=administrateur.ccache`."
+      - "Côté Windows : `mimikatz \"kerberos::golden /user:Administrateur /domain:domaine.lab /sid:S-1-5-21-… /krbtgt:<hash> /id:500 /ptt\"`."

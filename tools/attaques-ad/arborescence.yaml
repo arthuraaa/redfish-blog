@@ -1,0 +1,222 @@
+# Arborescence des onglets de la page « Attaques AD » : familles → sous-familles → attaques.
+# niveau : fort (schéma animé prioritaire) ou moyen (schéma plus simple). Le niveau faible n'est pas traité.
+familles:
+  - slug: kerberos
+    nom: Kerberos
+    sous:
+      - slug: fondamentaux
+        nom: Fondamentaux
+        attaques:
+          - {slug: kerberos-cles, nom: "Kerberos : qui chiffre quoi", niveau: fort}
+      - slug: roasting
+        nom: Roasting
+        attaques:
+          - {slug: kerberoasting, nom: Kerberoasting, niveau: fort}
+          - {slug: as-rep-roasting, nom: AS-REP Roasting, niveau: fort}
+      - slug: forges
+        nom: Forges de tickets
+        attaques:
+          - {slug: golden-ticket, nom: Golden Ticket, niveau: fort}
+          - {slug: silver-ticket, nom: Silver Ticket, niveau: fort}
+          - {slug: diamond-ticket, nom: Diamond Ticket, niveau: moyen}
+      - slug: conversion
+        nom: Hash vers ticket
+        attaques:
+          - {slug: overpass-the-hash, nom: Overpass-the-Hash, niveau: fort}
+
+  - slug: delegations
+    nom: Délégations
+    sous:
+      - slug: s4u
+        nom: Délégation contrainte (S4U)
+        attaques:
+          - {slug: rbcd, nom: RBCD, niveau: fort}
+          - {slug: delegation-contrainte, nom: Délégation contrainte classique, niveau: fort}
+          - {slug: s4u2self, nom: S4U2Self, niveau: fort}
+      - slug: non-contrainte
+        nom: Délégation non contrainte
+        attaques:
+          - {slug: delegation-non-contrainte, nom: Délégation non contrainte, niveau: moyen}
+
+  - slug: adcs
+    nom: Certificats (ADCS)
+    sous:
+      - slug: modeles
+        nom: Modèles de certificat
+        attaques:
+          - {slug: esc1, nom: ESC1, niveau: fort}
+          - {slug: esc2-esc3, nom: "ESC2 & ESC3", niveau: moyen}
+          - {slug: esc4, nom: ESC4, niveau: fort}
+          - {slug: esc6, nom: ESC6, niveau: moyen}
+          - {slug: esc15, nom: ESC15, niveau: moyen}
+      - slug: relais
+        nom: Relais vers la CA
+        attaques:
+          - {slug: esc8, nom: ESC8, niveau: fort}
+          - {slug: esc11, nom: ESC11, niveau: moyen}
+      - slug: mapping
+        nom: Correspondance de certificats
+        attaques:
+          - {slug: esc9, nom: ESC9, niveau: fort}
+          - {slug: esc10, nom: ESC10, niveau: fort}
+          - {slug: esc16, nom: ESC16, niveau: fort}
+      - slug: objets
+        nom: Comptes et objets
+        attaques:
+          - {slug: certifried, nom: Certifried, niveau: fort}
+          - {slug: shadow-credentials, nom: Shadow Credentials, niveau: fort}
+          - {slug: esc17, nom: ESC17, niveau: fort}
+
+  - slug: relay
+    nom: Relais NTLM & coercition
+    sous:
+      - slug: coercition
+        nom: Coercition
+        attaques:
+          - {slug: petitpotam, nom: PetitPotam, niveau: fort}
+          - {slug: printerbug, nom: PrinterBug, niveau: fort}
+          - {slug: dfscoerce-shadowcoerce, nom: "DFSCoerce & ShadowCoerce", niveau: moyen}
+          - {slug: privexchange, nom: PrivExchange, niveau: moyen}
+      - slug: relais
+        nom: Relais
+        attaques:
+          - {slug: relais-ldap-rbcd, nom: "Relais NTLM vers LDAP", niveau: fort}
+          - {slug: webdav-webclient, nom: "WebDAV & WebClient", niveau: fort}
+          - {slug: cve-2025-33073, nom: "CVE-2025-33073", niveau: fort}
+          - {slug: drop-the-mic, nom: Drop the MIC, niveau: moyen}
+          - {slug: relais-exchange, nom: "Relais NTLM vers Exchange", niveau: moyen}
+
+  - slug: reseau
+    nom: Empoisonnement réseau
+    sous:
+      - slug: noms
+        nom: Résolution de noms
+        attaques:
+          - {slug: empoisonnement-llmnr, nom: "LLMNR, NBT-NS & mDNS", niveau: fort}
+          - {slug: mitm6, nom: mitm6, niveau: fort}
+      - slug: dns
+        nom: "DHCP, DNS & proxy"
+        attaques:
+          - {slug: adidns, nom: ADIDNS, niveau: moyen}
+          - {slug: wpad, nom: WPAD, niveau: moyen}
+
+  - slug: credentials
+    nom: Credentials
+    sous:
+      - slug: replication
+        nom: Réplication et base
+        attaques:
+          - {slug: dcsync, nom: DCSync, niveau: fort}
+          - {slug: ntdsdit, nom: "Extraction de ntds.dit", niveau: moyen}
+      - slug: secrets
+        nom: Secrets du domaine
+        attaques:
+          - {slug: gpp-cpassword, nom: "GPP cpassword", niveau: fort}
+          - {slug: laps, nom: LAPS, niveau: fort}
+          - {slug: gmsa, nom: gMSA, niveau: fort}
+      - slug: poste
+        nom: Poste de travail
+        attaques:
+          - {slug: lsass, nom: "Dump de LSASS", niveau: moyen}
+          - {slug: token-impersonation, nom: "Impersonation de token", niveau: moyen}
+          - {slug: ticket-export, nom: "Export de tickets Kerberos", niveau: moyen}
+          - {slug: password-spraying, nom: Password spraying, niveau: moyen}
+
+  - slug: acl
+    nom: ACL & GPO
+    sous:
+      - slug: droits
+        nom: Droits sur les objets
+        attaques:
+          - {slug: genericall-groupe, nom: "GenericAll sur un groupe", niveau: fort}
+          - {slug: droits-ordinateur, nom: "Droits d'écriture sur un ordinateur", niveau: fort}
+          - {slug: writeowner-writedacl, nom: "WriteOwner puis WriteDACL", niveau: fort}
+          - {slug: genericall-utilisateur, nom: "GenericAll sur un utilisateur", niveau: moyen}
+      - slug: groupes
+        nom: Groupes et délégations d'OU
+        attaques:
+          - {slug: exchange-windows-permissions, nom: "Exchange Windows Permissions", niveau: fort}
+          - {slug: badsuccessor, nom: BadSuccessor, niveau: fort}
+      - slug: gpo
+        nom: GPO
+        attaques:
+          - {slug: gpo-abuse, nom: "GPO détournée", niveau: fort}
+
+  - slug: confiances
+    nom: Confiances
+    attaques:
+      - {slug: extrasid, nom: "ExtraSID (enfant vers parent)", niveau: fort}
+      - {slug: trust-ticket, nom: "Trust Ticket", niveau: fort}
+
+  - slug: exchange
+    nom: Exchange
+    attaques:
+      - {slug: proxylogon, nom: ProxyLogon, niveau: fort}
+      - {slug: proxyshell, nom: ProxyShell, niveau: fort}
+
+  - slug: ecosysteme
+    nom: Écosystème
+    sous:
+      - slug: sccm
+        nom: SCCM / MECM
+        attaques:
+          - {slug: sccm-pxe, nom: "PXE — secrets dans les images", niveau: fort}
+          - {slug: sccm-client-push, nom: Client push install, niveau: fort}
+          - {slug: sccm-naa, nom: "NAA et secrets de stratégie", niveau: moyen}
+      - slug: sauvegardes
+        nom: Sauvegardes
+        attaques:
+          - {slug: sauvegardes-ntds, nom: "Restaurer la base AD", niveau: fort}
+      - slug: bdd
+        nom: Bases de données
+        attaques:
+          - {slug: mssql-liens, nom: "MSSQL — liens de confiance", niveau: fort}
+      - slug: maj
+        nom: Mises à jour
+        attaques:
+          - {slug: wsus, nom: WSUS, niveau: moyen}
+
+  - slug: lateral
+    nom: Mouvement latéral
+    attaques:
+      - {slug: pass-the-hash, nom: Pass-the-Hash, niveau: fort}
+      - {slug: pass-the-ticket, nom: Pass-the-Ticket, niveau: fort}
+      - {slug: pass-the-certificate, nom: Pass-the-Certificate, niveau: fort}
+      - {slug: execution-distante, nom: "Exécution distante", niveau: fort}
+
+  - slug: local
+    nom: Escalade locale Windows
+    attaques:
+      - {slug: potato, nom: Potato, niveau: fort}
+      - {slug: privileges, nom: "Privilèges abusables", niveau: fort}
+      - {slug: groupes-integres, nom: "Groupes intégrés", niveau: fort}
+      - {slug: printnightmare, nom: PrintNightmare, niveau: fort}
+      - {slug: uac-bypass, nom: "Contournement d'UAC", niveau: moyen}
+
+  - slug: persistence
+    nom: Persistance domaine
+    attaques:
+      - {slug: skeleton-key, nom: Skeleton Key, niveau: fort}
+      - {slug: dcshadow, nom: DCShadow, niveau: fort}
+      - {slug: adminsdholder, nom: AdminSDHolder, niveau: fort}
+      - {slug: sid-history, nom: "SID History", niveau: fort}
+      - {slug: krbtgt-double-reset, nom: "krbtgt : réinitialiser deux fois", niveau: fort}
+
+  - slug: hybride
+    nom: Hybride Entra ID & ADFS
+    sous:
+      - slug: connect
+        nom: Entra Connect
+        attaques:
+          - {slug: adsync, nom: "Compte de synchronisation", niveau: fort}
+          - {slug: syncvalence, nom: Syncvalence, niveau: fort}
+          - {slug: seamless-sso, nom: "Seamless SSO", niveau: fort}
+      - slug: cloud
+        nom: "AD vers le cloud"
+        attaques:
+          - {slug: cloud-kerberos-trust, nom: Cloud Kerberos trust, niveau: fort}
+          - {slug: prt-theft, nom: "Vol de PRT", niveau: fort}
+      - slug: adfs
+        nom: ADFS
+        attaques:
+          - {slug: adfs-golden, nom: "Golden Federation", niveau: fort}

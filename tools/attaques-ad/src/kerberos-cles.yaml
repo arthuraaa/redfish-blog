@@ -1,0 +1,69 @@
+nom: "Kerberos : qui chiffre quoi"
+accroche: >
+  Trois clés, trois tickets. Avant de lire les attaques, il faut voir qui chiffre quoi : le client
+  scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé `krbtgt`, et le ticket
+  de service avec la clé du service. Chaque clé volée ouvre une attaque différente.
+diagramme:
+  titre: Kerberos — trois clés, trois tickets
+  description: >
+    Échange Kerberos normal entre un client, le KDC du contrôleur de domaine et un service : AS-REQ
+    scellé avec la clé du compte, AS-REP contenant le TGT scellé avec la clé krbtgt, TGS-REQ, TGS-REP
+    contenant le ticket de service scellé avec la clé du service, puis AP-REQ et AP-REP.
+  acteurs:
+    - {id: CLT, nom: Client, sous: "poste utilisateur", tag: CLT, type: input}
+    - {id: KDC, nom: "Contrôleur AD", sous: "AS · TGS", tag: KDC, type: backend}
+    - {id: SRV, nom: Service, sous: "cifs · http", tag: SERVICE, type: cible}
+  légende:
+    butin: "TGT scellé par le KDC"
+  etapes:
+    - etape: 1
+      de: CLT
+      a: KDC
+      message: AS-REQ
+      encart: "scellé avec la clé du compte : le hash du mot de passe"
+      note: "AS-REQ — la pré-authentification est scellée avec la clé du compte, dérivée du mot de passe"
+    - etape: 2
+      de: KDC
+      a: CLT
+      message: AS-REP
+      type: butin
+      encart: "TGT scellé avec la clé krbtgt — seul le KDC peut l'ouvrir"
+      note: "AS-REP — le TGT est scellé avec la clé du compte krbtgt"
+    - etape: 3
+      de: CLT
+      a: KDC
+      message: TGS-REQ
+      note: "TGS-REQ — le client présente son TGT et demande l'accès à un service"
+    - etape: 4
+      de: KDC
+      a: CLT
+      message: TGS-REP
+      type: reponse
+      encart: "ticket scellé avec la clé du service"
+      note: "TGS-REP — le ticket de service est scellé avec la clé du compte de service"
+    - etape: 5
+      de: CLT
+      a: SRV
+      message: AP-REQ
+      note: "AP-REQ — le client envoie le ticket de service au service"
+    - etape: 6
+      de: SRV
+      a: CLT
+      message: AP-REP
+      type: reponse
+      rapproche: true
+      note: "AP-REP — le service ouvre le ticket avec sa propre clé et accepte la session"
+sections:
+  - titre: Les trois clés
+    texte: >
+      Une clé Kerberos, c'est le hash d'un mot de passe (ou sa version AES) utilisé comme clé de
+      chiffrement. Le KDC possède toutes les clés du domaine ; personne d'autre ne possède la sienne.
+    points:
+      - "**Clé du compte** = hash du mot de passe de l'utilisateur. Elle sert à la pré-authentification. La voler sans pré-auth, c'est **AS-REP Roasting**."
+      - "**Clé krbtgt** = hash du compte `krbtgt`, deux fois par domaine (deux mots de passe historiques). La posséder permet de forger n'importe quel TGT : **Golden Ticket**."
+      - "**Clé du service** = hash du compte qui porte un SPN. Un ticket de service scellé avec elle se craque hors ligne : **Kerberoasting**. La posséder permet de forger ce ticket soi-même : **Silver Ticket**."
+  - titre: Ce qu'il faut retenir
+    points:
+      - "Le TGT circule toujours **scellé** : le client le transporte sans jamais pouvoir le lire."
+      - "Le **PAC** (liste de groupes, SID, droits) voyage à l'intérieur du TGT et du ticket de service — c'est lui que les forges de tickets falsifient."
+      - "Un ticket n'appelle pas le KDC à chaque usage : présenter un ticket de service forgé ne laisse **aucune trace** sur le contrôleur de domaine."

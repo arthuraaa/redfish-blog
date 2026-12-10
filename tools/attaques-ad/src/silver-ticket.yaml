@@ -1,0 +1,68 @@
+nom: Silver Ticket
+accroche: >
+  Pas besoin du hash `krbtgt` : avec la clé d'un seul compte de service, on forge directement le
+  ticket de service. Le contrôleur de domaine n'est jamais sollicité, et le service, lui, déchiffre
+  avec sa propre clé : pour lui, tout est normal.
+diagramme:
+  titre: Silver Ticket — un ticket de service forgé de toutes pièces
+  description: >
+    Séquence d'une attaque Silver Ticket : l'attaquant récupère la clé du compte de service, forge un
+    ticket de service pour un administrateur, le présente directement au service sans jamais contacter
+    le contrôleur de domaine, et obtient l'accès.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "poste offensif", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "jamais contacté", tag: KDC, type: option}
+    - {id: SRV, nom: SRV01, sous: "cifs · svc-web", tag: CIBLE, type: cible}
+  légende:
+    butin: "Ticket forgé de toutes pièces"
+    locale: "Forge locale"
+  etapes:
+    - etape: 1
+      local: A
+      message: CLÉ DU SERVICE
+      encart: "récupérée par Kerberoasting, DCSync ou un dump de LSASS"
+      note: "récupération de la clé du compte de service — par Kerberoasting, DCSync ou un dump de LSASS"
+    - etape: 2
+      local: A
+      message: FORGE TGS
+      encart: "scellé avec la clé du service — le KDC n'intervient pas"
+      note: "forge du ticket de service avec la clé du service — le KDC n'intervient pas"
+    - etape: 3
+      de: A
+      a: SRV
+      message: "CIFS · EN TANT QU'ADMIN"
+      type: butin
+      note: "présentation du ticket forgé au service — le contrôleur de domaine n'est jamais contacté, donc aucun log 4768 ou 4769 côté DC"
+      note_lifeline: {acteur: DC, texte: "jamais contacté : aucun log 4768 ou 4769"}
+    - etape: 4
+      de: SRV
+      a: A
+      message: ACCÈS ACCORDÉ
+      type: reponse
+      rapproche: true
+      note: "le service ouvre le ticket avec sa propre clé et accorde l'accès"
+sections:
+  - titre: Golden contre Silver
+    points:
+      - "**Clé nécessaire** : `krbtgt` (tout le domaine) contre la clé d'un **seul** compte de service."
+      - "**Ticket forgé** : le TGT, donc accès à tout contre un ticket de service, limité au service visé (CIFS sur un serveur, HTTP sur un autre)."
+      - "**Passage par le KDC** : oui, il valide le TGT forgé et émet un vrai ticket de service ; non, jamais contacté."
+      - "**Traces côté DC** : 4769 sans 4768 pour le Golden ; **aucune** pour le Silver — les logs sont seulement sur le serveur du service."
+  - titre: Pourquoi ça marche
+    texte: >
+      Le service fait confiance à ce qu'il arrive à déchiffrer avec sa propre clé. Il ne demande pas
+      au KDC si le ticket a vraiment été émis. Les droits (le PAC) sont falsifiés en même temps que le
+      ticket : le service voit un administrateur.
+    points:
+      - "**Prérequis** : la clé du compte de service (hash NTLM ou AES), qui sort d'un Kerberoasting réussi ou d'un DCSync."
+      - "**Limite** : un ticket CIFS ne vaut que pour le partage de fichiers ; pour WMI, pour la planification de tâches ou pour LDAP, il faut reforger un ticket pour le SPN correspondant."
+      - "Groupes restreints dans un PAC forgé : on n'obtient pas tout ce qu'un Golden Ticket donne, mais on reste invisible du DC."
+  - titre: Comment le détecter
+    points:
+      - "Sur le serveur du service : **4624** avec un compte Administrateur alors qu'il n'y a aucune ouverture de session correspondante sur le domaine."
+      - "**4769 absent** côté DC alors que le service a bien accepté un ticket : l'absence de log est elle-même un indice."
+      - "**Parade** : comptes de service sous gMSA avec mots de passe longs, désactivation de RC4, et validation du PAC par les services qui le permettent."
+  - titre: Outils
+    points:
+      - "`impacket-ticketer -domain domaine.lab -nthash <hash_service> -spn cifs/srv01.domaine.lab administrateur`."
+      - "Côté Windows : `Rubeus silver /user:Administrateur /service:cifs /target:srv01.domaine.lab /rc4:<hash> /ptt`."

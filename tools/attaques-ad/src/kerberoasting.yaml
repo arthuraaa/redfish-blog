@@ -1,0 +1,51 @@
+nom: Kerberoasting
+accroche: >
+  Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS).
+  Le contrôleur de domaine le chiffre avec la clé du compte de service : l'attaquant n'a plus qu'à
+  le craquer hors ligne — vite si RC4, lentement si AES-256.
+diagramme:
+  titre: Kerberoasting — le TGS comme butin
+  description: >
+    Séquence d'une attaque Kerberoasting : l'attaquant énumère les SPN, demande un TGS au contrôleur
+    de domaine avec un compte lambda, craque le ticket hors ligne selon RC4 ou AES, puis se connecte
+    avec le mot de passe du compte de service.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: poste offensif, tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: LDAP · Kerberos, tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cifs · svc-web", tag: CIBLE, type: cible}
+  légende:
+    butin: "TGS = hash chiffré"
+    locale: "Crack local"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: ENUM SPN, note: "énumération des comptes à SPN via LDAP"}
+    - {etape: 1, de: DC, a: A, message: LISTE SPN, type: reponse, rapproche: true, note: "la liste des comptes de service revient"}
+    - {etape: 2, de: A, a: DC, message: TGS-REQ, encart: "un compte lambda du domaine suffit", note: "demande d'un TGS pour le SPN ciblé — un compte lambda du domaine suffit"}
+    - {etape: 3, de: DC, a: A, message: TGS-REP, type: butin, note: "le TGS arrive, chiffré avec le hash NTLM du compte de service"}
+    - etape: 4
+      note: "la vitesse du crack dépend du chiffrement du ticket"
+      fragment:
+        operateur: ALT
+        gardes: ["[RC4 · etype 23]", "[AES-256 · KDF]"]
+        regions:
+          - [{etape: 5, local: A, message: CRACK RC4, note: "RC4 se craque très vite hors ligne"}]
+          - [{etape: 6, local: A, message: CRACK AES, note: "AES-256 résiste beaucoup mieux"}]
+    - {etape: 7, de: A, a: SRV, message: LOGON SVC-WEB, note: "connexion au serveur cible avec le mot de passe retrouvé"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Dans un TGS, la partie chiffrée l'est avec la clé du **service** (le hash NTLM ou la clé AES du
+      compte qui porte le SPN). Le KDC ne garde rien pour lui : il fabrique ce bloc et le renvoie à
+      quiconque le demande, sans exiger le moindre droit sur le compte de service.
+    points:
+      - "**Prérequis** : n'importe quel compte du domaine capable de faire une requête LDAP (énumération) et une demande Kerberos."
+      - "**Butin** : un blob chiffré avec une clé dérivée d'un mot de passe — donc cassable hors ligne, sans interagir avec le DC."
+      - "**Cible idéale** : comptes de service avec un mot de passe ancien, notamment ceux dont le `msDS-SupportedEncryptionTypes` autorise encore RC4."
+  - titre: Comment le détecter
+    texte: >
+      Côté contrôleur de domaine, tout se joue sur l'événement **4769** (demande de ticket de service) :
+      un même compte demande des TGS pour de nombreux SPN, avec un chiffrement RC4 (etype 0x17) alors
+      que le compte de service supporte AES, et sans ticket 4771 ou 4768 correspondant beforehand.
+    points:
+      - "**4769 en rafale** : nombre de SPN distincts demandés par un utilisateur, bien supérieur à son habitude."
+      - "**RC4 forcé** : `Options` à 0x40810010 et etype 0x17 pour un service qui a une clé AES — signature typique de Rubeus `kerberoast`."
+      - "**Parade** : mots de passe de service longs (25+ caractères) et aléatoires, comptes gMSA, désactivation de RC4."
