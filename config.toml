@@ -82,6 +82,11 @@ customCSS = ["css/custom.css"]
 
 
 [[menu.main]]
+  name = "Attaques AD"
+  weight = 3
+  url = "attaques-ad/"
+
+[[menu.main]]
 name = "Reverse Shell"
 url = "rs/"
 

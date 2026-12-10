@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://www.axolol.fr/attaques-ad/</loc>
+    <lastmod>2026-12-10T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://www.axolol.fr/</loc>
+    <lastmod>2026-12-10T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://www.axolol.fr/authors/</loc>
     <lastmod>2026-10-02T00:00:00+02:00</lastmod>
   </url><url>
@@ -21,9 +27,6 @@
     <lastmod>2026-10-02T00:00:00+02:00</lastmod>
   </url><url>
     <loc>https://www.axolol.fr/posts/pwn-camera-connectee/</loc>
-    <lastmod>2026-10-02T00:00:00+02:00</lastmod>
-  </url><url>
-    <loc>https://www.axolol.fr/</loc>
     <lastmod>2026-10-02T00:00:00+02:00</lastmod>
   </url><url>
     <loc>https://www.axolol.fr/authors/redfish/</loc>
