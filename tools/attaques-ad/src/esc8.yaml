@@ -1,0 +1,43 @@
+nom: ESC8
+accroche: >
+  L'interface web d'inscription de la CA accepte l'authentification NTLM. On force une machine à
+  s'authentifier chez nous et on relaie sa négociation vers cette interface : elle délivre un
+  certificat au nom de la victime.
+diagramme:
+  titre: ESC8 — relais NTLM jusqu'au certificat
+  description: >
+    Séquence d'une attaque ESC8 : l'attaquant force SRV02 à s'authentifier, relaie les messages
+    NTLM vers l'interface HTTP d'inscription de la CA, et reçoit un certificat au nom de SRV02.
+  acteurs:
+    - {id: SRV, nom: SRV02, sous: "machine coercée", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "relais NTLM", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "HTTP · certsrv", tag: CA, type: backend}
+  légende:
+    butin: "Certificat de la victime"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: COERCE, encart: "PetitPotam ou PrinterBug", note: "coercition — SRV02 s'authentifie en NTLM vers l'attaquant"}
+    - {etape: 2, de: SRV, a: A, message: NEGOTIATE, note: "SRV02 entame l'authentification NTLM"}
+    - {etape: 2, de: A, a: CA, message: "NEGOTIATE · RELAYÉ", note: "le NEGOTIATE est relayé à l'interface d'inscription HTTP de la CA"}
+    - {etape: 3, de: CA, a: A, message: CHALLENGE, type: reponse, note: "la CA répond avec un CHALLENGE"}
+    - {etape: 3, de: A, a: SRV, message: CHALLENGE, type: reponse, note: "le CHALLENGE est relayé à SRV02"}
+    - {etape: 4, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
+    - {etape: 4, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse NTLMv2 part telle quelle", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
+    - {etape: 5, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, note: "la CA émet un certificat au nom de SRV02 : une identité complète"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Côté CA, l'HTTP d'inscription sans TLS obligatoire ni protection étendue (EPA) : le relais
+      NTLM fonctionne comme vers n'importe quel service HTTP.
+    points:
+      - "**Prérequis** : une victime coercable, un endpoint d'inscription HTTP accessible (`/certsrv`)."
+      - "**Butin** : le certificat de la machine ou de l'utilisateur relayé — donc son identité, et souvent son hash via Pass-the-Certificate."
+      - "Le certificat obtenu s'utilise comme en Pass-the-Certificate : PKINIT, ou Schannel."
+  - titre: Comment le détecter
+    points:
+      - "**4886** / **4887** sur la CA : émission pour un compte issu d'un hôte inattendu."
+      - "**4776** (validation NTLM) sur la CA."
+      - "**Parade** : imposer HTTPS et protection étendue sur `/certsrv`, signer SMB et LDAP."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py -t http://ca.domaine.lab/certsrv/certfnsh.asp --adcs --smb-server-port 445`"
+      - "`certipy relay -target http://ca.domaine.lab`"

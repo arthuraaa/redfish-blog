@@ -1,0 +1,44 @@
+nom: ESC17
+accroche: >
+  ESC17 n'attaque pas Kerberos mais les **clients** : avec un certificat serveur obtenu à tort pour
+  le FQDN d'un service légitime — WSUS, GLPI — on se fait passer pour ce service, et les agents
+  installent ce qu'on leur sert. Exécution de code en SYSTEM, sans toucher au DC.
+diagramme:
+  titre: ESC17 — le faux serveur de mise à jour
+  description: >
+    Séquence d'une attaque ESC17 : l'attaquant obtient un certificat serveur pour le FQDN du serveur
+    WSUS via un modèle à SAN libre, se fait passer pour WSUS auprès des clients, et leur sert une
+    mise à jour forgée qui s'exécute en SYSTEM.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "faux WSUS", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "SAN libre · EKU serveur", tag: CA, type: backend}
+    - {id: P, nom: Poste, sous: "client WSUS", tag: CIBLE, type: cible}
+  légende:
+    butin: "Certificat serveur"
+    locale: "Exécution"
+  etapes:
+    - {etape: 1, de: A, a: CA, message: "CSR · SAN = FQDN WSUS", type: http, encart: "EKU Server Auth · SAN libre", note: "demande d'un certificat serveur pour le FQDN légitime du serveur WSUS"}
+    - {etape: 2, de: CA, a: A, message: "CERTIFICAT SERVEUR", type: butin, rapproche: true, note: "le certificat arrive : il est parfaitement valide pour ce nom"}
+    - {etape: 3, local: A, message: "MITM · FAUX WSUS", encart: "ARP, DNS ou mitm6", note: "le trafic WSUS des clients est détourné vers le faux serveur TLS de l'attaquant"}
+    - {etape: 4, de: A, a: P, message: "MISE À JOUR FORGÉE", type: butin, note: "le client installe la « mise à jour » : exécution en SYSTEM sur le poste"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un modèle qui laisse l'inscrit fournir le sujet et autorise l'EKU Server Authentication donne
+      un certificat parfaitement valide pour un serveur légitime. Les clients, eux, font confiance
+      au nom — pas à la topologie.
+    points:
+      - "**Prérequis** : un modèle avec SAN libre et EKU Server Auth (très proche d'ESC1, mais visant l'EKU serveur) ; position MitM ; le FQDN réel du WSUS (lisible dans le registre ou la GPO)."
+      - "**Butin** : exécution de code en `SYSTEM` sur les clients WSUS — la « mise à jour » signée par une CA du domaine est acceptée."
+      - "Même principe contre d'autres agents TLS : **GLPI** (tâches de déploiement → RCE, outil `GLPwnIou`), et tout client qui fait confiance au certificat serveur sans épingle (pinning)."
+      - "Rendue publique en 2025-2026 (Hack.lu / Troopers, outil `wsuks`)."
+  - titre: Comment le détecter
+    points:
+      - "**4886** / **4887** pour un FQDN de serveur jamais vu dans les demandes."
+      - "Agents qui contactent une nouvelle adresse IP ; processus cmd / PowerShell enfants d'un agent."
+      - "**Parade** : retirer le SAN libre des modèles serveur, épingle (pinning) des certificats sur WSUS (possible depuis 2021), segmentation."
+  - titre: Outils
+    points:
+      - "`wsuks` — chaîne complète WSUS (demande de certificat, faux serveur, update)"
+      - "`GLPwnIou` — variante GLPI"
+      - "`certipy req -ca REDFISH-CA -template ServeurWeb -upn wsus.domaine.lab`"

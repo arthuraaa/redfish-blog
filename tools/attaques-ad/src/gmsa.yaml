@@ -1,0 +1,40 @@
+nom: gMSA
+accroche: >
+  Un compte de service géré (gMSA) a un mot de passe géré par le contrôleur de domaine. Les comptes
+  autorisés peuvent le lire. Avec un droit d'écriture sur le gMSA, on s'ajoute à la liste — puis on
+  le lit.
+diagramme:
+  titre: gMSA — lire le mot de passe d'un service
+  description: >
+    Séquence d'un abus de gMSA : l'attaquant modifie la liste des comptes autorisés sur le gMSA,
+    lit l'attribut de mot de passe managé, en déduit le hash NTLM du compte de service, puis
+    s'authentifie comme ce service sur le serveur SQL.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "GenericWrite", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · gMSA", tag: KDC, type: backend}
+    - {id: SQL, nom: SQL01, sous: "svc-sql", tag: CIBLE, type: cible}
+  légende:
+    butin: "Hash du service"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "MEMBRES ← A", encart: "GenericWrite sur le gMSA", note: "écriture de msDS-GroupMSAMembership : l'attaquant s'ajoute aux comptes autorisés"}
+    - {etape: 2, de: A, a: DC, message: "MSDS-MANAGEDPASSWORD", note: "lecture de l'attribut msDS-ManagedPassword du gMSA"}
+    - {etape: 3, de: DC, a: A, message: "BLOB → HASH NTLM", type: butin, rapproche: true, note: "le blob chiffré arrive : il donne le mot de passe, donc le hash NTLM du service"}
+    - {etape: 4, de: A, a: SQL, message: "MSSQL · SVC-SQL", note: "authentification en tant que compte de service sur SQL01"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le mot de passe du gMSA est stocké dans un attribut, protégé par la liste
+      `msDS-GroupMSAMembership` — qui se modifie par LDAP comme n'importe quelle propriété.
+    points:
+      - "**Prérequis** : être dans la liste autorisée, ou `GenericWrite` / `GenericAll` sur le gMSA pour s'y ajouter."
+      - "**Butin** : le hash NTLM du compte de service, donc ses droits (souvent élevés sur la base ou l'application)."
+      - "À ne pas confondre avec les **dMSA** de Server 2025 et l'attaque BadSuccessor : autre attribut, autre mécanisme."
+  - titre: Comment le détecter
+    points:
+      - "**4662** sur `msDS-ManagedPassword` depuis un hôte qui n'exécute pas le service."
+      - "**5136** sur `msDS-GroupMSAMembership`."
+      - "**Parade** : restreindre qui peut lire, auditer les droits sur les gMSA, mots de passe rotés automatiquement (par défaut)."
+  - titre: Outils
+    points:
+      - "`gMSADumper.py -d domaine.lab -u utilisateur -p motdepasse -l dc01.domaine.lab`"
+      - "PowerView `Get-DomainGMSA`"

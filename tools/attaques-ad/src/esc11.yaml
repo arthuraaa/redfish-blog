@@ -1,0 +1,40 @@
+nom: ESC11
+accroche: >
+  Même relais NTLM qu'ESC8, mais vers l'interface RPC d'inscription de la CA (ICPR), lorsque la
+  signature RPC n'est pas exigée. Résultat identique : un certificat au nom de la machine
+  relayée.
+diagramme:
+  titre: ESC11 — relais NTLM vers l'enrollment RPC
+  description: >
+    Séquence d'une attaque ESC11 : l'attaquant force SRV02 à s'authentifier, relaie la négociation
+    NTLM vers l'interface RPC d'inscription de la CA, et reçoit un certificat au nom de SRV02.
+  acteurs:
+    - {id: SRV, nom: SRV02, sous: "machine coercée", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "relais NTLM", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "RPC · ICPR", tag: CA, type: backend}
+  légende:
+    butin: "Certificat de la victime"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: "COERCE · PETITPOTAM", note: "coercition — SRV02 s'authentifie en NTLM vers l'attaquant"}
+    - {etape: 2, de: SRV, a: A, message: NEGOTIATE, note: "SRV02 entame l'authentification NTLM"}
+    - {etape: 2, de: A, a: CA, message: "NEGOTIATE · RELAYÉ", note: "le NEGOTIATE est relayé vers l'interface RPC d'inscription"}
+    - {etape: 3, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
+    - {etape: 3, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse part telle quelle", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
+    - {etape: 4, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, note: "la CA émet un certificat au nom de SRV02"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le endpoint RPC d'inscription n'impose pas d'intégrité : l'authentification relaisée est
+      acceptée telle quelle.
+    points:
+      - "**Prérequis** : une victime coercable, et la CA sans exigence de signature RPC."
+      - "**Butin** : le certificat de la victime — identique à ESC8 en résultat."
+      - "ESC8 passe par HTTP, ESC11 par RPC : seul le protocole d'inscription change."
+  - titre: Comment le détecter
+    points:
+      - "Mêmes signaux qu'ESC8 : **4886** / **4887** pour un compte issu d'un hôte inattendu, avec du trafic RPC d'inscription."
+      - "**Parade** : imposer la signature RPC d'inscription sur la CA."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py -t rpc://ca.domaine.lab -rpc-mode ICPR -icpr-ca-name REDFISH-CA`"
+      - "`certipy relay -target rpc://ca.domaine.lab`"

@@ -1,0 +1,40 @@
+nom: "Golden Federation"
+accroche: >
+  Un serveur ADFS signe les jetons SAML avec son certificat de signature. Avec ce certificat — et
+  la clé DKM qui protège sa clé privée, stockée dans l'annuaire — on forge des jetons pour
+  n'importe quel utilisateur, pour toujours.
+diagramme:
+  titre: Golden SAML — signer à la place d'ADFS
+  description: >
+    Séquence d'une attaque Golden Federation : l'attaquant administre le serveur ADFS, extrait le
+    certificat de signature et la clé DKM depuis l'annuaire, forge des jetons SAML signés pour
+    n'importe quel utilisateur, et se connecte aux applications fédérées.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin ADFS", tag: OPS, type: input}
+    - {id: ADFS, nom: ADFS, sous: "fédération", tag: CIBLE, type: cible}
+    - {id: CLOUD, nom: "Applications fédérées", sous: "SAML", tag: CIBLE, type: cible}
+  légende:
+    butin: "Certificat de signature"
+    locale: "Forge SAML"
+  etapes:
+    - {etape: 1, de: A, a: ADFS, message: "ADMIN · SERVEUR ADFS", encart: "compte de service ADFS", note: "compromission du serveur ADFS et de son compte de service"}
+    - {etape: 2, de: ADFS, a: A, message: "CERT + CLÉ DKM", type: butin, encart: "la clé DKM vit dans l'annuaire", note: "ADFSDump extrait le certificat de signature et la clé DKM de msDS-GroupKeyContainer"}
+    - {etape: 3, local: A, message: "JETON SAML FORGÉ", encart: "signé, MFA contournée", note: "forge de jetons SAML signés pour n'importe quel utilisateur"}
+    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · N'IMPORTE QUI", type: http, note: "les applications fédérées acceptent les jetons : Office 365, applications métiers"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les applications de confiance croient tout jeton signé par la fédération. La clé privée du
+      certificat est protégée par DPAPI avec une clé de groupe — la clé DKM — stockée dans
+      l'annuaire, dans `msDS-GroupKeyContainer`.
+    points:
+      - "**Prérequis** : être administrateur du serveur ADFS (et lire la clé DKM via LDAP avec le compte de service)."
+      - "**Butin** : un accès à toutes les applications fédérées pour n'importe quel utilisateur — **même après** réinitialisation des mots de passe."
+      - "La persistance survit à tout, tant que le certificat de signature n'est pas renouvelé."
+      - "**Détection** : **4662** sur le conteneur DKM, connexions SAML sans session interactive, voyages impossibles."
+      - "**Parade** : migrer hors ADFS (Entra ID natif), rotation des certificats, serveur ADFS en Tier 0."
+  - titre: Outils
+    points:
+      - "`ADFSDump` (Mandiant / Douglas Bienstock) — certificat + clé DKM"
+      - "mimikatz / PoC Golden SAML pour la forge"
+      - "Contexte historique : SolarWinds (2020)"

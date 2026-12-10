@@ -1,0 +1,39 @@
+nom: Pass-the-Ticket
+accroche: >
+  Un ticket Kerberos exporté d'une machine s'injecte dans la mémoire d'une autre et s'utilise tel
+  quel, jusqu'à son expiration. Le ticket n'est lié ni à la machine ni à une session : seul compte
+  le fait de le présenter.
+diagramme:
+  titre: Pass-the-Ticket — injecter un ticket volé
+  description: >
+    Séquence d'un Pass-the-Ticket : l'attaquant injecte un ticket de service exporté d'une autre
+    machine, le présente directement au serveur SRV01 sans passer par le contrôleur de domaine,
+    et obtient l'accès.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "ticket exporté", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "aucun 4769", tag: KDC, type: option}
+    - {id: SRV, nom: SRV01, sous: "cifs · admin$", tag: CIBLE, type: cible}
+  légende:
+    butin: "Accès avec le ticket volé"
+  etapes:
+    - {etape: 1, local: A, message: INJECTER LE TICKET, encart: "ticket exporté d'une autre machine", note: "injection du ticket exporté dans la mémoire Kerberos de l'attaquant"}
+    - {etape: 2, de: A, a: SRV, message: "AP-REQ · TICKET DE L'ADMIN", type: butin, note_lifeline: {acteur: DC, texte: "pas sollicité pour un ticket de service"}, note: "présentation du ticket de service au serveur — le DC n'est pas consulté pour un ticket de service"}
+    - {etape: 3, de: SRV, a: A, message: ACCÈS ACCORDÉ, type: reponse, rapproche: true, note: "SRV01 déchiffre le ticket avec sa propre clé et accorde l'accès"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Pour un ticket de service, le serveur fait confiance à ce qu'il arrive à déchiffrer avec sa
+      propre clé. Il ne demande pas au KDC si le ticket a vraiment été émis pour cette machine.
+    points:
+      - "**Prérequis** : un ticket exporté (ticket de service, ou TGT — mais alors le KDC est sollicité pour chaque TGS)."
+      - "**Limite** : la durée de vie du ticket — 10 heures pour un TGT, souvent moins pour un ticket de service."
+      - "Différence avec Overpass-the-Hash : là, le hash fabrique un ticket neuf ; ici, on réutilise un ticket existant."
+  - titre: Comment le détecter
+    points:
+      - "**4769** pour un ticket demandé par une machine et utilisé depuis une autre."
+      - "**Parade** : Credential Guard, ne pas conserver les TGT en mémoire, sessions sensibles séparées."
+  - titre: Outils
+    points:
+      - "mimikatz `kerberos::ptt ticket.kirbi`"
+      - "`Rubeus ptt /ticket:ticket.kirbi`"
+      - "Côté Linux : `export KRB5CCNAME=ticket.ccache`"

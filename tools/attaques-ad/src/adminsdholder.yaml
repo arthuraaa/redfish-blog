@@ -1,0 +1,40 @@
+nom: AdminSDHolder
+accroche: >
+  Toutes les heures, le DC réapplique aux comptes et groupes protégés les droits de l'objet
+  AdminSDHolder. Un droit ajouté sur cet objet se retrouve donc sur tous les comptes administrateurs
+  — et revient sans cesse, même après nettoyage.
+diagramme:
+  titre: AdminSDHolder — les droits qui reviennent
+  description: >
+    Séquence d'une persistance par AdminSDHolder : l'attaquant écrit un droit sur l'objet AdminSDHolder,
+    le processus SDProp le réapplique toutes les heures à tous les comptes protégés, et l'attaquant
+    obtient des droits durables sur les administrateurs du domaine.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'écriture", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "SDProp · 1 h", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Droits sur tous les admins"
+    locale: "Réapplication"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "DACL ADMINSDHOLDER ← A", encart: "un droit ajouté une seule fois", note: "écriture d'un droit (par exemple GenericAll) sur l'objet AdminSDHolder"}
+    - {etape: 2, local: DC, message: "SDPROP · CHAQUE HEURE", encart: "les droits se réappliquent aux comptes protégés", note: "le processus SDProp réapplique la liste de droits de AdminSDHolder à tous les comptes protégés"}
+    - {etape: 3, de: DC, a: A, message: DROITS SUR TOUS LES ADMINS, type: butin, note: "l'attaquant détient désormais des droits sur tous les comptes administrateurs"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec ces droits"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le mécanisme existe pour protéger les comptes sensibles : si leurs droits sont réduits, SDProp
+      les restaure. Il ne filtre pas les droits ajoutés par un attaquant.
+    points:
+      - "**Prérequis** : un droit d'écriture sur l'objet `AdminSDHolder` (situé dans la conteneur `System` du domaine)."
+      - "**Butin** : un contrôle durable de tous les comptes protégés — Domain Admins, Administrators, etc."
+      - "C'est aussi une cause classique de « droits qui disparaissent » pour les équipes d'admin : tout modification se répercute."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur la DACL de `AdminSDHolder` — toute modification de cet objet est suspecte."
+      - "Changements de droits sur les comptes protégés, toutes les heures (SDProp)."
+      - "**Parade** : auditer cet objet, alerter sur toute écriture, comparer les droits des comptes protégés à une liste de référence."
+  - titre: Outils
+    points:
+      - "PowerView `Add-DomainObjectAcl -TargetIdentity AdminSDHolder -PrincipalIdentity utilisateur -Rights All`"

@@ -1,0 +1,41 @@
+nom: Certifried
+accroche: >
+  Un compte machine peut modifier son propre `dNSHostName`. On le remplace par le nom d'un
+  contrôleur de domaine, on demande un certificat du modèle « Machine » : le SAN sort de
+  l'attribut, et le certificat authentifie… le DC.
+diagramme:
+  titre: Certifried — devenir le DC avec un certificat
+  description: >
+    Séquence de l'attaque Certifried : l'attaquant écrit le nom DNS d'un contrôleur de domaine dans
+    l'attribut dNSHostName de son compte machine, demande un certificat du modèle Machine, reçoit
+    un certificat au nom du DC, puis s'authentifie en PKINIT en tant que ce DC.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte machine", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "DNS · LDAP", tag: KDC, type: backend}
+    - {id: CA, nom: "CA d'entreprise", sous: "enrollment", tag: CA, type: backend}
+  légende:
+    butin: "Certificat du DC"
+    locale: "Authentification"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "DNSHOSTNAME ← DC01", encart: "le nom d'hôte n'est pas unique", note: "écriture du nom DNS du DC dans dNSHostName du compte machine contrôlé"}
+    - {etape: 2, de: A, a: CA, message: "CSR · MODÈLE MACHINE", note: "demande de certificat Machine : le SAN est copié de dNSHostName"}
+    - {etape: 3, de: CA, a: A, message: "CERTIFICAT DC01", type: butin, rapproche: true, note: "le certificat porte le nom du DC : il l'authentifie"}
+    - {etape: 4, local: A, message: "PKINIT · TGT DC01", encart: "certificat du DC = droits du DC", note: "authentification PKINIT en tant que DC : Domain Admin"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le SAN d'un certificat Machine est copié de `dNSHostName`, et rien n'empêche deux comptes
+      d'avoir le même nom d'hôte. La CA vérifie l'attribut — pas son unicité.
+    points:
+      - "**Prérequis** : créer ou contrôler un compte machine (`MachineAccountQuota`), et un modèle Machine avec SAN depuis `dNSHostName`."
+      - "**Butin** : un certificat qui authentifie un contrôleur de domaine — Domain Admin via PKINIT."
+      - "Corrigé depuis **mai 2022** (KB5014754 et correctif CVE-2022-26923) : l'intérêt est pédagogique, et pour les parcs non patchés."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur `dNSHostName` d'un compte machine."
+      - "**4886** / **4887** sur la CA pour le modèle Machine depuis un compte inattendu."
+      - "**Parade** : patcher DC et CA, `MachineAccountQuota` à 0, surveiller l'attribut."
+  - titre: Outils
+    points:
+      - "`certipy account update -u utilisateur -p mdp -user pc01 -dns dc01.domaine.lab`"
+      - "`certipy req -ca REDFISH-CA -template Machine` puis `certipy auth -pfx`"

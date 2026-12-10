@@ -1,0 +1,37 @@
+nom: Skeleton Key
+accroche: >
+  Une fois administrateur du domaine, on injecte un correctif dans la mémoire de LSASS sur le
+  contrôleur de domaine : tous les comptes acceptent désormais un mot de passe passe-partout,
+  en plus du leur. Rien n'est écrit sur le disque.
+diagramme:
+  titre: Skeleton Key — un mot de passe pour tous
+  description: >
+    Séquence d'une attaque Skeleton Key : l'attaquant administre le contrôleur de domaine, injecte
+    le correctif dans LSASS, puis s'authentifie avec n'importe quel compte en utilisant le mot de
+    passe passe-partout.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin du domaine", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LSASS patché", tag: KDC, type: backend}
+  légende:
+    butin: "Session avec le passe-partout"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "INJECTION · LSASS", encart: "il faut être admin du domaine une fois", note: "injection du correctif dans LSASS du contrôleur de domaine"}
+    - {etape: 2, de: A, a: DC, message: "AS-REQ · PASSE-PARTOUT", note: "authentification Kerberos avec n'importe quel compte, mot de passe passe-partout"}
+    - {etape: 3, de: DC, a: A, message: "AS-REP · N'IMPORTE QUI", type: butin, rapproche: true, note: "le KDC valide : la session s'ouvre avec le passe-partout"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le patch ajoute une clé dans le processus d'authentification du DC. Il vit en mémoire :
+      il disparaît au redémarrage, mais entre-temps il ouvre tout le domaine.
+    points:
+      - "**Prérequis** : être administrateur du domaine et exécuter du code sur un contrôleur de domaine."
+      - "**Butin** : un mot de passe universel, valable sur tous les comptes du domaine."
+      - "**Limites** : disparaît au redémarrage du DC, et ne fournit que du RC4 — les comptes « AES only » refusent."
+  - titre: Comment le détecter
+    points:
+      - "**4769** avec un `etype` 0x17 (RC4) pour un compte qui possède une clé AES : signature du patch."
+      - "Injections dans LSASS : journal Sysmon, accès au processus."
+      - "**Parade** : Credential Guard sur les DC, redémarrer les DC après incident, détection d'injection."
+  - titre: Outils
+    points:
+      - "mimikatz `misc::skeleton`"

@@ -1,0 +1,40 @@
+nom: "GPO détournée"
+accroche: >
+  Un droit d'écriture sur une GPO — sur son objet dans l'annuaire ou sur ses fichiers dans SYSVOL —
+  permet d'y ajouter une tâche planifiée immédiate. À la prochaine actualisation de stratégie,
+  toutes les machines liées l'exécutent, en SYSTEM.
+diagramme:
+  titre: GPO détournée — du droit d'écriture au SYSTEM
+  description: >
+    Séquence d'un abus de GPO : l'attaquant ayant un droit d'écriture sur une GPO y ajoute une tâche
+    planifiée dans SYSVOL, le poste lié actualise sa stratégie et exécute la tâche en SYSTEM, puis
+    l'attaquant récupère la session.
+  acteurs:
+    - {id: P, nom: Poste, sous: "GPO liée", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "droit sur la GPO", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "SYSVOL · LDAP", tag: KDC, type: backend}
+  légende:
+    butin: "Exécution en SYSTEM"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "SYSVOL · TÂCHE PLANIFIÉE", encart: "droit d'écriture sur la GPO", note: "ajout d'une tâche planifiée immédiate dans les fichiers de la GPO (SYSVOL)"}
+    - {etape: 2, de: DC, a: P, message: "ACTUALISATION · 90 MIN MAX", note: "le poste actualise sa stratégie : la tâche arrive"}
+    - {etape: 3, local: P, message: "EXÉCUTION · SYSTEM", encart: "aucune signature n'atteste l'administrateur", note: "le poste exécute la tâche en SYSTEM"}
+    - {etape: 4, de: P, a: A, message: SESSION SYSTEM, type: butin, note: "l'attaquant récupère la session SYSTEM du poste"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les clients appliquent les GPO telles qu'elles sont stockées. Rien ne prouve que le contenu
+      vient d'un administrateur : une écriture dans SYSVOL suffit.
+    points:
+      - "**Prérequis** : `GenericWrite` / `Edit Settings` sur une GPO liée à une cible intéressante — ou contrôle des objets `GPLink` d'une OU."
+      - "**Butin** : exécution de code sur **toutes** les machines ou utilisateurs liés, en SYSTEM ou en tant que l'utilisateur connecté."
+      - "Outil conçu pour ça : `SharpGPOAbuse`, `pyGPOAbuse` — une tâche « immédiate » s'exécute à l'actualisation suivante (90 min au pire, `gpupdate` au mieux)."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur l'objet GPO ou `gPCFileSysPath` ; écritures dans SYSVOL (**5145**)."
+      - "**4698** (tâche planifiée créée) et **4688** sur les postes."
+      - "**Parade** : droits sur les GPO réservés aux admins GPO, audit de SYSVOL, `gpupdate` surveillé après incident."
+  - titre: Outils
+    points:
+      - "`SharpGPOAbuse --AddComputerTask --TaskName t --Author ADMIN --Command cmd.exe --Arguments /c payload --GPOName GPO-VULN`"
+      - "`pyGPOAbuse.py --addcomputertask --taskname t --cmd payload --gpo GPO-VULN`"

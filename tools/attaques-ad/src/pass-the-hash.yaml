@@ -1,0 +1,38 @@
+nom: Pass-the-Hash
+accroche: >
+  Avec le hash NTLM d'un compte — et sans jamais connaître son mot de passe — on ouvre une session
+  sur une machine. NTLM n'utilise jamais le mot de passe en clair : tout repose sur son hash.
+diagramme:
+  titre: Pass-the-Hash — la session sans le mot de passe
+  description: >
+    Séquence d'un Pass-the-Hash : l'attaquant ouvre une session SMB sur SRV01 en calculant la réponse
+    NTLM avec le hash du compte au lieu du mot de passe ; le serveur ne voit pas la différence.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "hash NTLM volé", tag: OPS, type: input}
+    - {id: SRV, nom: SRV01, sous: "smb · admin$", tag: CIBLE, type: cible}
+  légende:
+    butin: "Session ouverte avec le hash"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: NEGOTIATE, note: "l'attaquant entame une authentification NTLM vers SRV01"}
+    - {etape: 2, de: SRV, a: A, message: CHALLENGE, type: reponse, rapproche: true, note: "SRV01 répond avec un défi"}
+    - {etape: 3, de: A, a: SRV, message: AUTHENTICATE, encart: "réponse scellée avec le hash, pas le mot de passe", note: "AUTHENTICATE — la réponse est calculée avec le hash NTLM : aucun mot de passe n'a été tapé"}
+    - {etape: 4, de: SRV, a: A, message: SESSION OUVERTE, type: reponse, rapproche: true, note: "SRV01 valide : la session est ouverte comme si le mot de passe était connu"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La réponse NTLMv2 est calculée à partir du hash NTLM. Le serveur ne peut pas distinguer un
+      client qui tape son mot de passe d'un client qui dispose du hash : ils produisent la même
+      réponse.
+    points:
+      - "**Prérequis** : le hash NTLM d'un compte ayant des droits sur la cible (administrateur local le plus souvent)."
+      - "**Butin** : une session SMB, WMI ou WinRM sur la cible."
+      - "Variante **Overpass-the-Hash** : le hash sert aussi de clé Kerberos RC4 — voir la fiche dédiée."
+  - titre: Comment le détecter
+    points:
+      - "**4624** de type 3 en NTLM pour un compte qui n'utilise jamais NTLM ; **4776** depuis un hôte inattendu."
+      - "**Parade** : Credential Guard, Restricted Admin pour RDP, comptes admin locaux uniques (LAPS), désactivation progressive de NTLM."
+  - titre: Outils
+    points:
+      - "`impacket-psexec -hashes :<hash> administrateur dc01.domaine.lab`"
+      - "`crackmapexec smb 10.0.0.10 -u administrateur -H <hash>`"
+      - "mimikatz `sekurlsa::pth /user:administrateur /ntlm:<hash>`"

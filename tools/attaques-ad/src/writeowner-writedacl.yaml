@@ -1,0 +1,40 @@
+nom: "WriteOwner puis WriteDACL"
+accroche: >
+  Pouvoir changer le propriétaire d'un objet suffit à tout : le propriétaire peut réécrire la liste
+  de droits, et une fois `GenericAll` accordé à soi-même, on fait ce qu'on veut de l'objet. Deux
+  droits modestes, enchaînés, valent un contrôle total.
+diagramme:
+  titre: WriteOwner → WriteDACL → contrôle total
+  description: >
+    Séquence d'une chaîne WriteOwner puis WriteDACL : l'attaquant devient propriétaire d'un
+    objet, réécrit la DACL pour s'attribuer GenericAll, obtient le contrôle total de l'objet,
+    puis ouvre une session avec les droits acquis.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "WriteOwner", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · 636", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Contrôle total de l'objet"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "PROPRIÉTAIRE ← A", encart: "WriteOwner : on devient propriétaire", note: "changement du propriétaire de l'objet cible vers le compte de l'attaquant"}
+    - {etape: 2, de: A, a: DC, message: "DACL ← GENERICALL", encart: "le propriétaire réécrit les droits", note: "le propriétaire réécrit la DACL : GenericAll pour lui-même"}
+    - {etape: 3, de: A, a: DC, message: "OBJET CONTRÔLÉ", type: butin, note: "contrôle total de l'objet : mot de passe, membres, attributs, délégation"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec les droits acquis sur l'objet"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      `WriteOwner` et `WriteDACL` sont deux droits modestes qui ne valent pas grand-chose seuls,
+      mais s'enchaînent : le propriétaire d'un objet peut toujours réécrire sa liste de droits.
+    points:
+      - "**Prérequis** : `WriteOwner` **ou** `WriteDACL` sur n'importe quel objet (compte, groupe, GPO)."
+      - "**Butin** : le contrôle total de cet objet — et tout ce qu'il permet (DCSync sur le domaine, adhésion à un groupe, RBCD sur une machine)."
+      - "BloodHound dessine ces chemins : c'est leur enchaînement qui construit la route vers le domaine."
+  - titre: Comment le détecter
+    points:
+      - "**4670** : changement de propriétaire d'un objet."
+      - "**5136** sur `nTSecurityDescriptor`."
+      - "**Parade** : auditer les droits de type WriteOwner / WriteDACL et les retirer ; BloodHound en repère la plupart."
+  - titre: Outils
+    points:
+      - "PowerView `Set-DomainObjectOwner` puis `Add-DomainObjectAcl -Rights All`"
+      - "`impacket-owner.py` et `impacket-dacledit.py`"

@@ -1,0 +1,48 @@
+nom: "Délégation contrainte classique"
+accroche: >
+  Un compte de service est autorisé par l'administrateur à agir au nom des utilisateurs vers une
+  liste de services. En compromettant ce compte, on obtient un ticket d'administrateur pour chacun
+  de ces services — sans jamais connaître un mot de passe.
+diagramme:
+  titre: Délégation contrainte — la liste du compte qui délègue
+  description: >
+    Séquence d'un abus de délégation contrainte : l'attaquant compromet un compte de service
+    configuré en délégation, demande un ticket pour un administrateur via S4U2Self, puis via
+    S4U2Proxy obtient un ticket de service vers la cible autorisée et ouvre une session.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "svc-web compromis", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC · S4U", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "SPN autorisé", tag: CIBLE, type: cible}
+  légende:
+    butin: "Ticket d'admin pour SRV01"
+  etapes:
+    - {etape: 1, local: A, message: "COMPROMETTRE SVC-WEB", encart: "mot de passe ou clé du compte délégataire", note: "compromission du compte de service configuré en délégation contrainte"}
+    - {etape: 2, de: A, a: DC, message: S4U2SELF, encart: "un ticket pour « admin », sans mot de passe", note: "S4U2Self — demande d'un ticket pour l'administrateur vers le compte compromis"}
+    - {etape: 3, de: A, a: DC, message: S4U2PROXY, encart: "le KDC vérifie la liste du compte", note: "S4U2Proxy — le KDC vérifie msDS-AllowedToDelegateTo : le SPN de SRV01 y est"}
+    - {etape: 3, de: DC, a: A, message: "TICKET ADMIN → SRV01", type: butin, rapproche: true, note: "le KDC délivre un ticket de l'administrateur pour SRV01"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session sur SRV01 en tant qu'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Dans la délégation contrainte, c'est l'administrateur qui a configuré, sur le compte de
+      service, la liste des services vers lesquels il peut déléguer. Le KDC fait confiance à cette
+      liste — et à quiconque contrôle le compte.
+    points:
+      - "**Prérequis** : le mot de passe ou la clé d'un compte avec `msDS-AllowedToDelegateTo` non vide."
+      - "**Butin** : un ticket pour les services listés seulement — `cifs`, `ldap`, `http` sur la cible."
+      - "Avec `TrustedToAuthForDelegation` (transition de protocole), S4U2Self marche sans TGT de l'utilisateur : sinon, il faut un ticket interactif en plus."
+  - titre: La différence avec le RBCD
+    points:
+      - "Délégation contrainte : la liste est portée par le **compte qui délègue** — config par l'admin."
+      - "RBCD : la liste est portée par la **cible** — écrite par quiconque a un droit d'écriture dessus."
+      - "Le vecteur d'entrée change, mais la mécanique S4U2Self + S4U2Proxy est identique."
+  - titre: Comment le détecter
+    points:
+      - "**4769** avec les options S4U (`0x40810000`) pour un ticket vers une cible, au nom d'un utilisateur qui ne s'y connecte jamais."
+      - "Énumération régulière des comptes délégataires (`findDelegation`)."
+      - "**Parade** : comptes gMSA, retirer les délégations inutiles, marquer les comptes sensibles `NOT_DELEGATED`."
+  - titre: Outils
+    points:
+      - "`impacket-findDelegation domaine.lab/utilisateur:motdepasse` — liste les délégations"
+      - "`impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur domaine/svc-web -hashes :<hash>`"
+      - "Rubeus `s4u /user:svc-web /rc4:<hash> /impersonateuser:administrateur /msdsspn:cifs/srv01`"

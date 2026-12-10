@@ -1,0 +1,39 @@
+nom: "Extraction de ntds.dit"
+accroche: >
+  Avec un accès administrateur à un contrôleur de domaine — ou à sa sauvegarde — on copie la base
+  `ntds.dit` et la ruche `SYSTEM`, puis on extrait tous les hashes hors ligne. Le DC ne voit passer
+  qu'une copie de fichier.
+diagramme:
+  titre: ntds.dit — la base des mots de passe
+  description: >
+    Séquence d'une extraction de ntds.dit : l'attaquant administrateur crée un cliché instantané
+    sur le contrôleur de domaine, copie la base et la ruche SYSTEM, puis extrait tous les hashes
+    hors ligne avec secretsdump.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin du DC", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "VSS · ntds.dit", tag: KDC, type: backend}
+  légende:
+    butin: "La base complète"
+    locale: "Extraction hors ligne"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "VSS · CLICHÉ INSTANTANÉ", note: "création d'un cliché instantané pour lire la base verrouillée"}
+    - {etape: 2, de: DC, a: A, message: "COPIE · NTDS.DIT + SYSTEM", type: butin, rapproche: true, note: "copie de la base et de la ruche SYSTEM : les deux ensemble suffisent"}
+    - {etape: 3, local: A, message: "SECRETDUMP HORS LIGNE", encart: "la clé de chiffrement est dans SYSTEM", note: "extraction hors ligne de tous les hashes avec secretsdump en mode LOCAL"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les mots de passe de la base sont chiffrés avec une clé stockée dans la ruche `SYSTEM` :
+      les deux fichiers ensemble donnent tout le domaine, sans toucher au réseau.
+    points:
+      - "**Prérequis** : être administrateur d'un DC — ou avoir accès à une **sauvegarde** de DC."
+      - "**Butin** : tous les hashes, l'historique des mots de passe, la clé de `krbtgt`."
+      - "À distinguer de **DCSync** : ici on lit un fichier, là-bas on demande poliment au DC de répliquer."
+  - titre: Comment le détecter
+    points:
+      - "Créations de clichés instantanés (`vssadmin`, `wbadmin`) et lectures de `ntds.dit` sur un DC."
+      - "`ntdsutil` en mode IFM hors usage légitime de sauvegarde."
+      - "**Parade** : restreindre l'accès aux DC et aux sauvegardes, traiter les serveurs de sauvegarde comme Tier 0."
+  - titre: Outils
+    points:
+      - "`ntdsutil \"ac i ntds\" \"ifm\" \"create full\" q q`"
+      - "`impacket-secretsdump -system SYSTEM -ntds ntds.dit LOCAL`"

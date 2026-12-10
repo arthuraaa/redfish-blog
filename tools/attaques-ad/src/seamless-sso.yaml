@@ -1,0 +1,43 @@
+nom: "Seamless SSO"
+accroche: >
+  La connexion unique d'Entra Connect repose sur un ticket Kerberos demandé au KDC de l'Active
+  Directory pour le compte AZUREADSSOACC. Avec sa clé AES 256, on forge ce ticket pour n'importe
+  quel utilisateur — et on entre dans le tenant sans MFA.
+diagramme:
+  titre: Seamless SSO — un ticket pour le cloud
+  description: >
+    Séquence d'une attaque Seamless SSO : l'attaquant récupère la clé AES 256 du compte
+    AZUREADSSOACC par DCSync, forge un ticket pour le SPN du service de connexion unique, le
+    présente à Entra ID, et obtient une connexion sans MFA pour n'importe quel utilisateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "clé SSO volée", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC", tag: KDC, type: backend}
+    - {id: CLOUD, nom: "Entra ID", sous: "autologon SSO", tag: CIBLE, type: cible}
+  légende:
+    butin: "La clé du SSO"
+    locale: "Forge du ticket"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "DCSYNC · AZUREADSSOACC", encart: "le compte du Seamless SSO", note: "DCSync sur le compte machine AZUREADSSOACC"}
+    - {etape: 2, de: DC, a: A, message: "CLÉ AES 256", type: butin, rapproche: true, note: "la clé AES 256 du compte arrive"}
+    - {etape: 3, local: A, message: "TICKET · SPN HTTP", encart: "ticketer : royaume = tenant ID", note: "forge d'un ticket silver pour le SPN HTTP/autologon.microsoftazuread-sso.com"}
+    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SANS MFA", type: http, note: "le ticket est présenté en en-tête Kerberos : connexion sans MFA pour n'importe quel utilisateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Entra ID valide le ticket avec la clé du compte AZUREADSSOACC, stockée dans l'annuaire local.
+      Qui tient la clé forge les tickets.
+    points:
+      - "**Prérequis** : la clé AES 256 de `AZUREADSSOACC` (DCSync, dump de DC)."
+      - "**Butin** : une connexion Entra ID pour n'importe quel utilisateur synchronisé, **sans MFA**."
+      - "Les comptes cloud-only (non synchronisés) ne sont pas concernés."
+      - "Désactiver Seamless SSO **ne change pas la clé** : il faut réinitialiser le mot de passe du compte explicitement."
+  - titre: Comment le détecter
+    points:
+      - "**4769** pour le SPN `HTTP/autologon.microsoftazuread-sso.com` depuis un hôte inattendu."
+      - "Journaux de connexions Entra (corrélations Seamless SSO)."
+      - "**Parade** : réinitialiser la clé du compte, MFA conditionnelle, envisager la désactivation."
+  - titre: Outils
+    points:
+      - "`impacket-ticketer -aesKey <clé> -domain-sid <sid> -domain <GUID tenant> -spn HTTP/autologon.microsoftazuread-sso.com utilisateur`"
+      - "`roadtx browser --autologin`"
+      - "AADInternals pour la rotation de la clé"

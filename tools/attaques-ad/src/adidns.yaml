@@ -1,0 +1,40 @@
+nom: ADIDNS
+accroche: >
+  Le DNS d'un domaine Active Directory est… Active Directory. Tout utilisateur authentifié peut y
+  créer des enregistrements. On y inscrit le nôtre pour un nom que les postes cherchent, et ils
+  viennent s'authentifier chez nous — sans aucun empoisonnement sur le réseau.
+diagramme:
+  titre: ADIDNS — détourner le DNS depuis LDAP
+  description: >
+    Séquence d'un empoisonnement ADIDNS : l'attaquant crée un enregistrement DNS dans la zone du
+    domaine via LDAP, le poste résout le nom détourné vers l'attaquant, et son authentification
+    NTLM finit chez lui.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "LDAP · compte lambda", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "DNS · LDAP", tag: KDC, type: backend}
+    - {id: P, nom: Poste, sous: "client DNS", tag: CIBLE, type: cible}
+  légende:
+    butin: "NTLM du poste"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "LDAP · ENREGISTREMENT", encart: "tout utilisateur peut écrire dans la zone", note: "création d'un objet dNSNode dans la zone DNS via LDAP"}
+    - {etape: 2, de: P, a: DC, message: "DNS · WPAD", note: "le poste résout le nom détourné (ou le joker * attrape tout)"}
+    - {etape: 3, de: DC, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, note: "le DNS officiel répond : le nom pointe chez l'attaquant"}
+    - {etape: 4, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le poste s'authentifie chez l'attaquant comme avec un empoisonnement LLMNR"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les enregistrements DNS sont des objets de l'annuaire (`dNSNode`), créables par LDAP : les
+      droits par défaut des utilisateurs authentifiés le permettent.
+    points:
+      - "**Prérequis** : un compte du domaine. Le trafic reste sur le DNS officiel : plus discret qu'un Responder."
+      - "**Butin** : une négociation NTLM pour chaque nom détourné."
+      - "Le joker `*` attrape tous les noms qui n'existent pas : encore plus efficace qu'un nom précis."
+      - "Le nom `wpad` est bloqué par défaut par la liste de blocage globale du DNS Windows — le joker `*` ou un autre nom passent."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur des objets `dNSNode` — notamment la création du joker `*`."
+      - "**Parade** : durcir les droits sur la zone, conserver la liste de blocage globale, surveiller le joker."
+  - titre: Outils
+    points:
+      - "`dnstool.py -u domaine\\utilisateur -p mdp --record '*' --action add --data hôte-attaquant dc01.domaine.lab -r`"
+      - "PowerMad pour les variantes"

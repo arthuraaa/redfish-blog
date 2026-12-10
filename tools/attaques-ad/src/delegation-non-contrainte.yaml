@@ -1,0 +1,41 @@
+nom: "Délégation non contrainte"
+accroche: >
+  Un serveur en délégation non contrainte conserve en clair, dans LSASS, le TGT de quiconque
+  s'authentifie chez lui en Kerberos. On y récolte les TGT de tous — et avec PrinterBug, celui du
+  contrôleur de domaine lui-même.
+diagramme:
+  titre: Délégation non contrainte — les TGT qui s'empilent
+  description: >
+    Séquence d'un abus de délégation non contrainte : l'attaquant force le DC à s'authentifier vers
+    le serveur en délégation via PrinterBug, le TGT du DC est mis en cache dans LSASS du serveur,
+    l'attaquant le dump, puis l'utilise pour un DCSync.
+  acteurs:
+    - {id: SRVD, nom: SRV-DEL, sous: "délégation totale", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "admin de SRV-DEL", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "spooler actif", tag: KDC, type: backend}
+  légende:
+    butin: "Le TGT du DC"
+    locale: "Capture"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "PRINTERBUG", note: "coercition : le DC doit notifier SRV-DEL d'un changement d'impression"}
+    - {etape: 2, de: DC, a: SRVD, message: "AP-REQ · TGT JOINT", encart: "le TGT du DC voyage en clair", note: "pour pouvoir redéléguer, le DC joint son TGT à la demande Kerberos"}
+    - {etape: 3, local: SRVD, message: "DUMP LSASS", encart: "Rubeus monitor, puis dump", note: "le TGT du DC est mis en cache dans LSASS de SRV-DEL : l'attaquant le dump"}
+    - {etape: 4, de: A, a: DC, message: "TGS-REQ · TGT DU DC", type: butin, note: "le TGT du DC sert à demander des tickets : DCSync, et tout le domaine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Pour permettre la redélégation, le protocole joint le TGT du client à la demande. Le serveur
+      le conserve en clair dans LSASS : c'est par conception.
+    points:
+      - "**Prérequis** : administrateur d'un serveur configuré `TrustedForDelegation` (sans liste)."
+      - "**Butin** : les TGT de tout utilisateur qui passe — et avec PrinterBug, celui du **DC** : DCSync direct."
+      - "Classique : les serveurs Exchange, SQL ou web d'anciennes archi sont en délégation non contrainte."
+  - titre: Comment le détecter
+    points:
+      - "**4624** de type 3 depuis le compte machine du DC vers un hôte non-DC : haute fidélité."
+      - "**4768** / **4769** pour des tickets de DC$ vers des hôtes inattendus."
+      - "**Parade** : retirer la case, traiter ces serveurs comme Tier 0, comptes privilégiés « sensibles » / Protected Users, spooler coupé sur les DC."
+  - titre: Outils
+    points:
+      - "`Rubeus monitor /interval:5 /filteruser:DC$` — capture les TGT entrants"
+      - "`SpoolSample` / `printerbug.py` pour la coercition"

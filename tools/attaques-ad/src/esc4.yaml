@@ -1,0 +1,41 @@
+nom: ESC4
+accroche: >
+  On n'a aucun droit d'inscription spécial, mais un droit d'écriture sur l'objet « modèle ». On
+  rend le modèle vulnérable (ESC1), on demande le certificat, puis on restaure le modèle : une
+  modification temporaire, jamais visible après coup.
+diagramme:
+  titre: ESC4 — réécrire le modèle de certificat
+  description: >
+    Séquence d'une attaque ESC4 : l'attaquant modifie un modèle de certificat pour activer le nom
+    fourni par l'inscrit, demande un certificat au nom de l'administrateur, puis restaure le
+    modèle dans son état d'origine.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "écriture sur le modèle", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · modèles", tag: KDC, type: backend}
+    - {id: CA, nom: "CA d'entreprise", sous: "enrollment", tag: CA, type: backend}
+  légende:
+    butin: "Certificat admin"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "MODIFIER LE MODÈLE", encart: "activer « nom fourni par l'inscrit »", note: "écriture du drapeau CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT dans le modèle"}
+    - {etape: 2, de: A, a: CA, message: "CSR · SAN = UPN ADMIN", type: butin, note: "demande de certificat avec l'UPN de l'administrateur dans le SAN"}
+    - {etape: 3, de: CA, a: A, message: "CERTIFICAT ADMIN", type: reponse, rapproche: true, note: "la CA émet le certificat : le modèle modifié l'autorise"}
+    - {etape: 4, de: A, a: DC, message: "RESTAURER LE MODÈLE", note: "le modèle est remis en état : plus aucune trace dans sa configuration"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un modèle de certificat est un objet Active Directory comme un autre : `GenericWrite`,
+      `GenericAll`, `WriteOwner` ou `WriteDACL` dessus s'obtiennent par les mêmes chemins que
+      partout ailleurs.
+    points:
+      - "**Prérequis** : un droit d'écriture sur l'objet `pKICertificateTemplate`."
+      - "**Butin** : un certificat au nom de n'importe qui — la recette ESC1."
+      - "Après restauration, les outils d'audit ne voient **pas** de modèle vulnérable : l'événement 5136 pendant la fenêtre reste le seul indice."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur un objet de classe `pKICertificateTemplate` — notamment sur `msPKI-Certificate-Name-Flag`."
+      - "**4886** / **4887** sur la CA juste après la modification."
+      - "**Parade** : droits d'administration des modèles réservés au Tier 0 PKI."
+  - titre: Outils
+    points:
+      - "`certipy template -ca REDFISH-CA -template ModeleVulnerable -write-default-configuration` — puis retour à la config d'origine"
+      - "`certipy req` et `certipy auth` comme en ESC1"

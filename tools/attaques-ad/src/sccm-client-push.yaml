@@ -1,0 +1,42 @@
+nom: "Client push install"
+accroche: >
+  Quand SCCM installe son agent par « push », le serveur de site s'authentifie en NTLM chez la
+  cible. On crée un compte machine et on déclenche le push vers nous : le serveur frappe à notre
+  porte, et le relais mène à la base du site — donc à l'admin complet.
+diagramme:
+  titre: Client push — le serveur de site frappe à notre porte
+  description: >
+    Séquence d'un abus du client push SCCM : l'attaquant déclenche l'installation automatique vers
+    son compte machine, le serveur de site s'authentifie en NTLM chez lui, le relais atteint la
+    base MSSQL du site et l'attaquant s'y insère comme admin complet.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "nouveau compte machine", tag: OPS, type: input}
+    - {id: SC, nom: SCCM, sous: "serveur de site", tag: CIBLE, type: cible}
+  légende:
+    butin: "Authentification du site"
+    locale: "Relais et admin"
+  etapes:
+    - {etape: 1, de: A, a: SC, message: "DÉCLENCHER · FAUX DDR", encart: "SharpSCCM : invoke client-push", note: "un faux enregistrement de découverte force le push automatique vers l'attaquant"}
+    - {etape: 2, de: SC, a: A, message: "AUTH NTLM DU SITE", type: butin, rapproche: true, note: "le compte machine du serveur de site s'authentifie en NTLM chez l'attaquant"}
+    - {etape: 3, de: A, a: SC, message: "RELAIS · MSSQL", encart: "relais vers la base du site", note: "relais NTLM vers la base MSSQL du site (signing off)"}
+    - {etape: 4, local: A, message: "RBAC_ADMINS ← A", encart: "admin complet du site", note: "insertion dans RBAC_Admins avec SMS0001R : Full Admin SCCM"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le push automatique est conçu pour fonctionner sans intervention : le serveur de site
+      utilise son compte machine, puis un compte push — et NTLM reste accepté.
+    points:
+      - "**Prérequis** : créer un compte machine (`MachineAccountQuota`), push automatique activé, relais vers la base du site possible."
+      - "**Butin** : admin SCCM complet (Full Administrator) — qui donne le RCE `SYSTEM` sur **tous** les clients via l'agent."
+      - "Full Admin SCCM, c'est Tier 0 : l'agent peut exécuter des scripts et des programmes partout."
+  - titre: Comment le détecter
+    points:
+      - "**4776** pour le compte machine du serveur de site, vers un hôte inconnu."
+      - "Faux DDR : écritures de découverte inhabituelles."
+      - "**Parade** : correctif KB15599094, désactiver NTLM pour le client push, signature SMB, MAQ à 0."
+  - titre: Outils
+    points:
+      - "`SharpSCCM invoke client-push -th hôte-attaquant`"
+      - "`ntlmrelayx.py --no-smb-server -socks` puis client MSSQL via SOCKS"
+      - "`sccmhunter` pour la reconnaissance et l'attaque SCCM"
+      - "Référence : SpecterOps, « SCCM Site Takeover » (Chris Thompson, 2023)"

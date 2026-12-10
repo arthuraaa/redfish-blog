@@ -1,0 +1,43 @@
+nom: Diamond Ticket
+accroche: >
+  Pas un ticket fabriqué de toutes pièces : on demande au KDC un TGT parfaitement légitime pour
+  notre compte, on le déchiffre avec la clé AES de `krbtgt`, on réécrit le PAC, et on le scelle de
+  nouveau. Presque tout le ticket reste vrai — c'est ce qui le rend discret.
+diagramme:
+  titre: Diamond Ticket — un vrai TGT au PAC réécrit
+  description: >
+    Séquence d'une attaque Diamond Ticket : l'attaquant obtient un TGT légitime pour son compte, le
+    déchiffre avec la clé AES de krbtgt, réécrit le PAC avec des groupes privilégiés, le scelle de
+    nouveau, puis l'utilise pour obtenir un ticket de service et ouvrir une session.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte + clé krbtgt", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "TGT au PAC réécrit"
+    locale: "Réécriture"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: AS-REQ, note: "demande d'un TGT parfaitement légitime pour son propre compte"}
+    - {etape: 2, de: DC, a: A, message: AS-REP, type: reponse, rapproche: true, note: "le TGT légitime arrive, scellé avec la clé krbtgt"}
+    - {etape: 3, local: A, message: "RÉÉCRIRE LE PAC", encart: "PAC corrigé, puis scellé avec la clé AES", note: "déchiffrement du TGT avec la clé AES de krbtgt, réécriture du PAC, scellage de nouveau"}
+    - {etape: 4, de: A, a: DC, message: TGS-REQ, note: "demande de ticket de service avec le TGT modifié"}
+    - {etape: 5, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le KDC délivre un ticket de service sans se douter de rien"}
+    - {etape: 6, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, note: "ouverture de session en tant qu'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Contrairement au Golden Ticket, la demande initiale (4768) existe, les durées sont cohérentes
+      et le ticket vient du KDC : il échappe à la détection « 4769 sans 4768 ».
+    points:
+      - "**Prérequis** : la clé **AES** de `krbtgt` (le RC4 ne suffit pas : le PAC est signé avec les clés du KDC), et les identifiants de son propre compte."
+      - "**Butin** : un TGT pour n'importe qui, avec les groupes qu'on veut."
+      - "Variante **Sapphire Ticket** : on remplace seulement certains éléments du PAC par ceux du vrai ticket, pour brouiller encore plus la détection."
+  - titre: Comment le détecter
+    points:
+      - "Comparaison du PAC des tickets avec l'annuaire réel : groupes ou durées incohérents."
+      - "Détections comportementales (Defender for Identity) plutôt que par événements."
+      - "**Parade** : réinitialiser `krbtgt` deux fois — comme toujours après un vol de clé."
+  - titre: Outils
+    points:
+      - "`Rubeus diamond /aes256:<clé krbtgt> /user:utilisateur /password:motdepasse /createnetonly:1`"
+      - "Sapphire : `Rubeus sapphire` (même principe, PAC partiellement réécrit)."

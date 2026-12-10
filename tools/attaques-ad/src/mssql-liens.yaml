@@ -1,0 +1,41 @@
+nom: "MSSQL : liens de confiance"
+accroche: >
+  Un simple droit d'exécuter `xp_dirtree` sur un serveur SQL suffit à le faire s'authentifier chez
+  nous. Et si ce serveur a des liens de confiance vers d'autres instances, on rebondit de lien en
+  lien jusqu'à `xp_cmdshell`.
+diagramme:
+  titre: MSSQL — du xp_dirtree au xp_cmdshell
+  description: >
+    Séquence d'un abus MSSQL : l'attaquant déclenche xp_dirtree vers son hôte pour capturer
+    l'authentification NTLM du serveur SQL, relaie vers le LDAP du domaine, puis exploite les
+    liens de confiance et xp_cmdshell pour exécuter des commandes.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit EXECUTE", tag: OPS, type: input}
+    - {id: SQL, nom: SQL01, sous: "MSSQL · svc-sql", tag: CIBLE, type: cible}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP", tag: KDC, type: backend}
+  légende:
+    butin: "Authentification SQL"
+    locale: "Liens et shell"
+  etapes:
+    - {etape: 1, de: A, a: SQL, message: "XP_DIRTREE · CHEMIN UNC", encart: "un simple droit d'exécuter suffit", note: "xp_dirtree vers un chemin UNC chez l'attaquant : SQL01 s'authentifie chez lui"}
+    - {etape: 2, de: SQL, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le serveur SQL s'authentifie avec son compte de service"}
+    - {etape: 3, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine"}
+    - {etape: 4, local: A, message: "LIENS · XP_CMDSHELL", encart: "de lien en lien jusqu'au shell", note: "exploitation des liens de confiance et de xp_cmdshell pour exécuter des commandes"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La procédure ouvre un chemin UNC avec le compte de service SQL. Les liens de confiance
+      relaient l'authentification entre instances — et si la session y a des droits, `xp_cmdshell`
+      ouvre le shell.
+    points:
+      - "**Prérequis** : un compte SQL avec `EXECUTE` — le rôle `public` suffit pour `xp_dirtree`."
+      - "**Butin** : l'authentification NTLM du compte de service SQL (souvent élevé), puis des commandes via les liens."
+      - "Variante : `OPENROWSET` et l'impersonation de logins (`EXECUTE AS`) pour rebondir sans coercition."
+  - titre: Comment le détecter
+    points:
+      - "**5145** depuis le serveur SQL vers un hôte inattendu ; activation de `xp_cmdshell` (**15457**)."
+      - "**Parade** : droits SQL minimaux, liens configurés avec des comptes dédiés, `xp_cmdshell` désactivé."
+  - titre: Outils
+    points:
+      - "`impacket-mssqlclient domaine/utilisateur:motdepasse@` — connecteur MSSQL d'Impacket"
+      - "SQLRecon"

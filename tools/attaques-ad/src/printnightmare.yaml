@@ -1,0 +1,38 @@
+nom: PrintNightmare
+accroche: >
+  Le service Spooler accepte qu'un utilisateur authentifié lui fasse charger un pilote
+  d'impression — donc une DLL de notre choix, prise sur un partage. Il la charge en SYSTEM,
+  à distance.
+diagramme:
+  titre: PrintNightmare — une DLL pour le spooler
+  description: >
+    Séquence d'une attaque PrintNightmare : l'attaquant demande au spooler de charger un pilote
+    depuis un partage contrôlé, le spooler charge la DLL en SYSTEM, puis l'attaquant récupère
+    l'exécution.
+  acteurs:
+    - {id: SP, nom: Spooler, sous: "serveur d'impression", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "partage DLL", tag: OPS, type: input}
+  légende:
+    butin: "Exécution SYSTEM"
+    locale: "Chargement"
+  etapes:
+    - {etape: 1, de: A, a: SP, message: "ADDPRINTERDRIVER · DLL", encart: "pilote depuis un chemin contrôlé", note: "demande de chargement d'un pilote depuis un partage contrôlé par l'attaquant (CVE-2021-34527)"}
+    - {etape: 2, local: SP, message: "CHARGER · SYSTEM", encart: "le spooler tourne en SYSTEM", note: "le spooler charge la DLL en SYSTEM sur le serveur"}
+    - {etape: 3, de: SP, a: A, message: EXÉCUTION, type: butin, note: "l'attaquant récupère l'exécution sur le serveur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      CVE-2021-34527 : la validation du chemin du pilote peut être contournée, selon la
+      configuration du serveur. Un compte ordinaire — même un compte machine — suffit.
+    points:
+      - "**Prérequis** : un compte authentifié, spooler actif sur la cible — actif par défaut sur les DC."
+      - "**Butin** : exécution de code en `SYSTEM`, à distance."
+      - "À ne pas confondre avec **PrinterBug** : même service spooler, mais là-bas on ne fait que forcer une authentification NTLM."
+  - titre: Comment le détecter
+    points:
+      - "**5145** sur `spoolss` ; journal `Microsoft-Windows-PrintService` (chargement de pilotes)."
+      - "Pilotes inattendus dans `C:\\Windows\\System32\\spool\\drivers\\w32x86`."
+      - "**Parade** : correctifs de 2021, `RestrictDriverInstallationToAdministrators`, arrêter le spooler partout où il est inutile."
+  - titre: Outils
+    points:
+      - "PoC publics multiples depuis juin-juillet 2021 — citer des PoC vérifiés uniquement ; fiche de compréhension."

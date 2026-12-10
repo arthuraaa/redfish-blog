@@ -1,0 +1,40 @@
+nom: "NAA et secrets de stratégie"
+accroche: >
+  Les clients SCCM conservent leur stratégie en local, dans WMI, avec des secrets chiffrés par
+  DPAPI au nom de la machine. Administrateur du poste, on les déchiffre : le compte NAA en sort —
+  souvent administrateur local partout.
+diagramme:
+  titre: NAA — les secrets du client SCCM
+  description: >
+    Séquence d'une extraction de NAA : l'attaquant administrateur local lit la configuration du
+    client SCCM dans WMI, récupère les secrets chiffrés, puis les déchiffre avec DPAPI pour
+    obtenir le compte NAA.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "client SCCM", tag: CIBLE, type: cible}
+  légende:
+    butin: "Compte NAA chiffré"
+    locale: "Déchiffrement"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "WMI · ACTUALCONFIG", encart: "root\\ccm\\policy\\Machine", note: "lecture de la classe CCM_NetworkAccessAccount dans la stratégie résolue du client"}
+    - {etape: 2, de: P, a: A, message: "NAA · DPAPI", type: butin, rapproche: true, note: "les secrets NAA arrivent chiffrés par DPAPI machine"}
+    - {etape: 3, local: A, message: "DÉCHIFFRER · DPAPI", encart: "la clé maîtresse est celle de SYSTEM", note: "déchiffrement avec SharpDPAPI / SharpSCCM : le compte NAA en clair"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le client doit lire ses secrets pour fonctionner ; la clé de déchiffrement est celle de la
+      machine — et nous en sommes l'administrateur.
+    points:
+      - "**Prérequis** : administrateur local sur un client SCCM."
+      - "**Butin** : le compte NAA — souvent administrateur local sur tous les clients, parfois des droits domaine."
+      - "Le préfixe de blob `00 00 0E 0E` signale que le compte **machine** est le NAA : rien à extraire dans ce cas."
+      - "Le NAA n'est pas officiellement déprécié, mais ConfigMgr 2603 en limite l'usage aux médias OSD."
+  - titre: Comment le détecter
+    points:
+      - "Lectures WMI de `root\\ccm\\policy` par des processus inattendus."
+      - "**Parade** : supprimer le NAA (certificat client / PKI HTTP(S)), pas de secret dans les variables."
+  - titre: Outils
+    points:
+      - "`SharpSCCM get secrets`"
+      - "`SharpDPAPI secrets`"
+      - "`sccmwtf` (xpn) — extraction NAA"

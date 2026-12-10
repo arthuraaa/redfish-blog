@@ -1,0 +1,41 @@
+nom: "ExtraSID (enfant vers parent)"
+accroche: >
+  Compromettre un domaine enfant ne suffit pas en théorie… sauf si le filtre de SID ne s'applique
+  pas entre enfant et parent. On forge alors un TGT d'enfant portant dans son SID History le SID
+  d'un groupe du parent : administrateur de la forêt.
+diagramme:
+  titre: ExtraSID — du domaine enfant au parent
+  description: >
+    Séquence d'une attaque ExtraSID : l'attaquant récupère le hash krbtgt du domaine enfant par
+    DCSync, forge un TGT d'enfant avec un SID History du domaine parent, et obtient un ticket de
+    service dans le domaine parent.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "dans l'enfant", tag: OPS, type: input}
+    - {id: DCE, nom: DC ENFANT, sous: "domaine enfant", tag: KDC, type: backend}
+    - {id: DCP, nom: DC PARENT, sous: "domaine parent", tag: KDC, type: backend}
+  légende:
+    butin: "Hash de l'enfant"
+  etapes:
+    - {etape: 1, de: A, a: DCE, message: DCSYNC, note: "DCSync sur le domaine enfant — l'attaquant en est admin"}
+    - {etape: 2, de: DCE, a: A, message: HASH KRBTGT ENFANT, type: butin, rapproche: true, note: "le hash krbtgt de l'enfant arrive"}
+    - {etape: 3, local: A, message: "FORGE · EXTRA SID", encart: "SID History : un groupe du parent", note: "forge d'un TGT d'enfant avec un SID History pointant sur un groupe privilégié du parent"}
+    - {etape: 4, de: A, a: DCP, message: TGS-REQ, note: "demande de ticket de service au domaine parent avec le TGT forgé"}
+    - {etape: 5, de: DCP, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le parent délivre un ticket : le SID History est accepté"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Par défaut, les confiances parent-enfant au sein d'une forêt ne filtrent pas les SID : le
+      domaine parent fait confiance aux identifiants que le TGT présente, SID History compris.
+    points:
+      - "**Prérequis** : être administrateur du domaine enfant (DCSync sur son krbtgt)."
+      - "**Butin** : les droits du groupe visé dans le domaine parent — souvent Domain Admins."
+      - "Le SID visé est un SID complet du parent : `S-1-5-21-<SID du parent>-512` pour Domain Admins."
+  - titre: Comment le détecter
+    points:
+      - "**4769** dans le parent avec un SID History inhabituel dans le PAC."
+      - "Activer le **filtre de SID** sur les confiances : il rejette les SID hors du domaine autorisé."
+      - "**Parade** : traiter chaque domaine de la forêt comme Tier 0 — un enfant compromis, c'est toute la forêt."
+  - titre: Outils
+    points:
+      - "mimikatz `kerberos::golden /domain:enfant.lab /sid:S-1-5-21-… /sids:S-1-5-21-<parent>-512 /rc4:<hash> /user:utilisateur /ptt`"
+      - "Impacket `raisechild.py`"

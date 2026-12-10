@@ -1,0 +1,45 @@
+nom: "GenericAll sur un utilisateur"
+accroche: >
+  `GenericAll` sur un compte utilisateur ouvre plusieurs chemins : réinitialiser son mot de passe,
+  lui ajouter une clé (Shadow Credentials), lui poser un SPN pour le « roaster », ou lui imposer un
+  script d'ouverture de session. On choisit selon le bruit acceptable.
+diagramme:
+  titre: GenericAll sur un utilisateur — quatre portes
+  description: >
+    Séquence d'un abus GenericAll sur un compte utilisateur : l'attaquant choisit entre
+    réinitialiser le mot de passe ou ajouter une clé Shadow Credentials, prend le contrôle du
+    compte, puis l'utilise pour s'authentifier.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "GenericAll", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAPS · KDC", tag: KDC, type: backend}
+  légende:
+    butin: "Le compte pris"
+  etapes:
+    - etape: 1
+      note: "deux chemins discrets vers le même résultat"
+      fragment:
+        operateur: ALT
+        acteurs: [A, DC]
+        gardes: ["[mot de passe]", "[Shadow Credentials]"]
+        regions:
+          - [{etape: 2, de: A, a: DC, message: "LDAP · MOT DE PASSE", note: "réinitialisation du mot de passe par LDAPS — bruyant : l'utilisateur légitime est bloqué"}]
+          - [{etape: 3, de: A, a: DC, message: "KEYCREDENTIALLINK ← CLÉ", note: "ajout d'une clé Shadow Credentials — discret : le mot de passe ne change pas"}]
+    - {etape: 4, de: DC, a: A, message: "COMPTE PRIS", type: butin, rapproche: true, note: "le compte appartient à l'attaquant, avec tous ses droits"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Contrôle total de l'objet : tous ses attributs sont ouverts. Le choix du chemin est une
+      question d'opsec — le résultat est le même.
+    points:
+      - "**Prérequis** : `GenericAll` (ou `AllExtendedRights`, `ResetPassword`, `WriteProperty`) sur le compte."
+      - "**Butin** : le compte, et tout ce qu'il peut faire — souvent une étape vers mieux."
+      - "Le **SPN posé** sur un compte sans SPN en fait une cible Kerberoasting (`targetedKerberoast`) ; le **scriptPath** exécute un script à la prochaine ouverture de session."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur `unicodePwd`, `msDS-KeyCredentialLink`, `servicePrincipalName` ou `scriptPath`."
+      - "**4724** (réinitialisation par un tiers) pour le chemin mot de passe."
+      - "**Parade** : revoir les délégations de droits, surveiller ces attributs."
+  - titre: Outils
+    points:
+      - "PowerView `Set-DomainUserPassword` (LDAPS), `Set-DomainObject`"
+      - "`pywhisker`, `targetedKerberoast`"

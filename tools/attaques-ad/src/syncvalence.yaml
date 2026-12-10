@@ -1,0 +1,37 @@
+nom: Syncvalence
+accroche: >
+  Le mécanisme derrière le nom : compromettre la synchronisation, réécrire les identités, finir
+  administrateur global. Le compte de synchronisation peut écrire les attributs et les mots de
+  passe de n'importe quel utilisateur synchronisé — administrateur global compris.
+diagramme:
+  titre: Syncvalence — du serveur de synchro au tenant
+  description: >
+    Séquence d'une attaque Syncvalence : l'attaquant compromet le compte ADSync, extrait ses
+    secrets de la base SQL du serveur, obtient un compte équivalent administrateur global, puis
+    contrôle le tenant.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "sur le serveur", tag: OPS, type: input}
+    - {id: SYNC, nom: "Entra Connect", sous: "compte ADSync", tag: CIBLE, type: cible}
+    - {id: CLOUD, nom: "Entra ID", sous: "tenant", tag: CIBLE, type: cible}
+  légende:
+    butin: "Admin global"
+  etapes:
+    - {etape: 1, local: A, message: "COMPROMETTRE ADSYNC", encart: "le service tourne en SYSTEM", note: "compromission du compte ADSync sur le serveur de synchronisation"}
+    - {etape: 2, de: A, a: SYNC, message: "EXTRAIRE · SQL + DPAPI", encart: "SyncAttack, AADConnectAuthentication", note: "extraction des identifiants depuis la base SQL locale, déchiffrement DPAPI"}
+    - {etape: 3, de: CLOUD, a: A, message: "COMPTE = ADMIN GLOBAL", type: butin, rapproche: true, note: "le compte de synchronisation détient des droits d'administrateur global"}
+    - {etape: 4, de: A, a: CLOUD, message: "TENANT PRIS", type: http, note: "contrôle complet du tenant : identités, applications, consentements"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La synchronisation a, par conception, des droits étendus sur les identités hybrides :
+      écrire les attributs et les mots de passe des utilisateurs synchronisés, administrateur
+      global compris.
+    points:
+      - "**Prérequis** : la compromission du compte ADSync (depuis l'AD ou le serveur Entra Connect)."
+      - "**Butin** : administrateur global du tenant."
+      - "⚠️ Le **nom** et la conférence d'origine (Black Hat Europe 2025) n'ont pas pu être vérifiés dans les sources publiques — le mécanisme ci-dessus, lui, est vérifié par les outils cités. À relire avant publication."
+      - "**Détection** : alerte sur les connexions admin global du compte de synchronisation ; serveur en Tier 0."
+  - titre: Outils
+    points:
+      - "`SyncAttack` (fox-it)"
+      - "`AzureADConnectAuthentication` (dirkjanm)"

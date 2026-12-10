@@ -1,0 +1,36 @@
+nom: "Vol de PRT"
+accroche: >
+  Le Primary Refresh Token est le sésame d'un appareil inscrit dans Entra ID. Volé avec sa clé de
+  session depuis CloudAP, il sert depuis n'importe où — et les jetons obtenus valent une
+  authentification multifacteur.
+diagramme:
+  titre: PRT — le sésame de l'appareil inscrit
+  description: >
+    Séquence d'un vol de PRT : l'attaquant administrateur local dump le PRT et sa clé de session
+    depuis CloudAP dans LSASS, les importe avec roadtx, puis réclame des jetons Entra ID avec les
+    revendications MFA de la session volée.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "appareil inscrit", tag: CIBLE, type: cible}
+    - {id: CLOUD, nom: "Entra ID", sous: "jetons", tag: CIBLE, type: cible}
+  légende:
+    butin: "PRT et clé de session"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "CLOUDAP · DUMP", encart: "PRT + clé dans LSASS", note: "dump du PRT et de la clé de session depuis le composant CloudAP de LSASS"}
+    - {etape: 2, de: P, a: A, message: "PRT · CLÉ DE SESSION", type: butin, rapproche: true, note: "le PRT et sa clé arrivent : ils valent la session de l'utilisateur"}
+    - {etape: 3, local: A, message: "ROADTX · JETONS", encart: "importprt puis gettokens", note: "import du PRT dans roadtx, réclamation de jetons pour les applications du tenant"}
+    - {etape: 4, de: A, a: CLOUD, message: "JETON · MFA SATISFAITE", type: http, note: "les jetons portent les revendications MFA de la session volée"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le PRT prouve que l'appareil est conforme et l'utilisateur connecté ; Entra ID n'exige pas
+      que la demande vienne de l'appareil lui-même.
+    points:
+      - "**Prérequis** : administrateur local ou SYSTEM sur un appareil inscrit. **TPM actif bloque l'extraction** de la clé."
+      - "**Butin** : des jetons pour l'utilisateur de l'appareil, MFA comprise — accès conditionnel contourné."
+      - "Pour `roadtx winhello`, la clé NGC se récupère via le conteneur DKM du tenant (Global Admin requis)."
+      - "**Parade** : TPM obligatoire, accès conditionnel exigeant la conformité de l'appareil, Credential Guard."
+  - titre: Outils
+    points:
+      - "mimikatz `sekurlsa::cloudap`"
+      - "`roadtx prt`, `roadtx importprt`, `roadtx gettokens`"

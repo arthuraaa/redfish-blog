@@ -1,0 +1,37 @@
+nom: WPAD
+accroche: >
+  Un poste cherche automatiquement un fichier `wpad.dat` pour configurer son proxy. Si l'on répond
+  à sa place, tout son trafic HTTP passe par nous — et la première réponse 401 lui fait envoyer
+  son NTLM.
+diagramme:
+  titre: WPAD — le proxy que le poste choisit tout seul
+  description: >
+    Séquence d'un détournement WPAD : le poste demande le fichier wpad.dat, l'attaquant sert un PAC
+    qui désigne son propre serveur comme proxy, tout le trafic HTTP du poste passe chez lui, et la
+    réponse 401 récolte son authentification NTLM.
+  acteurs:
+    - {id: P, nom: Poste, sous: "WPAD activé", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "proxy pirate", tag: OPS, type: input}
+  légende:
+    butin: "Le trafic HTTP"
+  etapes:
+    - {etape: 1, de: P, a: A, message: "GET /WPAD.DAT", type: http, note: "le poste cherche wpad.dat (via LLMNR, DNS, mitm6 ou ADIDNS)"}
+    - {etape: 2, de: A, a: P, message: "PAC · PROXY = ATTAQUANT", type: reponse, rapproche: true, note: "le PAC désigne le serveur de l'attaquant comme proxy"}
+    - {etape: 3, de: P, a: A, message: "TOUT LE TRAFIC HTTP", type: butin, note: "tout le trafic HTTP du poste transite chez l'attaquant"}
+    - {etape: 4, de: A, a: P, message: "401 · NTLM", type: reponse, rapproche: true, note: "une réponse 401 au bon moment : le poste s'authentifie en NTLM"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La découverte automatique de proxy est active par défaut sur les postes Windows.
+    points:
+      - "**Prérequis** : répondre au nom `wpad` — par empoisonnement LLMNR, mitm6, ADIDNS ou rogue DHCP."
+      - "**Butin** : le trafic web du poste (et ses secrets en clair), plus son NTLM."
+      - "WPAD n'est pas une attaque isolée : c'est la **cible** des trois techniques précédentes."
+  - titre: Comment le détecter
+    points:
+      - "Requêtes `wpad` vers un hôte inconnu."
+      - "**Parade** : désactiver WPAD par GPO, bloquer le nom en DNS."
+  - titre: Outils
+    points:
+      - "`responder -I eth0 -wd` — sert le WPAD en plus du poison"
+      - "mitm6 pour la variante DHCPv6"

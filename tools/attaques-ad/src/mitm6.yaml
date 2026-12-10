@@ -1,0 +1,41 @@
+nom: mitm6
+accroche: >
+  Windows préfère IPv6 pour le DNS dès qu'un routeur l'annonce. On annonce le nôtre en DHCPv6 :
+  le poste nous prend pour serveur DNS, on ne répond qu'au nom « wpad », et son authentification
+  NTLM finit dans notre filet.
+diagramme:
+  titre: mitm6 — prendre le DNS par DHCPv6
+  description: >
+    Séquence d'une attaque mitm6 : l'attaquant répond en DHCPv6 et devient serveur DNS du poste,
+    répond au nom wpad, sert un PAC qui pointe vers lui, reçoit la requête et l'authentification
+    NTLM du poste, puis relaie vers le LDAP du domaine.
+  acteurs:
+    - {id: P, nom: Poste, sous: "utilisateur connecté", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "DHCPv6 · DNS", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · 636", tag: KDC, type: backend}
+  légende:
+    butin: "NTLM du poste"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "DHCPV6 · DNS = ATTAQUANT", encart: "DHCPv6 n'est pas signé", note: "annonce DHCPv6 — l'attaquant devient le serveur DNS du poste"}
+    - {etape: 2, de: P, a: A, message: "DNS · WPAD", note: "le poste demande l'adresse du nom wpad au nouveau DNS"}
+    - {etape: 3, de: A, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, note: "le DNS de l'attaquant répond : wpad est chez lui"}
+    - {etape: 4, de: P, a: A, message: "HTTP GET /WPAD.DAT", type: http, note: "le poste demande le fichier de configuration proxy"}
+    - {etape: 5, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le serveur WPAD de l'attaquant répond 401 : le poste s'authentifie en NTLM"}
+    - {etape: 6, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine, d'où RBCD"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      DHCPv6 n'est pas signé, et Windows lui donne la priorité sur la configuration IPv4 dès qu'une
+      annonce arrive.
+    points:
+      - "**Prérequis** : être sur le même segment réseau. Aucun compte."
+      - "**Butin** : une négociation NTLM, à relayer vers le LDAP du domaine (d'où RBCD)."
+      - "Le relais vers LDAPS ne passe que si la liaison de canal LDAP n'est pas exigée."
+  - titre: Comment le détecter
+    points:
+      - "Annonces DHCPv6 inattendues ; requêtes WPAD vers un hôte inconnu."
+      - "**Parade** : « DHCPv6 Guard » sur les commutateurs, IPv6 désactivé s'il n'est pas utilisé, WPAD désactivé."
+  - titre: Outils
+    points:
+      - "`mitm6 -d domaine.lab`"
+      - "`ntlmrelayx.py -6 -t ldaps://dc01.domaine.lab -wh wpad.domaine.lab`"

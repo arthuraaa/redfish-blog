@@ -1,0 +1,41 @@
+nom: ESC15
+accroche: >
+  Les modèles « Schema Version 1 », hérités de Windows 2000, ne contrôlent pas les stratégies
+  d'application envoyées dans la demande : on injecte l'EKU de son choix dans la CSR — Client
+  Authentication, ou agent d'inscription. CVE-2024-49019.
+diagramme:
+  titre: ESC15 — l'EKU injecté dans la demande
+  description: >
+    Séquence d'une attaque ESC15 : l'attaquant repère un modèle Schema Version 1, envoie une CSR
+    avec l'UPN de l'administrateur et une stratégie d'application Client Authentication injectée,
+    reçoit le certificat, puis s'authentifie en PKINIT en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'inscription", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "modèle schéma v1", tag: CA, type: backend}
+    - {id: DC, nom: "Contrôleur AD", sous: "PKINIT · KDC", tag: KDC, type: backend}
+  légende:
+    butin: "TGT de l'admin"
+  etapes:
+    - {etape: 1, de: A, a: CA, message: "GET /CERTSRV", type: http, note: "énumération des modèles — repérage d'un modèle Schema Version 1"}
+    - {etape: 1, de: CA, a: A, message: "MODÈLE SCHÉMA V1", type: reponse, rapproche: true, note: "un modèle v1 est identifié : les stratégies d'application de la demande ne sont pas contrôlées"}
+    - {etape: 2, de: A, a: CA, message: "CSR · SAN + EKU INJECTÉ", encart: "l'EKU est dans la CSR", note: "demande avec l'UPN de l'administrateur et l'EKU Client Authentication injectés dans la CSR"}
+    - {etape: 3, de: CA, a: A, message: "CERTIFICAT ADMIN", type: reponse, rapproche: true, note: "la CA émet le certificat : il authentifie l'administrateur"}
+    - {etape: 4, de: A, a: DC, message: "AS-REQ · PKINIT", note: "PKINIT avec le certificat"}
+    - {etape: 4, de: DC, a: A, message: "AS-REP · TGT ADMIN", type: butin, rapproche: true, note: "le TGT de l'administrateur arrive"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les modèles v1 ignorent les protections ajoutées aux versions 2 et 3 : ils n'imposent pas la
+      liste des stratégies d'application — l'EKU — et laissent passer celle de la demande.
+    points:
+      - "**Prérequis** : droit d'inscription sur un modèle Schema Version 1 ; deux variantes — injecter Client Authentication (avec SAN libre, comme ESC1) ou Certificate Request Agent (puis enrollment pour autrui, comme ESC3)."
+      - "**Butin** : un certificat au nom de l'administrateur."
+      - "Corrigé en **novembre 2024** (CVE-2024-49019) : la CA rejette désormais les stratégies envoyées dans la demande."
+  - titre: Comment le détecter
+    points:
+      - "Lister les modèles avec `msPKI-Template-Schema-Version` à 1 et leurs droits d'inscription."
+      - "**4886** / **4887** avec des stratégies d'application inhabituelles."
+      - "**Parade** : patcher la CA, supprimer les modèles v1 inutilisés, resserrer les droits."
+  - titre: Outils
+    points:
+      - "`certipy req -ca REDFISH-CA -template WebServer -upn administrateur -application-policies 'Client Authentication'`"

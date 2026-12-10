@@ -1,0 +1,49 @@
+nom: "Droits d'écriture sur un ordinateur"
+accroche: >
+  Un droit d'écriture sur un compte machine ouvre plusieurs portes : y écrire un RBCD, lui ajouter
+  une clé (Shadow Credentials), lire son LAPS si le droit le permet. Toutes mènent à la machine —
+  et l'attaquant choisit sa préférée.
+diagramme:
+  titre: Écrire sur un ordinateur — deux chemins vers SRV01
+  description: >
+    Séquence d'un abus de droits d'écriture sur un compte machine : l'attaquant choisit entre
+    écrire un RBCD ou ajouter une clé Shadow Credentials sur l'ordinateur, puis obtient un ticket
+    d'administrateur pour cette machine.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "GenericWrite", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · KDC", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "ordinateur visé", tag: CIBLE, type: cible}
+  légende:
+    butin: "Ticket pour SRV01"
+    locale: "Suite"
+  etapes:
+    - etape: 1
+      note: "deux attributs possibles : délégation ou clé"
+      fragment:
+        operateur: ALT
+        acteurs: [A, DC]
+        gardes: ["[RBCD]", "[Shadow Credentials]"]
+        regions:
+          - [{etape: 2, de: A, a: DC, message: "RBCD ← SID DE A", note: "écriture de msDS-AllowedToActOnBehalfOfOtherIdentity — voir la fiche RBCD"}]
+          - [{etape: 3, de: A, a: DC, message: "KEYCREDENTIALLINK ← MA CLÉ", note: "écriture de msDS-KeyCredentialLink — voir la fiche Shadow Credentials"}]
+    - {etape: 4, de: DC, a: A, message: "TICKET · CLÉ POUR SRV01", type: butin, rapproche: true, note: "dans les deux cas, le KDC délivre un ticket d'administrateur pour SRV01"}
+    - {etape: 5, local: A, message: "CIFS · ADMIN", encart: "la suite dépend du chemin choisi", note: "ouverture de session sur SRV01 en tant qu'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un compte d'ordinateur est un objet de l'annuaire : ses attributs de délégation et de clé se
+      modifient par LDAP, comme ceux d'un utilisateur.
+    points:
+      - "**Prérequis** : `GenericWrite`, `GenericAll`, `WriteProperty`, ou propriété du compte machine."
+      - "**Butin** : un ticket d'administrateur **pour cette machine** — pas pour le domaine."
+      - "**LAPS** : avec un droit de **lecture** (différent de l'écriture), le mot de passe admin local arrive directement — voir la fiche LAPS."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur `msDS-AllowedToActOnBehalfOfOtherIdentity` ou `msDS-KeyCredentialLink` d'un ordinateur."
+      - "Inventorier les droits d'écriture sur les objets ordinateurs (BloodHound)."
+      - "**Parade** : restreindre ces droits, `MachineAccountQuota` à 0, surveiller les deux attributs."
+  - titre: Outils
+    points:
+      - "`impacket-rbcd` — écriture du RBCD"
+      - "`pywhisker` — écriture de Shadow Credentials"
+      - "BloodHound pour repérer les droits"

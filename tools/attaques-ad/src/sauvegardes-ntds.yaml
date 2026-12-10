@@ -1,0 +1,39 @@
+nom: "Restaurer la base AD"
+accroche: >
+  Les sauvegardes d'un contrôleur de domaine contiennent `ntds.dit` et la ruche `SYSTEM`. Depuis un
+  serveur de sauvegarde — ou par la faille de sa console — on les récupère : tous les hashes, sans
+  jamais toucher au DC.
+diagramme:
+  titre: Sauvegardes — le domaine dans le coffre
+  description: >
+    Séquence d'une attaque par les sauvegardes : l'attaquant accède à la console du serveur de
+    sauvegarde, extrait une sauvegarde de contrôleur de domaine, puis extrait tous les hashes hors
+    ligne avec secretsdump.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte de backup", tag: OPS, type: input}
+    - {id: BK, nom: Sauvegardes, sous: "serveur de backup", tag: CIBLE, type: cible}
+  légende:
+    butin: "La base du domaine"
+    locale: "Extraction"
+  etapes:
+    - {etape: 1, de: A, a: BK, message: "CONSOLE · EXTRAIRE", type: http, note: "accès à la console du produit de sauvegarde, extraction d'une sauvegarde de DC"}
+    - {etape: 2, de: BK, a: A, message: "NTDS.DIT + SYSTEM", type: butin, rapproche: true, note: "les fichiers de la sauvegarde arrivent : la base et sa clé"}
+    - {etape: 3, local: A, message: "SECRETDUMP HORS LIGNE", encart: "tous les hashes, sans toucher au DC", note: "extraction hors ligne des hashes avec secretsdump en mode LOCAL"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Une sauvegarde est une copie fidèle : le DC qui l'a produite ne voit rien. Et les serveurs de
+      sauvegarde sont rarement traités comme Tier 0.
+    points:
+      - "**Prérequis** : un accès aux sauvegardes — compte du produit, opérateurs de sauvegarde, ou la faille d'un produit (Veeam 2024 : CVE-2024-29849 sur la console)."
+      - "**Butin** : tous les hashes du domaine au moment de la sauvegarde — un ancien `krbtgt` reste utile pour des tickets fins."
+      - "Les opérateurs de sauvegarde ont `SeBackupPrivilege` : voir la fiche Privilèges."
+  - titre: Comment le détecter
+    points:
+      - "Lectures ou restaurations hors politique de sauvegarde ; connexions inhabituelles à la console."
+      - "Rien sur le DC : c'est ce qui rend l'attaque discrète."
+      - "**Parade** : chiffrer les sauvegardes, séparer les serveurs, les traiter comme Tier 0, patcher les produits."
+  - titre: Outils
+    points:
+      - "Console du produit (Veeam, Commvault…), partage du serveur de backup"
+      - "`impacket-secretsdump -system SYSTEM -ntds ntds.dit LOCAL`"

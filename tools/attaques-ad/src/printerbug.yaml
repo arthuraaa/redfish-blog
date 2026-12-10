@@ -1,0 +1,38 @@
+nom: PrinterBug
+accroche: >
+  Le service Spooler d'un serveur accepte qu'on lui demande de prévenir un hôte à chaque changement
+  de file d'impression. Pour prévenir, il s'authentifie chez cet hôte — avec le compte machine,
+  même depuis un contrôleur de domaine.
+diagramme:
+  titre: PrinterBug — le spooler s'authentifie pour vous
+  description: >
+    Séquence d'une coercition PrinterBug : l'attaquant demande au spooler du contrôleur de domaine
+    une notification vers son hôte, le DC s'authentifie en NTLM chez l'attaquant, la négociation
+    est relayée vers LDAP, puis DCSync suit.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "hôte de notification", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "spooler actif", tag: KDC, type: backend}
+  légende:
+    butin: "Authentification du DC"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "MS-RPRN · NOTIFICATION", encart: "le spooler prévient qui on lui dit", note: "appel MS-RPRN — demande de notification de file d'impression vers l'hôte de l'attaquant"}
+    - {etape: 2, de: DC, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le DC s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
+    - {etape: 3, de: A, a: DC, message: "RELAIS · LDAP", note: "la négociation est relayée vers le LDAP du DC"}
+    - {etape: 4, local: A, message: PUIS DCSYNC, encart: "le relais LDAP mène au DCSync", note: "suite classique : relais LDAP puis DCSync — voir les fiches dédiées"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      L'appel `RpcRemoteFindFirstPrinterChangeNotification` (MS-RPRN) est ouvert à tout utilisateur
+      authentifié, et la notification part avec le compte machine.
+    points:
+      - "**Prérequis** : n'importe quel compte du domaine, spooler actif sur la cible."
+      - "**Butin** : l'authentification NTLM du contrôleur de domaine — de quoi enchaîner relais LDAP puis DCSync."
+      - "Le spooler est **actif par défaut** sur les contrôleurs de domaine : c'est ce qui rend la coercition si fiable."
+  - titre: Comment le détecter
+    points:
+      - "**5145** sur `spoolss`, puis **4776** pour le compte machine du DC depuis un hôte inconnu."
+      - "**Parade** : arrêter et désactiver le Spooler sur les contrôleurs de domaine — il y est rarement utile."
+  - titre: Outils
+    points:
+      - "`python3 printerbug.py domaine.lab/utilisateur:motdepasse dc01.domaine.lab hote-attaquant`"
+      - "`SpoolSample.exe` côté Windows."

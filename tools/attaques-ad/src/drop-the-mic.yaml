@@ -1,0 +1,37 @@
+nom: Drop the MIC
+accroche: >
+  Le message AUTHENTICATE de NTLM porte un code d'intégrité (MIC). En le retirant et en rétrogradant
+  les drapeaux de la négociation, on relaye une session vers un serveur qui croit traiter un client
+  sans MIC. Corrigé depuis 2019 : une fiche pour comprendre.
+diagramme:
+  titre: Drop the MIC — relayer malgré la signature
+  description: >
+    Séquence d'une attaque Drop the MIC : SRV02 envoie son AUTHENTICATE avec MIC à l'attaquant, qui
+    retire le MIC et rétrograde les drapeaux avant de relayer vers le LDAP du domaine, et la session
+    est acceptée malgré la signature exigée.
+  acteurs:
+    - {id: SRV, nom: SRV02, sous: "machine coercée", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "relais", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP signé", tag: KDC, type: backend}
+  légende:
+    butin: "Session LDAP acceptée"
+  etapes:
+    - {etape: 1, de: SRV, a: A, message: "AUTH · AVEC MIC", note: "SRV02 envoie son AUTHENTICATE, porteur du code d'intégrité"}
+    - {etape: 2, de: A, a: DC, message: "AUTH · SANS MIC", encart: "MIC et drapeaux réécrits", note: "l'attaquant retire le MIC et rétrograde les drapeaux avant de relayer (CVE-2019-1040)"}
+    - {etape: 3, de: DC, a: A, message: "LDAP BIND OK", type: butin, rapproche: true, note: "le DC accepte la session : la signature exigée n'a pas été appliquée"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les serveurs non corrigés acceptaient une session sans MIC (CVE-2019-1040), puis une
+      rétrogradation silencieuse des drapeaux (CVE-2019-1166).
+    points:
+      - "**Prérequis** : position de relais, serveurs d'époque non corrigés."
+      - "**Butin** : une session relayée vers LDAP, même avec signature exigée."
+      - "**Corrigé depuis 2019** : garder la fiche pour comprendre pourquoi les MIC et les drapeaux existent — et pourquoi les relais modernes jouent sur d'autres angles (WebDAV, CVE-2025-33073)."
+  - titre: Comment le détecter
+    points:
+      - "Sessions NTLM sans MIC dans les journaux."
+      - "**Parade** : mises à jour de juin 2019, signature LDAP."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py --remove-mic`"

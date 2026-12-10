@@ -1,0 +1,42 @@
+nom: ESC9
+accroche: >
+  Un modèle sans extension de sécurité (pas de SID dans le certificat) et un DC en correspondance
+  faible : le KDC reconnaît alors le certificat par l'UPN qu'il porte. Or l'UPN se modifie par LDAP
+  sur un compte qu'on contrôle déjà.
+diagramme:
+  titre: ESC9 — sans SID, le KDC se fie à l'UPN
+  description: >
+    Séquence d'une attaque ESC9 : l'attaquant change l'UPN d'un compte qu'il contrôle pour celui de
+    l'administrateur, obtient un certificat sans extension de sécurité, s'authentifie en PKINIT —
+    le KDC fait confiance à l'UPN — puis remet l'UPN.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'écriture", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · KDC", tag: KDC, type: backend}
+    - {id: CA, nom: "CA d'entreprise", sous: "enrollment", tag: CA, type: backend}
+  légende:
+    butin: "TGT de l'admin"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "UPN ← CELUI DE L'ADMIN", encart: "sur un compte qu'on contrôle", note: "modification de l'UPN du compte contrôlé pour l'UPN de l'administrateur"}
+    - {etape: 2, de: A, a: CA, message: CSR, note: "demande de certificat sur le modèle sans extension de sécurité"}
+    - {etape: 2, de: CA, a: A, message: "CERTIFICAT SANS SID", type: reponse, rapproche: true, note: "le certificat n'a pas d'extension de sécurité : aucun SID à l'intérieur"}
+    - {etape: 3, de: A, a: DC, message: "AS-REQ · PKINIT", encart: "sans SID, le KDC se fie à l'UPN", note: "PKINIT — le KDC associe le certificat au compte par l'UPN"}
+    - {etape: 4, de: DC, a: A, message: "AS-REP · TGT ADMIN", type: butin, rapproche: true, note: "le KDC délivre un TGT pour l'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Sans SID dans le certificat, le KDC doit bien s'appuyer sur quelque chose : il prend l'UPN.
+      Et l'UPN d'un compte qu'on contrôle se réécrit en une requête LDAP.
+    points:
+      - "**Prérequis** : droit d'écriture sur un compte (souvent un compte machine), un modèle avec `CT_FLAG_NO_SECURITY_EXTENSION`, et `StrongCertificateBindingEnforcement` à 0 ou 1."
+      - "**Butin** : le TGT de l'administrateur."
+      - "Après l'authentification, l'UPN est remis : l'annuaire ne garde aucune trace de l'échange."
+      - "Depuis la mise à jour de février 2025 (KB5014754, niveau 2), le KDC refuse ces correspondances : la faille ne vit plus que sur les domaines non patchés."
+  - titre: Comment le détecter
+    points:
+      - "**5136** sur `userPrincipalName` — un changement suivi d'un retour est très suspect."
+      - "Journal système des DC, source Kdc : événement **39** (correspondance sans certificat fort)."
+      - "**Parade** : niveau 2 de `StrongCertificateBindingEnforcement`, retirer le drapeau des modèles."
+  - titre: Outils
+    points:
+      - "`certipy account update -u utilisateur -p mdp -user pc01 -upn administrateur`"
+      - "`certipy req` puis `certipy auth -pfx` comme en ESC1"

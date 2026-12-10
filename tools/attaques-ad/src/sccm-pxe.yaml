@@ -1,0 +1,40 @@
+nom: "PXE : secrets dans les images"
+accroche: >
+  Un serveur SCCM avec rôle PXE distribue ses images de démarrage par TFTP, sans authentifier le
+  client. Le fichier de variables chiffré qui accompagne l'image contient les comptes du domaine :
+  NAA, comptes de séquence de tâches. Un mot de passe PXE vide, et tout sort en clair.
+diagramme:
+  titre: PXE SCCM — les secrets du démarrage réseau
+  description: >
+    Séquence d'un abus PXE SCCM : l'attaquant récupère par TFTP le fichier de variables média
+    chiffré depuis le point de distribution PXE, puis le déchiffre ou le craque hors ligne pour
+    obtenir les comptes NAA et de séquence de tâches.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "adjacent réseau", tag: OPS, type: input}
+    - {id: SC, nom: SCCM, sous: "PXE · TFTP", tag: CIBLE, type: cible}
+  légende:
+    butin: "Variables chiffrées"
+    locale: "Déchiffrement"
+  etapes:
+    - {etape: 1, de: A, a: SC, message: "TFTP · VARIABLES MÉDIA", encart: "PXE n'authentifie pas les clients", note: "requête PXE diffusée, récupération du fichier de variables par TFTP"}
+    - {etape: 2, de: SC, a: A, message: "VARIABLES.DAT", type: butin, rapproche: true, note: "le fichier chiffré arrive : il contient les secrets des séquences de tâches"}
+    - {etape: 3, local: A, message: "DÉCHIFFRER OU CRAQUER", encart: "NAA, comptes de séquence de tâches", note: "déchiffrement immédiat sans mot de passe, ou craque hors ligne avec hashcat"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      PXE est conçu pour démarrer une machine vierge : pas de compte, pas d'authentification. Le
+      chiffrement éventuel tient au seul mot de passe PXE.
+    points:
+      - "**Prérequis** : accès réseau au point de distribution PXE, sans compte."
+      - "**Butin** : le compte **NAA** (souvent admin local partout), les comptes de séquence de tâches, les variables sensibles."
+      - "Média non chiffré : secrets en clair. Mot de passe PXE vide : extraction instantanée. Sinon : craque hors ligne (dérivation CryptDeriveKey)."
+      - "Variante sans PXE : `SCCMSecrets.py` récupère le NAA via une politique de distribution."
+  - titre: Comment le détecter
+    points:
+      - "Téléchargements TFTP depuis des hôtes inconnus."
+      - "**Parade** : mot de passe PXE, secrets retirés des variables, compte NAA limité."
+  - titre: Outils
+    points:
+      - "`pxethief.py` (MWR / Christopher Panayi) — options 1 à 5, hashcat en compagnie"
+      - "`pxethiefy`, `SharpPXE`, `SCCMSecrets.py` (Synacktiv)"
+      - "Référence de conf : **Misconfiguration-Manager** (CRED-1)"

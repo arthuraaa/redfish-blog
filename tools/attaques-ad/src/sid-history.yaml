@@ -1,0 +1,40 @@
+nom: "SID History"
+accroche: >
+  L'attribut `SID History` d'un compte liste des identifiants d'un autre domaine, ajoutés à chaque
+  ticket. Avec les droits suffisants, on y inscrit le SID d'un groupe privilégié : le compte accède
+  à tout, sans être membre de rien.
+diagramme:
+  titre: SID History — des droits hérités d'un autre domaine
+  description: >
+    Séquence d'une injection de SID History : l'attaquant écrit le SID d'un groupe privilégié dans
+    le SID History d'un compte par LDAPS, demande un ticket, et ouvre une session avec les droits
+    du groupe injecté.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit LDAPS", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAPS · 636", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Droits du groupe injecté"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "SIDHISTORY ← SID DA", encart: "LDAPS obligatoire", note: "écriture du SID d'un groupe privilégié dans le SID History d'un compte"}
+    - {etape: 2, de: A, a: DC, message: TGS-REQ, note: "demande de ticket — le KDC ajoute le SID History au PAC"}
+    - {etape: 3, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le ticket contient le groupe injecté, comme s'il était réel"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, note: "ouverture de session avec les droits du groupe injecté"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      L'attribut existe pour les migrations : quand un domaine fusionne dans un autre, les anciens
+      identifiants suivent les comptes. Le KDC les ajoute au PAC comme un groupe de plus.
+    points:
+      - "**Prérequis** : être administrateur du domaine, ou détenir `WriteProperty` sur `sIDHistory` — et passer par LDAPS."
+      - "**Butin** : les droits du groupe dont on copie le SID, de façon discrète (aucune appartenance visible aux groupes)."
+      - "À ne pas confondre avec ExtraSID : là, on exploite le SID History entre deux domaines sans écrire l'attribut."
+  - titre: Comment le détecter
+    points:
+      - "**4768** / **4769** avec un SID History non vide pour un compte sans migration en cours."
+      - "**5136** sur `sIDHistory`."
+      - "**Parade** : vider les SID History inutiles après migration, alerte sur l'attribut, filtre de SID sur les confiances."
+  - titre: Outils
+    points:
+      - "`addsid.py` (Impacket) — écriture par LDAPS"
+      - "mimikatz `sid::modify`"

@@ -1,0 +1,41 @@
+nom: "Export de tickets Kerberos"
+accroche: >
+  Les tickets Kerberos des sessions d'une machine sont en mémoire. On les exporte en fichiers, on
+  les injecte ailleurs, et on les utilise tels quels : plus besoin du mot de passe jusqu'à leur
+  expiration.
+diagramme:
+  titre: Export de tickets — la mémoire Kerberos au complet
+  description: >
+    Séquence d'un export de tickets : l'attaquant administrateur local liste et exporte les tickets
+    Kerberos de la machine, les injecte dans sa propre session, puis présente un ticket de
+    l'administrateur au serveur SRV01.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "sessions Kerberos", tag: CIBLE, type: cible}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Tickets exportés"
+    locale: "Injection"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "RUBEUS TRIAGE", note: "liste des tickets en mémoire de la machine (Rubeus triage)"}
+    - {etape: 2, de: P, a: A, message: "TICKETS KIRBI", type: butin, rapproche: true, note: "export des tickets en fichiers .kirbi"}
+    - {etape: 3, local: A, message: INJECTER, note: "injection des tickets dans la session de l'attaquant"}
+    - {etape: 4, de: A, a: SRV, message: "AP-REQ · TICKET DE L'ADMIN", note: "présentation du ticket de l'administrateur au serveur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un ticket se présente tel quel au service : il ne lie ni la machine ni la session. Tant qu'il
+      est valide, il vaut une session.
+    points:
+      - "**Prérequis** : administrateur local ou SYSTEM sur la machine — la mémoire Kerberos de tous les utilisateurs est visible."
+      - "**Butin** : des tickets de service ; le TGT n'est plus conservé en mémoire par défaut depuis Windows 8.1 / Server 2012 R2."
+      - "La suite est un Pass-the-Ticket — voir la fiche dédiée."
+  - titre: Comment le détecter
+    points:
+      - "**4769** utilisé depuis une machine différente de celle qui a demandé le ticket."
+      - "**Parade** : Credential Guard, sessions sensibles séparées, durée de vie courte pour les comptes privilégiés."
+  - titre: Outils
+    points:
+      - "`Rubeus triage` puis `Rubeus dump /luid:0x… /nowrap`"
+      - "mimikatz `kerberos::list /export`"
+      - "`ticket_converter` pour convertir `.kirbi` en `.ccache`"

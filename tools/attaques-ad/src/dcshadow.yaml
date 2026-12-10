@@ -1,0 +1,38 @@
+nom: DCShadow
+accroche: >
+  On fait temporairement passer une machine contrôlée pour un contrôleur de domaine, et on lui fait
+  « répliquer » vers un vrai DC la modification de notre choix : SID History, SPN, mot de passe.
+  Le journal désigne un DC, pas un attaquant.
+diagramme:
+  titre: DCShadow — modifier l'annuaire comme un DC
+  description: >
+    Séquence d'une attaque DCShadow : l'attaquant enregistre une machine comme contrôleur de domaine,
+    pousse une modification dans l'annuaire via une réplication de son cru, et l'objet modifié
+    se propage ensuite au reste du domaine.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "faux DC", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "réplication", tag: KDC, type: backend}
+  légende:
+    butin: "Objet modifié en place"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "ENREGISTRER · FAUX DC", encart: "un enregistrement SRV pour le faux DC", note: "enregistrement DNS du faux contrôleur de domaine, pour que la réplication aboutisse"}
+    - {etape: 2, de: A, a: DC, message: "RÉPLIQUER · MODIFICATION", encart: "la modification passe pour une réplication", note: "pousse de la modification choisie (SID History, mot de passe) comme une réplication légitime"}
+    - {etape: 3, de: DC, a: A, message: OBJET MODIFIÉ, type: butin, rapproche: true, note: "l'objet est modifié dans l'annuaire, et se propage aux autres DC"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La réplication est poussée par les DC entre eux. Un faux DC avec les bons droits est accepté
+      comme source : la modification ne passe pas par une écriture LDAP, et ne laisse pas de trace
+      d'écriture.
+    points:
+      - "**Prérequis** : être administrateur du domaine, et administrateur local sur la machine qui joue le faux DC."
+      - "**Butin** : n'importe quel attribut de n'importe quel objet — persistance, escalade, destruction."
+      - "Le journal **5136** désigne alors un compte machine comme auteur : difficile à distinguer d'une vraie réplication."
+  - titre: Comment le détecter
+    points:
+      - "Enregistrement d'un enregistrement SRV `_ldap._tcp` par un hôte qui n'est pas un DC."
+      - "**5136** dont l'auteur est un compte machine inconnu ; détection dédiée de Defender for Identity."
+      - "**Parade** : surveiller les objets ordinateurs, segmenter le réseau de réplication."
+  - titre: Outils
+    points:
+      - "mimikatz `lsadump::dcshadow` — deux instances : l'une enregistre, l'autre pousse."

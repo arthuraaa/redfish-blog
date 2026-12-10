@@ -1,0 +1,40 @@
+nom: "Dump de LSASS"
+accroche: >
+  Le processus LSASS détient les secrets des sessions de la machine : hashes NTLM, tickets Kerberos,
+  parfois mots de passe en clair. Administrateur du poste, on les lui extirpe — et tout ce qui s'est
+  connecté ici devient à nous.
+diagramme:
+  titre: LSASS — les secrets des sessions locales
+  description: >
+    Séquence d'un dump de LSASS : l'attaquant administrateur local crée un minidump du processus
+    LSASS, récupère hashes, tickets et mots de passe des sessions de la machine, puis réutilise
+    ces secrets ailleurs.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "sessions connectées", tag: CIBLE, type: cible}
+  légende:
+    butin: "Secrets des sessions"
+    locale: "Réutilisation"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "MINIDUMP LSASS", note: "création d'un minidump du processus LSASS (procdump, comsvcs.dll, ou accès direct)"}
+    - {etape: 2, de: P, a: A, message: "HASHES · TICKETS · MDP", type: butin, rapproche: true, note: "le dump donne les secrets de toutes les sessions de la machine"}
+    - {etape: 3, local: A, message: RÉUTILISER, encart: "hash → pass-the-hash, ticket → pass-the-ticket", note: "les secrets servent aux fiches Pass-the-Hash et Pass-the-Ticket"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      LSASS a besoin de ces secrets en clair pour authentifier les sessions. `SeDebugPrivilege` —
+      donc le statut administrateur — suffit pour lire sa mémoire.
+    points:
+      - "**Prérequis** : administrateur local (ou SYSTEM) sur la machine."
+      - "**Butin** : tout ce qui est connecté ou s'est connecté ici — administrateurs du domaine compris."
+      - "Un poste où un admin du domaine ouvre une session est une cible en or : la « workstation attack »."
+  - titre: Comment le détecter
+    points:
+      - "Accès au processus `lsass.exe` par un processus inattendu (Sysmon, événement 10 `ProcessAccess` avec `GrantedAccess` en écriture)."
+      - "Fichiers `.dmp` inattendus sur disque."
+      - "**Parade** : LSASS en PPL (RunAsPPL), Credential Guard, WDigest désactivé, admins locaux restreints (LAPS)."
+  - titre: Outils
+    points:
+      - "mimikatz `sekurlsa::logonpasswords`"
+      - "`procdump -ma lsass.exe lsass.dmp` puis `pypykatz lsa minidump lsass.dmp`"
+      - "`rundll32 comsvcs.dll, MiniDump <pid> dump.dmp full`"

@@ -1,0 +1,40 @@
+nom: WSUS
+accroche: >
+  Par défaut, WSUS parle HTTP (port 8530) à ses clients, sans TLS. Un homme du milieu sert un faux
+  correctif : les clients l'installent et l'exécutent en SYSTEM. WSUS est déprécié depuis 2024,
+  mais le HTTP reste vivant sur les parcs.
+diagramme:
+  titre: WSUS — la mise à jour forgée
+  description: >
+    Séquence d'une attaque WSUS : l'attaquant en position d'homme du milieu intercepte la
+    synchronisation HTTP des clients, leur sert une mise à jour forgée, et les clients l'installent
+    en SYSTEM.
+  acteurs:
+    - {id: P, nom: Poste, sous: "client WSUS", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "homme du milieu", tag: OPS, type: input}
+    - {id: WS, nom: WSUS, sous: "HTTP · 8530", tag: CIBLE, type: cible}
+  légende:
+    butin: "Exécution SYSTEM"
+  etapes:
+    - {etape: 1, de: P, a: A, message: "SYNC · HTTP", type: http, encart: "NAT du port 8530", note: "le client synchronise en HTTP : l'attaquant intercepte (ARP/DNS + redirection 8530)"}
+    - {etape: 1, de: A, a: WS, message: "SYNC · HTTP", type: http, note: "la synchronisation continue vers le vrai WSUS"}
+    - {etape: 2, de: A, a: P, message: "CORRECTIF FORGÉ", type: butin, encart: "signé par le faux serveur, pas par Microsoft", note: "l'attaquant répond à la place de WSUS : une « mise à jour » qui exécute son binaire"}
+    - {etape: 3, local: P, message: "INSTALLER · SYSTEM", note: "le client installe : exécution en SYSTEM"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les clients font confiance à ce que WSUS approuve ; sans TLS, rien ne prouve que la réponse
+      vient de WSUS.
+    points:
+      - "**Prérequis** : position sur le sous-réseau + ARP/DNS spoof + redirection NAT du 8530. Déploiement WSUS en HTTP (8530)."
+      - "**Butin** : exécution de code en `SYSTEM` sur tous les clients qui synchronisent."
+      - "Depuis CVE-2020-1013, seuls les comptes machine s'authentifient — mais l'installation forgée, elle, marche toujours."
+      - "Le durcissement de septembre 2025 (Server 2025) n'a supprimé que les binaires SelfUpdate hérités : le HTTP de WSUS n'est **pas** bloqué. WSUS est déprécié depuis septembre 2024."
+      - "Un WSUS en HTTPS reste relayable via un certificat ADCS — voir la fiche ESC17."
+  - titre: Comment le détecter
+    points:
+      - "Correctifs inconnus installés ; trafic WSUS hors ports 8530/8531 attendus."
+      - "**Parade** : WSUS en HTTPS avec épingle de certificat, migrer hors WSUS (déprécié)."
+  - titre: Outils
+    points:
+      - "PyWSUS (GoSecure), WSUSpect Proxy"

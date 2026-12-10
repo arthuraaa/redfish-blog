@@ -1,0 +1,45 @@
+nom: PetitPotam
+accroche: >
+  Un appel EFSRPC — avant le correctif, sans même s'identifier — fait ouvrir à la cible un chemin
+  UNC de notre choix. Pour l'ouvrir, elle s'authentifie chez nous : son NTLM part dans notre filet.
+diagramme:
+  titre: PetitPotam — forcer une authentification NTLM
+  description: >
+    Séquence d'une coercition PetitPotam : l'attaquant déclenche un appel EFSRPC sur la cible avec
+    un chemin UNC vers son propre hôte, la cible s'authentifie en NTLM chez l'attaquant, puis le
+    NetNTLMv2 est soit cassé hors ligne, soit relayé.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "partage UNC piégé", tag: OPS, type: input}
+    - {id: SRV, nom: SRV02, sous: "machine cible", tag: CIBLE, type: cible}
+  légende:
+    butin: "Authentification NTLM volée"
+    locale: "Casser ou relayer"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: "EFSRPC · CHEMIN DE L'ATTAQUANT", encart: "la cible ouvre le chemin toute seule", note: "appel EFSRPC — la cible ouvre un chemin UNC chez l'attaquant, avec son compte machine"}
+    - {etape: 2, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "la cible s'authentifie en NTLM chez l'attaquant"}
+    - etape: 3
+      note: "le NetNTLMv2 part au cassage hors ligne, ou au relais vers un autre service"
+      fragment:
+        operateur: ALT
+        acteurs: [A, SRV]
+        gardes: ["[casser hors ligne]", "[relais · ldap]"]
+        regions:
+          - [{etape: 4, local: A, message: "CRACK V2", note: "cassage hors ligne du NetNTLMv2 avec un dictionnaire"}]
+          - [{etape: 5, local: A, message: RELAIS, note: "relais de la négociation vers LDAP ou une CA — voir les fiches relais"}]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La fonction EFSRPC ouvre le chemin au nom du service, pas de l'appelant : l'authentification
+      part avec le compte machine de la cible.
+    points:
+      - "**Prérequis** : avant le correctif de CVE-2021-36942 (août 2021), aucun compte ; après, n'importe quel compte authentifié."
+      - "**Butin** : une négociation NTLM de la cible — à casser, ou mieux, à relayer."
+      - "C'est un **prérequis** d'attaque, pas une escalade : la suite se joue dans les fiches relais."
+  - titre: Comment le détecter
+    points:
+      - "**5145** sur `\\hôte\\IPC$` et les canaux `efsrpc` / `lsarpc`, suivis d'une authentification sortante vers un hôte inconnu."
+      - "**Parade** : correctif CVE-2021-36942, désactiver EFSRPC si inutile, signature SMB et LDAP."
+  - titre: Outils
+    points:
+      - "`python3 PetitPotam.py -d domaine.lab -u utilisateur -p motdepasse hote-attaquant dc01.domaine.lab`"
+      - "`coercer` regroupe toutes les variantes de coercition."

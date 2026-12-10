@@ -1,0 +1,43 @@
+nom: "DFSCoerce & ShadowCoerce"
+accroche: >
+  Deux autres façons d'obtenir le même résultat qu'un PrinterBug : un appel MS-DFSNM (espaces de
+  noms DFS) ou FSSRPC (clichés instantanés) dont un paramètre est un chemin UNC contrôlé par
+  l'attaquant.
+diagramme:
+  titre: DFSCoerce & ShadowCoerce — deux canaux, un résultat
+  description: >
+    Séquence d'une coercition par DFSCoerce ou ShadowCoerce : l'attaquant choisit le canal MS-DFSNM
+    ou FSSRPC, déclenche l'appel avec un chemin UNC contrôlé, et la cible s'authentifie en NTLM
+    chez lui.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "chemin UNC", tag: OPS, type: input}
+    - {id: SRV, nom: SRV02, sous: "cible", tag: CIBLE, type: cible}
+  légende:
+    butin: "Authentification NTLM"
+  etapes:
+    - etape: 1
+      note: "deux canaux RPC pour le même effet"
+      fragment:
+        operateur: ALT
+        acteurs: [A, SRV]
+        gardes: ["[DFSCoerce · MS-DFSNM]", "[ShadowCoerce · FSSRPC]"]
+        regions:
+          - [{etape: 2, de: A, a: SRV, message: "NETRDFSREMOVESTDROOT", note: "appel MS-DFSNM avec un chemin UNC chez l'attaquant"}]
+          - [{etape: 3, de: A, a: SRV, message: "ISSHADOWCOPIED", note: "appel FSSRPC avec un chemin UNC chez l'attaquant"}]
+    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "la cible s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Même schéma que PetitPotam : le service ouvre le chemin avec le compte machine.
+    points:
+      - "**Prérequis** : un compte authentifié ; le service DFS ou l'agent VSS de fichiers présent sur la cible."
+      - "**Butin** : l'authentification NTLM de la cible — à casser ou à relayer."
+      - "La boîte à outils `coercer` teste tous ces canaux automatiquement : PetitPotam, PrinterBug, DFS, Shadow, et d'autres."
+  - titre: Comment le détecter
+    points:
+      - "**5145**, puis authentification sortante anormale."
+      - "**Parade** : services inutiles arrêtés, signature SMB et LDAP."
+  - titre: Outils
+    points:
+      - "`dfscoerce.py`, `ShadowCoerce.py`"
+      - "`coercer` — tous les canaux en un outil"

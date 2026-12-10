@@ -1,0 +1,43 @@
+nom: S4U2Self
+accroche: >
+  Tout compte qui porte un SPN peut demander au KDC un ticket « pour n'importe quel utilisateur,
+  vers lui-même ». Avec la clé du compte machine d'un serveur, on obtient un ticket d'administrateur
+  pour ce serveur — sans toucher au domaine.
+diagramme:
+  titre: S4U2Self — un ticket pour moi, au nom de n'importe qui
+  description: >
+    Séquence d'un abus S4U2Self : l'attaquant ayant la clé du compte machine de SRV01 demande un
+    ticket pour l'administrateur vers ce compte, reçoit un ticket non transmissible mais valable
+    pour SRV01, puis ouvre une session locale en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "clé de SRV01$", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC · S4U", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "compte machine", tag: CIBLE, type: cible}
+  légende:
+    butin: "Admin sur SRV01"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: S4U2SELF, encart: "un compte machine est un service", note: "S4U2Self — demande d'un ticket pour l'administrateur vers le compte machine de SRV01"}
+    - {etape: 2, de: DC, a: A, message: "TICKET ADMIN → SRV01$", type: butin, rapproche: true, note: "le KDC délivre un ticket de l'administrateur vers le compte machine — non transmissible, mais valable pour SRV01"}
+    - {etape: 3, de: A, a: SRV, message: "CIFS · ADMIN", note: "présentation du ticket : accès à SRV01 en tant qu'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      S4U est un service qui agit au nom d'un utilisateur : il faut donc être un service, et un
+      compte machine l'est. Le KDC délivre le ticket sans vérifier que l'utilisateur est au courant.
+    points:
+      - "**Prérequis** : la clé (mot de passe, hash ou AES) d'un compte qui porte un SPN — un compte machine en a un par défaut."
+      - "**Butin** : un accès administrateur à la machine du compte utilisé — et seulement elle."
+      - "Sans `altservice`, le ticket n'est pas transmissible (`forwardable`) : il sert sur la machine elle-même."
+  - titre: La variante utile
+    points:
+      - "Avec Rubeus `/altservice:cifs,http`, le même mécanisme produit des tickets pour plusieurs SPN de la cible."
+      - "Combinée au **RBCD**, c'est exactement l'étape finale de l'attaque — voir les fiches RBCD et délégation contrainte."
+      - "Depuis fin 2022, le KDC refuse S4U2Self pour les comptes marqués « sensibles » (et les Protected Users)."
+  - titre: Comment le détecter
+    points:
+      - "**4769** S4U2Self : nom d'utilisateur demandé différent du compte demandeur, souvent avec `etype` 0x12 (AES)."
+      - "**Parade** : marquer sensibles les comptes qui n'ont pas besoin de délégation, surveiller les 4769 S4U."
+  - titre: Outils
+    points:
+      - "`Rubeus s4u /self /impersonateuser:administrateur /altservice:cifs/srv01 /rc4:<hash>`"
+      - "`impacket-getST -self -impersonate administrateur -spn cifs/srv01.domaine.lab domaine/srv01 -hashes :<hash>`"

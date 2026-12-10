@@ -1,0 +1,40 @@
+nom: Potato
+accroche: >
+  Avec `SeImpersonatePrivilege` — typique d'un compte de service IIS, SQL ou WinRM — on force un
+  compte plus privilégié, `SYSTEM`, à s'authentifier chez soi. On relaie cette authentification vers
+  un service local, et on ressort avec son jeton.
+diagramme:
+  titre: Potato — forcer SYSTEM à se faire emprunter
+  description: >
+    Séquence d'une attaque Potato : l'attaquant avec SeImpersonatePrivilege force SYSTEM à
+    s'authentifier chez lui, relaie l'authentification vers un service local privilégié, puis
+    reçoit le jeton SYSTEM.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte de service", tag: OPS, type: input}
+    - {id: SYS, nom: SYSTEM, sous: "service local", tag: CIBLE, type: cible}
+  légende:
+    butin: "Authentification SYSTEM"
+  etapes:
+    - {etape: 1, de: A, a: SYS, message: "COERCITION · OXID", encart: "on force SYSTEM à s'authentifier chez nous", note: "coercition via OXID / spooler local : SYSTEM s'authentifie vers l'attaquant"}
+    - {etape: 2, de: SYS, a: A, message: "AUTH · SYSTEM", type: butin, note: "SYSTEM s'authentifie : l'attaquant tient l'authentification"}
+    - {etape: 3, de: A, a: SYS, message: "RELAIS LOCAL · RPCSS", note: "relais local de l'authentification vers un service privilégié"}
+    - {etape: 4, de: SYS, a: A, message: "JETON SYSTEM", type: reponse, rapproche: true, note: "l'attaquant reçoit un jeton SYSTEM : machine compromise"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le privilège d'emprunt permet d'utiliser le jeton d'un client qui s'authentifie chez nous.
+      Il suffit de trouver un service qui authentifie `SYSTEM` à la demande — les familles Potato
+      en ont trouvé plusieurs.
+    points:
+      - "**Prérequis** : `SeImpersonatePrivilege` ou `SeAssignPrimaryTokenPrivilege` — les comptes de service les ont par défaut."
+      - "**Butin** : `SYSTEM` sur la machine, sans faille kernel ni credential."
+      - "Chaque variante dépend de la version de Windows : **JuicyPotato** (2016/2019), **GodPotato** (2019 et après), **GenericPotato**, **RemotePotato0** (session d'un autre utilisateur)."
+  - titre: Comment le détecter
+    points:
+      - "**4624** de type 3 pour `SYSTEM` depuis `localhost` ; authentifications locales inhabituelles."
+      - "Processus inconnus sous un compte de service."
+      - "**Parade** : retirer le privilège aux services qui n'en ont pas besoin."
+  - titre: Outils
+    points:
+      - "`GodPotato -cmd \"cmd /c whoami\"`"
+      - "`GenericPotato`, `JuicyPotatoNG`"

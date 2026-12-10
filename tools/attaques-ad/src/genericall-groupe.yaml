@@ -1,0 +1,40 @@
+nom: "GenericAll sur un groupe"
+accroche: >
+  `GenericAll` sur un groupe, c'est le contrôle total de son objet. Le plus simple des abus :
+  on s'y ajoute soi-même. Sur `Domain Admins`, c'est terminé.
+diagramme:
+  titre: GenericAll sur un groupe — s'ajouter soi-même
+  description: >
+    Séquence d'un abus GenericAll sur un groupe : l'attaquant s'ajoute membre du groupe Domain Admins
+    par LDAP, demande un ticket pour que le groupe figure dans le PAC, obtient le ticket de service,
+    puis ouvre une session administrateur sur SRV01.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "GenericAll", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · KDC", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Session administrateur"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "LDAP · MEMBER ← A", encart: "GenericAll : on s'ajoute soi-même", note: "écriture de l'attribut member du groupe : l'attaquant devient membre"}
+    - {etape: 2, de: A, a: DC, message: TGS-REQ, note: "demande de ticket — le nouveau groupe doit figurer dans le PAC"}
+    - {etape: 3, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le ticket contient désormais le groupe"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, note: "ouverture de session avec les droits du groupe"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      L'appartenance à un groupe est un attribut (`member`) de l'objet groupe, qui s'écrit par LDAP.
+      `GenericAll` — comme `GenericWrite`, `WriteProperty` sur `member`, ou `Self-Membership` —
+      autorise cette écriture.
+    points:
+      - "**Prérequis** : `GenericAll`, `GenericWrite`, `WriteProperty` sur `member`, ou `Self-Membership` sur le groupe."
+      - "**Butin** : les droits du groupe — sur `Domain Admins`, tout le domaine."
+      - "Le nouveau groupe n'apparaît que dans les tickets émis **après** l'ajout : d'où la demande de ticket."
+  - titre: Comment le détecter
+    points:
+      - "**4728** / **4756** : ajout à un groupe global / universel, pour un compte hors processus légitime."
+      - "**5136** sur l'attribut `member` d'un groupe sensible."
+      - "**Parade** : auditer qui peut écrire sur les groupes sensibles (BloodHound), surveiller les ajouts, AdminSDHolder les protège déjà."
+  - titre: Outils
+    points:
+      - "`net group \"Domain Admins\" utilisateur /add /domain`"
+      - "PowerView `Add-DomainGroupMember -Identity \"Domain Admins\" -Members utilisateur`"

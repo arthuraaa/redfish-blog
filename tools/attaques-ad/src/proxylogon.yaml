@@ -1,0 +1,38 @@
+nom: ProxyLogon
+accroche: >
+  Une faille SSRF dans Exchange (CVE-2021-26855) permet au serveur de faire des requêtes HTTP vers
+  lui-même, en tant que serveur. On lit la boîte de l'administrateur, puis on pose un shell web.
+  Exchange est Tier 0 par défaut : le domaine suit.
+diagramme:
+  titre: ProxyLogon — le serveur fait la requête pour nous
+  description: >
+    Séquence d'une attaque ProxyLogon : l'attaquant déclenche la SSRF d'Exchange pour s'authentifier
+    comme le serveur, lit la boîte de l'administrateur via EWS, puis pose un shell web et exécute
+    du code en SYSTEM.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "internet", tag: OPS, type: input}
+    - {id: EXCH, nom: Exchange, sous: "IIS · EWS", tag: CIBLE, type: cible}
+    - {id: DC, nom: "Contrôleur AD", sous: "Tier 0", tag: KDC, type: option}
+  légende:
+    butin: "Shell web sur Exchange"
+  etapes:
+    - {etape: 1, de: A, a: EXCH, message: "HTTP · SSRF", type: http, encart: "CVE-2021-26855 : requête au nom du serveur", note: "la SSRF fait s'authentifier Exchange comme le serveur lui-même (BackendServerProxyAuth)"}
+    - {etape: 2, local: EXCH, message: "EWS · BOÎTE ADMIN", note: "accès à la boîte de l'administrateur via EWS, avec les droits du serveur"}
+    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", type: butin, encart: "CVE-2021-27065 : écriture disque", note: "écriture d'un shell web dans les répertoires IIS d'Exchange"}
+    - {etape: 4, local: EXCH, message: "EXÉCUTION · SYSTEM", note: "le shell web s'exécute en SYSTEM sur le serveur Exchange"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Exchange écoute plusieurs URLs ; une confusion de chemin fait passer une requête externe pour
+      une requête interne authentifiée.
+    points:
+      - "**Prérequis** : Exchange 2013/2016/2019 non patché (correctifs de mars 2021), exposé au réseau."
+      - "**Butin** : toutes les boîtes, puis exécution de code en SYSTEM sur le serveur."
+      - "**Exchange est Tier 0** : les droits de réplication de ses comptes mènent au DCSync — voir la fiche Exchange Windows Permissions."
+  - titre: Comment le détecter
+    points:
+      - "Fichiers `.aspx` inattendus dans les répertoires web d'Exchange ; requêtes avec l'en-tête `X-BEResource`."
+      - "**Parade** : patcher, ne pas exposer Exchange directement, proxy filtrant."
+  - titre: Outils
+    points:
+      - "PoC publics multiples depuis mars 2021 — citer des PoC vérifiés uniquement ; fiche de compréhension."

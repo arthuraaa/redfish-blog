@@ -1,0 +1,40 @@
+nom: "Privilèges abusables"
+accroche: >
+  Certains privilèges Windows valent une escalade à eux seuls : `SeBackupPrivilege` lit tout,
+  `ntds.dit` compris, `SeDebugPrivilege` lit la mémoire de LSASS, `SeImpersonatePrivilege` mène
+  aux Potato. `whoami /priv` vaut mieux qu'un exploit.
+diagramme:
+  titre: Privilèges — trois chemins depuis un compte modeste
+  description: >
+    Séquence d'un abus de privilèges sur un contrôleur de domaine : l'attaquant utilise
+    SeBackupPrivilege pour lire ntds.dit, SeDebugPrivilege pour dumper LSASS, et
+    SeImpersonatePrivilege pour une attaque Potato.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "sur le DC", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "privilèges légués", tag: CIBLE, type: cible}
+  légende:
+    butin: "La base complète"
+    locale: "Privilège"
+  etapes:
+    - {etape: 1, local: A, message: "SEBACKUP · ROBOCOPY /B", encart: "lire ntds.dit sans être Domain Admin", note: "SeBackupPrivilege — lecture de ntds.dit avec robocopy /B"}
+    - {etape: 2, de: DC, a: A, message: NTDS.DIT, type: butin, rapproche: true, note: "la base complète arrive"}
+    - {etape: 3, local: A, message: "SEDEBUG · DUMP LSASS", note: "SeDebugPrivilege — dump de LSASS sur les DC où un admin a une session"}
+    - {etape: 4, local: A, message: "SEIMPERSONATE · POTATO", note: "SeImpersonatePrivilege — attaque Potato, voir la fiche dédiée"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Ces privilèges existent pour les sauvegardes et l'administration ; ils ne vérifient pas
+      l'intention de celui qui les détient.
+    points:
+      - "**Prérequis** : un compte — souvent un service — doté de l'un de ces privilèges. `whoami /priv` les liste."
+      - "**Butin** : administrateur ou `SYSTEM`, selon le privilège."
+      - "`SeBackupPrivilege` sur un **contrôleur de domaine** suffit : ntds.dit tombe sans être Domain Admin."
+      - "`SeLoadDriverPrivilege` charge un pilote vulnérable ; `SeTakeOwnershipPrivilege` prend n'importe quel fichier."
+  - titre: Comment le détecter
+    points:
+      - "**4703** : changement de privilèges d'un jeton ; **4672** : ouverture avec privilèges spéciaux."
+      - "**Parade** : `whoami /priv` sur chaque compte de service, retirer ce qui n'est pas nécessaire."
+  - titre: Outils
+    points:
+      - "Référence **Priv2Admin** (hatRiot / token-priv) — tableau des escalades par privilège"
+      - "`robocopy /B` et `diskshadow` pour SeBackup, `GodPotato` pour SeImpersonate"

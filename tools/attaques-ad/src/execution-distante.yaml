@@ -1,0 +1,38 @@
+nom: "Exécution distante"
+accroche: >
+  Administrateur d'une machine, on peut y exécuter du code de dix façons : service (PsExec), WMI,
+  WinRM, tâche planifiée, DCOM. Elles laissent des traces très différentes — savoir laquelle choisir
+  est une question d'opsec.
+diagramme:
+  titre: PsExec — le modèle de l'exécution distante
+  description: >
+    Séquence d'une exécution distante type PsExec : l'attaquant copie son binaire dans ADMIN$, crée
+    un service via le gestionnaire de services, le service s'exécute en SYSTEM, puis il supprime
+    le service pour effacer ses traces.
+  acteurs:
+    - {id: SRV, nom: SRV01, sous: "cible", tag: CIBLE, type: cible}
+    - {id: A, nom: Attaquant, sous: "admin du poste", tag: OPS, type: input}
+  légende:
+    butin: "Session SYSTEM"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: "SMB · ADMIN$ · COPIE", note: "copie du binaire dans le partage ADMIN$ (SMB)"}
+    - {etape: 2, de: A, a: SRV, message: "SCM · CRÉER LE SERVICE", encart: "un service, créé puis supprimé", note: "création d'un service pointant vers le binaire via le gestionnaire de services"}
+    - {etape: 3, local: SRV, message: "EXÉCUTION · SYSTEM", note: "le service démarre : exécution en SYSTEM"}
+    - {etape: 4, de: A, a: SRV, message: "SUPPRIMER LE SERVICE", type: reponse, note: "suppression du service pour effacer les traces"}
+sections:
+  - titre: Les méthodes et leurs traces
+    texte: >
+      Toutes demandent des droits admin locaux, pas une faille. Le tableau ci-dessous résume ce que
+      chaque méthode laisse sur la machine.
+    points:
+      - "**PsExec / service** : `7045` (service installé) + `4697`, partages `ADMIN$` (**5140/5145**). Disque touché."
+      - "**WMI** : journal `WMI-Activity/Operational`, `4688` ; pas de fichier déposé — discret."
+      - "**Tâche planifiée** : `4698` (tâche créée), `atexec` la crée et la supprime."
+      - "**DCOM** : comme WMI, via MMC20.Application ou ShellWindows."
+      - "**WinRM** : `4624` type 3, journaux PowerShell `4103/4104`."
+      - "**Parade** : LAPS (un mot de passe local par machine), surveillance `7045`/`4697`, restreindre WinRM."
+  - titre: Outils
+    points:
+      - "`impacket-psexec -hashes :<hash> domaine/administrateur srv01.domaine.lab`"
+      - "`impacket-wmiexec`, `impacket-atexec`, `impacket-dcomexec`"
+      - "`crackmapexec winrm srv01.domaine.lab -u administrateur -H <hash> -x whoami`"

@@ -1,0 +1,40 @@
+nom: ESC6
+accroche: >
+  Si la CA a le drapeau EDITF_ATTRIBUTESUBJECTALTNAME2, elle accepte un SAN fourni par l'inscrit
+  dans n'importe quelle demande, quel que soit le modèle. L'effet d'ESC1 — mais sur tous les
+  modèles d'un coup.
+diagramme:
+  titre: ESC6 — le SAN libre pour tous les modèles
+  description: >
+    Séquence d'une attaque ESC6 : la CA accepte un SAN fourni par l'inscrit sur toutes les demandes,
+    l'attaquant demande un certificat ordinaire avec l'UPN de l'administrateur dans le SAN, reçoit
+    le certificat, puis s'authentifie en PKINIT.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'inscription", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "SAN libre", tag: CA, type: backend}
+    - {id: DC, nom: "Contrôleur AD", sous: "PKINIT · KDC", tag: KDC, type: backend}
+  légende:
+    butin: "Certificat admin"
+    locale: "Réglage de la CA"
+  etapes:
+    - {etape: 1, local: A, message: "DRAPEAU CA : SAN LIBRE", encart: "un réglage global, aucun modèle ne compense", note: "réglage de la CA : EDITF_ATTRIBUTESUBJECTALTNAME2 actif"}
+    - {etape: 2, de: A, a: CA, message: "CSR · SAN = UPN ADMIN", type: butin, encart: "n'importe quel modèle", note: "demande sur un modèle ordinaire, avec l'UPN de l'administrateur dans le SAN"}
+    - {etape: 3, de: CA, a: A, message: "CERTIFICAT ADMIN", type: reponse, rapproche: true, note: "la CA émet le certificat : le SAN est accepté"}
+    - {etape: 4, de: A, a: DC, message: "AS-REQ · PKINIT", note: "PKINIT avec le certificat"}
+    - {etape: 4, de: DC, a: A, message: "AS-REP · TGT ADMIN", type: butin, rapproche: true, note: "le TGT de l'administrateur arrive"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      C'est un réglage global de la CA, hérité de Windows 2000 pour la compatibilité des
+      périphériques réseau. Aucun modèle ne peut le compenser.
+    points:
+      - "**Prérequis** : le drapeau actif sur la CA, et le droit d'inscription sur n'importe quel modèle client."
+      - "**Butin** : un certificat au nom de n'importe qui — la recette ESC1, sans modèle vulnérable."
+      - "À noter : depuis les mises à jour de mai 2022, le KDC se fie d'abord au SID du certificat — ESC6 ne passe alors que si la correspondance forte n'est pas appliquée, ou par Schannel."
+  - titre: Comment le détecter
+    points:
+      - "`certipy find` signale le drapeau ; `certutil -getreg policy\\EditFlags` côté CA."
+      - "**Parade** : retirer le drapeau (`certutil -setreg policy\\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2`) et redémarrer le service."
+  - titre: Outils
+    points:
+      - "`certipy req -ca REDFISH-CA -template Utilisateur -upn administrateur`"

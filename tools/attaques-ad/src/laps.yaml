@@ -1,0 +1,39 @@
+nom: LAPS
+accroche: >
+  LAPS stocke le mot de passe de l'administrateur local de chaque machine… dans un attribut de
+  l'annuaire. Quiconque peut lire cet attribut devient administrateur local sur tous les postes
+  concernés — et tout se joue dans les droits LDAP.
+diagramme:
+  titre: LAPS — l'annuaire comme trousseau
+  description: >
+    Séquence d'un abus LAPS : l'attaquant lit l'attribut de mot de passe local d'un poste dans
+    l'annuaire, obtient le mot de passe administrateur local en clair, puis ouvre une session
+    administrateur sur ce poste.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit de lecture", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · LAPS", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "poste visé", tag: CIBLE, type: cible}
+  légende:
+    butin: "Mot de passe local en clair"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "LDAP · ATTRIBUT LAPS", encart: "qui peut lire cet attribut ?", note: "lecture de l'attribut ms-Mcs-AdmPwd (LAPS hérité) ou msLAPS-Password (Windows LAPS)"}
+    - {etape: 2, de: DC, a: A, message: "MOT DE PASSE ADMIN LOCAL", type: butin, rapproche: true, note: "le mot de passe arrive en clair, avec sa date d'expiration"}
+    - {etape: 3, de: A, a: SRV, message: "SMB · ADMIN$", note: "ouverture de session administrateur local sur le poste"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      LAPS résout un vrai problème — un mot de passe local différent par machine — mais repose sur
+      les droits LDAP : une délégation trop large, et tout le monde devient admin local.
+    points:
+      - "**Prérequis** : droit de lecture sur `ms-Mcs-AdmPwd` (LAPS hérité) ou `msLAPS-Password` (Windows LAPS)."
+      - "**Butin** : les mots de passe admin locaux ; avec la rotation désactivée, ils durent des mois."
+      - "Dans la pratique, des groupes entiers (« help desk ») ont souvent le droit de lecture sur tout le domaine."
+  - titre: Comment le détecter
+    points:
+      - "**4662** sur l'attribut LAPS, pour des comptes qui n'administrent pas les postes."
+      - "Journal `Microsoft-Windows-LAPS/Operational` côté postes."
+      - "**Parade** : Windows LAPS avec droits précis, rotation activée, audit des lectures."
+  - titre: Outils
+    points:
+      - "**LAPSToolkit** : `Find-LAPSDelegatedGroups`, `Get-LAPSComputers`"
+      - "PowerView `Get-DomainObject -Identity poste01 -Properties ms-Mcs-AdmPwd`"

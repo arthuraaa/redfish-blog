@@ -1,0 +1,37 @@
+nom: "Contournement d'UAC"
+accroche: >
+  Sur un poste où notre compte est administrateur local (mode « approbation d'admin »), certains
+  outils Windows signés s'exécutent élevés sans prompt : `fodhelper`, `computerdefaults`. On pose
+  une clé de registre, on les déclenche — et le processus est élevé.
+diagramme:
+  titre: UAC — s'élever sans prompt
+  description: >
+    Séquence d'un contournement d'UAC : l'attaquant pose une clé de registre dans HKCU, déclenche
+    fodhelper qui s'élève automatiquement sans prompt, et obtient un processus élevé sur le poste.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin non élevé", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "admin local", tag: CIBLE, type: cible}
+  légende:
+    butin: "Processus élevé"
+    locale: "Élévation"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "HKCU · REGISTRE", note: "écriture de HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command : le programme à élever"}
+    - {etape: 2, de: A, a: P, message: "FODHELPER · AUTO-ÉLEVÉ", type: butin, encart: "aucun prompt", note: "fodhelper s'exécute élevé et lit notre clé : le programme démarre élevé"}
+    - {etape: 3, local: A, message: "PROCESSUS ÉLEVÉ", note: "l'attaquant tient un processus élevé, sans interaction de l'utilisateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      UAC est une barrière de confort, pas une frontière de sécurité — Microsoft le dit lui-même.
+      Ces outils auto-élevés lisent des paramètres que l'utilisateur standard peut écrire.
+    points:
+      - "**Prérequis** : être administrateur local **non élevé** (mode approbation). Pour un utilisateur standard, ça ne marche pas : le dire d'abord."
+      - "**Butin** : un processus élevé, sur la machine seulement."
+      - "Méthodes classiques : `fodhelper`, `computerdefaults` (clés `ms-settings`), `eventvwr` (ancienne), et le répertoire **UACME** qui en recense des dizaines."
+  - titre: Comment le détecter
+    points:
+      - "**4688** avec `fodhelper.exe` en processus parent ; écritures de clés `ms-settings` dans HKCU."
+      - "**Parade** : UAC au maximum ne bloque pas tout — traiter les admins locaux comme des admins, restreindre les comptes."
+  - titre: Outils
+    points:
+      - "Répertoire **UACME** — référence des méthodes par version de Windows"
+      - "PowerUp (`Invoke-AllChecks`) signale les pistes locales"

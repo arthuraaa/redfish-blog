@@ -1,0 +1,43 @@
+nom: ESC10
+accroche: >
+  Même scenario qu'ESC9, mais la faiblesse est dans les réglages du contrôleur de domaine, pas dans
+  le modèle. Un DC qui accepte la correspondance par UPN — en Kerberos ou en Schannel — se fie au
+  nom plutôt qu'au SID.
+diagramme:
+  titre: ESC10 — la correspondance faible côté DC
+  description: >
+    Séquence d'une attaque ESC10 : avec un DC configuré en correspondance de certificats faible,
+    l'attaquant change l'UPN d'un compte contrôlé, obtient un certificat ordinaire, et s'authentifie
+    en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'écriture", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "mapping faible", tag: KDC, type: backend}
+    - {id: CA, nom: "CA d'entreprise", sous: "enrollment", tag: CA, type: backend}
+  légende:
+    butin: "TGT de l'admin"
+    locale: "Réglage du DC"
+  etapes:
+    - {etape: 1, local: A, message: "DC : MAPPING FAIBLE", encart: "le DC se fie à l'UPN, pas au SID", note: "réglage du DC : correspondance Kerberos par UPN, ou Schannel avec le bit UPN (0x40000)"}
+    - {etape: 2, de: A, a: DC, message: "UPN ← CELUI DE L'ADMIN", note: "modification de l'UPN du compte contrôlé"}
+    - {etape: 3, de: A, a: CA, message: CSR, note: "demande d'un certificat ordinaire — n'importe quel modèle"}
+    - {etape: 3, de: CA, a: A, message: CERTIFICAT, type: reponse, rapproche: true, note: "le certificat arrive : c'est le réglage du DC qui fait le reste"}
+    - {etape: 4, de: DC, a: A, message: "AS-REP · TGT ADMIN", type: butin, rapproche: true, note: "PKINIT ou Schannel : le KDC associe l'UPN à l'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Deux réglages distincts, deux variantes : la correspondance Kerberos
+      (`StrongCertificateBindingEnforcement` à 0, ou 1 en mode compatibilité) et la correspondance
+      Schannel (`CertificateMappingMethods` avec le bit UPN `0x40000`).
+    points:
+      - "**Prérequis** : un droit d'écriture sur un compte, et un DC avec l'un des deux réglages faibles."
+      - "**Butin** : le TGT de l'administrateur (variante Kerberos) ; une session LDAPS, IIS ou WinRM (variante Schannel)."
+      - "La variante Schannel ignore totalement l'extension de sécurité : même un certificat **avec** SID passe par l'UPN."
+  - titre: Comment le détecter
+    points:
+      - "Inventorier `StrongCertificateBindingEnforcement` et `CertificateMappingMethods` sur tous les DC."
+      - "Événements Kdc **39** / **40** en mode compatibilité."
+      - "**Parade** : niveau 2 partout, retirer le bit UPN de `CertificateMappingMethods`."
+  - titre: Outils
+    points:
+      - "`certipy find -stdout` affiche les deux réglages"
+      - "`PassTheCert` / Schannel pour la variante LDAPS"

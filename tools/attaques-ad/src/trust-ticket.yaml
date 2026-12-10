@@ -1,0 +1,40 @@
+nom: Trust Ticket
+accroche: >
+  Une confiance entre deux domaines repose sur un compte partagé (comme `ENFANT$`) dont la clé est
+  connue des deux côtés. Avec ce hash, on forge un TGT inter-domaine et on demande des tickets dans
+  l'autre domaine pour n'importe qui.
+diagramme:
+  titre: Trust Ticket — forger le ticket de la confiance
+  description: >
+    Séquence d'une attaque par Trust Ticket : l'attaquant récupère le hash du compte de confiance
+    par DCSync dans le domaine enfant, forge un TGT inter-domaine scellé avec cette clé, puis
+    obtient des tickets de service dans le domaine parent.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "hash de confiance", tag: OPS, type: input}
+    - {id: DCE, nom: DC ENFANT, sous: "domaine enfant", tag: KDC, type: backend}
+    - {id: DCP, nom: DC PARENT, sous: "domaine parent", tag: KDC, type: backend}
+  légende:
+    butin: "Hash de la confiance"
+  etapes:
+    - {etape: 1, de: A, a: DCE, message: "DCSYNC · CONFIANCE", note: "DCSync dans l'enfant : on vise le compte de confiance, pas krbtgt"}
+    - {etape: 2, de: DCE, a: A, message: "HASH ENFANT$", type: butin, rapproche: true, note: "le hash du compte de confiance arrive"}
+    - {etape: 3, local: A, message: "FORGE TGT INTER-DOMAINE", encart: "scellé avec la clé de la confiance", note: "forge d'un TGT inter-domaine, scellé avec la clé du compte de confiance"}
+    - {etape: 4, de: A, a: DCP, message: TGS-REQ, note: "demande de ticket de service dans le parent avec le TGT inter-domaine"}
+    - {etape: 5, de: DCP, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le parent reconnaît la clé de confiance et délivre un ticket"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le TGT inter-domaine est scellé avec la clé du compte de confiance ; les deux KDC le
+      reconnaissent comme légitime. Le parent fait confiance à ce que le TGT affirme.
+    points:
+      - "**Prérequis** : le hash du compte de confiance (DCSync sur un domaine, ou dump d'un DC)."
+      - "**Butin** : des tickets pour le domaine partenaire, sans jamais compromettre son `krbtgt`."
+      - "Comme pour krbtgt, la clé de confiance a **deux** mots de passe valides : les réinitialiser deux fois en cas d'incident."
+  - titre: Comment le détecter
+    points:
+      - "**4769** dans le parent pour un compte sans demande de TGT locale."
+      - "**Parade** : réinitialiser les clés de confiance deux fois, filtre de SID, confiances sélectives plutôt que forêt entière."
+  - titre: Outils
+    points:
+      - "mimikatz `kerberos::golden /domain:enfant.lab /target:parent.lab /rc4:<hash> /user:utilisateur /service:krbtgt /sid:S-1-5-21-… /sids:…`"
+      - "Rubeus `asktgs` avec le TGT inter-domaine forgé."

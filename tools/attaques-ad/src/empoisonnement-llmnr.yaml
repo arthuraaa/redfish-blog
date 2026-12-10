@@ -1,0 +1,46 @@
+nom: "LLMNR, NBT-NS & mDNS"
+accroche: >
+  Quand un nom ne se résout pas par DNS, Windows demande au voisinage : LLMNR, NBT-NS, mDNS. On
+  répond « c'est moi » à la place du vrai serveur, et le poste s'authentifie chez nous de lui-même.
+diagramme:
+  titre: "Empoisonnement LLMNR — « c'est moi, PARTAGE01 »"
+  description: >
+    Séquence d'un empoisonnement LLMNR : le poste cherche le nom PARTAGE01, l'attaquant répond en
+    premier, le poste s'authentifie en NTLM chez l'attaquant, puis le NetNTLMv2 est cassé hors
+    ligne ou relayé.
+  acteurs:
+    - {id: P, nom: Poste, sous: "utilisateur connecté", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "Responder", tag: OPS, type: input}
+  légende:
+    butin: "NetNTLMv2 récolté"
+    locale: "Casser ou relayer"
+  etapes:
+    - {etape: 1, de: P, a: A, message: "LLMNR · QUI EST PARTAGE01", note: "le poste demande au voisinage qui est PARTAGE01, faute de réponse DNS"}
+    - {etape: 2, de: A, a: P, message: "MOI · PARTAGE01", type: reponse, rapproche: true, note: "l'attaquant répond le premier : c'est lui, PARTAGE01"}
+    - {etape: 3, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, encart: "le poste s'authentifie tout seul", note: "le poste tente d'ouvrir le partage et s'authentifie en NTLM chez l'attaquant"}
+    - etape: 4
+      note: "le NetNTLMv2 part au cassage hors ligne, ou au relais vers un autre service"
+      fragment:
+        operateur: ALT
+        acteurs: [P, A]
+        gardes: ["[casser hors ligne]", "[relais · ldap]"]
+        regions:
+          - [{etape: 5, local: A, message: "CRACK V2", note: "cassage hors ligne du NetNTLMv2 avec un dictionnaire"}]
+          - [{etape: 6, local: A, message: RELAIS, note: "relais de la négociation vers LDAP ou une CA — voir les fiches relais"}]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      LLMNR, NBT-NS et mDNS sont des protocoles de secours, sans aucune authentification : la
+      première réponse l'emporte.
+    points:
+      - "**Prérequis** : être sur le même segment réseau que la victime. Aucun compte."
+      - "**Butin** : un NetNTLMv2 — un défi scellé, à casser, ou une négociation à relayer."
+      - "Attention : le NetNTLMv2 n'est **pas** le hash NTLM. Il ne sert qu'ici, pas en Pass-the-Hash."
+  - titre: Comment le détecter
+    points:
+      - "**4776** (validation NTLM) depuis un hôte inattendu ; outils de détection d'empoisonnement (Répondeur suspect, réponses multiples au même nom)."
+      - "**Parade** : désactiver LLMNR et NBT-NS par GPO, bloquer mDNS à la frontière, mots de passe solides."
+  - titre: Outils
+    points:
+      - "`responder -I eth0` — récolte les NetNTLMv2 ; `-wd` sert en plus un WPAD."
+      - "`inveigh` côté Windows."

@@ -1,0 +1,38 @@
+nom: ProxyShell
+accroche: >
+  Trois failles enchaînées (CVE-2021-34473, 34523, 31207) : contournement de la liste d'accès via
+  une confusion d'URL, exécution PowerShell en tant que SYSTEM, puis export d'un message vers le
+  répertoire web pour en faire un shell.
+diagramme:
+  titre: ProxyShell — la requête qui change de sens
+  description: >
+    Séquence d'une attaque ProxyShell : l'attaquant exploite une confusion d'URL pour atteindre
+    PowerShell Exchange en tant que SYSTEM, exporte un message vers le répertoire web, puis
+    exécute son code sur le serveur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "internet", tag: OPS, type: input}
+    - {id: EXCH, nom: Exchange, sous: "autodiscover · PowerShell", tag: CIBLE, type: cible}
+    - {id: DC, nom: "Contrôleur AD", sous: "Tier 0", tag: KDC, type: option}
+  légende:
+    butin: "Exécution SYSTEM"
+  etapes:
+    - {etape: 1, de: A, a: EXCH, message: "HTTP · URL CONFUSE", type: http, encart: "CVE-2021-34473 : la requête change de sens", note: "la normalisation d'URL diverge entre autodiscover et le backend : accès non autorisé"}
+    - {etape: 2, de: EXCH, a: A, message: "POWERSHELL · SYSTÈME", type: butin, encart: "CVE-2021-34523 : credentials en clair", note: "exécution PowerShell en tant que SYSTEM grâce aux credentials du pool d'applications"}
+    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", encart: "CVE-2021-31207 : export vers wwwroot", note: "export d'un message contenant le shell vers le répertoire web"}
+    - {etape: 4, local: EXCH, message: "EXÉCUTION · SHELL", note: "le shell est accessible et s'exécute sur le serveur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La normalisation d'URL d'Exchange diverge de celle du serveur web : la requête change de sens
+      entre les deux.
+    points:
+      - "**Prérequis** : Exchange non patché (correctifs de juillet 2021)."
+      - "**Butin** : exécution de code en `SYSTEM`, puis toutes les boîtes."
+      - "Même conclusion que ProxyLogon : Exchange exposé est un chemin direct vers le domaine."
+  - titre: Comment le détecter
+    points:
+      - "Requêtes avec `Autodiscover.json` dans l'URL ; exports de messages inattendus."
+      - "**Parade** : patcher, surveiller les répertoires web."
+  - titre: Outils
+    points:
+      - "PoC publics depuis juillet 2021 — fiche de compréhension."

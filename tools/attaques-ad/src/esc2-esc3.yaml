@@ -1,0 +1,43 @@
+nom: "ESC2 & ESC3"
+accroche: >
+  ESC2 : un modèle à l'EKU « Any Purpose » ou sans EKU sert à tout, dont l'authentification client.
+  ESC3 : un modèle à l'EKU « Certificate Request Agent » permet de demander des certificats au nom
+  d'autres personnes. Deux routes vers le même certificat admin.
+diagramme:
+  titre: "ESC2 & ESC3 — des EKU trop larges"
+  description: >
+    Séquence d'une attaque ESC3 : l'attaquant obtient un certificat d'agent d'inscription, demande
+    ensuite un certificat au nom de l'administrateur par enrollment pour le compte d'autrui, puis
+    s'authentifie en PKINIT en tant qu'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droit d'inscription", tag: OPS, type: input}
+    - {id: CA, nom: "CA d'entreprise", sous: "enrollment", tag: CA, type: backend}
+    - {id: DC, nom: "Contrôleur AD", sous: "PKINIT · KDC", tag: KDC, type: backend}
+  légende:
+    butin: "TGT de l'admin"
+  etapes:
+    - {etape: 1, de: A, a: CA, message: "CSR · CERTIFICAT D'AGENT", note: "demande d'un certificat avec l'EKU Certificate Request Agent (ESC3)"}
+    - {etape: 1, de: CA, a: A, message: "CERTIFICAT AGENT", type: reponse, rapproche: true, note: "le certificat d'agent arrive : il permet d'inscrire pour le compte d'autrui"}
+    - {etape: 2, de: A, a: CA, message: "CSR AU NOM DE L'ADMIN", type: http, encart: "signée par l'agent, pas l'admin", note: "enrollment pour le compte de l'administrateur, signé par le certificat d'agent"}
+    - {etape: 2, de: CA, a: A, message: "CERTIFICAT ADMIN", type: reponse, note: "la CA émet un certificat au nom de l'administrateur"}
+    - {etape: 3, de: A, a: DC, message: "AS-REQ · PKINIT", note: "PKINIT avec le certificat admin"}
+    - {etape: 3, de: DC, a: A, message: "AS-REP · TGT ADMIN", type: butin, rapproche: true, note: "le TGT de l'administrateur arrive"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      L'EKU d'un certificat est le seul garde-fou du KDC sur son usage. Trop large — ou absent —
+      il n'interdit rien.
+    points:
+      - "**ESC2** : EKU « Any Purpose » ou aucun — le certificat sert en client, en serveur, partout."
+      - "**ESC3 (scénario 1)** : EKU « Certificate Request Agent » accessible → certificats pour autrui."
+      - "**ESC3 (scénario 2)** : le modèle autorise l'inscription par un agent — à combiner avec un agent qu'on contrôle."
+      - "**Prérequis commun** : le droit d'inscription sur le modèle, pour un compte ordinaire."
+  - titre: Comment le détecter
+    points:
+      - "Audit des modèles : `certipy find -vulnerable`, Locksmith."
+      - "**4886** / **4887** avec l'EKU agent pour des demandes hors processus légitime."
+      - "**Parade** : un EKU précis par modèle, approbation obligatoire, droits resserrés."
+  - titre: Outils
+    points:
+      - "`certipy req -ca REDFISH-CA -template ModeleAgent` puis demande pour l'admin"
+      - "`certipy auth -pfx admin.pfx`"

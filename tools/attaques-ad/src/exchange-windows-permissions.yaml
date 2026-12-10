@@ -1,0 +1,41 @@
+nom: "Exchange Windows Permissions"
+accroche: >
+  Installer Exchange crée des groupes aux droits énormes sur le domaine. `Exchange Windows
+  Permissions` peut réécrire la liste de droits du domaine : on s'y ajoute, on s'accorde DCSync,
+  on s'en va — et Exchange reste Tier 0 pour toujours.
+diagramme:
+  titre: "Exchange Windows Permissions — la route vers DCSync"
+  description: >
+    Séquence d'un abus du groupe Exchange Windows Permissions : l'attaquant qui en devient membre
+    réécrit la DACL du domaine pour s'accorder les droits de réplication, demande la réplication
+    au DC, reçoit tous les hashes, puis ouvre une session administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "membre du groupe", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · DRSUAPI", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Les hashes du domaine"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "DACL DOMAINE ← DCSYNC", encart: "WriteDACL sur le domaine", note: "le groupe permet de réécrire la DACL du domaine : les droits de réplication pour l'attaquant"}
+    - {etape: 2, de: A, a: DC, message: DRSGETNCCHANGES, note: "demande de réplication — voir la fiche DCSync"}
+    - {etape: 3, de: DC, a: A, message: TOUS LES HASHES, type: butin, rapproche: true, note: "tous les hashes du domaine arrivent"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec le hash de l'administrateur"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Exchange a besoin de droits étendus pour gérer ses objets dans l'annuaire. Ces droits ne
+      sont jamais revus après l'installation, et les groupes héritiers restent remplis de comptes
+      ordinaires.
+    points:
+      - "**Prérequis** : une appartenance au groupe (ou le contrôle d'un compte qui en est membre — parfois obtenue par relais NTLM)."
+      - "**Butin** : tous les hashes du domaine, par DCSync."
+      - "Exchange et ses groupes sont **Tier 0 par défaut** : traiter ces serveurs et ces groupes comme les DC."
+  - titre: Comment le détecter
+    points:
+      - "**4728** / **4756** sur les groupes Exchange, pour des comptes hors gestion d'Exchange."
+      - "**5136** sur la DACL du domaine."
+      - "**Parade** : vider ces groupes des comptes humains, surveiller leurs membres, patcher Exchange."
+  - titre: Outils
+    points:
+      - "PowerView `Add-DomainObjectAcl -TargetDomain -PrincipalIdentity utilisateur -Rights DCSync`"
+      - "`ntlmrelayx.py --escalate-user utilisateur` — accorde les droits DCSync après un relais"

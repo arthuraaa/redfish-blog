@@ -1,0 +1,41 @@
+nom: DCSync
+accroche: >
+  On se fait passer pour un contrôleur de domaine auprès d'un vrai, et on lui demande de nous
+  répliquer les mots de passe du domaine. Il envoie les hashes de tous les comptes — `krbtgt`
+  compris — sans rien écrire dans l'annuaire.
+diagramme:
+  titre: DCSync — répliquer le domaine comme un DC
+  description: >
+    Séquence d'une attaque DCSync : l'attaquant ayant les droits de réplication se lie au service
+    DRSUAPI du contrôleur de domaine, demande la réplication via DRSGetNCChanges, reçoit les hashes
+    de tous les comptes, puis ouvre une session avec le hash de l'administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "droits de réplication", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "DRSUAPI · 135", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cifs · admin$", tag: CIBLE, type: cible}
+  légende:
+    butin: "Les hashes du domaine"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: DRSBIND, encart: "un droit de réplication suffit", note: "DRSBind — l'attaquant se lie au service de réplication du contrôleur de domaine"}
+    - {etape: 2, de: A, a: DC, message: DRSGETNCCHANGES, note: "DRSGetNCChanges — demande de réplication, comme le ferait un autre DC"}
+    - {etape: 3, de: DC, a: A, message: TOUS LES HASHES, type: butin, rapproche: true, note: "le DC répond avec les hashes de tous les comptes, krbtgt compris"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec le hash de l'administrateur récupéré dans la réplication"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le protocole de réplication (DRSUAPI) ne distingue pas un contrôleur de domaine d'un compte qui
+      possède simplement deux droits : **Replicating Directory Changes** et **Replicating Directory
+      Changes All** sur le contexte de nommage du domaine.
+    points:
+      - "**Prérequis** : ces deux droits — Domain Admins les a par défaut, mais aussi certains comptes de service (Exchange, sauvegarde) ou des délégations oubliées."
+      - "**Butin** : tous les hashes NTLM du domaine, la clé AES de `krbtgt`, l'historique des mots de passe."
+      - "**Discrétion** : rien n'est écrit dans l'annuaire. Seuls les journaux du DC trahissent l'opération."
+  - titre: Comment le détecter
+    points:
+      - "**4662** : accès à un objet avec les droits de réplication (GUID `1131f6aa-9c07-11d1-f79e-808316c16e89` et `1131f6ad-9c07-11d1-f79e-808316c16e89`), depuis un hôte qui n'est pas un DC."
+      - "Requêtes de réplication DRSUAPI vers un DC depuis un poste ordinaire."
+      - "**Parade** : auditer les deux droits de réplication (BloodHound), retirer ceux des comptes de service, activer les détections de Defender for Identity."
+  - titre: Outils
+    points:
+      - "Impacket **secretsdump** avec l'option `-just-dc` : on passe le compte, son mot de passe ou son hash, et l'adresse du DC."
+      - "mimikatz `lsadump::dcsync /domain:domaine.lab /user:krbtgt`"

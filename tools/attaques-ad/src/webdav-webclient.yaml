@@ -1,0 +1,41 @@
+nom: "WebDAV & WebClient"
+accroche: >
+  Plutôt que de faire s'authentifier la victime en SMB — souvent signé — on lui fait ouvrir un
+  chemin HTTP : son service WebClient parle WebDAV avec notre serveur. Même relais, mais en HTTP,
+  avec des signatures rarement exigées.
+diagramme:
+  titre: WebDAV — le relais qui contourne les signatures
+  description: >
+    Séquence d'une coercition via WebDAV : l'attaquant force SRV02 à ouvrir un chemin UNC en HTTP,
+    son service WebClient répond en WebDAV, l'authentification NTLM est capturée, puis relayée vers
+    le LDAP du domaine.
+  acteurs:
+    - {id: SRV, nom: SRV02, sous: "WebClient actif", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "WebDAV · relais", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "LDAP", tag: KDC, type: backend}
+  légende:
+    butin: "NTLM du poste"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: "COERCE · CHEMIN HTTP", encart: "un UNC en HTTP réveille WebClient", note: "coercition avec un chemin UNC http:// : le service WebClient démarre à la demande"}
+    - {etape: 2, de: SRV, a: A, message: PROPFIND, type: http, note: "WebClient interroge le serveur WebDAV de l'attaquant"}
+    - {etape: 3, de: A, a: SRV, message: "401 · NTLM", type: reponse, rapproche: true, note: "le faux WebDAV répond 401 avec une négociation NTLM"}
+    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "SRV02 s'authentifie en NTLM vers le faux serveur"}
+    - {etape: 5, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le service WebClient (bureaux Windows avec expérience utilisateur) est démarré à la demande et
+      négocie NTLM sur HTTP : les signatures exigées côté SMB ne s'appliquent pas.
+    points:
+      - "**Prérequis** : une coercition (PetitPotam, PrinterBug), WebClient présent et démarré sur la victime."
+      - "**Butin** : une authentification NTLM, à relayer vers LDAP ou une CA."
+      - "**Limite** : WebClient n'existe pas sur Server Core, et il est souvent désactivé sur les serveurs — c'est surtout une arme de poste."
+      - "Le combo classique depuis l'extérieur : WebClient + relais LDAP, sans jamais toucher au SMB signé."
+  - titre: Comment le détecter
+    points:
+      - "Service `WebClient` démarré sur un serveur ; requêtes `OPTIONS` / `PROPFIND` sortantes vers des hôtes inconnus."
+      - "**Parade** : désactiver WebClient partout où il ne sert pas."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py` sert le WebDAV et relaie"
+      - "`PetitPotam.py -pipe` — variante via named pipe"

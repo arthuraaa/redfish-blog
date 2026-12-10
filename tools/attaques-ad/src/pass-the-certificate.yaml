@@ -1,0 +1,35 @@
+nom: Pass-the-Certificate
+accroche: >
+  Un certificat utilisateur avec sa clé privée s'utilise comme un identifiant : PKINIT en tire un
+  TGT, et le PAC rend souvent le hash NTLM du compte par la même occasion. Le certificat remplace
+  le mot de passe.
+diagramme:
+  titre: Pass-the-Certificate — authentification par certificat
+  description: >
+    Séquence d'un Pass-the-Certificate : l'attaquant obtient un certificat au nom d'un compte,
+    l'utilise en PKINIT pour obtenir un TGT et le hash NTLM du compte, puis ouvre une session sur
+    SRV01.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "certificat pfx", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "PKINIT · KDC", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cifs · admin$", tag: CIBLE, type: cible}
+  légende:
+    butin: "TGT et hash du compte"
+  etapes:
+    - {etape: 1, local: A, message: OBTENIR UN PFX, encart: "volé, ou émis par une attaque ADCS", note: "obtention du certificat — volé sur un poste, ou émis par une mauvaise configuration ADCS"}
+    - {etape: 2, de: A, a: DC, message: "AS-REQ · PKINIT", encart: "le certificat remplace le mot de passe", note: "PKINIT — la pré-authentification se fait avec le certificat"}
+    - {etape: 3, de: DC, a: A, message: "AS-REP · TGT + HASH", type: butin, rapproche: true, note: "le KDC délivre un TGT, et le hash NTLM si le compte autorise RC4"}
+    - {etape: 4, de: A, a: SRV, message: CIFS, note: "ouverture de session avec le TGT"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      PKINIT est un mode officiel d'authentification Kerberos par certificat (cartes à puce, Windows
+      Hello). Le KDC lui fait la même confiance qu'à un mot de passe.
+    points:
+      - "**Prérequis** : un fichier `.pfx` avec sa clé privée, émis par une CA du domaine."
+      - "**Butin** : le TGT du compte, et son hash NTLM (« UnPAC the hash ») si le compte autorise encore RC4."
+      - "Variante **Schannel** : LDAPS, RDP ou IIS avec le certificat, quand PKINIT n'est pas possible."
+  - titre: Outils
+    points:
+      - "`certipy auth -pfx admin.pfx -dc-ip 10.0.0.10`"
+      - "Côté Linux : `getnthash.py -key-of-key domaine/administrateur -pfx admin.pfx`"

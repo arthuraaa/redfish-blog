@@ -1,0 +1,39 @@
+nom: "Impersonation de token"
+accroche: >
+  Sur une machine, chaque session porte un jeton d'accès. Avec `SeImpersonatePrivilege` — typique
+  des comptes de service — un processus peut emprunter le jeton d'un autre : celui d'un
+  administrateur connecté, par exemple.
+diagramme:
+  titre: Tokens — emprunter la session d'un autre
+  description: >
+    Séquence d'une impersonation de token : l'attaquant sur un poste énumère les tokens
+    disponibles, emprunte celui d'un administrateur connecté, puis ouvre une session sur un
+    serveur en tant que cet administrateur.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "service compromis", tag: OPS, type: input}
+    - {id: P, nom: Poste, sous: "admin connecté", tag: CIBLE, type: cible}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Token de l'admin"
+  etapes:
+    - {etape: 1, de: A, a: P, message: "ÉNUMÉRER LES TOKENS", note: "énumération des tokens des sessions de la machine (Incognito, SharpImpersonation)"}
+    - {etape: 2, de: P, a: A, message: "TOKEN · ADMIN CONNECTÉ", type: butin, rapproche: true, note: "le token d'un administrateur connecté est emprunté"}
+    - {etape: 3, de: A, a: SRV, message: "CIFS · EN TANT QU'ADMIN", note: "ouverture de session avec l'identité de l'administrateur, sans son mot de passe ni son hash"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les privilèges d'emprunt existent pour les services qui doivent agir au nom de leurs clients.
+      Ils ne distinguent pas l'usage légitime de l'abus.
+    points:
+      - "**Prérequis** : `SeImpersonatePrivilege` ou `SeAssignPrimaryTokenPrivilege` — les comptes de service (IIS, SQL, WinRM) les ont."
+      - "**Butin** : agir en tant que l'administrateur, sans posséder son mot de passe ni son hash."
+      - "La famille **Potato** (voir la fiche) automatise exactement cela : forcer un SYSTEM à se faire emprunter."
+  - titre: Comment le détecter
+    points:
+      - "**4624** avec niveau d'impersonation « Impersonation » ou « Delegation » pour un processus inattendu."
+      - "Créations de processus sous une identité différente du service initiateur."
+      - "**Parade** : retirer les privilèges inutiles, séparer les serveurs, Protected Users."
+  - titre: Outils
+    points:
+      - "Incognito (Metasploit), mimikatz `token::elevate`"
+      - "SharpImpersonation"

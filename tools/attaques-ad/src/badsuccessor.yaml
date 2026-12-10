@@ -1,0 +1,43 @@
+nom: BadSuccessor
+accroche: >
+  Windows Server 2025 introduit les comptes de service managés délégués (dMSA) et un attribut qui
+  désigne le compte « précédent » lors d'une migration. On crée un dMSA « précédé » par
+  l'administrateur du domaine : le KDC rend ses clés. Un droit sur une OU suffit.
+diagramme:
+  titre: BadSuccessor — hériter des clés d'un admin
+  description: >
+    Séquence d'une attaque BadSuccessor : l'attaquant crée un dMSA dans une OU qu'il contrôle, le
+    lie à l'administrateur du domaine via msDS-ManagedAccountPrecededByLink, demande un ticket
+    dMSA au KDC, reçoit les clés de l'administrateur, puis ouvre une session.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "Create Child sur une OU", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "KDC · Server 2025", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "Les clés de l'admin"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "LDAP · CRÉER UN dMSA", encart: "Create Child sur une OU suffit", note: "création d'un dMSA dans l'OU contrôlée — aucun droit sur la cible requis"}
+    - {etape: 2, de: A, a: DC, message: "LIEN + ÉTAT 2", encart: "msDS-ManagedAccountPrecededByLink", note: "écriture du lien vers l'administrateur et de msDS-DelegatedMSAState à 2"}
+    - {etape: 3, de: A, a: DC, message: "TGS-REQ · dMSA", encart: "le KDC rend les clés du précédent", note: "demande de ticket dMSA : le KDC répond avec la clé RC4 de l'administrateur"}
+    - {etape: 4, de: DC, a: A, message: "CLÉS DE L'ADMIN", type: butin, rapproche: true, note: "le paquet KERB-DMSA-KEY-PACKAGE contient les clés de l'administrateur"}
+    - {etape: 5, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session en tant qu'administrateur du domaine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La migration d'un compte vers un dMSA suppose qu'on contrôlait le compte précédent : le KDC
+      fait confiance au lien écrit dans l'annuaire.
+    points:
+      - "**Prérequis** : droit `Create Child` sur les objets dMSA d'**une** OU ; des DC en Server 2025."
+      - "**Butin** : les clés (RC4 comprises) de n'importe quel compte — administrateur du domaine compris."
+      - "**Attributs** : `msDS-ManagedAccountPrecededByLink` (le compte précédent) + `msDS-DelegatedMSAState` à 2."
+      - "**Corrigé en août 2025** (CVE-2025-53779) : la correction demande les deux clés (ancienne et nouvelle) pour valider la migration."
+  - titre: Comment le détecter
+    points:
+      - "**5137** (création de dMSA) et **5136** (modification du lien)."
+      - "**2946** dans le journal « Directory Service » : récupération de clé dMSA par un appelant SID `S-1-5-7` (anonyme) — très suspect."
+      - "**Parade** : patcher (CVE-2025-53779), restreindre la création de dMSA, auditer les droits sur les OU."
+  - titre: Outils
+    points:
+      - "`Rubeus asktgs /dmsa /user:administrateur /target:… /opsec`"
+      - "`impacket-getST -dmsa` (branche master)"
+      - "`SharpSuccessor` (Akamai) — création du dMSA et du lien"

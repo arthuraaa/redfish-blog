@@ -1,0 +1,37 @@
+nom: Cloud Kerberos trust
+accroche: >
+  Avec la « confiance Kerberos cloud », Entra ID délivre des TGT partiels scellés avec la clé d'un
+  objet de l'annuaire local : AZUREADKERBEROS. La clé se réplique comme celle de n'importe quel
+  compte — et le PAC des TGT partiels suit le SID History.
+diagramme:
+  titre: Cloud Kerberos trust — la clé partagée des deux mondes
+  description: >
+    Séquence d'un abus du Cloud Kerberos trust : l'attaquant récupère la clé du compte
+    AZUREADKERBEROS depuis l'annuaire local, forge des TGT partiels acceptés par Entra ID avec un
+    SID History privilégié, et obtient les droits d'administrateur du domaine côté cloud.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "tenant ou AD", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "AZUREADKERBEROS", tag: KDC, type: backend}
+    - {id: CLOUD, nom: "Entra ID", sous: "KDC cloud", tag: CIBLE, type: cible}
+  légende:
+    butin: "La clé partagée"
+  etapes:
+    - {etape: 1, local: A, message: "OBJET AZUREADKERBEROS", encart: "clé partagée avec le KDC Entra", note: "l'objet AZUREADKERBEROS est un compte machine ordinaire : sa clé se réplique comme les autres"}
+    - {etape: 2, de: DC, a: A, message: "DCSYNC · CLÉ", type: butin, rapproche: true, note: "la clé du compte arrive : elle scelle les TGT partiels du cloud"}
+    - {etape: 3, de: A, a: CLOUD, message: "TGT PARTIELS FORGÉS", type: http, encart: "SID History dans le PAC", note: "forgé de TGT partiels avec un SID History privilégié, acceptés par le KDC Entra"}
+    - {etape: 4, de: CLOUD, a: A, message: "ADMIN DOMAINE", note: "les accès Kerberos rendus valent administrateur du domaine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Pour que les deux mondes se fassent confiance, la clé de l'objet AZUREADKERBEROS est
+      accessible depuis l'Active Directory — et il s'agit d'un compte machine ordinaire, pas d'un
+      gMSA.
+    points:
+      - "**Prérequis** : contrôle de l'AD (DCSync de la clé) ou du tenant (connexion d'un utilisateur synchronisé pour forger des TGT partiels)."
+      - "**Butin** : des droits d'administrateur du domaine, obtenus **depuis le cloud** — le chemin inverse de tout le reste."
+      - "L'abus du **SID History** dans les TGT partiels est documenté par dirkjanm (« Domain Admin from Azure AD »)."
+      - "**Parade** : traiter AZUREADKERBEROS comme Tier 0, surveiller les 4768/4769 le concernant, surveiller le SID History."
+  - titre: Outils
+    points:
+      - "`roadtx` — jetons et TGT partiels côté cloud"
+      - "Référence : dirkjanm.io, « Obtaining Domain Admin from Azure AD via Cloud Kerberos Trust »"

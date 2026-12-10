@@ -1,0 +1,34 @@
+nom: "Relais NTLM vers Exchange"
+accroche: >
+  Exchange accepte NTLM sur ses services web (EWS, autodiscover, PowerShell). Une authentification
+  relayée donne un accès à la boîte de la victime — ou à la console d'administration si l'on
+  relaie un admin.
+diagramme:
+  titre: Relais NTLM vers Exchange — la boîte de la victime
+  description: >
+    Séquence d'un relais NTLM vers Exchange : l'attaquant force SRV02 à s'authentifier, relaie les
+    messages NTLM vers les services web d'Exchange, et obtient un accès à la boîte de la victime.
+  acteurs:
+    - {id: SRV, nom: SRV02, sous: "machine coercée", tag: VICTIME, type: cible}
+    - {id: A, nom: Attaquant, sous: "relais NTLM", tag: OPS, type: input}
+    - {id: EXCH, nom: Exchange, sous: "EWS · HTTP", tag: CIBLE, type: cible}
+  légende:
+    butin: "Accès à la boîte"
+  etapes:
+    - {etape: 1, de: A, a: SRV, message: COERCE, note: "coercition — SRV02 s'authentifie en NTLM vers l'attaquant"}
+    - {etape: 2, de: SRV, a: A, message: NEGOTIATE, note: "SRV02 entame l'authentification NTLM"}
+    - {etape: 2, de: A, a: EXCH, message: "NEGOTIATE · RELAYÉ", note: "le NEGOTIATE est relayé vers EWS"}
+    - {etape: 3, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
+    - {etape: 3, de: A, a: EXCH, message: "AUTHENTICATE · RELAYÉ", encart: "EWS sans protection étendue", note: "l'AUTHENTICATE est relayé : Exchange croit parler à SRV02"}
+    - {etape: 4, de: EXCH, a: A, message: "ACCÈS À LA BOÎTE", type: butin, rapproche: true, note: "la session ouvre la boîte de SRV02 : courriers, attachments, secrets"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Même mécanique de relais que ESC8, vers un service HTTP sans protection étendue.
+    points:
+      - "**Prérequis** : une victime coercable, EWS / autodiscover / PowerShell accessible en NTLM sans EPA."
+      - "**Butin** : la boîte de la victime ; avec un admin Exchange, la console d'administration — donc Tier 0."
+      - "Même liste de parades qu'ESC8, appliquée à Exchange : TLS + EPA partout."
+  - titre: Outils
+    points:
+      - "`ntlmrelayx.py -t https://exchange.domaine.lab/EWS/Exchange.asmx --no-smb-server`"

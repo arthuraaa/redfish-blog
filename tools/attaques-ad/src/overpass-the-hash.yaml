@@ -1,0 +1,43 @@
+nom: "Overpass-the-Hash (Pass-the-Key)"
+accroche: >
+  Avec le hash NTLM d'un compte, on fabrique soi-même la pré-authentification Kerberos et on obtient
+  un vrai TGT. Le hash NTLM est littéralement la clé Kerberos RC4 du compte : le KDC ne voit pas la
+  différence.
+diagramme:
+  titre: Overpass-the-Hash — le hash devient un ticket
+  description: >
+    Séquence d'un Overpass-the-Hash : l'attaquant scelle la pré-authentification AS-REQ avec le hash
+    NTLM du compte au lieu du mot de passe, obtient un TGT légitime, l'échange contre un ticket de
+    service, puis ouvre une session sur SRV01.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "hash NTLM", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "AS · TGS", tag: KDC, type: backend}
+    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
+  légende:
+    butin: "TGT légitime"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: "AS-REQ · HASH", encart: "l'horodatage est scellé avec le hash", note: "pré-authentification scellée avec le hash NTLM — aucun mot de passe nécessaire"}
+    - {etape: 2, de: DC, a: A, message: "AS-REP · TGT", type: butin, rapproche: true, note: "le KDC délivre un TGT légitime"}
+    - {etape: 3, de: A, a: DC, message: TGS-REQ, note: "échange du TGT contre un ticket de service"}
+    - {etape: 3, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le ticket de service arrive"}
+    - {etape: 4, de: A, a: SRV, message: CIFS, note: "ouverture de session avec les droits du compte"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Pour un compte autorisé à RC4, le hash NTLM **est** la clé Kerberos. Le KDC ne peut pas
+      distinguer un client qui connaît son mot de passe d'un client qui connaît son hash.
+    points:
+      - "**Prérequis** : le hash NTLM (Pass-the-Key : la clé AES 256, qui marche aussi sur les comptes « AES only »)."
+      - "**Butin** : un TGT — donc tout ce que Kerberos offre : délégations, S4U, tickets transitables."
+      - "La différence avec **Pass-the-Hash** : NTLM reste limité (signatures, pas de délégation) ; ici on obtient du Kerberos."
+      - "Et avec **Pass-the-Ticket** : là, on réutilise un ticket volé ; ici on fabrique un ticket neuf depuis un hash."
+  - titre: Comment le détecter
+    points:
+      - "**4768** avec `etype` 0x17 (RC4) pour un compte qui possède une clé AES : signature d'un outil qui ne connaît que le hash."
+      - "Aucun **4776** (validation NTLM) juste avant : la session n'est jamais passée par NTLM."
+      - "**Parade** : désactiver RC4, Credential Guard, comptes « Protected Users »."
+  - titre: Outils
+    points:
+      - "`Rubeus asktgt /user:utilisateur /rc4:<hash> /ptt`"
+      - "`impacket-getTGT domaine.lab/utilisateur -hashes :<hash>`"
+      - "mimikatz `sekurlsa::pth /user:utilisateur /rc4:<hash> /domain:domaine.lab`"

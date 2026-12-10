@@ -1,0 +1,36 @@
+nom: "Compte de synchronisation"
+accroche: >
+  Entra Connect synchronise l'annuaire avec Entra ID grâce à un compte qui a des droits des deux
+  côtés. Administrateur du serveur de synchronisation, on extrait ses secrets depuis sa base SQL
+  locale — et le tenant tombe avec eux.
+diagramme:
+  titre: Entra Connect — les secrets du serveur de synchro
+  description: >
+    Séquence d'une attaque du compte de synchronisation : l'attaquant administre le serveur Entra
+    Connect, extrait les identifiants du compte de synchronisation depuis la base SQL locale,
+    puis se connecte à Entra ID avec les droits de ce compte.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "admin du serveur", tag: OPS, type: input}
+    - {id: SYNC, nom: "Entra Connect", sous: "SQL · DPAPI", tag: CIBLE, type: cible}
+    - {id: CLOUD, nom: "Entra ID", sous: "tenant", tag: CIBLE, type: cible}
+  légende:
+    butin: "Identifiants de synchro"
+  etapes:
+    - {etape: 1, de: A, a: SYNC, message: "ADMIN · SERVEUR", encart: "le serveur de synchro est Tier 0", note: "compromission du serveur Entra Connect — rarement traité comme Tier 0"}
+    - {etape: 2, local: SYNC, message: "EXTRAIRE LES SECRETS", encart: "base SQL locale, chiffrée en DPAPI", note: "extraction des identifiants du compte de synchronisation depuis la base SQL locale"}
+    - {etape: 3, de: SYNC, a: A, message: "COMPTE DE SYNCHRO", type: butin, rapproche: true, note: "les identifiants arrivent : le compte a des droits étendus dans le tenant"}
+    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SYNCHRO", type: http, note: "authentification à Entra ID en tant que compte de synchronisation"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le service ADSync tourne en SYSTEM sur le serveur, et son compte de connecteur détient
+      historiquement des droits très étendus — souvent équivalents administrateur global.
+    points:
+      - "**Prérequis** : administrateur du serveur Entra Connect (accès au SQL local et à DPAPI)."
+      - "**Butin** : les identifiants du compte de synchronisation, donc un chemin vers l'administration du tenant."
+      - "Microsoft pousse l'authentification par application (sans compte de service) : les nouveaux déploiements s'en protègent."
+      - "**Parade** : serveur Entra Connect en Tier 0, alerte sur les connexions du compte de synchro, migration vers l'authentification par application."
+  - titre: Outils
+    points:
+      - "`SyncAttack` (fox-it) — extraction des secrets de synchro"
+      - "`AzureADConnectAuthentication` (dirkjanm) — connexion avec ces identifiants"
