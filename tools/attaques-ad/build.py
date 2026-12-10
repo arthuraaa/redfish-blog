@@ -2,7 +2,8 @@
 """Génère les schémas de séquence « Attaques AD » et data/attaquesAd.json.
 
 Une attaque = un fichier src/<slug>.yaml (textes + spec du diagramme).
-L'arborescence des onglets est dans arborescence.yaml.
+L'arborescence des onglets est dans arborescence.yaml. Méthode, format et prompts
+de rédaction (un par attaque) : PROMPTS.md.
 
 Usage :
   python3 tools/attaques-ad/build.py                  tout générer, vérifier, faire les aperçus
