@@ -180,8 +180,9 @@ diagramme:
 
 ## 1. Prompts par attaque
 
-> Ces prompts ont servi à écrire les fiches et demandaient tous une **séquence**. Depuis, 39 fiches sur 83 utilisent une
-> autre forme (voir « Les autres formes ») : pour reprendre une fiche existante, lis son YAML avant de suivre le prompt.
+> Ces prompts ont servi à écrire les 83 premières fiches et demandaient tous une **séquence**. Depuis, la forme est
+> choisie par attaque (voir « Les autres formes ») et les 34 fiches ajoutées le 2026-12-17 (dont Azure & Entra ID)
+> utilisent directement le bon `kind` : pour reprendre une fiche existante, lis son YAML avant de suivre le prompt.
 
 Chaque bloc se colle tel quel. « Fort » = schéma complet (5 à 7 étapes) ; « moyen » = schéma plus simple (3 à 4 étapes).
 
