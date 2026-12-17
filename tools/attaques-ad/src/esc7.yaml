@@ -1,0 +1,54 @@
+nom: ESC7
+accroche: >
+  Le droit ManageCA sur une autorité de certification ne demande aucun modèle fautif : il permet de
+  se nommer officier, puis d'approuver sa propre demande de certificat — avec le nom d'un
+  administrateur dans le SAN.
+diagramme:
+  kind: flux
+  disposition: chaine
+  titre: ESC7 — se nommer officier de la CA
+  description: >
+    La chaîne ESC7 : le droit ManageCA permet d'ajouter l'attaquant comme officier, une demande
+    SubCA avec SAN administrateur reste en attente, l'officier l'approuve et l'émet.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Droit ManageCA sur la CA"
+      sous: "droit d'administration"
+      type: depart
+      encart: "souvent donné aux outils d'automatisation, rarement audité"
+    - nom: "Se nommer officier"
+      sous: "droit ManageCertificates"
+      libelle: AJOUT
+      encart: "l'attaquant devient approbateur de la CA"
+    - nom: "Demande « SubCA »"
+      sous: "SAN administrateur du domaine"
+      libelle: DEMANDE
+      encart: "refusée par défaut : la demande reste en attente"
+    - nom: "Approuver soi-même"
+      sous: "puis forcer l'émission"
+      libelle: APPROUVÉ
+      encart: "l'officier valide la demande qu'il a lui-même posée"
+    - nom: "Certificat d'administrateur"
+      sous: "PKINIT ou Schannel"
+      type: butin
+      libelle: SIGNÉ
+      encart: "comme ESC1, sans modèle fautif"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La CA sépare deux droits : administrer la CA (ManageCA) et approuver les demandes
+      (ManageCertificates). ManageCA permet d'ajouter qui l'on veut dans la liste des officiers —
+      et donc de boucler la boucle seul.
+    points:
+      - "**Prérequis** : le droit ManageCA sur la CA (`certipy ca` le vérifie), ou ManageCertificates directement."
+      - "**Butin** : un certificat au nom de votre choix — PKINIT si la correspondance forte le permet, sinon Schannel."
+      - "Le modèle `SubCA` existe par défaut : sa demande est refusée mais reste en attente, prête à être approuvée."
+  - titre: Comment le détecter
+    points:
+      - "**4882** : modification de la configuration de la CA — dont la liste des officiers."
+      - "**4887 / 4888** : approbation et émission manuelles par un officier inattendu."
+      - "**Parade** : restreindre ManageCA aux vrais administrateurs de la CA, auditer la liste des officiers."
+  - titre: Outils
+    points:
+      - "`certipy ca -ca REDFISH-CA -add-officer user` puis demande `SubCA`, approbation et émission avec `certipy req -retrieve ...`."
+      - "`certipy find` affiche les droits ManageCA/ManageCertificates par utilisateur."

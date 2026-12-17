@@ -1,0 +1,44 @@
+nom: Golden Certificate
+accroche: >
+  Voler la clé privée de la CA, c'est pouvoir signer n'importe quel certificat — au nom de
+  n'importe qui, y compris l'administrateur du domaine. Pas de modèle fautif, pas de demande : la
+  forge est entre vos mains, jusqu'au renouvellement du certificat de la CA.
+diagramme:
+  kind: etapes
+  titre: Golden Certificate — signer comme la CA
+  description: >
+    Quatre temps : la clé privée de la CA est volée sur le serveur ou dans une sauvegarde, un
+    certificat est forgé avec le SAN de votre choix, PKINIT donne un TGT d'administrateur, et la
+    forge reste valable jusqu'au renouvellement.
+  etapes:
+    - titre: "Clé de la CA"
+      description: ["volée sur le serveur", "ou dans une sauvegarde"]
+    - titre: "Forge du certificat"
+      description: ["SAN au choix :", "administrateur du domaine"]
+      focal: true
+    - titre: "PKINIT"
+      description: ["TGT pour n'importe", "quel compte du domaine"]
+    - titre: "Persistance"
+      description: ["valable jusqu'au", "renouvellement de la CA"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Tout ESC repose sur la signature de la CA. Si vous détenez sa clé privée, vous n'avez plus
+      besoin de faille : vous êtes la CA.
+    points:
+      - "**Prérequis** : admin local sur le serveur AD CS (export du certificat avec sa clé), accès à une sauvegarde de la CA, ou DPAPI."
+      - "**Butin** : des certificats pour n'importe quel compte, aussi longtemps que le certificat de la CA reste en place."
+      - "La clé de la CA est protégée par DPAPI machine : les outils d'extraction la sortent du magasin local."
+  - titre: Les erreurs classiques
+    points:
+      - "Oublier que la persistance survit aux resets de mots de passe : seul le **renouvellement** du certificat de la CA invalide les forgeries."
+      - "Confondre avec le Golden Ticket : ici, le hash krbtgt n'est jamais nécessaire."
+  - titre: Comment le détecter
+    points:
+      - "Exports de certificats avec clé privée sur le serveur CA (événements Schannel **36868/36869**, audit du magasin)."
+      - "**4768 par PKINIT** : TGT demandés avec des certificats dont la chaîne remonte à la CA mais sans demande préalable (4886/4887)."
+      - "**Parade** : HSM ou isolation de la clé, admins locaux du serveur CA restreints, sauvegardes de la CA protégées."
+  - titre: Outils
+    points:
+      - "mimikatz `crypto::certificates /export` (sur le serveur CA, en SYSTEM)."
+      - "`certipy forge -ca-pfx REDFISH-CA.pfx -upn administrateur -domain domaine.local` puis `certipy auth`."

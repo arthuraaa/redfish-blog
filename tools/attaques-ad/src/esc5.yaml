@@ -1,0 +1,38 @@
+nom: ESC5
+accroche: >
+  Pas besoin de modèle fautif : un droit d'écriture sur les objets de la PKI — le serveur AD CS, le
+  conteneur des modèles, NTAuthCertificates — suffit à détourner l'infrastructure. Chaque objet
+  ouvre sa propre voie vers un certificat menteur.
+diagramme:
+  kind: arbre
+  titre: ESC5 — les objets qui portent la PKI
+  description: >
+    Un droit sur un objet PKI ouvre une voie différente selon l'objet : le serveur AD CS, le
+    conteneur des modèles d'inscription, ou le magasin NTAuthCertificates.
+  noeuds:
+    - {id: R, nom: "Droit sur un objet PKI", sous: "GenericWrite ou ownership", focal: true}
+    - {id: A, parent: R, nom: "Serveur AD CS", sous: "objet machine de la CA"}
+    - {id: A1, parent: A, nom: "Certifried sur la CA", type: cible}
+    - {id: B, parent: R, nom: "NTAuthCertificates", sous: "les CA de confiance"}
+    - {id: B1, parent: B, nom: "Votre CA acceptée", type: cible}
+    - {id: C, parent: R, nom: "Conteneur modèles", sous: "Enrollment Services"}
+    - {id: C1, parent: C, nom: "Modèle ESC1 maison", type: cible}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Toute la chaîne de confiance des certificats est stockée dans l'annuaire. Qui écrit dans ces
+      objets réécrit la confiance : l'identité que la CA signe, la liste des CA acceptées par le
+      domaine, ou les modèles proposés aux utilisateurs.
+    points:
+      - "**Prérequis** : GenericWrite, Owns, ou un équivalent sur un objet PKI — souvent un héritage d'OU oublié."
+      - "**Butin** : selon l'objet, un certificat de DC (Certifried), une CA pirate acceptée par le domaine, ou un modèle taillé pour ESC1."
+      - "Certipy `find -vulnerable` liste ces droits comme vulnérabilités ESC5."
+  - titre: Comment le détecter
+    points:
+      - "**4662** : écritures sur `ntAuthCertificates`, sur le conteneur d'inscription, ou sur l'objet du serveur CA."
+      - "Audit des ACL PKI : comparer aux groupes légitimes (Cert Publishers, admins PKI)."
+      - "**Parade** : cloisonner l'admin PKI, retirer les droits hérités parasites, surveiller NTAuthCertificates."
+  - titre: Outils
+    points:
+      - "`certipy find -vulnerable` (voies ESC5 incluses)."
+      - "Locksmith (module PowerShell) pour l'audit rapide."

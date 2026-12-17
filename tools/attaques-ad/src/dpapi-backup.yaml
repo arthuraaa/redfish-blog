@@ -1,0 +1,38 @@
+nom: "Clé de sauvegarde DPAPI"
+accroche: >
+  DPAPI chiffre les secrets des utilisateurs avec des masterkeys, elles-mêmes sauvegardées par une
+  clé de domaine. Un admin du domaine peut lire cette clé sur un contrôleur : tous les mots de passe
+  enregistrés des postes du domaine se déchiffrent alors comme un simple fichier.
+diagramme:
+  kind: arbre
+  titre: DPAPI — une clé pour tous les secrets
+  description: >
+    La clé de sauvegarde DPAPI du domaine, lue par un admin du domaine sur un DC, déchiffre les
+    masterkeys des utilisateurs — et donc tout ce qu'elles protègent.
+  noeuds:
+    - {id: R, nom: "Clé de sauvegarde DPAPI", sous: "la clé du domaine", focal: true}
+    - {id: A, parent: R, nom: "Masterkeys", sous: "des postes du domaine"}
+    - {id: A1, parent: A, nom: "Mots de passe web", type: cible}
+    - {id: B, parent: R, nom: "Credential Manager", sous: "sessions, RDP, tâches"}
+    - {id: B1, parent: B, nom: "Accès directs", type: cible}
+    - {id: C, parent: R, nom: "Fichiers chiffrés", sous: "EFS, coffres, exports"}
+    - {id: C1, parent: C, nom: "Contenu en clair", type: cible}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Chaque utilisateur dérive ses masterkeys de son mot de passe, mais DPAPI en garde une
+      sauvegarde chiffrée par la clé de domaine `{GUID}kd`, stockée dans le dossier de protection du
+      DC. La lire demande d'être admin du domaine — puis tout le domaine se déchiffre hors ligne.
+    points:
+      - "**Prérequis** : admin du domaine sur un contrôleur (lecture du dossier de protection), puis les fichiers de profils des postes."
+      - "**Butin** : mots de passe enregistrés (Chrome, Edge, IE), Credential Manager, mots de passe de tâches planifiées, fichiers EFS."
+      - "Fonctionne même après changement de mot de passe : la sauvegarde de masterkey reste valide."
+  - titre: Comment le détecter
+    points:
+      - "Accès inattendu au dossier `Protection` du DC (`C:\\Users\\All Users\\Microsoft\\Crypto\\Protect`)."
+      - "Trafic SMB massif vers les profils utilisateurs depuis un poste d'admin."
+      - "**Parade** : limiter les sessions DA (workstation attack inverse), Credential Guard, LAPS pour les comptes locaux."
+  - titre: Outils
+    points:
+      - "mimikatz `lsadump::backupkeys /server:DC01 /system`."
+      - "`DonPAPI` ou `SharpDPAPI triage` après récupération de la clé."

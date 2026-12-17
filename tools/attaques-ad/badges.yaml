@@ -1,7 +1,7 @@
 # Badges des fiches « Attaques AD », par slug.
 #   prerequis : aucun | compte | prive   (ce qu'il faut avoir avant de lancer l'attaque)
 #   bruit     : discret | moyen | bruyant (volume d'événements laissés pour le blue team)
-#   protocoles : liste fermée {kerberos, ntlm, ldap, smb, http, dns, mssql, rpc, winrm}
+#   protocoles : liste fermée {kerberos, ntlm, ldap, smb, http, dns, mssql, rpc, winrm, graph}
 #   outils    : noms libres, affichés comme filtres
 kerberos-cles: {prerequis: aucun, bruit: discret, protocoles: [kerberos], outils: []}
 kerberoasting: {prerequis: compte, bruit: moyen, protocoles: [kerberos], outils: [Rubeus, Impacket, PowerView]}
@@ -86,3 +86,39 @@ seamless-sso: {prerequis: prive, bruit: discret, protocoles: [kerberos, http], o
 cloud-kerberos-trust: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: []}
 prt-theft: {prerequis: prive, bruit: discret, protocoles: [http], outils: []}
 adfs-golden: {prerequis: prive, bruit: discret, protocoles: [http], outils: [AADInternals]}
+# --- ajout du 2026-12-17 : on-prem ---
+zerologon: {prerequis: aucun, bruit: moyen, protocoles: [rpc], outils: [Impacket]}
+nopac: {prerequis: compte, bruit: discret, protocoles: [kerberos, ldap], outils: [Impacket]}
+spn-jacking: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+unpac: {prerequis: compte, bruit: discret, protocoles: [kerberos, http], outils: [Rubeus, PKINITtools]}
+krbrelayup: {prerequis: aucun, bruit: discret, protocoles: [kerberos, ldap], outils: [KrbRelayUp]}
+esc5: {prerequis: prive, bruit: discret, protocoles: [ldap, http], outils: [Certipy]}
+esc7: {prerequis: prive, bruit: discret, protocoles: [http], outils: [Certipy]}
+esc13: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+golden-certificate: {prerequis: prive, bruit: discret, protocoles: [kerberos, http], outils: [Certipy, Mimikatz]}
+rodc: {prerequis: prive, bruit: discret, protocoles: [kerberos, ldap], outils: [Impacket]}
+dpapi-backup: {prerequis: prive, bruit: discret, protocoles: [smb, rpc], outils: [SharpDPAPI, DonPAPI]}
+secrets-locaux: {prerequis: compte, bruit: discret, protocoles: [smb], outils: [Snaffler, Seatbelt]}
+dcc2: {prerequis: prive, bruit: discret, protocoles: [smb], outils: [Impacket, Hashcat]}
+partages: {prerequis: compte, bruit: discret, protocoles: [smb], outils: [Snaffler]}
+proxynotshell: {prerequis: compte, bruit: moyen, protocoles: [http], outils: [PowerShell]}
+applicationimpersonation: {prerequis: prive, bruit: discret, protocoles: [http], outils: [MailSniper, PowerShell]}
+sccm-adminservice: {prerequis: aucun, bruit: discret, protocoles: [http, ntlm], outils: [SharpSCCM]}
+always-install-elevated: {prerequis: compte, bruit: discret, protocoles: [], outils: [PowerUp]}
+services-faibles: {prerequis: compte, bruit: discret, protocoles: [], outils: [PowerUp, Accesschk]}
+ssp: {prerequis: prive, bruit: discret, protocoles: [rpc], outils: [Mimikatz]}
+# --- ajout du 2026-12-17 : Azure & Entra ID ---
+device-code-phishing: {prerequis: aucun, bruit: discret, protocoles: [graph, http], outils: [ROADtools]}
+consentement-illicite: {prerequis: aucun, bruit: discret, protocoles: [graph], outils: [ROADtools]}
+mfa-fatigue: {prerequis: compte, bruit: moyen, protocoles: [graph, http], outils: []}
+foci: {prerequis: compte, bruit: discret, protocoles: [graph], outils: [ROADtools]}
+pta-fantome: {prerequis: prive, bruit: discret, protocoles: [graph, http], outils: [AADInternals]}
+sp-secrets: {prerequis: prive, bruit: discret, protocoles: [graph], outils: [AADInternals, ROADtools]}
+intune-scripts: {prerequis: prive, bruit: moyen, protocoles: [graph], outils: [PowerShell]}
+app-proxy: {prerequis: prive, bruit: discret, protocoles: [http], outils: [AzureCli]}
+auth-heritage: {prerequis: compte, bruit: moyen, protocoles: [http], outils: [MSOLSpray]}
+groupes-dynamiques: {prerequis: compte, bruit: discret, protocoles: [graph], outils: [AzureCli]}
+dns-abandonne: {prerequis: aucun, bruit: discret, protocoles: [dns, http], outils: []}
+imds-identity: {prerequis: compte, bruit: discret, protocoles: [http, graph], outils: [AzureCli, ROADtools]}
+hybrid-runbook: {prerequis: prive, bruit: moyen, protocoles: [http, graph], outils: [AzureCli, PowerShell]}
+dc-dans-azure: {prerequis: prive, bruit: discret, protocoles: [http, smb], outils: [AzureCli, Impacket]}

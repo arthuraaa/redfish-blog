@@ -1,0 +1,41 @@
+nom: "Intune : scripts en SYSTEM"
+accroche: >
+  Intune déploie des scripts PowerShell qui s'exécutent en SYSTEM sur les appareils gérés. Qui
+  tient le rôle Intune pousse un script ciblé sur le poste d'un administrateur du domaine — et
+  devient SYSTEM sur ce poste.
+diagramme:
+  surtitre: "Étapes · Azure & Entra ID"
+  kind: etapes
+  titre: Intune — un script sur le poste du DA
+  description: >
+    Quatre temps : le rôle Intune autorise les scripts, le PowerShell est déposé et visible, il est
+    ciblé sur les postes des administrateurs, et s'exécute en SYSTEM sur la cible.
+  etapes:
+    - titre: "Rôle Intune"
+      description: ["Administrateur Intune,", "scripts autorisés"]
+    - titre: "Script déposé"
+      description: ["PowerShell, visible,", "mais exécuté en SYSTEM"]
+      focal: true
+    - titre: "Ciblé sur les DA"
+      description: ["affectation aux postes", "des administrateurs"]
+    - titre: "SYSTEM sur la cible"
+      description: ["dump de LSASS,", "vol de jetons"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Intune est un canal de déploiement légitime avec des droits SYSTEM sur les appareils. Le
+      contenu du script est visible par l'utilisateur — mais il s'exécute en SYSTEM, et l'affectation
+      peut viser n'importe quel appareil du tenant, y compris ceux des admins.
+    points:
+      - "**Prérequis** : Administrateur Intune (ou rôle avec droits sur les scripts) — souvent confondu avec un rôle « IT support »."
+      - "**Butin** : SYSTEM sur les postes gérés, dont ceux des admins du domaine."
+      - "Le pont hybride parfait : Intune est dans le cloud, les postes sont dans le domaine."
+  - titre: Comment le détecter
+    points:
+      - "Audit Intune : création de scripts et affectations hors fenêtre de change."
+      - "Sur les postes : scripts Intune inconnus dans les journaux d'exécution (IntuneManagementExtension.log)."
+      - "**Parade** : rôles Intune restreints (pas de Global Admin), affectations revues, EDR sur les postes des admins."
+  - titre: Outils
+    points:
+      - "Portail Intune → Appareils → Scripts ; ou Graph API."
+      - "Chaîne classique : SYSTEM sur poste → dump de LSASS (voir fiche « Dump de LSASS »)."

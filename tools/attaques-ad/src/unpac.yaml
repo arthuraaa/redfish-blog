@@ -1,0 +1,40 @@
+nom: unPAC-the-hash
+accroche: >
+  Le PAC d'un TGT obtenu par PKINIT contient le hash NT du compte (PAC_CREDENTIAL_INFO). Avant le
+  correctif de novembre 2022, ce bloc est chiffré avec une clé faible : en demandant son propre
+  ticket en U2U, on récupère le hash NT sans jamais toucher la machine cible.
+diagramme:
+  titre: unPAC — le hash NT dans le PAC du TGT
+  description: >
+    Séquence d'unPAC-the-hash : PKINIT avec un certificat du compte, TGT avec un PAC qui embarque
+    le hash NT, demande à soi-même en U2U, puis décryptage du bloc d'identifiants.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "a déjà un certificat du compte", tag: OPS, type: input}
+    - {id: DC, nom: Contrôleur AD, sous: "KDC · PKINIT", tag: KDC, type: backend}
+  légende:
+    butin: "Le hash NT du compte"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: AS-REQ CERT, note: "PKINIT avec le certificat obtenu par ailleurs (ESC1, shadow credentials...)"}
+    - {etape: 2, de: DC, a: A, message: TGT + PAC, type: reponse, rapproche: true, note: "le PAC contient PAC_CREDENTIAL_INFO : le hash NT du compte"}
+    - {etape: 3, de: A, a: DC, message: U2U, encart: "pré-novembre 2022 : clé DES-CRC", note: "demande de son propre ticket — le bloc d'identifiants revient avec la clé faible"}
+    - {etape: 4, de: DC, a: A, message: HASH NT, type: butin, note: "décryptage hors ligne : le hash NT sans toucher la machine du compte"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le KDC emballe dans le PAC un bloc d'identifiants du compte demandeur, à destination des
+      scénarios sans accès direct au compte. Ce bloc est chiffré avec une clé dérivée de la session
+      — et avant le correctif de novembre 2022, la négociation retombait sur une clé DES-CRC,
+      cassable dès qu'on la récupère.
+    points:
+      - "**Prérequis** : un certificat du compte visé (ESC1, ESC8, shadow credentials...) et un DC sans le correctif de novembre 2022."
+      - "**Butin** : le hash NT du compte — utile quand seul un certificat a été obtenu, ou pour enchaîner les attaques à base de hash."
+      - "Le bloc d'identifiants n'existe que pour le compte demandeur : on ne récupère que sa propre clé."
+  - titre: Comment le détecter
+    points:
+      - "**4768** : demandes AS-REQ par PKINIT depuis des postes inattendus, puis U2U immédiat pour le même compte."
+      - "Difficile sinon : l'échange ressemble à une authentification par certificat normale."
+      - "**Parade** : correctif de novembre 2022 (CVE-2022-37966) — le bloc part en AES, indéchiffrable."
+  - titre: Outils
+    points:
+      - "`gettgtpkinit.py -pfx-base64 ... domaine/user` puis `getnthash.py domaine/user` (PKINITtools)."
+      - "`Rubeus.exe asktgt /user:user /certificate:cert.pfx /getcredentials` fait la chaîne complète."

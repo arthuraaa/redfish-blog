@@ -1,0 +1,39 @@
+nom: "Identifiants en cache (DCC2)"
+accroche: >
+  Un portable qui se connecte rarement au contrôleur garde les hash de ses dernières sessions en
+  local (DCC2). Admin du poste, on les extrait et on les casse hors ligne : le mot de passe du
+  compte du domaine ressort — même sans jamais parler au DC.
+diagramme:
+  kind: etapes
+  titre: DCC2 — le cache qui parle trop
+  description: >
+    Quatre temps : sauvegarde des ruches SECURITY et SYSTEM avec un admin local, extraction des
+    hash DCC2, cassage hors ligne sur GPU, réutilisation du mot de passe retrouvé.
+  etapes:
+    - titre: "Sauvegarde des ruches"
+      description: ["SECURITY et SYSTEM,", "avec un admin local"]
+    - titre: "Extraction des DCC2"
+      description: ["lsadump::cache ou", "secretsdump.py"]
+    - titre: "Cassage hors ligne"
+      description: ["hashcat -m 2100,", "GPU et dictionnaire"]
+      focal: true
+    - titre: "Mot de passe en clair"
+      description: ["souvent réutilisé", "ailleurs dans le domaine"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Windows garde par défaut les 10 dernières ouvertures de session (`CachedLogonsCount`) sous
+      forme de hash DCC2 dans la ruche SECURITY. L'objectif : permettre la connexion hors ligne —
+      y compris pour un attaquant qui casse le hash hors ligne.
+    points:
+      - "**Prérequis** : admin local sur le poste (portable de nomade = cible idéale)."
+      - "**Butin** : le mot de passe en clair d'un compte du domaine — parfois un compte admin."
+      - "DCC2 résiste mieux que NTLM (itérations PBKDF2) : les mots de passe faibles tombent quand même."
+  - titre: Comment le détecter
+    points:
+      - "`reg save HKLM\\SECURITY` et `reg save HKLM\\SYSTEM` par un processus inconnu."
+      - "**Parade** : `CachedLogonsCount` à 1 ou 2, Credential Guard, mots de passe longs pour les nomades."
+  - titre: Outils
+    points:
+      - "`secretsdump.py -system system.save -security security.save LOCAL`."
+      - "mimikatz `lsadump::cache` ; `hashcat -m 2100 dcc2.txt dico.txt`."

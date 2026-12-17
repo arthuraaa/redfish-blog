@@ -1,0 +1,43 @@
+nom: "RODC — le DC en lecture seule"
+accroche: >
+  Un contrôleur en lecture seule garde une copie partielle de l'annuaire et sa propre clé krbtgt
+  numérotée. Qui le compromet obtient ces secrets — limités, mais réels : les mots de passe des
+  comptes mis en cache sur le site, forgés en tickets sans toucher le DC principal.
+diagramme:
+  titre: RODC — la clé numérotée du site
+  description: >
+    Séquence de la compromission d'un RODC : admin local du contrôleur en lecture seule, extraction
+    de sa base locale, clé krbtgt numérotée, et tickets forgés pour les comptes cachés sur le site.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "sur le site du RODC", tag: OPS, type: input}
+    - {id: R, nom: RODC, sous: "lecture seule · site", tag: CIBLE, type: cible}
+  légende:
+    butin: "La clé krbtgt du RODC"
+  etapes:
+    - {etape: 1, de: A, a: R, message: ADMIN LOCAL, note: "un RODC exposé dans une salle serveur mal gardée, ou un héritage d'admin oublié"}
+    - {etape: 2, de: A, a: R, message: DUMP NTDS, encart: "VSS sur le RODC", note: "la base locale ne contient que les comptes répliqués en mot de passe sur ce RODC"}
+    - {etape: 3, de: R, a: A, message: KRBGTGT N, type: butin, note: "la clé krbtgt numérotée du RODC (msDS-KrbTgtLink) — elle ne forge pas tout le domaine"}
+    - {etape: 4, de: A, a: R, message: TICKETS SITE, note: "tickets forgés pour les comptes dont le mot de passe est caché sur ce site"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un RODC détient sa propre clé krbtgt, numérotée (krbtgt_12345), et une base partielle : seuls
+      les comptes autorisés par la politique de réplication y stockent leur mot de passe. La
+      compromission reste locale — mais suffit pour durer sur un site.
+    points:
+      - "**Prérequis** : admin local (ou SYSTEM) sur le RODC — souvent un site distant peu surveillé."
+      - "**Butin** : la clé krbtgt du RODC et les hash des comptes cachés sur le site (liste « Autorisés » de la réplication)."
+      - "Les comptes protégés (admins du domaine) sont exclus de la réplication par défaut."
+  - titre: Les erreurs classiques
+    points:
+      - "Croire qu'un RODC compromis donne le domaine entier : la clé numérotée ne forge pas de Golden Ticket global."
+      - "Oublier le lien inverse : un compte compromis **autorisé** en réplication finit en cache sur le RODC — et donc attaquable ici."
+  - titre: Comment le détecter
+    points:
+      - "Ouvertures de session administrateur inattendues sur le RODC (4624/4672 depuis le site)."
+      - "Usage de VSS ou ntdsutil sur un serveur qui n'en a jamais l'usage."
+      - "**Parade** : liste « Refusés » de la réplication à jour, admins locaux du RODC restreints (LAPS), supervision du site."
+  - titre: Outils
+    points:
+      - "`secretsdump.py -use-vss domaine/rodc01$@IP_RODC` — base et secrets locaux."
+      - "`ntdsutil` en local, ou mimikatz `lsadump::dcsync /dc:RODC01` pour un compte précis."

@@ -1,0 +1,39 @@
+nom: "Jetons FOCI (apps first-party)"
+accroche: >
+  Les applications Microsoft officielles partagent une surface d'échange de jetons (FOCI) : un jeton
+  de rafraîchissement obtenu sur Office peut être échangé contre des jetons Azure CLI, Graph, ou
+  d'autres applications first-party — et donner sur l'abonnement Azure.
+diagramme:
+  surtitre: "Hiérarchie · Azure & Entra ID"
+  kind: arbre
+  titre: FOCI — un jeton, toutes les apps
+  description: >
+    Un jeton de rafraîchissement first-party s'échange au sein de la famille FOCI : CLI et
+    PowerShell Azure, Microsoft Graph, et les autres applications Microsoft.
+  noeuds:
+    - {id: R, nom: "Jeton first-party", sous: "phishing ou PRT volé", focal: true}
+    - {id: A, parent: R, nom: "Échange FOCI", sous: "famille de jetons"}
+    - {id: A1, parent: A, nom: "Azure CLI & PS", type: cible}
+    - {id: B, parent: R, nom: "Graph & Outlook", sous: "même famille"}
+    - {id: B1, parent: B, nom: "Boîte et fichiers", type: cible}
+    - {id: C, parent: R, nom: "Abonnements Azure", sous: "via CLI"}
+    - {id: C1, parent: C, nom: "Ressources ARM", type: cible}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Microsoft classe ses applications par « famille » (FOCI) : un jeton de rafraîchissement émis
+      pour une app de la famille est accepté pour en émettre d'autres. Le jeton volé sur Office
+      devient un jeton Azure CLI — sans consentement, sans re-authentification.
+    points:
+      - "**Prérequis** : un jeton de rafraîchissement first-party (phishing, vol de PRT, code d'appareil)."
+      - "**Butin** : accès Azure CLI / ARM, Graph, Outlook — la surface complète de la famille."
+      - "Redoutable en chaîne : le phishing Office devient un accès Azure."
+  - titre: Comment le détecter
+    points:
+      - "Journaux de connexion : app demandée ≠ app d'origine du jeton, plateforme inhabituelle (CLI depuis une IP de résidentiel)."
+      - "Connexions Azure CLI sans usage légitime côté utilisateur."
+      - "**Parade** : token protection (liaison du jeton au poste), accès conditionnel strict sur les apps CLI, révoquer les refresh tokens après incident."
+  - titre: Outils
+    points:
+      - "`ROADtools` et scripts d'échange FOCI (famille OAuth de Microsoft)."
+      - "Détection : journaux de connexion avec `incomingTokenType` et app IDs incohérents."

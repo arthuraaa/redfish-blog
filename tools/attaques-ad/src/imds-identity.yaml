@@ -1,0 +1,42 @@
+nom: "Identités managées (IMDS)"
+accroche: >
+  Sur une VM Azure, l'identité managée fournit des jetons via un service local non authentifié
+  (IMDS). Qui exécute du code sur la VM interroge l'IMDS et obtient les jetons de l'identité —
+  vers Key Vault, Graph ou l'abonnement, selon ses rôles.
+diagramme:
+  surtitre: "Étapes · Azure & Entra ID"
+  kind: etapes
+  titre: IMDS — le jeton local de la VM
+  description: >
+    Quatre temps : un pied sur la VM, requête locale vers l'IMDS avec la liste des identités,
+    jeton de l'identité managée, accès selon les rôles de cette identité.
+  etapes:
+    - titre: "Pied sur la VM"
+      description: ["application compromise,", "shell ou SSRF"]
+    - titre: "Requête IMDS"
+      description: ["169.254.169.254,", "en-tête Metadata: true"]
+      focal: true
+    - titre: "Jeton de l'identité"
+      description: ["audience au choix :", "vault, graph, arm"]
+    - titre: "Accès selon les rôles"
+      description: ["Key Vault, Graph,", "ressources de l'abonnement"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      L'IMDS est un service local (169.254.169.254) qui répond sans authentification à toute
+      requête avec l'en-tête `Metadata: true`. Il est conçu pour l'application — pas pour un
+      attaquant qui a pris sa place. La limite est la documentation : peu d'équipes savent dire
+      quels rôles porte chaque identité.
+    points:
+      - "**Prérequis** : exécution de code (ou SSRF) sur une VM avec identité managée — ou App Service avec identité activée."
+      - "**Butin** : jetons selon les rôles de l'identité : secrets de Key Vault, Graph, ressources ARM."
+      - "Enchaînement classique : jeton Key Vault → secrets d'infrastructure → pivot vers d'autres ressources."
+  - titre: Comment le détecter
+    points:
+      - "Connexions de principal de service (l'identité) depuis la VM — volumes et ressources inhabituels."
+      - "Accès Key Vault anormaux depuis des VM qui n'en ont pas l'usage."
+      - "**Parade** : rôles de l'identité au strict minimum, filtrer l'IMDS (pas d'accès réseau à 169.254.169.254 pour les process non approuvés), logs d'accès Key Vault."
+  - titre: Outils
+    points:
+      - "`curl -H 'Metadata: true' 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://vault.azure.net'`."
+      - "`ROADtools`, `AzureCli` pour consommer les jetons obtenus."

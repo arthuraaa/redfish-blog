@@ -1,0 +1,50 @@
+nom: ESC13
+accroche: >
+  Un modèle de certificat peut embarquer une « politique d'émission » dont l'OID est lié à un groupe
+  du domaine. Le certificat émis transporte alors le SID de ce groupe dans son PAC : on devient
+  membre du groupe en s'authentifiant, sans toucher l'annuaire.
+diagramme:
+  kind: flux
+  disposition: chaine
+  titre: ESC13 — l'OID qui vaut appartenance
+  description: >
+    La chaîne ESC13 : un modèle accessible porte une politique d'émission dont l'OID est lié à un
+    groupe privilégié ; le certificat émis embarque le SID du groupe dans son PAC.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Modèle accessible"
+      sous: "droits d'inscription ouverts"
+      type: depart
+      encart: "pas besoin d'un modèle fautif par ailleurs"
+    - nom: "Politique d'émission"
+      sous: "msPKI-Certificate-Policy"
+      libelle: OID
+      encart: "l'OID est lié à un groupe via msDS-OIDToGroupLink"
+    - nom: "Certificat émis"
+      sous: "le KDC embarque le SID du groupe"
+      libelle: ÉMIS
+      encart: "dans le PAC du TGT obtenu par PKINIT"
+    - nom: "Membre du groupe lié"
+      sous: "droits du groupe obtenus"
+      type: butin
+      libelle: GROUPE
+      encart: "sans jamais écrire l'annuaire"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un OID de politique d'émission peut être lié à un groupe universel du domaine
+      (`msDS-OIDToGroupLink`). Quand le KDC construit le PAC d'un ticket demandé avec un certificat
+      portant cet OID, il ajoute le SID du groupe : l'appartenance vient du certificat.
+    points:
+      - "**Prérequis** : droits d'inscription sur un modèle dont la politique d'émission est liée à un groupe — et un seul groupe par OID."
+      - "**Butin** : les droits du groupe lié, sans modification d'annuaire et sans jointure visible."
+      - "Rare en pratique : la plupart des domaines n'ont aucun OIDToGroupLink — mais un seul suffit."
+  - titre: Comment le détecter
+    points:
+      - "Énumérer les OID liés : `certipy find` les affiche ; PowerShell sur `msDS-OIDToGroupLink` aussi."
+      - "**4768 par PKINIT** : tickets obtenus avec un certificat dont la politique est liée à un groupe."
+      - "**Parade** : supprimer les liaisons inutiles, resserrer les droits d'inscription du modèle."
+  - titre: Outils
+    points:
+      - "`certipy find` liste les politiques d'émission et leurs groupes liés."
+      - "`certipy req -ca REDFISH-CA -template ModeleLie -dc-ip 10.0.0.10` puis PKINIT."

@@ -60,3 +60,16 @@ chemins:
       - {slug: dcsync, note: "dominer l'AD et viser le serveur Entra Connect"}
       - {slug: adsync, note: "extraire le compte de synchronisation"}
       - {slug: prt-theft, note: "voler une identité d'appareil pour parler au cloud"}
+
+  - slug: cloud-vers-ad
+    nom: "Du cloud vers l'AD"
+    texte: >
+      Le pont existe dans les deux sens : un phishing cloud suffit parfois à atteindre le domaine.
+      Des jetons volés mènent aux abonnements Azure, l'abonnement mène aux VM internes, et un disque
+      de contrôleur de domaine exporté donne la base entière.
+    etapes:
+      - {slug: device-code-phishing, note: "jetons MFA-validés d'un utilisateur, sans son mot de passe"}
+      - {slug: foci, note: "échanger le jeton vers Azure CLI : accès aux abonnements"}
+      - {slug: imds-identity, note: "sur une VM interne, jetons de l'identité managée"}
+      - {slug: dc-dans-azure, note: "instantané du disque du DC, export et montage hors ligne"}
+      - {slug: golden-ticket, note: "avec le hash krbtgt extrait : dix ans de tickets"}

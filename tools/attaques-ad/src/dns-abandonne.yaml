@@ -1,0 +1,42 @@
+nom: "Domaine DNS abandonné"
+accroche: >
+  Un domaine ou sous-domaine abandonné — entrée CNAME pendentif vers un service cloud, ou domaine
+  personnalisé supprimé d'un tenant — se réclame chez le même service. Le trafic web et les mails
+  du domaine arrivent alors chez l'attaquant.
+diagramme:
+  surtitre: "Étapes · Azure & Entra ID"
+  kind: etapes
+  titre: DNS abandonné — réclamer le nom
+  description: >
+    Quatre temps : le domaine est abandonné (CNAME pendentif ou domaine supprimé du tenant), il est
+    réclamé chez le même service, la vérification est acceptée, et le trafic arrive chez
+    l'attaquant.
+  etapes:
+    - titre: "Nom abandonné"
+      description: ["CNAME pendentif,", "ou domaine sorti du tenant"]
+    - titre: "Réclamation"
+      description: ["chez le même service cloud", "ou un nouveau tenant"]
+      focal: true
+    - titre: "Vérification"
+      description: ["TXT acceptée — le nom", "devient à vous"]
+    - titre: "Trafic intercepté"
+      description: ["web et mails du", "domaine vous parviennent"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les services cloud vérifient l'appartenance d'un nom par un enregistrement DNS. Quand le nom
+      est abandonné — ressource supprimée, domaine sorti du tenant — la vérification redevient
+      disponible pour le premier arrivé. L'entrée DNS d'origine pointe toujours : le trafic suit.
+    points:
+      - "**Prérequis** : repérer le nom abandonné (énumération de sous-domaines, certstream, outils de takeover)."
+      - "**Butin** : le trafic web du sous-domaine, les mails du domaine (MX), et la crédibilité du nom pour le phishing."
+      - "Variante Entra : un domaine personnalisé supprimé d'un tenant peut être ajouté et vérifié dans un autre."
+  - titre: Comment le détecter
+    points:
+      - "Surveiller les CNAME pendentifs vers vos services cloud (`*.azurewebsites.net`, `*.cloudapp.azure.com`)."
+      - "Alertes de création de ressources sur des noms connus de l'entreprise."
+      - "**Parade** : inventaire des noms externes, suppression des entrées DNS orphelines, verrouillage du tenant (domaines réservés)."
+  - titre: Outils
+    points:
+      - "`can-i-take-over-xyz` (référence des services vulnérables), `subjack`, `nuclei -t takeover`."
+      - "Entra : `Get-MgDomain` sur le domaine suspect."

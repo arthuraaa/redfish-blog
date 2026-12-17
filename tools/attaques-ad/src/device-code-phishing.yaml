@@ -1,0 +1,44 @@
+nom: Phishing par code d'appareil
+accroche: >
+  L'attaquant demande un code d'appareil OAuth, le fait saisir par la victime sur la page
+  Microsoft de connexion d'appareil, et récupère les jetons — MFA incluse, sans jamais toucher au
+  mot de passe.
+diagramme:
+  surtitre: "Séquence · Azure & Entra ID"
+  titre: Code d'appareil — la victime approuve pour vous
+  description: >
+    Séquence du phishing par code d'appareil : demande de code OAuth pour une app first-party,
+    envoi du code à la victime, saisie et approbation sur la page officielle, jetons récupérés par
+    l'attaquant.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "extérieur · aucun compte", tag: OPS, type: input}
+    - {id: V, nom: Victime, sous: "utilisateur du tenant", tag: CIBLE, type: cible}
+    - {id: T, nom: Entra ID, sous: "OAuth · device flow", tag: IDP, type: backend}
+  légende:
+    butin: "Jetons de la victime"
+  etapes:
+    - {etape: 1, de: A, a: T, message: CODE DEMANDÉ, note: "l'attaquant demande un code d'appareil pour une app first-party, avec offline_access"}
+    - {etape: 2, de: T, a: A, message: CODE ÉMIS, type: reponse, rapproche: true, note: "un code court et l'URL de connexion d'appareil"}
+    - {etape: 3, de: A, a: V, message: LE CODE, encart: "mail, Teams, pièce jointe", note: "« saisissez ce code pour lire votre document » — l'URL est la bonne, c'est le code qui ment"}
+    - {etape: 4, de: V, a: T, message: APPROUVÉ, encart: "MFA validée par la victime", note: "la victime se connecte, répond à sa MFA, et approuve la demande"}
+    - {etape: 5, de: T, a: A, message: JETONS, type: butin, note: "jetons de rafraîchissement et d'accès pour l'app de l'attaquant — durables"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le flux « code d'appareil » existe pour les écrans sans clavier (TV, consoles). Il n'exige
+      aucune validation côté appareil demandeur : qui saisit le code et approuve fournit les jetons
+      à qui les demande. La victime voit la page Microsoft officielle — et l'attaque passe les MFA
+      classiques.
+    points:
+      - "**Prérequis** : aucun compte. La victime suffit — et un tenant qui autorise le flux device code."
+      - "**Butin** : jetons de rafraîchissement durables, accès Graph et Office, MFA déjà validée."
+      - "Campagne célèbre de 2023 : pièces jointes PowerPoint « Fastfile » avec code d'appareil Russe."
+  - titre: Comment le détecter
+    points:
+      - "Journaux de connexion : flux « Device code » avec applications ou adresses IP inhabituelles."
+      - "Alertes : approbation d'appareil depuis un endroit où la victime n'est pas."
+      - "**Parade** : bloquer le flux device code par accès conditionnel, MFA résistante au phishing (FIDO2), sensibilisation."
+  - titre: Outils
+    points:
+      - "`ROADtools` et scripts OAuth pour le polling du jeton."
+      - "Page officielle : `microsoft.com/devicelogin` — l'attaque n'héberge rien."

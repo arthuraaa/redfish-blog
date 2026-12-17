@@ -1,0 +1,42 @@
+nom: Authentification héritée
+accroche: >
+  POP, IMAP, SMTP AUTH : les protocoles hérités ne supportent pas la MFA moderne et contournent les
+  accès conditionnels qui exigent une authentification forte. Un simple spray de mots de passe
+  sur IMAP ouvre le compte — MFA pourtant activée.
+diagramme:
+  surtitre: "Étapes · Azure & Entra ID"
+  kind: etapes
+  titre: Héritée — la porte sans MFA
+  description: >
+    Quatre temps : l'accès conditionnel exige la MFA, mais IMAP/SMTP AUTH n'ont jamais eu de MFA
+    moderne ; le spray passe par les protocoles hérités ; le compte s'ouvre ; l'attaquant obtient
+    des jetons par ailleurs.
+  etapes:
+    - titre: "CA exige la MFA"
+      description: ["sur le navigateur,", "mais pas partout"]
+    - titre: "Spray hérité"
+      description: ["IMAP, SMTP AUTH,", "une tentative par compte"]
+      focal: true
+    - titre: "Compte ouvert"
+      description: ["sans MFA,", "sans alerte CA"]
+    - titre: "Jetons obtenus"
+      description: ["OWA et Graph via", "l'app créée par l'attaquant"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les accès conditionnels s'appliquent aux authentifications modernes. Les protocoles hérités
+      (authentification basique POP/IMAP/SMTP) ne transportent pas la MFA : tant qu'ils sont
+      actifs, ils sont le contournement de tout le reste.
+    points:
+      - "**Prérequis** : authentification basique encore active sur Exchange Online (ou un service fédéré qui l'accepte)."
+      - "**Butin** : accès à la boîte, puis jetons via OWA/Graph — le compte entier, MFA comprise."
+      - "Le spray hérité est aussi le plus silencieux : peu d'alertes nativement."
+  - titre: Comment le détecter
+    points:
+      - "Journaux de connexion : « Client App » = IMAP, POP3, SMTP, Exchange ActiveSync — en rafale pour un même compte ou une même IP."
+      - "Tentatives réussies sur protocole hérité pour des comptes « MFA everywhere »."
+      - "**Parade** : accès conditionnel « Bloquer l'authentification héritée », désactivation de l'auth basique Exchange Online (imposée par Microsoft), MFA partout."
+  - titre: Outils
+    points:
+      - "`MSOLSpray` (Office 365) — spray via l'endpoint Entra, détectable mais réel."
+      - "Pour IMAP : `curl --url 'imaps://outlook.office365.com/'` avec AUTH PLAIN."

@@ -23,6 +23,15 @@ familles:
         nom: Hash vers ticket
         attaques:
           - {slug: overpass-the-hash, nom: Overpass-the-Hash, niveau: fort}
+      - slug: pkinit
+        nom: PKINIT & certificats
+        attaques:
+          - {slug: unpac, nom: "unPAC-the-hash", niveau: moyen}
+      - slug: compte-machine
+        nom: Compte machine & PAC
+        attaques:
+          - {slug: nopac, nom: noPac, niveau: fort}
+          - {slug: spn-jacking, nom: "SPN-jacking (dNSHostName)", niveau: fort}
 
   - slug: delegations
     nom: Délégations
@@ -49,6 +58,7 @@ familles:
           - {slug: esc4, nom: ESC4, niveau: fort}
           - {slug: esc6, nom: ESC6, niveau: moyen}
           - {slug: esc15, nom: ESC15, niveau: moyen}
+          - {slug: esc13, nom: ESC13, niveau: fort}
       - slug: relais
         nom: Relais vers la CA
         attaques:
@@ -66,6 +76,12 @@ familles:
           - {slug: certifried, nom: Certifried, niveau: fort}
           - {slug: shadow-credentials, nom: Shadow Credentials, niveau: fort}
           - {slug: esc17, nom: ESC17, niveau: fort}
+      - slug: admin-ca
+        nom: Administration de la CA
+        attaques:
+          - {slug: esc5, nom: ESC5, niveau: fort}
+          - {slug: esc7, nom: ESC7, niveau: fort}
+          - {slug: golden-certificate, nom: Golden Certificate, niveau: fort}
 
   - slug: relay
     nom: Relais NTLM & coercition
@@ -85,6 +101,10 @@ familles:
           - {slug: cve-2025-33073, nom: "CVE-2025-33073", niveau: fort}
           - {slug: drop-the-mic, nom: Drop the MIC, niveau: moyen}
           - {slug: relais-exchange, nom: "Relais NTLM vers Exchange", niveau: moyen}
+      - slug: relais-kerberos
+        nom: Relais Kerberos
+        attaques:
+          - {slug: krbrelayup, nom: KrbRelayUp, niveau: fort}
 
   - slug: reseau
     nom: Empoisonnement réseau
@@ -108,12 +128,18 @@ familles:
         attaques:
           - {slug: dcsync, nom: DCSync, niveau: fort}
           - {slug: ntdsdit, nom: "Extraction de ntds.dit", niveau: moyen}
+      - slug: compte-dc
+        nom: Le compte du DC
+        attaques:
+          - {slug: zerologon, nom: ZeroLogon, niveau: fort}
+          - {slug: rodc, nom: "RODC — le DC en lecture seule", niveau: moyen}
       - slug: secrets
         nom: Secrets du domaine
         attaques:
           - {slug: gpp-cpassword, nom: "GPP cpassword", niveau: fort}
           - {slug: laps, nom: LAPS, niveau: fort}
           - {slug: gmsa, nom: gMSA, niveau: fort}
+          - {slug: dpapi-backup, nom: "Clé de sauvegarde DPAPI", niveau: fort}
       - slug: poste
         nom: Poste de travail
         attaques:
@@ -121,6 +147,12 @@ familles:
           - {slug: token-impersonation, nom: "Impersonation de token", niveau: moyen}
           - {slug: ticket-export, nom: "Export de tickets Kerberos", niveau: moyen}
           - {slug: password-spraying, nom: Password spraying, niveau: moyen}
+          - {slug: dcc2, nom: "Identifiants en cache (DCC2)", niveau: moyen}
+          - {slug: secrets-locaux, nom: "Secrets des postes et scripts", niveau: moyen}
+      - slug: partages
+        nom: Partages & fichiers
+        attaques:
+          - {slug: partages, nom: "Chasse aux partages", niveau: moyen}
 
   - slug: acl
     nom: ACL & GPO
@@ -153,6 +185,8 @@ familles:
     attaques:
       - {slug: proxylogon, nom: ProxyLogon, niveau: fort}
       - {slug: proxyshell, nom: ProxyShell, niveau: fort}
+      - {slug: proxynotshell, nom: "ProxyNotShell & OWASSRF", niveau: fort}
+      - {slug: applicationimpersonation, nom: "Rôle ApplicationImpersonation", niveau: moyen}
 
   - slug: ecosysteme
     nom: Écosystème
@@ -163,6 +197,7 @@ familles:
           - {slug: sccm-pxe, nom: "PXE — secrets dans les images", niveau: fort}
           - {slug: sccm-client-push, nom: Client push install, niveau: fort}
           - {slug: sccm-naa, nom: "NAA et secrets de stratégie", niveau: moyen}
+          - {slug: sccm-adminservice, nom: "AdminService & relais NTLM", niveau: fort}
       - slug: sauvegardes
         nom: Sauvegardes
         attaques:
@@ -192,6 +227,8 @@ familles:
       - {slug: groupes-integres, nom: "Groupes intégrés", niveau: fort}
       - {slug: printnightmare, nom: PrintNightmare, niveau: fort}
       - {slug: uac-bypass, nom: "Contournement d'UAC", niveau: moyen}
+      - {slug: always-install-elevated, nom: "Always Install Elevated", niveau: moyen}
+      - {slug: services-faibles, nom: "Services Windows faibles", niveau: moyen}
 
   - slug: persistence
     nom: Persistance domaine
@@ -201,6 +238,7 @@ familles:
       - {slug: adminsdholder, nom: AdminSDHolder, niveau: fort}
       - {slug: sid-history, nom: "SID History", niveau: fort}
       - {slug: krbtgt-double-reset, nom: "krbtgt : réinitialiser deux fois", niveau: fort}
+      - {slug: ssp, nom: "SSP personnalisé", niveau: fort}
 
   - slug: hybride
     nom: Hybride Entra ID & ADFS
@@ -220,3 +258,33 @@ familles:
         nom: ADFS
         attaques:
           - {slug: adfs-golden, nom: "Golden Federation", niveau: fort}
+
+  - slug: azure
+    nom: Azure & Entra ID
+    sous:
+      - slug: jetons
+        nom: Jetons & consentement
+        attaques:
+          - {slug: device-code-phishing, nom: "Phishing par code d'appareil", niveau: fort}
+          - {slug: consentement-illicite, nom: "Consentement illicite", niveau: fort}
+          - {slug: mfa-fatigue, nom: "Fatigue MFA", niveau: moyen}
+          - {slug: foci, nom: "Jetons FOCI (apps first-party)", niveau: moyen}
+      - slug: roles
+        nom: Rôles & applications
+        attaques:
+          - {slug: pta-fantome, nom: "Agent PTA fantôme", niveau: fort}
+          - {slug: sp-secrets, nom: "Secrets de principal de service", niveau: fort}
+          - {slug: intune-scripts, nom: "Intune : scripts en SYSTEM", niveau: fort}
+          - {slug: app-proxy, nom: "Application Proxy", niveau: fort}
+      - slug: config
+        nom: Configurations à risque
+        attaques:
+          - {slug: auth-heritage, nom: "Authentification héritée", niveau: fort}
+          - {slug: groupes-dynamiques, nom: "Groupes dynamiques", niveau: moyen}
+          - {slug: dns-abandonne, nom: "Domaine DNS abandonné", niveau: moyen}
+      - slug: pivot
+        nom: Azure vers AD
+        attaques:
+          - {slug: imds-identity, nom: "Identités managées (IMDS)", niveau: fort}
+          - {slug: hybrid-runbook, nom: "Runbook hybride", niveau: fort}
+          - {slug: dc-dans-azure, nom: "DC dans Azure", niveau: fort}

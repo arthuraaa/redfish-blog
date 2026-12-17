@@ -1,0 +1,55 @@
+nom: "Groupes dynamiques"
+accroche: >
+  Un groupe dynamique recrute ses membres par une règle sur les attributs. Si la règle porte sur
+  un attribut que vous pouvez modifier, vous entrez dans le groupe — et héritez de ses rôles,
+  licences ou exemptions d'accès conditionnel.
+diagramme:
+  surtitre: "Organigramme · Azure & Entra ID"
+  kind: flux
+  disposition: chaine
+  titre: Dynamique — l'attribut qui décide
+  description: >
+    La chaîne des groupes dynamiques : une règle sur un attribut, un attribut modifiable par
+    l'utilisateur, mise à jour Graph, recalcul de l'appartenance, droits du groupe hérités.
+  legende: {butin: "Les droits du groupe"}
+  noeuds:
+    - nom: "Groupe dynamique"
+      sous: "règle sur un attribut"
+      type: depart
+      encart: "ex. : department -eq \"Support VIP\""
+    - nom: "Attribut modifiable"
+      sous: "par l'utilisateur"
+      libelle: TROUVÉ
+      encart: "l'inventaire des attributs écrits par les utilisateurs est rare"
+    - nom: "Mise à jour Graph"
+      sous: "l'utilisateur change sa valeur"
+      libelle: ÉCRIT
+      encart: "un simple PATCH sur son profil"
+    - nom: "Recalcul d'appartenance"
+      sous: "automatique, sans admin"
+      libelle: REJOINT
+      encart: "l'appartenance peut mettre quelques minutes"
+    - nom: "Droits du groupe"
+      sous: "rôles, licences, CA"
+      type: butin
+      libelle: HÉRITE
+      encart: "exemptions d'accès conditionnel comprises"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les groupes dynamiques déplacent la décision d'appartenance vers les attributs. Si un
+      attribut de la règle est écrit par l'utilisateur lui-même (ou par un processus à sa portée),
+      l'appartenance devient auto-service — sans jamais toucher au groupe.
+    points:
+      - "**Prérequis** : Entra ID P1 (les groupes dynamiques le demandent) et un groupe dynamique sur un attribut modifiable."
+      - "**Butin** : les droits du groupe — rôles attribués au groupe, exemptions CA, licences premium."
+      - "Inventaire d'abord : lister les groupes dynamiques et leurs règles, puis tester les attributs."
+  - titre: Comment le détecter
+    points:
+      - "Audit : changements d'attributs utilisateurs suivis d'une entrée dans un groupe à privilèges."
+      - "Revue des règles dynamiques : quels attributs, écrits par qui ?"
+      - "**Parade** : règles sur des attributs admin-only (extensionAttribute on-prem), PIM sur les rôles, revue des groupes dynamiques."
+  - titre: Outils
+    points:
+      - "`Get-MgGroup -Filter \"membershipRuleProcessingState eq 'On'\"` — les groupes dynamiques."
+      - "Modification : Graph Explorer ou `Update-MgUser` sur l'attribut ciblé."

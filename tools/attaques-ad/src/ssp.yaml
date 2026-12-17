@@ -1,0 +1,41 @@
+nom: "SSP personnalisé"
+accroche: >
+  Un Security Support Provider est une DLL que LSASS charge pour authentifier. En en enregistrant
+  une sur le contrôleur de domaine, chaque ouverture de session du domaine passe dedans — et les
+  mots de passe arrivent en clair dans un journal, en persistance.
+diagramme:
+  kind: etapes
+  titre: SSP personnalisé — LSASS enregistre tout
+  description: >
+    Quatre temps : une DLL est déposée et enregistrée comme SSP dans la configuration LSA, chaque
+    ouverture de session du DC passe dedans, et les mots de passe arrivent en clair dans un journal
+    local.
+  etapes:
+    - titre: "DLL déposée"
+      description: ["sur le contrôleur,", "en tant qu'admin"]
+    - titre: "SSP enregistré"
+      description: ["clé LSA :", "Security Packages"]
+      focal: true
+    - titre: "Chaque logon passe"
+      description: ["LSASS charge la DLL", "à chaque session"]
+    - titre: "Journal en clair"
+      description: ["mots de passe écrits", "dans un fichier local"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      LSASS charge les SSP déclarés dans la clé `LSA\\Security Packages` (ou `OSConfig`). La DLL
+      reçoit chaque négociation d'authentification — dont les mots de passe en clair au moment du
+      logon interactif ou du service.
+    points:
+      - "**Prérequis** : SYSTEM sur le contrôleur de domaine (admin du domaine, ou accès SYSTEM via une autre voie)."
+      - "**Butin** : les mots de passe en clair de chaque compte qui se connecte — en persistance, jusqu'au retrait de la DLL."
+      - "Variante en mémoire : `misc::memssp` injecte un SSP sans DLL sur disque (perdu au reboot)."
+  - titre: Comment le détecter
+    points:
+      - "**4657** : écritures dans la clé `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa`."
+      - "DLL non signées chargées dans LSASS (Sysmon événement 7, `lsass.exe`)."
+      - "**Parade** : LSA Protection (RunAsPPL) bloque le chargement de SSP non signés, signature requise, audit de la clé LSA."
+  - titre: Outils
+    points:
+      - "mimikatz `misc::memssp` (en mémoire) ou dépôt de `mimilib.dll` + clé LSA."
+      - "Recherche : `Get-ItemProperty HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa | select Security Packages`."

@@ -1,0 +1,57 @@
+nom: "Agent PTA fantôme"
+accroche: >
+  L'authentification pass-through valide les mots de passe via des agents installés sur vos
+  serveurs. Un attaquant qui contrôle un Global Admin enregistre son propre agent : chaque
+  connexion du tenant passe par lui, en clair — et tout mot de passe devient acceptable.
+diagramme:
+  surtitre: "Organigramme · Azure & Entra ID"
+  kind: flux
+  disposition: chaine
+  titre: PTA fantôme — intercepter toutes les connexions
+  description: >
+    La chaîne de l'agent PTA fantôme : rôle Global Admin volé, enregistrement d'un agent
+    d'authentification pass-through pirate, chaque connexion du tenant passe par lui, mots de passe
+    en clair, et une persistance totale de l'identité.
+  legende: {butin: "Toute l'identité du tenant"}
+  noeuds:
+    - nom: "Rôle Global Admin"
+      sous: "ou Administrateur hybride"
+      type: depart
+      encart: "volé, phishing, ou chaîne hybride"
+    - nom: "Agent PTA enregistré"
+      sous: "sur votre infrastructure"
+      libelle: AGENT
+      encart: "l'API d'agents n'exige pas de présence physique"
+    - nom: "Connexions interceptées"
+      sous: "chaque logon du tenant"
+      libelle: LOGON
+      encart: "l'agent reçoit l'identifiant et le mot de passe"
+    - nom: "Validation arbitraire"
+      sous: "tout mot de passe passe"
+      libelle: VALIDE
+      encart: "persistance : les resets de mots de passe ne changent rien"
+    - nom: "Identité du tenant"
+      sous: "tous les comptes, en clair"
+      type: butin
+      libelle: TENANT
+      encart: "admin compris — hors comptes cloud-only sans PTA"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      En PTA, la validation du mot de passe se fait on-prem par des agents que le tenant peut
+      enregistrer à distance. L'API d'enregistrement fait confiance au rôle — elle ne vérifie pas
+      où l'agent s'exécute. Un agent pirate, c'est un trojan d'identité : il reçoit tout et
+      décide de tout.
+    points:
+      - "**Prérequis** : Global Admin ou Administrateur d'identité hybride (volé via une autre fiche)."
+      - "**Butin** : les identifiants de chaque compte qui se connecte — et la validation de n'importe quel mot de passe."
+      - "Persistance idéale : changer tous les mots de passe ne coupe pas l'accès."
+  - titre: Comment le détecter
+    points:
+      - "Portail Entra : liste des agents PTA — tout agent inconnu est critique (alerte dédiée Microsoft)."
+      - "Journaux d'enregistrement d'agent (`onPremisesPublishingProfiles`) hors fenêtre de change."
+      - "**Parade** : PIM sur les rôles sensibles, alertes sur l'enregistrement d'agent, revoir les agents après tout incident d'admin."
+  - titre: Outils
+    points:
+      - "`AADInternals` : `Get-AADIntAccessTokenForPTA` puis installation d'un agent pirate."
+      - "Audit : portail Entra → « Authentification pass-through » → agents."

@@ -1,0 +1,40 @@
+nom: "ProxyNotShell & OWASSRF"
+accroche: >
+  La suite des failles Exchange de 2022 : une SSRF authentifiée (CVE-2022-41040) glisse vers le
+  backend PowerShell, la désérialisation (CVE-2022-41082) exécute du code en SYSTEM, et le rôle
+  Exchange Windows Permissions termine le travail vers l'annuaire.
+diagramme:
+  titre: ProxyNotShell — d'OWA au domaine
+  description: >
+    Séquence ProxyNotShell/OWASSRF : SSRF authentifiée vers le backend PowerShell, désérialisation
+    dangereuse, webshell dans le proxy IIS, puis pivot vers l'annuaire via le rôle Exchange
+    Windows Permissions.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte OWA · extérieur", tag: OPS, type: input}
+    - {id: E, nom: Exchange, sous: "IIS · Autodiscover", tag: CIBLE, type: cible}
+  légende:
+    butin: "Webshell, puis le domaine"
+  etapes:
+    - {etape: 1, de: A, a: E, message: SSRF AUTH, encart: "CVE-2022-41040", note: "une requête authentifiée est réécrite vers le backend PowerShell"}
+    - {etape: 2, de: A, a: E, message: PS SÉRIALISÉ, encart: "CVE-2022-41082", note: "désérialisation dangereuse : code exécuté en SYSTEM sur IIS"}
+    - {etape: 3, de: E, a: A, message: SHELL ASPX, type: butin, note: "webshell déposé dans FrontEnd\\HttpProxy — accès persistant"}
+    - {etape: 4, de: A, a: E, message: PIVOT ACL, encart: "rôle EWP", note: "le rôle Exchange Windows Permissions ouvre la voie vers l'annuaire (voir fiche dédiée)"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Exchange expose un frontal IIS qui parle au backend PowerShell. La SSRF authentifiée contourne
+      le filtrage du frontal, le backend désérialise sans limites, et le processus Exchange —
+      exécuté en SYSTEM avec des droits étendus — devient le tremplin parfait vers l'annuaire.
+    points:
+      - "**Prérequis** : un compte OWA valide (ProxyNotShell) ou un accès OWA pour OWASSRF — et un Exchange exposé, non patché."
+      - "**Butin** : webshell SYSTEM sur Exchange, puis chemin vers DA via le groupe Exchange Windows Permissions."
+      - "Les deux variantes laissent des traces IIS : URLs anormales vers `PowerShell` et `Autodiscover`."
+  - titre: Comment le détecter
+    points:
+      - "Journaux IIS : requêtes vers `autodiscover.json` contenant `PowerShell` ou `mscorlib`."
+      - "Fichiers `.aspx` inattendus dans `FrontEnd\\HttpProxy\\` — webshells classiques."
+      - "**Parade** : correctifs de novembre 2022, règles de réécriture d'URL en attendant, ECP/OWA non exposés à Internet."
+  - titre: Outils
+    points:
+      - "PoC publics ProxyNotShell / OWASSRF, webshell en `.aspx` déposé via la SSRF."
+      - "Vérification d'exposition : page `/owa/` accessible depuis Internet = à surveiller."

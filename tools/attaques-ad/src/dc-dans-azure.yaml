@@ -1,0 +1,41 @@
+nom: "DC dans Azure"
+accroche: >
+  Les contrôleurs de domaine hébergés en VM Azure partagent le sort de l'abonnement : un
+  Contributeur sur la ressource exporte le disque, le monte hors ligne, et extrait la base AD
+  complète — ntds.dit comprise.
+diagramme:
+  surtitre: "Étapes · Azure & Entra ID"
+  kind: etapes
+  titre: DC dans Azure — le disque raconte tout
+  description: >
+    Quatre temps : droits de Contributeur sur la ressource, instantané du disque du DC, export VHD
+    avec URL signée, montage hors ligne et extraction de ntds.dit.
+  etapes:
+    - titre: "Contributeur"
+      description: ["sur le groupe de", "ressources du DC"]
+    - titre: "Instantané du disque"
+      description: ["OS ou disque de données,", "sans arrêt de la VM"]
+      focal: true
+    - titre: "Export VHD"
+      description: ["URL signée →", "téléchargement externe"]
+    - titre: "Montage hors ligne"
+      description: ["ntds.dit et ruches,", "tout le domaine"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un instantané de disque ne touche pas à la VM : ni arrêt, ni alerte côté Windows. L'export
+      produit une URL signée — le téléchargement ne passe pas par le réseau interne. Toute la
+      sécurité du DC se résume alors aux droits Azure du groupe de ressources.
+    points:
+      - "**Prérequis** : Contributeur (ou Data Operator) sur la VM ou son groupe de ressources — un rôle souvent trop distribué."
+      - "**Butin** : ntds.dit et ruches système : hash de tous les comptes, krbtgt compris."
+      - "Variante : la fonction « Run command » exécute du script dans la VM sans credentials."
+  - titre: Comment le détecter
+    points:
+      - "Journal d'activité Azure : `Microsoft.Compute/snapshots/write` et `beginGetAccess` (exports) hors fenêtre de change."
+      - "Alertes sur les exports de disques vers des URL signées."
+      - "**Parade** : rôles Azure au strict minimum (PIM), DC hors des abonnements partagés, chiffrement de disque avec clés gérées (CMK)."
+  - titre: Outils
+    points:
+      - "`az snapshot create` puis `az disk grant-access -s 3600` pour l'URL signée."
+      - "`guestmount` / `7z` sur le VHD, puis `secretsdump.py` avec SYSTEM + ntds.dit."

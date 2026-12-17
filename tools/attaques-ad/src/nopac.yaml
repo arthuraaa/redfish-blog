@@ -1,0 +1,58 @@
+nom: noPac
+accroche: >
+  Deux failles combinées (CVE-2021-42278 et CVE-2021-42287) : on renomme son propre compte machine
+  du nom du contrôleur de domaine, le KDC complète lui-même le `$` manquant, et le TGT obtenu porte
+  l'identité du DC. De là, S4U2Self et DCSync déroulent tout le domaine.
+diagramme:
+  kind: flux
+  disposition: chaine
+  titre: noPac — un renommage, un TGT de DC
+  description: >
+    La chaîne d'états de noPac : un compte machine ordinaire, renommé au nom du contrôleur de
+    domaine, obtient un TGT qui le déguise en DC, puis se sert de S4U2Self pour répliquer les
+    secrets.
+  legende: {butin: "Secrets du domaine"}
+  noeuds:
+    - nom: "Compte machine créé"
+      sous: "MAQ supérieure à zéro"
+      type: depart
+      encart: "le quota par défaut autorise 10 comptes machine par utilisateur"
+    - nom: "Renommé « DC »"
+      sous: "sAMAccountName sans le $"
+      type: etat
+      libelle: RENOMMÉ
+      encart: "CVE-2021-42278 : l'unicité du nom machine n'est plus vérifiée"
+    - nom: "TGT pour « DC$ »"
+      sous: "le KDC ajoute le $ lui-même"
+      type: etat
+      libelle: TGT
+      encart: "CVE-2021-42287 : le compte n'existe pas, le KDC complète et trouve le DC"
+    - nom: "S4U2Self sur soi"
+      sous: "ticket de service en tant que DC"
+      type: etat
+      libelle: S4U2SELF
+      encart: "le KDC signe un ticket avec l'identité du DC"
+    - nom: "DCSync"
+      sous: "réplication des secrets"
+      type: butin
+      libelle: RÉPLIQUE
+      encart: "avec les droits de réplication du DC"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le KDC suppose que tout compte finissant par `$` est un compte machine, et que le nom machine
+      du contrôleur désigne le contrôleur. Entre la faille de renommage et celle de complétion du
+      `$`, un compte que vous contrôlez devient le DC aux yeux du KDC.
+    points:
+      - "**Prérequis** : un compte du domaine et un quota machine (`MAQ`) non nul — 10 par défaut."
+      - "**Butin** : réplication DRSUAPI, donc hash krbtgt et tout l'annuaire."
+      - "Chaîne complète en quelques secondes avec l'outil `noPac` (alias Sam the Admin)."
+  - titre: Comment le détecter
+    points:
+      - "**4741 puis 4738 en rafale** : création de compte machine suivie d'un renommage au nom d'un DC."
+      - "**4768** : demande de TGT pour un compte machine par un utilisateur ordinaire, sans pré-authentification machine attendue."
+      - "**Parade** : correctifs de novembre 2021, et `MAQ` à zéro sur les OU utilisateur."
+  - titre: Outils
+    points:
+      - "`noPac.exe scan -domain domaine.local -user user -pass mdp` puis `noPac.exe exploit -domain ... -dc ...`."
+      - "Alternatives : `Impacket` en deux étapes (rename puis U2U), ou `MiniNoPac`."

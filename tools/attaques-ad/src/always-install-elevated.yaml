@@ -1,0 +1,50 @@
+nom: Always Install Elevated
+accroche: >
+  Deux clés de registre à 1 — une posée par une GPO côté machine, une écrivable par l'utilisateur —
+  et Windows installe n'importe quel MSI avec les droits SYSTEM. La mise à jour d'applications
+  mal configurée devient une escalade en deux commandes.
+diagramme:
+  kind: flux
+  disposition: chaine
+  titre: Always Install Elevated — deux clés, un SYSTEM
+  description: >
+    La chaîne AIE : une GPO a posé la clé machine, l'utilisateur pose la clé utilisateur, Windows
+    installe alors n'importe quel MSI en SYSTEM.
+  legende: {butin: "Un shell SYSTEM"}
+  noeuds:
+    - nom: "Clé machine à 1"
+      sous: "GPO : AlwaysInstallElevated"
+      type: depart
+      encart: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer"
+    - nom: "Clé utilisateur à 1"
+      sous: "écrite par vous"
+      libelle: HKCU
+      encart: "la même valeur, côté utilisateur"
+    - nom: "MSI accepté"
+      sous: "n'importe quel paquet"
+      libelle: MSI
+      encart: "l'installateur tourne avec les droits SYSTEM"
+    - nom: "Shell SYSTEM"
+      sous: "msiexec /q /i payload.msi"
+      type: butin
+      libelle: SYSTÈME
+      encart: "les deux clés sont nécessaires — l'une sans l'autre ne fait rien"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Cette politique existe pour laisser des utilisateurs installer des logiciels gérés. Windows
+      exige que **les deux clés** (machine et utilisateur) soient à 1 : la machine est posée par une
+      GPO, l'utilisateur écrit la sienne — et l'installateur devient SYSTEM.
+    points:
+      - "**Prérequis** : utilisateur local, et la clé machine posée (souvent une GPO d'applications héritée)."
+      - "**Butin** : exécution en SYSTEM sur le poste."
+      - "Vérification instantanée : `powerup.bat` / `Get-AlwaysInstallElevated`."
+  - titre: Comment le détecter
+    points:
+      - "**4657** : écriture de la valeur `AlwaysInstallElevated` côté utilisateur."
+      - "**4688** : `msiexec` lancé avec les droits SYSTEM hors déploiement légitime."
+      - "**Parade** : retirer la GPO qui pose la clé machine — sans elle, l'attaque est morte."
+  - titre: Outils
+    points:
+      - "`powerup.bat` ou `Get-AlwaysInstallElevated` pour la vérification."
+      - "`msfvenom -p windows/x64/exec CMD='...' -f msi > payload.msi` puis `msiexec /q /i payload.msi`."

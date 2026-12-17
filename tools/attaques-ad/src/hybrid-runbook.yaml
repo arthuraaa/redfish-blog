@@ -1,0 +1,55 @@
+nom: "Runbook hybride"
+accroche: >
+  Les runbooks Azure Automation peuvent s'exécuter sur un « worker hybride » : une machine de votre
+  réseau interne, en SYSTEM. Qui peut créer ou modifier des runbooks exécute du code dans le réseau
+  interne — sans VPN, sans accès direct.
+diagramme:
+  surtitre: "Organigramme · Azure & Entra ID"
+  kind: flux
+  disposition: chaine
+  titre: Runbook hybride — du cloud au réseau interne
+  description: >
+    La chaîne du runbook hybride : compte avec rôle Automation, runbook créé ou modifié, travail
+    exécuté sur le worker hybride interne, SYSTEM sur cette machine, pivot vers l'AD.
+  legende: {butin: "SYSTEM dans le réseau interne"}
+  noeuds:
+    - nom: "Rôle Automation"
+      sous: "Contributeur Automation"
+      type: depart
+      encart: "volé via une fiche cloud (phishing, secrets de SP)"
+    - nom: "Runbook écrit"
+      sous: "PowerShell à votre main"
+      libelle: ÉCRIT
+      encart: "le contenu s'exécute sur le worker"
+    - nom: "Travail lancé"
+      sous: "ciblé sur le worker hybride"
+      libelle: LANCE
+      encart: "le worker est une machine du domaine"
+    - nom: "SYSTEM sur le worker"
+      sous: "machine interne"
+      libelle: SYSTÈME
+      encart: "souvent un serveur technique oublié"
+    - nom: "Pivot vers l'AD"
+      sous: "dump, mouvement, DCSync"
+      type: butin
+      libelle: DOMAINE
+      encart: "le cloud donne un pied dans l'AD"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le worker hybride tire ses travaux depuis Azure : il exécute localement ce que le compte
+      Automation lui envoie. C'est le pont cloud → interne le plus direct — et le moins surveillé,
+      car les runbooks passent pour de l'automatisation légitime.
+    points:
+      - "**Prérequis** : Contributeur Automation (ou droits sur les runbooks) et un worker hybride existant."
+      - "**Butin** : exécution en SYSTEM sur une machine du réseau interne, souvent un serveur technique."
+      - "Chaîne cloud → AD par excellence : à croiser avec les fiches hybrides (Entra Connect, PRT)."
+  - titre: Comment le détecter
+    points:
+      - "Audit Automation : créations et modifications de runbooks hors fenêtre de change."
+      - "Sur le worker : exécutions de runbooks inattendues, processus PowerShell parentAutomationAgent."
+      - "**Parade** : rôles Automation restreints, workers épinglés et surveillés (EDR), runbooks sous revue de code."
+  - titre: Outils
+    points:
+      - "Portail Azure → Automation → Runbooks ; ou `Az` PowerShell (`Start-AzAutomationRunbook`)."
+      - "Chaîne vers l'AD : `secretsdump` local, mouvement latéral (voir fiches dédiées)."

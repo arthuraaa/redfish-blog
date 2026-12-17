@@ -1,0 +1,38 @@
+nom: "Services Windows faibles"
+accroche: >
+  Un service Windows tourne en SYSTEM — mais son chemin n'est pas quoté, son binaire est
+  modifiable, ou sa configuration se réécrit. Trois faiblesses classiques, un même résultat :
+  l'exécution en SYSTEM au prochain démarrage ou redémarrage du service.
+diagramme:
+  kind: arbre
+  titre: Services faibles — trois chemins vers SYSTEM
+  description: >
+    Un service SYSTEM se détourne par le chemin non quoté, un binaire modifiable, ou une
+    configuration réécritable — chacun ouvre une voie différente.
+  noeuds:
+    - {id: R, nom: "Service en SYSTEM", sous: "avec une faiblesse", focal: true}
+    - {id: A, parent: R, nom: "Chemin non quoté", sous: "espace + dossier en écriture"}
+    - {id: A1, parent: A, nom: "Binaire fantôme", type: cible}
+    - {id: B, parent: R, nom: "Binaire modifiable", sous: "ACL ouverte"}
+    - {id: B1, parent: B, nom: "Service remplacé", type: cible}
+    - {id: C, parent: R, nom: "Config réécritable", sous: "binPath à votre main"}
+    - {id: C1, parent: C, nom: "binPath réécrit", type: cible}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les services s'exécutent en SYSTEM, mais leur définition (chemin, ACL du binaire,
+      configuration) est parfois accessible à un utilisateur simple. Windows exécute ce qui est
+      configuré — pas ce qui était prévu.
+    points:
+      - "**Prérequis** : utilisateur local, et une des trois faiblesses présente."
+      - "**Butin** : SYSTEM au prochain démarrage du service (souvent immédiat avec `sc start`)."
+      - "Les trois se vérifient en une commande avec PowerUp ou accesschk."
+  - titre: Comment le détecter
+    points:
+      - "**7045 / 4697** : installation ou modification de service par un compte inattendu."
+      - "**4657** : écritures dans `HKLM\\SYSTEM\\CurrentControlSet\\Services`."
+      - "**Parade** : ACL par défaut Windows (ne pas desserrer), chemins quotés, audit des services tiers."
+  - titre: Outils
+    points:
+      - "`accesschk.exe -uwcqv user *` (Sysinternals) — droits sur les services."
+      - "`powerup.bat` / `Invoke-AllChecks` — les trois faiblesses d'un coup."

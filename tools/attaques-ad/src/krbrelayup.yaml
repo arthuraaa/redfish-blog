@@ -1,0 +1,43 @@
+nom: KrbRelayUp
+accroche: >
+  Sur un poste du domaine où vous avez un pied, on provoque l'authentification Kerberos du compte
+  machine (SYSTEM) vers un relais local, puis vers LDAPS. Le LDAP accepte l'ajout d'un attribut de
+  délégation restreinte : votre compte devient admin du poste sans jamais toucher un hash.
+diagramme:
+  titre: KrbRelayUp — relais Kerberos vers LDAPS
+  description: >
+    Séquence de KrbRelayUp : coercition d'une authentification Kerberos du compte machine vers le
+    relais local, relais de l'AP-REQ vers LDAPS, ajout de la délégation restreinte, S4U2Self, puis
+    ouverture de session administrateur sur le poste.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "un pied sur le poste", tag: OPS, type: input}
+    - {id: M, nom: Le poste, sous: "compte machine · SYSTEM", tag: CIBLE, type: cible}
+    - {id: DC, nom: Contrôleur AD, sous: "LDAPS · Kerberos", tag: DC, type: backend}
+  légende:
+    butin: "Admin local du poste"
+  etapes:
+    - {etape: 1, de: A, a: M, message: COERCITION, encart: "COM ou WebDAV en local", note: "le contexte SYSTEM s'authentifie en Kerberos vers le relais lancé sur la même machine"}
+    - {etape: 2, de: A, a: DC, message: AP-REQ RELAY, note: "l'AP-REQ est relayé tel quel vers LDAPS : le LDAP croit parler au compte machine"}
+    - {etape: 3, de: A, a: DC, message: ADD RBCD, note: "msDS-AllowedToActOnBehalfOfOtherIdentity pointe vers votre compte"}
+    - {etape: 4, de: A, a: DC, message: S4U2SELF, note: "ticket de service pour n'importe quel utilisateur du poste, signé par le KDC"}
+    - {etape: 5, de: A, a: M, message: SESSION ADMIN, type: butin, note: "ouverture de session administrateur local sur le poste"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Kerberos n'est pas protégé contre le relais quand l'AP-REQ est réutilisé tel quel : le LDAP
+      croit authentifier le compte machine, qui a le droit de modifier les attributs de son propre
+      poste — dont la délégation restreinte. Le correctif de mai 2022 (CVE-2022-33647) durcit ce
+      scénario côté Windows.
+    points:
+      - "**Prérequis** : un pied sur un poste joint au domaine, LDAP signing non appliqué, et un compte du domaine à enregistrer en RBCD."
+      - "**Butin** : admin local sur le poste — et par extension les secrets d'un poste nominatif (LSASS, fichiers utilisateur)."
+      - "Pas d'empreinte sur le DC : tout passe pour une authentification machine légitime."
+  - titre: Comment le détecter
+    points:
+      - "**4624** : ouverture de session Kerberos du compte machine depuis lui-même (relais local)."
+      - "**4662** : écriture de `msDS-AllowedToActOnBehalfOfOtherIdentity` sur le poste, peu après."
+      - "**Parade** : correctif de mai 2022, LDAP signing et channel binding appliqués, WebDAV désactivé si inutile."
+  - titre: Outils
+    points:
+      - "`KrbRelayUp.exe relay -Domain domaine.local -CreateNewComputerAccount` puis `KrbRelayUp.exe spawn -Method RBCD -Domain ...`."
+      - "Variantes : relais vers ADCS (modèle vulnérable) ou vers LDAP sans signing."

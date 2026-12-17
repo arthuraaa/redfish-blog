@@ -351,6 +351,157 @@
        ]
       }
      ]
+    },
+    {
+     "slug": "pkinit",
+     "nom": "PKINIT & certificats",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "unpac",
+       "nom": "unPAC-the-hash",
+       "niveau": "moyen",
+       "chemin": "kerberos/pkinit/unpac",
+       "pret": true,
+       "accroche": "Le PAC d'un TGT obtenu par PKINIT contient le hash NT du compte (PAC_CREDENTIAL_INFO). Avant le correctif de novembre 2022, ce bloc est chiffré avec une clé faible : en demandant son propre ticket en U2U, on récupère le hash NT sans jamais toucher la machine cible.\n",
+       "diagramme": "/diagrams/unpac.html",
+       "titreDiagramme": "unPAC — le hash NT dans le PAC du TGT",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le KDC emballe dans le PAC un bloc d'identifiants du compte demandeur, à destination des scénarios sans accès direct au compte. Ce bloc est chiffré avec une clé dérivée de la session — et avant le correctif de novembre 2022, la négociation retombait sur une clé DES-CRC, cassable dès qu'on la récupère.\n",
+         "points": [
+          "**Prérequis** : un certificat du compte visé (ESC1, ESC8, shadow credentials...) et un DC sans le correctif de novembre 2022.",
+          "**Butin** : le hash NT du compte — utile quand seul un certificat a été obtenu, ou pour enchaîner les attaques à base de hash.",
+          "Le bloc d'identifiants n'existe que pour le compte demandeur : on ne récupère que sa propre clé."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4768** : demandes AS-REQ par PKINIT depuis des postes inattendus, puis U2U immédiat pour le même compte.",
+          "Difficile sinon : l'échange ressemble à une authentification par certificat normale.",
+          "**Parade** : correctif de novembre 2022 (CVE-2022-37966) — le bloc part en AES, indéchiffrable."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`gettgtpkinit.py -pfx-base64 ... domaine/user` puis `getnthash.py domaine/user` (PKINITtools).",
+          "`Rubeus.exe asktgt /user:user /certificate:cert.pfx /getcredentials` fait la chaîne complète."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "http"
+       ],
+       "outils": [
+        "Rubeus",
+        "PKINITtools"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "compte-machine",
+     "nom": "Compte machine & PAC",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "nopac",
+       "nom": "noPac",
+       "niveau": "fort",
+       "chemin": "kerberos/compte-machine/nopac",
+       "pret": true,
+       "accroche": "Deux failles combinées (CVE-2021-42278 et CVE-2021-42287) : on renomme son propre compte machine du nom du contrôleur de domaine, le KDC complète lui-même le `$` manquant, et le TGT obtenu porte l'identité du DC. De là, S4U2Self et DCSync déroulent tout le domaine.\n",
+       "diagramme": "/diagrams/nopac.html",
+       "titreDiagramme": "noPac — un renommage, un TGT de DC",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le KDC suppose que tout compte finissant par `$` est un compte machine, et que le nom machine du contrôleur désigne le contrôleur. Entre la faille de renommage et celle de complétion du `$`, un compte que vous contrôlez devient le DC aux yeux du KDC.\n",
+         "points": [
+          "**Prérequis** : un compte du domaine et un quota machine (`MAQ`) non nul — 10 par défaut.",
+          "**Butin** : réplication DRSUAPI, donc hash krbtgt et tout l'annuaire.",
+          "Chaîne complète en quelques secondes avec l'outil `noPac` (alias Sam the Admin)."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4741 puis 4738 en rafale** : création de compte machine suivie d'un renommage au nom d'un DC.",
+          "**4768** : demande de TGT pour un compte machine par un utilisateur ordinaire, sans pré-authentification machine attendue.",
+          "**Parade** : correctifs de novembre 2021, et `MAQ` à zéro sur les OU utilisateur."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`noPac.exe scan -domain domaine.local -user user -pass mdp` puis `noPac.exe exploit -domain ... -dc ...`.",
+          "Alternatives : `Impacket` en deux étapes (rename puis U2U), ou `MiniNoPac`."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "ldap"
+       ],
+       "outils": [
+        "Impacket"
+       ]
+      },
+      {
+       "slug": "spn-jacking",
+       "nom": "SPN-jacking",
+       "niveau": "fort",
+       "chemin": "kerberos/compte-machine/spn-jacking",
+       "pret": true,
+       "accroche": "Avec un compte machine (quota non nul), on écrit le `dNSHostName` de sa propre machine pour le faire pointer sur le contrôleur de domaine. Les modèles ADCS copient cet attribut dans le SAN : la CA signe un certificat au nom du DC, et Kerberos fait le reste.\n",
+       "diagramme": "/diagrams/spn-jacking.html",
+       "titreDiagramme": "SPN-jacking — la CA signe un certificat de DC",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Un compte peut écrire le `dNSHostName` de sa propre machine. Certains modèles de certificat construisent le nom du sujet depuis cet attribut : ce que la CA signe n'est plus votre identité, mais celle du serveur que vous avez écrit.\n",
+         "points": [
+          "**Prérequis** : `MAQ` supérieure à zéro pour posséder une machine, et un modèle qui copie `dNSHostName` (modèle Machine ou copie).",
+          "**Butin** : un certificat de DC — PKINIT, Schannel vers LDAPS, ou S4U2Self pour DCSync.",
+          "Même famille que Certifried (CVE-2022-26941) : les attributs machine nourrissent les certificats."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4662** sur `dNSHostName` : écriture sur un objet machine qui ne correspond pas à une jointure légitime.",
+          "**4886 / 4887** : demandes de certificats Machine émises depuis des postes qui n'en ont pas l'usage.",
+          "**Parade** : correctif de mai 2022, `MAQ` à zéro, et suppression des droits d'écriture inutiles sur les objets machine."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`certipy req -ca REDFISH-CA -template Machine -machine machine1 -dc-ip 10.0.0.10` après la modification d'attribut.",
+          "Énumération : `certipy find` montre les modèles qui construisent le sujet depuis l'annuaire."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "http",
+        "ldap"
+       ],
+       "outils": [
+        "Certipy"
+       ]
+      }
+     ]
     }
    ],
    "attaques": []
@@ -824,6 +975,52 @@
        "outils": [
         "Certipy"
        ]
+      },
+      {
+       "slug": "esc13",
+       "nom": "ESC13",
+       "niveau": "fort",
+       "chemin": "adcs/modeles/esc13",
+       "pret": true,
+       "accroche": "Un modèle de certificat peut embarquer une « politique d'émission » dont l'OID est lié à un groupe du domaine. Le certificat émis transporte alors le SID de ce groupe dans son PAC : on devient membre du groupe en s'authentifiant, sans toucher l'annuaire.\n",
+       "diagramme": "/diagrams/esc13.html",
+       "titreDiagramme": "ESC13 — l'OID qui vaut appartenance",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Un OID de politique d'émission peut être lié à un groupe universel du domaine (`msDS-OIDToGroupLink`). Quand le KDC construit le PAC d'un ticket demandé avec un certificat portant cet OID, il ajoute le SID du groupe : l'appartenance vient du certificat.\n",
+         "points": [
+          "**Prérequis** : droits d'inscription sur un modèle dont la politique d'émission est liée à un groupe — et un seul groupe par OID.",
+          "**Butin** : les droits du groupe lié, sans modification d'annuaire et sans jointure visible.",
+          "Rare en pratique : la plupart des domaines n'ont aucun OIDToGroupLink — mais un seul suffit."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Énumérer les OID liés : `certipy find` les affiche ; PowerShell sur `msDS-OIDToGroupLink` aussi.",
+          "**4768 par PKINIT** : tickets obtenus avec un certificat dont la politique est liée à un groupe.",
+          "**Parade** : supprimer les liaisons inutiles, resserrer les droits d'inscription du modèle."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`certipy find` liste les politiques d'émission et leurs groupes liés.",
+          "`certipy req -ca REDFISH-CA -template ModeleLie -dc-ip 10.0.0.10` puis PKINIT."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "http",
+        "ldap"
+       ],
+       "outils": [
+        "Certipy"
+       ]
       }
      ]
     },
@@ -1212,6 +1409,155 @@
        "outils": [
         "wsuks",
         "GLPwnIou"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "admin-ca",
+     "nom": "Administration de la CA",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "esc5",
+       "nom": "ESC5",
+       "niveau": "fort",
+       "chemin": "adcs/admin-ca/esc5",
+       "pret": true,
+       "accroche": "Pas besoin de modèle fautif : un droit d'écriture sur les objets de la PKI — le serveur AD CS, le conteneur des modèles, NTAuthCertificates — suffit à détourner l'infrastructure. Chaque objet ouvre sa propre voie vers un certificat menteur.\n",
+       "diagramme": "/diagrams/esc5.html",
+       "titreDiagramme": "ESC5 — les objets qui portent la PKI",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Toute la chaîne de confiance des certificats est stockée dans l'annuaire. Qui écrit dans ces objets réécrit la confiance : l'identité que la CA signe, la liste des CA acceptées par le domaine, ou les modèles proposés aux utilisateurs.\n",
+         "points": [
+          "**Prérequis** : GenericWrite, Owns, ou un équivalent sur un objet PKI — souvent un héritage d'OU oublié.",
+          "**Butin** : selon l'objet, un certificat de DC (Certifried), une CA pirate acceptée par le domaine, ou un modèle taillé pour ESC1.",
+          "Certipy `find -vulnerable` liste ces droits comme vulnérabilités ESC5."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4662** : écritures sur `ntAuthCertificates`, sur le conteneur d'inscription, ou sur l'objet du serveur CA.",
+          "Audit des ACL PKI : comparer aux groupes légitimes (Cert Publishers, admins PKI).",
+          "**Parade** : cloisonner l'admin PKI, retirer les droits hérités parasites, surveiller NTAuthCertificates."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`certipy find -vulnerable` (voies ESC5 incluses).",
+          "Locksmith (module PowerShell) pour l'audit rapide."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "ldap",
+        "http"
+       ],
+       "outils": [
+        "Certipy"
+       ]
+      },
+      {
+       "slug": "esc7",
+       "nom": "ESC7",
+       "niveau": "fort",
+       "chemin": "adcs/admin-ca/esc7",
+       "pret": true,
+       "accroche": "Le droit ManageCA sur une autorité de certification ne demande aucun modèle fautif : il permet de se nommer officier, puis d'approuver sa propre demande de certificat — avec le nom d'un administrateur dans le SAN.\n",
+       "diagramme": "/diagrams/esc7.html",
+       "titreDiagramme": "ESC7 — se nommer officier de la CA",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "La CA sépare deux droits : administrer la CA (ManageCA) et approuver les demandes (ManageCertificates). ManageCA permet d'ajouter qui l'on veut dans la liste des officiers — et donc de boucler la boucle seul.\n",
+         "points": [
+          "**Prérequis** : le droit ManageCA sur la CA (`certipy ca` le vérifie), ou ManageCertificates directement.",
+          "**Butin** : un certificat au nom de votre choix — PKINIT si la correspondance forte le permet, sinon Schannel.",
+          "Le modèle `SubCA` existe par défaut : sa demande est refusée mais reste en attente, prête à être approuvée."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4882** : modification de la configuration de la CA — dont la liste des officiers.",
+          "**4887 / 4888** : approbation et émission manuelles par un officier inattendu.",
+          "**Parade** : restreindre ManageCA aux vrais administrateurs de la CA, auditer la liste des officiers."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`certipy ca -ca REDFISH-CA -add-officer user` puis demande `SubCA`, approbation et émission avec `certipy req -retrieve ...`.",
+          "`certipy find` affiche les droits ManageCA/ManageCertificates par utilisateur."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "http"
+       ],
+       "outils": [
+        "Certipy"
+       ]
+      },
+      {
+       "slug": "golden-certificate",
+       "nom": "Golden Certificate",
+       "niveau": "fort",
+       "chemin": "adcs/admin-ca/golden-certificate",
+       "pret": true,
+       "accroche": "Voler la clé privée de la CA, c'est pouvoir signer n'importe quel certificat — au nom de n'importe qui, y compris l'administrateur du domaine. Pas de modèle fautif, pas de demande : la forge est entre vos mains, jusqu'au renouvellement du certificat de la CA.\n",
+       "diagramme": "/diagrams/golden-certificate.html",
+       "titreDiagramme": "Golden Certificate — signer comme la CA",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Tout ESC repose sur la signature de la CA. Si vous détenez sa clé privée, vous n'avez plus besoin de faille : vous êtes la CA.\n",
+         "points": [
+          "**Prérequis** : admin local sur le serveur AD CS (export du certificat avec sa clé), accès à une sauvegarde de la CA, ou DPAPI.",
+          "**Butin** : des certificats pour n'importe quel compte, aussi longtemps que le certificat de la CA reste en place.",
+          "La clé de la CA est protégée par DPAPI machine : les outils d'extraction la sortent du magasin local."
+         ]
+        },
+        {
+         "titre": "Les erreurs classiques",
+         "points": [
+          "Oublier que la persistance survit aux resets de mots de passe : seul le **renouvellement** du certificat de la CA invalide les forgeries.",
+          "Confondre avec le Golden Ticket : ici, le hash krbtgt n'est jamais nécessaire."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Exports de certificats avec clé privée sur le serveur CA (événements Schannel **36868/36869**, audit du magasin).",
+          "**4768 par PKINIT** : TGT demandés avec des certificats dont la chaîne remonte à la CA mais sans demande préalable (4886/4887).",
+          "**Parade** : HSM ou isolation de la clé, admins locaux du serveur CA restreints, sauvegardes de la CA protégées."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "mimikatz `crypto::certificates /export` (sur le serveur CA, en SYSTEM).",
+          "`certipy forge -ca-pfx REDFISH-CA.pfx -upn administrateur -domain domaine.local` puis `certipy auth`."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "http"
+       ],
+       "outils": [
+        "Certipy",
+        "Mimikatz"
        ]
       }
      ]
@@ -1633,6 +1979,58 @@
        ]
       }
      ]
+    },
+    {
+     "slug": "relais-kerberos",
+     "nom": "Relais Kerberos",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "krbrelayup",
+       "nom": "KrbRelayUp",
+       "niveau": "fort",
+       "chemin": "relay/relais-kerberos/krbrelayup",
+       "pret": true,
+       "accroche": "Sur un poste du domaine où vous avez un pied, on provoque l'authentification Kerberos du compte machine (SYSTEM) vers un relais local, puis vers LDAPS. Le LDAP accepte l'ajout d'un attribut de délégation restreinte : votre compte devient admin du poste sans jamais toucher un hash.\n",
+       "diagramme": "/diagrams/krbrelayup.html",
+       "titreDiagramme": "KrbRelayUp — relais Kerberos vers LDAPS",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Kerberos n'est pas protégé contre le relais quand l'AP-REQ est réutilisé tel quel : le LDAP croit authentifier le compte machine, qui a le droit de modifier les attributs de son propre poste — dont la délégation restreinte. Le correctif de mai 2022 (CVE-2022-33647) durcit ce scénario côté Windows.\n",
+         "points": [
+          "**Prérequis** : un pied sur un poste joint au domaine, LDAP signing non appliqué, et un compte du domaine à enregistrer en RBCD.",
+          "**Butin** : admin local sur le poste — et par extension les secrets d'un poste nominatif (LSASS, fichiers utilisateur).",
+          "Pas d'empreinte sur le DC : tout passe pour une authentification machine légitime."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4624** : ouverture de session Kerberos du compte machine depuis lui-même (relais local).",
+          "**4662** : écriture de `msDS-AllowedToActOnBehalfOfOtherIdentity` sur le poste, peu après.",
+          "**Parade** : correctif de mai 2022, LDAP signing et channel binding appliqués, WebDAV désactivé si inutile."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`KrbRelayUp.exe relay -Domain domaine.local -CreateNewComputerAccount` puis `KrbRelayUp.exe spawn -Method RBCD -Domain ...`.",
+          "Variantes : relais vers ADCS (modèle vulnérable) ou vers LDAP sans signing."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "ldap"
+       ],
+       "outils": [
+        "KrbRelayUp"
+       ]
+      }
+     ]
     }
    ],
    "attaques": []
@@ -1939,6 +2337,116 @@
      ]
     },
     {
+     "slug": "compte-dc",
+     "nom": "Le compte du DC",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "zerologon",
+       "nom": "ZeroLogon",
+       "niveau": "fort",
+       "chemin": "credentials/compte-dc/zerologon",
+       "pret": true,
+       "accroche": "Une faiblesse de chiffrement dans le protocole Netlogon (CVE-2020-1472) laisse deviner une session « toute nulle » en 256 essais. Une fois la session validée, on se fait passer pour le contrôleur de domaine et on vide son mot de passe machine : le domaine entier se réplique vers nous.\n",
+       "diagramme": "/diagrams/zerologon.html",
+       "titreDiagramme": "ZeroLogon — vider le mot de passe du DC",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Netlogon chiffre l'échange de validation avec AES-CFB8, un mode qui exige un IV aléatoire. Le protocole fixait l'IV à 16 octets nuls : quand la clé de session est nulle aussi, tout le chiffrement sort des zéros. En renvoyant systématiquement un credential nul, une session sur 256 est validée d'elle-même.\n",
+         "points": [
+          "**Prérequis** : atteindre le port 135/49664 du contrôleur — aucun compte nécessaire.",
+          "**Butin** : l'identité du DC, qui a le droit de répliquer tout l'annuaire via DRSUAPI.",
+          "Le credential nul n'est accepté qu'en moyenne après 256 tentatives — le PoC boucle jusqu'à la réussite."
+         ]
+        },
+        {
+         "titre": "Les erreurs classiques",
+         "points": [
+          "Ne pas réinitialiser le mot de passe machine du DC **deux fois** (ou sur deux DC) : le domaine ne se réplique plus.",
+          "Oublier que la validation fonctionne en moyenne à la 256e tentative : un PoC qui s'arrête trop tôt a simplement raté son tir."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "**4742** : changement de mot de passe sur le compte machine du DC sans opération planifiée.",
+          "**5805 et 5827–5831** : échecs de canal sécurisé Netlogon après le vidage du mot de passe.",
+          "**Parade** : correctif d'août 2020 puis mode d'application (enforcement) de Netlogon en février 2021."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`zerologon.py DC01 IP_DC` (PoC Secura) puis `secretsdump.py -no-pass -just-dc domaine/DC01$`.",
+          "Réparation : `reset-zerologon` du PoC, ou réinitialisation du mot de passe machine du DC depuis un second DC."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "moyen",
+       "protocoles": [
+        "rpc"
+       ],
+       "outils": [
+        "Impacket"
+       ]
+      },
+      {
+       "slug": "rodc",
+       "nom": "RODC — le DC en lecture seule",
+       "niveau": "moyen",
+       "chemin": "credentials/compte-dc/rodc",
+       "pret": true,
+       "accroche": "Un contrôleur en lecture seule garde une copie partielle de l'annuaire et sa propre clé krbtgt numérotée. Qui le compromet obtient ces secrets — limités, mais réels : les mots de passe des comptes mis en cache sur le site, forgés en tickets sans toucher le DC principal.\n",
+       "diagramme": "/diagrams/rodc.html",
+       "titreDiagramme": "RODC — la clé numérotée du site",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Un RODC détient sa propre clé krbtgt, numérotée (krbtgt_12345), et une base partielle : seuls les comptes autorisés par la politique de réplication y stockent leur mot de passe. La compromission reste locale — mais suffit pour durer sur un site.\n",
+         "points": [
+          "**Prérequis** : admin local (ou SYSTEM) sur le RODC — souvent un site distant peu surveillé.",
+          "**Butin** : la clé krbtgt du RODC et les hash des comptes cachés sur le site (liste « Autorisés » de la réplication).",
+          "Les comptes protégés (admins du domaine) sont exclus de la réplication par défaut."
+         ]
+        },
+        {
+         "titre": "Les erreurs classiques",
+         "points": [
+          "Croire qu'un RODC compromis donne le domaine entier : la clé numérotée ne forge pas de Golden Ticket global.",
+          "Oublier le lien inverse : un compte compromis **autorisé** en réplication finit en cache sur le RODC — et donc attaquable ici."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Ouvertures de session administrateur inattendues sur le RODC (4624/4672 depuis le site).",
+          "Usage de VSS ou ntdsutil sur un serveur qui n'en a jamais l'usage.",
+          "**Parade** : liste « Refusés » de la réplication à jour, admins locaux du RODC restreints (LAPS), supervision du site."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`secretsdump.py -use-vss domaine/rodc01$@IP_RODC` — base et secrets locaux.",
+          "`ntdsutil` en local, ou mimikatz `lsadump::dcsync /dc:RODC01` pour un compte précis."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "kerberos",
+        "ldap"
+       ],
+       "outils": [
+        "Impacket"
+       ]
+      }
+     ]
+    },
+    {
      "slug": "secrets",
      "nom": "Secrets du domaine",
      "sous": [],
@@ -2077,6 +2585,52 @@
        "outils": [
         "gMSADumper",
         "NetExec"
+       ]
+      },
+      {
+       "slug": "dpapi-backup",
+       "nom": "Clé de sauvegarde DPAPI",
+       "niveau": "fort",
+       "chemin": "credentials/secrets/dpapi-backup",
+       "pret": true,
+       "accroche": "DPAPI chiffre les secrets des utilisateurs avec des masterkeys, elles-mêmes sauvegardées par une clé de domaine. Un admin du domaine peut lire cette clé sur un contrôleur : tous les mots de passe enregistrés des postes du domaine se déchiffrent alors comme un simple fichier.\n",
+       "diagramme": "/diagrams/dpapi-backup.html",
+       "titreDiagramme": "DPAPI — une clé pour tous les secrets",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Chaque utilisateur dérive ses masterkeys de son mot de passe, mais DPAPI en garde une sauvegarde chiffrée par la clé de domaine `{GUID}kd`, stockée dans le dossier de protection du DC. La lire demande d'être admin du domaine — puis tout le domaine se déchiffre hors ligne.\n",
+         "points": [
+          "**Prérequis** : admin du domaine sur un contrôleur (lecture du dossier de protection), puis les fichiers de profils des postes.",
+          "**Butin** : mots de passe enregistrés (Chrome, Edge, IE), Credential Manager, mots de passe de tâches planifiées, fichiers EFS.",
+          "Fonctionne même après changement de mot de passe : la sauvegarde de masterkey reste valide."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Accès inattendu au dossier `Protection` du DC (`C:\\Users\\All Users\\Microsoft\\Crypto\\Protect`).",
+          "Trafic SMB massif vers les profils utilisateurs depuis un poste d'admin.",
+          "**Parade** : limiter les sessions DA (workstation attack inverse), Credential Guard, LAPS pour les comptes locaux."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "mimikatz `lsadump::backupkeys /server:DC01 /system`.",
+          "`DonPAPI` ou `SharpDPAPI triage` après récupération de la clé."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "smb",
+        "rpc"
+       ],
+       "outils": [
+        "SharpDPAPI",
+        "DonPAPI"
        ]
       }
      ]
@@ -2261,6 +2815,146 @@
        "outils": [
         "NetExec",
         "kerbrute"
+       ]
+      },
+      {
+       "slug": "dcc2",
+       "nom": "Identifiants en cache (DCC2)",
+       "niveau": "moyen",
+       "chemin": "credentials/poste/dcc2",
+       "pret": true,
+       "accroche": "Un portable qui se connecte rarement au contrôleur garde les hash de ses dernières sessions en local (DCC2). Admin du poste, on les extrait et on les casse hors ligne : le mot de passe du compte du domaine ressort — même sans jamais parler au DC.\n",
+       "diagramme": "/diagrams/dcc2.html",
+       "titreDiagramme": "DCC2 — le cache qui parle trop",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Windows garde par défaut les 10 dernières ouvertures de session (`CachedLogonsCount`) sous forme de hash DCC2 dans la ruche SECURITY. L'objectif : permettre la connexion hors ligne — y compris pour un attaquant qui casse le hash hors ligne.\n",
+         "points": [
+          "**Prérequis** : admin local sur le poste (portable de nomade = cible idéale).",
+          "**Butin** : le mot de passe en clair d'un compte du domaine — parfois un compte admin.",
+          "DCC2 résiste mieux que NTLM (itérations PBKDF2) : les mots de passe faibles tombent quand même."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "`reg save HKLM\\SECURITY` et `reg save HKLM\\SYSTEM` par un processus inconnu.",
+          "**Parade** : `CachedLogonsCount` à 1 ou 2, Credential Guard, mots de passe longs pour les nomades."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`secretsdump.py -system system.save -security security.save LOCAL`.",
+          "mimikatz `lsadump::cache` ; `hashcat -m 2100 dcc2.txt dico.txt`."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "smb"
+       ],
+       "outils": [
+        "Impacket",
+        "Hashcat"
+       ]
+      },
+      {
+       "slug": "secrets-locaux",
+       "nom": "Secrets des postes et scripts",
+       "niveau": "moyen",
+       "chemin": "credentials/poste/secrets-locaux",
+       "pret": true,
+       "accroche": "Les identifiants traînent partout hors de l'annuaire : fichiers unattend.xml, registre AutoLogon, historique PowerShell, scripts de déploiement. Une lecture méthodique des postes et des partages fournit souvent un mot de passe d'admin — réutilisé partout.\n",
+       "diagramme": "/diagrams/secrets-locaux.html",
+       "titreDiagramme": "Secrets locaux — la lecture méthodique",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Les déploiements Windows ont toujours traîné des identifiants : compte admin local dans `unattend.xml`, session AutoLogon en clair dans le registre, commandes avec mot de passe dans l'historique PowerShell. Ces artefacts survivent aux projets qui les ont créés.\n",
+         "points": [
+          "**Prérequis** : un compte du domaine pour lire les partages ; un admin local pour le registre des postes.",
+          "**Butin** : mots de passe d'admin local (souvent identiques partout avant LAPS), comptes de service, secrets d'applications.",
+          "L'historique PSReadLine garde les commandes tapées — y compris `net user ... /domain` avec mot de passe."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Inventaire : chercher `unattend.xml`, `sysprep.inf`, clés `AutoAdminLogon`, fichiers `ConsoleHost_history.txt`.",
+          "Détecter la lecture en masse des partages (4663 en rafale depuis un même poste).",
+          "**Parade** : LAPS (admin local unique par poste), purge des scripts historiques, Credential Guard pour AutoLogon."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`Snaffler`, `winPEAS`, `Seatbelt` pour la collecte.",
+          "Historique PowerShell : `ConsoleHost_history.txt` dans `%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine`."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "smb"
+       ],
+       "outils": [
+        "Snaffler",
+        "Seatbelt"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "partages",
+     "nom": "Partages & fichiers",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "partages",
+       "nom": "Chasse aux partages",
+       "niveau": "moyen",
+       "chemin": "credentials/partages/partages",
+       "pret": true,
+       "accroche": "Les partages de fichiers du domaine concentrent les secrets oubliés : scripts avec mots de passe, configurations applicatives, coffres de mots de passe, sauvegardes de machines. Un compte lambda suffit pour tout lire — et l'outil fait le tri.\n",
+       "diagramme": "/diagrams/partages.html",
+       "titreDiagramme": "Partages — où traînent les secrets",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Les partages accumulent tout ce que les équipes y déposent depuis des années : scripts de login, exports de configuration, sauvegardes de machines virtuelles, coffres personnels. Les ACL suivent rarement — la lecture reste ouverte au premier compte venu.\n",
+         "points": [
+          "**Prérequis** : n'importe quel compte du domaine (l'énumération des partages est libre).",
+          "**Butin** : mots de passe dans les scripts, comptes de service dans les configs, coffres à casser hors ligne.",
+          "Un `.kdbx` oublié + un dictionnaire valent souvent un admin local."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Lectures massives de partages par un seul compte (4663/5145 en rafale).",
+          "Inventaire des ACL de partages : qui peut lire quoi, et pourquoi.",
+          "**Parade** : ACL de partages revues, secrets déplacés dans un gestionnaire, purge des scripts historiques."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`Snaffler.exe -s -d domaine.local` — cherche les secrets dans les partages accessibles.",
+          "`crackmapexec smb IP --shares` pour l'énumération, `net share` en local."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "smb"
+       ],
+       "outils": [
+        "Snaffler"
        ]
       }
      ]
@@ -2797,6 +3491,95 @@
       "http"
      ],
      "outils": []
+    },
+    {
+     "slug": "proxynotshell",
+     "nom": "ProxyNotShell & OWASSRF",
+     "niveau": "fort",
+     "chemin": "exchange/proxynotshell",
+     "pret": true,
+     "accroche": "La suite des failles Exchange de 2022 : une SSRF authentifiée (CVE-2022-41040) glisse vers le backend PowerShell, la désérialisation (CVE-2022-41082) exécute du code en SYSTEM, et le rôle Exchange Windows Permissions termine le travail vers l'annuaire.\n",
+     "diagramme": "/diagrams/proxynotshell.html",
+     "titreDiagramme": "ProxyNotShell — d'OWA au domaine",
+     "sections": [
+      {
+       "titre": "Pourquoi ça marche",
+       "texte": "Exchange expose un frontal IIS qui parle au backend PowerShell. La SSRF authentifiée contourne le filtrage du frontal, le backend désérialise sans limites, et le processus Exchange — exécuté en SYSTEM avec des droits étendus — devient le tremplin parfait vers l'annuaire.\n",
+       "points": [
+        "**Prérequis** : un compte OWA valide (ProxyNotShell) ou un accès OWA pour OWASSRF — et un Exchange exposé, non patché.",
+        "**Butin** : webshell SYSTEM sur Exchange, puis chemin vers DA via le groupe Exchange Windows Permissions.",
+        "Les deux variantes laissent des traces IIS : URLs anormales vers `PowerShell` et `Autodiscover`."
+       ]
+      },
+      {
+       "titre": "Comment le détecter",
+       "points": [
+        "Journaux IIS : requêtes vers `autodiscover.json` contenant `PowerShell` ou `mscorlib`.",
+        "Fichiers `.aspx` inattendus dans `FrontEnd\\HttpProxy\\` — webshells classiques.",
+        "**Parade** : correctifs de novembre 2022, règles de réécriture d'URL en attendant, ECP/OWA non exposés à Internet."
+       ]
+      },
+      {
+       "titre": "Outils",
+       "points": [
+        "PoC publics ProxyNotShell / OWASSRF, webshell en `.aspx` déposé via la SSRF.",
+        "Vérification d'exposition : page `/owa/` accessible depuis Internet = à surveiller."
+       ]
+      }
+     ],
+     "prerequis": "compte",
+     "bruit": "moyen",
+     "protocoles": [
+      "http"
+     ],
+     "outils": [
+      "PowerShell"
+     ]
+    },
+    {
+     "slug": "applicationimpersonation",
+     "nom": "Rôle ApplicationImpersonation",
+     "niveau": "moyen",
+     "chemin": "exchange/applicationimpersonation",
+     "pret": true,
+     "accroche": "Le rôle RBAC Exchange ApplicationImpersonation autorise l'emprunt d'identité EWS : une application (ou un attaquant qui l'a obtenu) lit toutes les boîtes du tenant comme si elle en était le propriétaire — messages, brouillons, pièces jointes.\n",
+     "diagramme": "/diagrams/applicationimpersonation.html",
+     "titreDiagramme": "ApplicationImpersonation — toutes les boîtes",
+     "sections": [
+      {
+       "titre": "Pourquoi ça marche",
+       "texte": "Le rôle ApplicationImpersonation existe pour les applications (archivage, eDiscovery). Il est souvent attribué « au coup par cours » et jamais retiré : qui détient le rôle (ou le compte de l'app concernée) lit chaque boîte sans alerte.\n",
+       "points": [
+        "**Prérequis** : le rôle ApplicationImpersonation — ou un compte d'application qui l'a déjà.",
+        "**Butin** : lecture intégrale des boîtes, sans toucher aux mots de passe ni déclencher d'alerte de connexion inhabituelle.",
+        "L'emprunt se fait via EWS avec l'en-tête `ExchangeImpersonation` — un seul compte, toutes les boîtes."
+       ]
+      },
+      {
+       "titre": "Comment le détecter",
+       "points": [
+        "Audit des attributions de rôle : `Get-ManagementRoleAssignment -Role ApplicationImpersonation` — retirer ce qui n'est plus utilisé.",
+        "Journaux IIS/EWS : volume d'appels `ExchangeImpersonation` par application, à comparer aux usages légitimes.",
+        "**Parade** : scoper le rôle (CustomResourceScope), révoquer les attributions dormantes, comptes d'app dédiés et MFA."
+       ]
+      },
+      {
+       "titre": "Outils",
+       "points": [
+        "`Get-ManagementRoleAssignment -Role ApplicationImpersonation | fl RoleAssignee` (audit).",
+        "Lecture via EWS : bibliothèque `exchangelib` avec emprunt d'identité."
+       ]
+      }
+     ],
+     "prerequis": "prive",
+     "bruit": "discret",
+     "protocoles": [
+      "http"
+     ],
+     "outils": [
+      "MailSniper",
+      "PowerShell"
+     ]
     }
    ]
   },
@@ -2941,6 +3724,51 @@
        "bruit": "discret",
        "protocoles": [
         "http"
+       ],
+       "outils": [
+        "SharpSCCM"
+       ]
+      },
+      {
+       "slug": "sccm-adminservice",
+       "nom": "AdminService & relais NTLM",
+       "niveau": "fort",
+       "chemin": "ecosysteme/sccm/sccm-adminservice",
+       "pret": true,
+       "accroche": "L'AdminService de SCCM (l'API REST du fournisseur SMS) accepte l'authentification NTLM. On contraint une authentification machine du site, on la relaie vers l'AdminService, et on crée une application dont le script s'exécutera en SYSTEM sur tous les clients visés.\n",
+       "diagramme": "/diagrams/sccm-adminservice.html",
+       "titreDiagramme": "AdminService — du relais NTLM au SYSTEM",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le fournisseur SCCM (AdminService/WMI) fait confiance à l'authentification de l'ordinateur : l'agent et les serveurs du site l'utilisent en permanence. Relayer une authentification machine, c'est hériter de ces droits — dont la création d'applications exécutées sur les clients.\n",
+         "points": [
+          "**Prérequis** : atteindre le serveur SCCM/SMS Provider, et une coercition NTLM possible (pas de SMB signing appliqué côté client).",
+          "**Butin** : exécution en SYSTEM sur tout client SCCM de la collection visée.",
+          "Sans coercition possible : les secrets NAA ou PXE (voir fiches dédiées) sont les alternatives."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Applications créées hors fenêtre de change, par des comptes/ordinateurs inattendus.",
+          "Relais : connexion NTLM d'un ordinateur vers l'AdminService, sans outil d'administration derrière.",
+          "**Parade** : SMB signing appliqué, restreindre l'AdminService, audit des créations d'application (ConfigMgr audit)."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`SharpSCCM get secret` et interactions AdminService ; relais avec `ntlmrelayx` vers l'AdminService.",
+          "Énumération : `SharpSCCM get site-info -dc IP` pour repérer le site."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "discret",
+       "protocoles": [
+        "http",
+        "ntlm"
        ],
        "outils": [
         "SharpSCCM"
@@ -3492,6 +4320,91 @@
      "bruit": "discret",
      "protocoles": [],
      "outils": []
+    },
+    {
+     "slug": "always-install-elevated",
+     "nom": "Always Install Elevated",
+     "niveau": "moyen",
+     "chemin": "local/always-install-elevated",
+     "pret": true,
+     "accroche": "Deux clés de registre à 1 — une posée par une GPO côté machine, une écrivable par l'utilisateur — et Windows installe n'importe quel MSI avec les droits SYSTEM. La mise à jour d'applications mal configurée devient une escalade en deux commandes.\n",
+     "diagramme": "/diagrams/always-install-elevated.html",
+     "titreDiagramme": "Always Install Elevated — deux clés, un SYSTEM",
+     "sections": [
+      {
+       "titre": "Pourquoi ça marche",
+       "texte": "Cette politique existe pour laisser des utilisateurs installer des logiciels gérés. Windows exige que **les deux clés** (machine et utilisateur) soient à 1 : la machine est posée par une GPO, l'utilisateur écrit la sienne — et l'installateur devient SYSTEM.\n",
+       "points": [
+        "**Prérequis** : utilisateur local, et la clé machine posée (souvent une GPO d'applications héritée).",
+        "**Butin** : exécution en SYSTEM sur le poste.",
+        "Vérification instantanée : `powerup.bat` / `Get-AlwaysInstallElevated`."
+       ]
+      },
+      {
+       "titre": "Comment le détecter",
+       "points": [
+        "**4657** : écriture de la valeur `AlwaysInstallElevated` côté utilisateur.",
+        "**4688** : `msiexec` lancé avec les droits SYSTEM hors déploiement légitime.",
+        "**Parade** : retirer la GPO qui pose la clé machine — sans elle, l'attaque est morte."
+       ]
+      },
+      {
+       "titre": "Outils",
+       "points": [
+        "`powerup.bat` ou `Get-AlwaysInstallElevated` pour la vérification.",
+        "`msfvenom -p windows/x64/exec CMD='...' -f msi > payload.msi` puis `msiexec /q /i payload.msi`."
+       ]
+      }
+     ],
+     "prerequis": "compte",
+     "bruit": "discret",
+     "protocoles": [],
+     "outils": [
+      "PowerUp"
+     ]
+    },
+    {
+     "slug": "services-faibles",
+     "nom": "Services Windows faibles",
+     "niveau": "moyen",
+     "chemin": "local/services-faibles",
+     "pret": true,
+     "accroche": "Un service Windows tourne en SYSTEM — mais son chemin n'est pas quoté, son binaire est modifiable, ou sa configuration se réécrit. Trois faiblesses classiques, un même résultat : l'exécution en SYSTEM au prochain démarrage ou redémarrage du service.\n",
+     "diagramme": "/diagrams/services-faibles.html",
+     "titreDiagramme": "Services faibles — trois chemins vers SYSTEM",
+     "sections": [
+      {
+       "titre": "Pourquoi ça marche",
+       "texte": "Les services s'exécutent en SYSTEM, mais leur définition (chemin, ACL du binaire, configuration) est parfois accessible à un utilisateur simple. Windows exécute ce qui est configuré — pas ce qui était prévu.\n",
+       "points": [
+        "**Prérequis** : utilisateur local, et une des trois faiblesses présente.",
+        "**Butin** : SYSTEM au prochain démarrage du service (souvent immédiat avec `sc start`).",
+        "Les trois se vérifient en une commande avec PowerUp ou accesschk."
+       ]
+      },
+      {
+       "titre": "Comment le détecter",
+       "points": [
+        "**7045 / 4697** : installation ou modification de service par un compte inattendu.",
+        "**4657** : écritures dans `HKLM\\SYSTEM\\CurrentControlSet\\Services`.",
+        "**Parade** : ACL par défaut Windows (ne pas desserrer), chemins quotés, audit des services tiers."
+       ]
+      },
+      {
+       "titre": "Outils",
+       "points": [
+        "`accesschk.exe -uwcqv user *` (Sysinternals) — droits sur les services.",
+        "`powerup.bat` / `Invoke-AllChecks` — les trois faiblesses d'un coup."
+       ]
+      }
+     ],
+     "prerequis": "compte",
+     "bruit": "discret",
+     "protocoles": [],
+     "outils": [
+      "PowerUp",
+      "Accesschk"
+     ]
     }
    ]
   },
@@ -3714,6 +4627,50 @@
      "bruit": "moyen",
      "protocoles": [],
      "outils": []
+    },
+    {
+     "slug": "ssp",
+     "nom": "SSP personnalisé",
+     "niveau": "fort",
+     "chemin": "persistence/ssp",
+     "pret": true,
+     "accroche": "Un Security Support Provider est une DLL que LSASS charge pour authentifier. En en enregistrant une sur le contrôleur de domaine, chaque ouverture de session du domaine passe dedans — et les mots de passe arrivent en clair dans un journal, en persistance.\n",
+     "diagramme": "/diagrams/ssp.html",
+     "titreDiagramme": "SSP personnalisé — LSASS enregistre tout",
+     "sections": [
+      {
+       "titre": "Pourquoi ça marche",
+       "texte": "LSASS charge les SSP déclarés dans la clé `LSA\\\\Security Packages` (ou `OSConfig`). La DLL reçoit chaque négociation d'authentification — dont les mots de passe en clair au moment du logon interactif ou du service.\n",
+       "points": [
+        "**Prérequis** : SYSTEM sur le contrôleur de domaine (admin du domaine, ou accès SYSTEM via une autre voie).",
+        "**Butin** : les mots de passe en clair de chaque compte qui se connecte — en persistance, jusqu'au retrait de la DLL.",
+        "Variante en mémoire : `misc::memssp` injecte un SSP sans DLL sur disque (perdu au reboot)."
+       ]
+      },
+      {
+       "titre": "Comment le détecter",
+       "points": [
+        "**4657** : écritures dans la clé `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa`.",
+        "DLL non signées chargées dans LSASS (Sysmon événement 7, `lsass.exe`).",
+        "**Parade** : LSA Protection (RunAsPPL) bloque le chargement de SSP non signés, signature requise, audit de la clé LSA."
+       ]
+      },
+      {
+       "titre": "Outils",
+       "points": [
+        "mimikatz `misc::memssp` (en mémoire) ou dépôt de `mimilib.dll` + clé LSA.",
+        "Recherche : `Get-ItemProperty HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa | select Security Packages`."
+       ]
+      }
+     ],
+     "prerequis": "prive",
+     "bruit": "discret",
+     "protocoles": [
+      "rpc"
+     ],
+     "outils": [
+      "Mimikatz"
+     ]
     }
    ]
   },
@@ -3967,6 +4924,664 @@
        ],
        "outils": [
         "AADInternals"
+       ]
+      }
+     ]
+    }
+   ],
+   "attaques": []
+  },
+  {
+   "slug": "azure",
+   "nom": "Azure & Entra ID",
+   "sous": [
+    {
+     "slug": "jetons",
+     "nom": "Jetons & consentement",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "device-code-phishing",
+       "nom": "Phishing par code d'appareil",
+       "niveau": "fort",
+       "chemin": "azure/jetons/device-code-phishing",
+       "pret": true,
+       "accroche": "L'attaquant demande un code d'appareil OAuth, le fait saisir par la victime sur la page Microsoft de connexion d'appareil, et récupère les jetons — MFA incluse, sans jamais toucher au mot de passe.\n",
+       "diagramme": "/diagrams/device-code-phishing.html",
+       "titreDiagramme": "Code d'appareil — la victime approuve pour vous",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le flux « code d'appareil » existe pour les écrans sans clavier (TV, consoles). Il n'exige aucune validation côté appareil demandeur : qui saisit le code et approuve fournit les jetons à qui les demande. La victime voit la page Microsoft officielle — et l'attaque passe les MFA classiques.\n",
+         "points": [
+          "**Prérequis** : aucun compte. La victime suffit — et un tenant qui autorise le flux device code.",
+          "**Butin** : jetons de rafraîchissement durables, accès Graph et Office, MFA déjà validée.",
+          "Campagne célèbre de 2023 : pièces jointes PowerPoint « Fastfile » avec code d'appareil Russe."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journaux de connexion : flux « Device code » avec applications ou adresses IP inhabituelles.",
+          "Alertes : approbation d'appareil depuis un endroit où la victime n'est pas.",
+          "**Parade** : bloquer le flux device code par accès conditionnel, MFA résistante au phishing (FIDO2), sensibilisation."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`ROADtools` et scripts OAuth pour le polling du jeton.",
+          "Page officielle : `microsoft.com/devicelogin` — l'attaque n'héberge rien."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "discret",
+       "protocoles": [
+        "graph",
+        "http"
+       ],
+       "outils": [
+        "ROADtools"
+       ]
+      },
+      {
+       "slug": "consentement-illicite",
+       "nom": "Consentement illicite",
+       "niveau": "fort",
+       "chemin": "azure/jetons/consentement-illicite",
+       "pret": true,
+       "accroche": "Une application « multi-tenant » crédible demande l'accès à la boîte et aux fichiers. L'utilisateur consent sur la page officielle Microsoft — et l'application extrait les données via Graph avec un jeton durable, sans mot de passe ni MFA à contourner.\n",
+       "diagramme": "/diagrams/consentement-illicite.html",
+       "titreDiagramme": "Consentement — le oui qui ouvre la boîte",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le consentement utilisateur est un raccourci pratique : il évite de demander à un admin pour chaque application. Mais il met le pouvoir d'autorisation entre les mains de chaque utilisateur — et une page d'autorisation Microsoft convainc plus qu'un faux login.\n",
+         "points": [
+          "**Prérequis** : un tenant qui autorise le consentement utilisateur (réglage par défaut dans beaucoup de tenants).",
+          "**Butin** : jetons Graph durables — boîte, fichiers, Teams — sans mot de passe ni MFA à contourner.",
+          "Si un admin consent : l'application touche tout le tenant (consentement à l'échelle)."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journaux d'audit : « Consent to application » — nom de l'app, scopes, éditeur inconnu.",
+          "Applications enterprise inconnues avec des scopes larges et des connexions Graph massives.",
+          "**Parade** : consentement utilisateur désactivé (ou limité aux éditeurs vérifiés, scopes bas), flux d'admin consent, revue des apps enterprise."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Enregistrement d'app (portail ou Graph), génération du lien de consentement, puis `ROADtools` pour l'extraction.",
+          "Audit : `Get-MgServicePrincipal` et journaux d'audit de consentement."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "discret",
+       "protocoles": [
+        "graph"
+       ],
+       "outils": [
+        "ROADtools"
+       ]
+      },
+      {
+       "slug": "mfa-fatigue",
+       "nom": "Fatigue MFA",
+       "niveau": "moyen",
+       "chemin": "azure/jetons/mfa-fatigue",
+       "pret": true,
+       "accroche": "Le mot de passe est connu (fuite, spraying), mais la MFA bloque. L'attaquant déclenche des notifications Authenticator en rafale — souvent la nuit — jusqu'à ce que la victime approuve pour que ça s'arrête.\n",
+       "diagramme": "/diagrams/mfa-fatigue.html",
+       "titreDiagramme": "MFA fatigue — l'approbation par lassitude",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "La MFA par notification transforme la sécurité en sollicitation : chaque tentative de connexion déclenche une demande à l'utilisateur. En répétant, l'attaquant inverse la charge — c'est la victime qui finit par valider.\n",
+         "points": [
+          "**Prérequis** : le mot de passe d'un compte en MFA push (fuite, spraying, rejeu).",
+          "**Butin** : une session authentifiée, MFA satisfaite — puis souvent l'enrôlement d'un nouvel appareil MFA pour durer.",
+          "Après l'accès, l'attaquant s'auto-inscrit souvent une seconde méthode MFA : la persistance suit."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Rafales de demandes MFA pour un même compte (journaux de connexion, échecs MFA en série).",
+          "Connexions réussies à des heures inhabituelles, suivies d'un enrôlement MFA supplémentaire.",
+          "**Parade** : number matching (le numéro à saisir casse le réflexe « approuver tout »), MFA résistante au phishing, verrouillage après N échecs."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Déclenchement par simple connexion répétée (OWA, Teams) — le push part à chaque tentative.",
+          "Scripts publics de « MFA push bombing » automatisent la rafale."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "moyen",
+       "protocoles": [
+        "graph",
+        "http"
+       ],
+       "outils": []
+      },
+      {
+       "slug": "foci",
+       "nom": "Jetons FOCI (apps first-party)",
+       "niveau": "moyen",
+       "chemin": "azure/jetons/foci",
+       "pret": true,
+       "accroche": "Les applications Microsoft officielles partagent une surface d'échange de jetons (FOCI) : un jeton de rafraîchissement obtenu sur Office peut être échangé contre des jetons Azure CLI, Graph, ou d'autres applications first-party — et donner sur l'abonnement Azure.\n",
+       "diagramme": "/diagrams/foci.html",
+       "titreDiagramme": "FOCI — un jeton, toutes les apps",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Microsoft classe ses applications par « famille » (FOCI) : un jeton de rafraîchissement émis pour une app de la famille est accepté pour en émettre d'autres. Le jeton volé sur Office devient un jeton Azure CLI — sans consentement, sans re-authentification.\n",
+         "points": [
+          "**Prérequis** : un jeton de rafraîchissement first-party (phishing, vol de PRT, code d'appareil).",
+          "**Butin** : accès Azure CLI / ARM, Graph, Outlook — la surface complète de la famille.",
+          "Redoutable en chaîne : le phishing Office devient un accès Azure."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journaux de connexion : app demandée ≠ app d'origine du jeton, plateforme inhabituelle (CLI depuis une IP de résidentiel).",
+          "Connexions Azure CLI sans usage légitime côté utilisateur.",
+          "**Parade** : token protection (liaison du jeton au poste), accès conditionnel strict sur les apps CLI, révoquer les refresh tokens après incident."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`ROADtools` et scripts d'échange FOCI (famille OAuth de Microsoft).",
+          "Détection : journaux de connexion avec `incomingTokenType` et app IDs incohérents."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "graph"
+       ],
+       "outils": [
+        "ROADtools"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "roles",
+     "nom": "Rôles & applications",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "pta-fantome",
+       "nom": "Agent PTA fantôme",
+       "niveau": "fort",
+       "chemin": "azure/roles/pta-fantome",
+       "pret": true,
+       "accroche": "L'authentification pass-through valide les mots de passe via des agents installés sur vos serveurs. Un attaquant qui contrôle un Global Admin enregistre son propre agent : chaque connexion du tenant passe par lui, en clair — et tout mot de passe devient acceptable.\n",
+       "diagramme": "/diagrams/pta-fantome.html",
+       "titreDiagramme": "PTA fantôme — intercepter toutes les connexions",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "En PTA, la validation du mot de passe se fait on-prem par des agents que le tenant peut enregistrer à distance. L'API d'enregistrement fait confiance au rôle — elle ne vérifie pas où l'agent s'exécute. Un agent pirate, c'est un trojan d'identité : il reçoit tout et décide de tout.\n",
+         "points": [
+          "**Prérequis** : Global Admin ou Administrateur d'identité hybride (volé via une autre fiche).",
+          "**Butin** : les identifiants de chaque compte qui se connecte — et la validation de n'importe quel mot de passe.",
+          "Persistance idéale : changer tous les mots de passe ne coupe pas l'accès."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Portail Entra : liste des agents PTA — tout agent inconnu est critique (alerte dédiée Microsoft).",
+          "Journaux d'enregistrement d'agent (`onPremisesPublishingProfiles`) hors fenêtre de change.",
+          "**Parade** : PIM sur les rôles sensibles, alertes sur l'enregistrement d'agent, revoir les agents après tout incident d'admin."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`AADInternals` : `Get-AADIntAccessTokenForPTA` puis installation d'un agent pirate.",
+          "Audit : portail Entra → « Authentification pass-through » → agents."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "graph",
+        "http"
+       ],
+       "outils": [
+        "AADInternals"
+       ]
+      },
+      {
+       "slug": "sp-secrets",
+       "nom": "Secrets de principal de service",
+       "niveau": "fort",
+       "chemin": "azure/roles/sp-secrets",
+       "pret": true,
+       "accroche": "Un Administrateur d'applications peut ajouter un secret à n'importe quel principal de service. Sur une app privilégiée — Exchange, Intune, Graph avec des rôles à rallonge — ce secret donne des jetons d'application durables, sans utilisateur ni MFA.\n",
+       "diagramme": "/diagrams/sp-secrets.html",
+       "titreDiagramme": "Secrets de SP — le jeton sans utilisateur",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le rôle Administrateur d'applications existe pour gérer les applications — dont l'ajout de secrets. Il s'applique aussi aux enterprise apps d'éditeurs et aux SP Microsoft, qui portent souvent des rôles privilégiés. Un secret ajouté, un flux `client_credentials`, et l'application parle avec ses droits.\n",
+         "points": [
+          "**Prérequis** : Administrateur d'applications (ou Développeur d'applications sur ses propres apps) et un SP cible privilégié.",
+          "**Butin** : des jetons d'application durables — pas de MFA, pas de compte, pas de reset qui coupe l'accès.",
+          "Chaîne classique : secret sur le SP Exchange → EWS sur toutes les boîtes → chasse aux secrets."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journaux d'audit : événements « Update application — Certificates and secrets management » sur les SP non gérés par votre processus.",
+          "Connexions de principal de service inhabituelles (nouvelle IP, nouveau secret, volume anormal).",
+          "**Parade** : ne pas utiliser le rôle d'admin d'app pour les SP d'éditeurs, managed identities quand c'est possible, alertes sur les nouveaux secrets."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Portail Entra → Applications d'entreprise → Secrets ; ou Graph API.",
+          "`ROADtools` / `AADInternals` pour les jetons `client_credentials` après l'ajout du secret."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "graph"
+       ],
+       "outils": [
+        "AADInternals",
+        "ROADtools"
+       ]
+      },
+      {
+       "slug": "intune-scripts",
+       "nom": "Intune : scripts en SYSTEM",
+       "niveau": "fort",
+       "chemin": "azure/roles/intune-scripts",
+       "pret": true,
+       "accroche": "Intune déploie des scripts PowerShell qui s'exécutent en SYSTEM sur les appareils gérés. Qui tient le rôle Intune pousse un script ciblé sur le poste d'un administrateur du domaine — et devient SYSTEM sur ce poste.\n",
+       "diagramme": "/diagrams/intune-scripts.html",
+       "titreDiagramme": "Intune — un script sur le poste du DA",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Intune est un canal de déploiement légitime avec des droits SYSTEM sur les appareils. Le contenu du script est visible par l'utilisateur — mais il s'exécute en SYSTEM, et l'affectation peut viser n'importe quel appareil du tenant, y compris ceux des admins.\n",
+         "points": [
+          "**Prérequis** : Administrateur Intune (ou rôle avec droits sur les scripts) — souvent confondu avec un rôle « IT support ».",
+          "**Butin** : SYSTEM sur les postes gérés, dont ceux des admins du domaine.",
+          "Le pont hybride parfait : Intune est dans le cloud, les postes sont dans le domaine."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Audit Intune : création de scripts et affectations hors fenêtre de change.",
+          "Sur les postes : scripts Intune inconnus dans les journaux d'exécution (IntuneManagementExtension.log).",
+          "**Parade** : rôles Intune restreints (pas de Global Admin), affectations revues, EDR sur les postes des admins."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Portail Intune → Appareils → Scripts ; ou Graph API.",
+          "Chaîne classique : SYSTEM sur poste → dump de LSASS (voir fiche « Dump de LSASS »)."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "moyen",
+       "protocoles": [
+        "graph"
+       ],
+       "outils": [
+        "PowerShell"
+       ]
+      },
+      {
+       "slug": "app-proxy",
+       "nom": "Application Proxy",
+       "niveau": "fort",
+       "chemin": "azure/roles/app-proxy",
+       "pret": true,
+       "accroche": "Application Proxy publie des applications internes sur Internet via des connecteurs. Qui tient le rôle d'Administrateur d'applications publie une app interne de son choix — portail, RDP web, file serve — et y accède sans VPN, depuis l'extérieur.\n",
+       "diagramme": "/diagrams/app-proxy.html",
+       "titreDiagramme": "Application Proxy — l'interne sur Internet",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Application Proxy est un reverse proxy : un connecteur installé à l'intérieur ouvre une connexion sortante vers Entra, qui republie l'application sur une URL externe. Le rôle qui gère les applications gère donc implicitement le périmètre réseau exposé.\n",
+         "points": [
+          "**Prérequis** : Administrateur d'applications (ou d'applications cloud) et un serveur interne où installer le connecteur.",
+          "**Butin** : accès HTTP(S) aux applications internes depuis Internet — et un pied dans le réseau interne.",
+          "Erreur classique des équipes : installer le connecteur sur un contrôleur de domaine."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Applications enterprise publiées via Application Proxy : revue régulière de la liste.",
+          "Installations de connecteur hors fenêtre de change (audit Entra + journaux des serveurs).",
+          "**Parade** : rôles restreints, connecteurs jamais sur un DC, pré-authentification Entra obligatoire."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Portail Entra → Application Proxy → publier une app ; connecteur à télécharger.",
+          "Énumération : `Get-MgApplication` ou journaux d'audit « Publish application »."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "http"
+       ],
+       "outils": [
+        "AzureCli"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "config",
+     "nom": "Configurations à risque",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "auth-heritage",
+       "nom": "Authentification héritée",
+       "niveau": "fort",
+       "chemin": "azure/config/auth-heritage",
+       "pret": true,
+       "accroche": "POP, IMAP, SMTP AUTH : les protocoles hérités ne supportent pas la MFA moderne et contournent les accès conditionnels qui exigent une authentification forte. Un simple spray de mots de passe sur IMAP ouvre le compte — MFA pourtant activée.\n",
+       "diagramme": "/diagrams/auth-heritage.html",
+       "titreDiagramme": "Héritée — la porte sans MFA",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Les accès conditionnels s'appliquent aux authentifications modernes. Les protocoles hérités (authentification basique POP/IMAP/SMTP) ne transportent pas la MFA : tant qu'ils sont actifs, ils sont le contournement de tout le reste.\n",
+         "points": [
+          "**Prérequis** : authentification basique encore active sur Exchange Online (ou un service fédéré qui l'accepte).",
+          "**Butin** : accès à la boîte, puis jetons via OWA/Graph — le compte entier, MFA comprise.",
+          "Le spray hérité est aussi le plus silencieux : peu d'alertes nativement."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journaux de connexion : « Client App » = IMAP, POP3, SMTP, Exchange ActiveSync — en rafale pour un même compte ou une même IP.",
+          "Tentatives réussies sur protocole hérité pour des comptes « MFA everywhere ».",
+          "**Parade** : accès conditionnel « Bloquer l'authentification héritée », désactivation de l'auth basique Exchange Online (imposée par Microsoft), MFA partout."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`MSOLSpray` (Office 365) — spray via l'endpoint Entra, détectable mais réel.",
+          "Pour IMAP : `curl --url 'imaps://outlook.office365.com/'` avec AUTH PLAIN."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "moyen",
+       "protocoles": [
+        "http"
+       ],
+       "outils": [
+        "MSOLSpray"
+       ]
+      },
+      {
+       "slug": "groupes-dynamiques",
+       "nom": "Groupes dynamiques",
+       "niveau": "moyen",
+       "chemin": "azure/config/groupes-dynamiques",
+       "pret": true,
+       "accroche": "Un groupe dynamique recrute ses membres par une règle sur les attributs. Si la règle porte sur un attribut que vous pouvez modifier, vous entrez dans le groupe — et héritez de ses rôles, licences ou exemptions d'accès conditionnel.\n",
+       "diagramme": "/diagrams/groupes-dynamiques.html",
+       "titreDiagramme": "Dynamique — l'attribut qui décide",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Les groupes dynamiques déplacent la décision d'appartenance vers les attributs. Si un attribut de la règle est écrit par l'utilisateur lui-même (ou par un processus à sa portée), l'appartenance devient auto-service — sans jamais toucher au groupe.\n",
+         "points": [
+          "**Prérequis** : Entra ID P1 (les groupes dynamiques le demandent) et un groupe dynamique sur un attribut modifiable.",
+          "**Butin** : les droits du groupe — rôles attribués au groupe, exemptions CA, licences premium.",
+          "Inventaire d'abord : lister les groupes dynamiques et leurs règles, puis tester les attributs."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Audit : changements d'attributs utilisateurs suivis d'une entrée dans un groupe à privilèges.",
+          "Revue des règles dynamiques : quels attributs, écrits par qui ?",
+          "**Parade** : règles sur des attributs admin-only (extensionAttribute on-prem), PIM sur les rôles, revue des groupes dynamiques."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`Get-MgGroup -Filter \"membershipRuleProcessingState eq 'On'\"` — les groupes dynamiques.",
+          "Modification : Graph Explorer ou `Update-MgUser` sur l'attribut ciblé."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "graph"
+       ],
+       "outils": [
+        "AzureCli"
+       ]
+      },
+      {
+       "slug": "dns-abandonne",
+       "nom": "Domaine DNS abandonné",
+       "niveau": "moyen",
+       "chemin": "azure/config/dns-abandonne",
+       "pret": true,
+       "accroche": "Un domaine ou sous-domaine abandonné — entrée CNAME pendentif vers un service cloud, ou domaine personnalisé supprimé d'un tenant — se réclame chez le même service. Le trafic web et les mails du domaine arrivent alors chez l'attaquant.\n",
+       "diagramme": "/diagrams/dns-abandonne.html",
+       "titreDiagramme": "DNS abandonné — réclamer le nom",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Les services cloud vérifient l'appartenance d'un nom par un enregistrement DNS. Quand le nom est abandonné — ressource supprimée, domaine sorti du tenant — la vérification redevient disponible pour le premier arrivé. L'entrée DNS d'origine pointe toujours : le trafic suit.\n",
+         "points": [
+          "**Prérequis** : repérer le nom abandonné (énumération de sous-domaines, certstream, outils de takeover).",
+          "**Butin** : le trafic web du sous-domaine, les mails du domaine (MX), et la crédibilité du nom pour le phishing.",
+          "Variante Entra : un domaine personnalisé supprimé d'un tenant peut être ajouté et vérifié dans un autre."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Surveiller les CNAME pendentifs vers vos services cloud (`*.azurewebsites.net`, `*.cloudapp.azure.com`).",
+          "Alertes de création de ressources sur des noms connus de l'entreprise.",
+          "**Parade** : inventaire des noms externes, suppression des entrées DNS orphelines, verrouillage du tenant (domaines réservés)."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`can-i-take-over-xyz` (référence des services vulnérables), `subjack`, `nuclei -t takeover`.",
+          "Entra : `Get-MgDomain` sur le domaine suspect."
+         ]
+        }
+       ],
+       "prerequis": "aucun",
+       "bruit": "discret",
+       "protocoles": [
+        "dns",
+        "http"
+       ],
+       "outils": []
+      }
+     ]
+    },
+    {
+     "slug": "pivot",
+     "nom": "Azure vers AD",
+     "sous": [],
+     "attaques": [
+      {
+       "slug": "imds-identity",
+       "nom": "Identités managées (IMDS)",
+       "niveau": "fort",
+       "chemin": "azure/pivot/imds-identity",
+       "pret": true,
+       "accroche": "Sur une VM Azure, l'identité managée fournit des jetons via un service local non authentifié (IMDS). Qui exécute du code sur la VM interroge l'IMDS et obtient les jetons de l'identité — vers Key Vault, Graph ou l'abonnement, selon ses rôles.\n",
+       "diagramme": "/diagrams/imds-identity.html",
+       "titreDiagramme": "IMDS — le jeton local de la VM",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "L'IMDS est un service local (169.254.169.254) qui répond sans authentification à toute requête avec l'en-tête `Metadata: true`. Il est conçu pour l'application — pas pour un attaquant qui a pris sa place. La limite est la documentation : peu d'équipes savent dire quels rôles porte chaque identité.\n",
+         "points": [
+          "**Prérequis** : exécution de code (ou SSRF) sur une VM avec identité managée — ou App Service avec identité activée.",
+          "**Butin** : jetons selon les rôles de l'identité : secrets de Key Vault, Graph, ressources ARM.",
+          "Enchaînement classique : jeton Key Vault → secrets d'infrastructure → pivot vers d'autres ressources."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Connexions de principal de service (l'identité) depuis la VM — volumes et ressources inhabituels.",
+          "Accès Key Vault anormaux depuis des VM qui n'en ont pas l'usage.",
+          "**Parade** : rôles de l'identité au strict minimum, filtrer l'IMDS (pas d'accès réseau à 169.254.169.254 pour les process non approuvés), logs d'accès Key Vault."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`curl -H 'Metadata: true' 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://vault.azure.net'`.",
+          "`ROADtools`, `AzureCli` pour consommer les jetons obtenus."
+         ]
+        }
+       ],
+       "prerequis": "compte",
+       "bruit": "discret",
+       "protocoles": [
+        "http",
+        "graph"
+       ],
+       "outils": [
+        "AzureCli",
+        "ROADtools"
+       ]
+      },
+      {
+       "slug": "hybrid-runbook",
+       "nom": "Runbook hybride",
+       "niveau": "fort",
+       "chemin": "azure/pivot/hybrid-runbook",
+       "pret": true,
+       "accroche": "Les runbooks Azure Automation peuvent s'exécuter sur un « worker hybride » : une machine de votre réseau interne, en SYSTEM. Qui peut créer ou modifier des runbooks exécute du code dans le réseau interne — sans VPN, sans accès direct.\n",
+       "diagramme": "/diagrams/hybrid-runbook.html",
+       "titreDiagramme": "Runbook hybride — du cloud au réseau interne",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Le worker hybride tire ses travaux depuis Azure : il exécute localement ce que le compte Automation lui envoie. C'est le pont cloud → interne le plus direct — et le moins surveillé, car les runbooks passent pour de l'automatisation légitime.\n",
+         "points": [
+          "**Prérequis** : Contributeur Automation (ou droits sur les runbooks) et un worker hybride existant.",
+          "**Butin** : exécution en SYSTEM sur une machine du réseau interne, souvent un serveur technique.",
+          "Chaîne cloud → AD par excellence : à croiser avec les fiches hybrides (Entra Connect, PRT)."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Audit Automation : créations et modifications de runbooks hors fenêtre de change.",
+          "Sur le worker : exécutions de runbooks inattendues, processus PowerShell parentAutomationAgent.",
+          "**Parade** : rôles Automation restreints, workers épinglés et surveillés (EDR), runbooks sous revue de code."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "Portail Azure → Automation → Runbooks ; ou `Az` PowerShell (`Start-AzAutomationRunbook`).",
+          "Chaîne vers l'AD : `secretsdump` local, mouvement latéral (voir fiches dédiées)."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "moyen",
+       "protocoles": [
+        "http",
+        "graph"
+       ],
+       "outils": [
+        "AzureCli",
+        "PowerShell"
+       ]
+      },
+      {
+       "slug": "dc-dans-azure",
+       "nom": "DC dans Azure",
+       "niveau": "fort",
+       "chemin": "azure/pivot/dc-dans-azure",
+       "pret": true,
+       "accroche": "Les contrôleurs de domaine hébergés en VM Azure partagent le sort de l'abonnement : un Contributeur sur la ressource exporte le disque, le monte hors ligne, et extrait la base AD complète — ntds.dit comprise.\n",
+       "diagramme": "/diagrams/dc-dans-azure.html",
+       "titreDiagramme": "DC dans Azure — le disque raconte tout",
+       "sections": [
+        {
+         "titre": "Pourquoi ça marche",
+         "texte": "Un instantané de disque ne touche pas à la VM : ni arrêt, ni alerte côté Windows. L'export produit une URL signée — le téléchargement ne passe pas par le réseau interne. Toute la sécurité du DC se résume alors aux droits Azure du groupe de ressources.\n",
+         "points": [
+          "**Prérequis** : Contributeur (ou Data Operator) sur la VM ou son groupe de ressources — un rôle souvent trop distribué.",
+          "**Butin** : ntds.dit et ruches système : hash de tous les comptes, krbtgt compris.",
+          "Variante : la fonction « Run command » exécute du script dans la VM sans credentials."
+         ]
+        },
+        {
+         "titre": "Comment le détecter",
+         "points": [
+          "Journal d'activité Azure : `Microsoft.Compute/snapshots/write` et `beginGetAccess` (exports) hors fenêtre de change.",
+          "Alertes sur les exports de disques vers des URL signées.",
+          "**Parade** : rôles Azure au strict minimum (PIM), DC hors des abonnements partagés, chiffrement de disque avec clés gérées (CMK)."
+         ]
+        },
+        {
+         "titre": "Outils",
+         "points": [
+          "`az snapshot create` puis `az disk grant-access -s 3600` pour l'URL signée.",
+          "`guestmount` / `7z` sur le VHD, puis `secretsdump.py` avec SYSTEM + ntds.dit."
+         ]
+        }
+       ],
+       "prerequis": "prive",
+       "bruit": "discret",
+       "protocoles": [
+        "http",
+        "smb"
+       ],
+       "outils": [
+        "AzureCli",
+        "Impacket"
        ]
       }
      ]
@@ -4294,6 +5909,143 @@
    "outils": [
     "Impacket",
     "Rubeus"
+   ]
+  },
+  {
+   "slug": "unpac",
+   "nom": "unPAC-the-hash",
+   "niveau": "moyen",
+   "chemin": "kerberos/pkinit/unpac",
+   "pret": true,
+   "accroche": "Le PAC d'un TGT obtenu par PKINIT contient le hash NT du compte (PAC_CREDENTIAL_INFO). Avant le correctif de novembre 2022, ce bloc est chiffré avec une clé faible : en demandant son propre ticket en U2U, on récupère le hash NT sans jamais toucher la machine cible.\n",
+   "diagramme": "/diagrams/unpac.html",
+   "titreDiagramme": "unPAC — le hash NT dans le PAC du TGT",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le KDC emballe dans le PAC un bloc d'identifiants du compte demandeur, à destination des scénarios sans accès direct au compte. Ce bloc est chiffré avec une clé dérivée de la session — et avant le correctif de novembre 2022, la négociation retombait sur une clé DES-CRC, cassable dès qu'on la récupère.\n",
+     "points": [
+      "**Prérequis** : un certificat du compte visé (ESC1, ESC8, shadow credentials...) et un DC sans le correctif de novembre 2022.",
+      "**Butin** : le hash NT du compte — utile quand seul un certificat a été obtenu, ou pour enchaîner les attaques à base de hash.",
+      "Le bloc d'identifiants n'existe que pour le compte demandeur : on ne récupère que sa propre clé."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4768** : demandes AS-REQ par PKINIT depuis des postes inattendus, puis U2U immédiat pour le même compte.",
+      "Difficile sinon : l'échange ressemble à une authentification par certificat normale.",
+      "**Parade** : correctif de novembre 2022 (CVE-2022-37966) — le bloc part en AES, indéchiffrable."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`gettgtpkinit.py -pfx-base64 ... domaine/user` puis `getnthash.py domaine/user` (PKINITtools).",
+      "`Rubeus.exe asktgt /user:user /certificate:cert.pfx /getcredentials` fait la chaîne complète."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "http"
+   ],
+   "outils": [
+    "Rubeus",
+    "PKINITtools"
+   ]
+  },
+  {
+   "slug": "nopac",
+   "nom": "noPac",
+   "niveau": "fort",
+   "chemin": "kerberos/compte-machine/nopac",
+   "pret": true,
+   "accroche": "Deux failles combinées (CVE-2021-42278 et CVE-2021-42287) : on renomme son propre compte machine du nom du contrôleur de domaine, le KDC complète lui-même le `$` manquant, et le TGT obtenu porte l'identité du DC. De là, S4U2Self et DCSync déroulent tout le domaine.\n",
+   "diagramme": "/diagrams/nopac.html",
+   "titreDiagramme": "noPac — un renommage, un TGT de DC",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le KDC suppose que tout compte finissant par `$` est un compte machine, et que le nom machine du contrôleur désigne le contrôleur. Entre la faille de renommage et celle de complétion du `$`, un compte que vous contrôlez devient le DC aux yeux du KDC.\n",
+     "points": [
+      "**Prérequis** : un compte du domaine et un quota machine (`MAQ`) non nul — 10 par défaut.",
+      "**Butin** : réplication DRSUAPI, donc hash krbtgt et tout l'annuaire.",
+      "Chaîne complète en quelques secondes avec l'outil `noPac` (alias Sam the Admin)."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4741 puis 4738 en rafale** : création de compte machine suivie d'un renommage au nom d'un DC.",
+      "**4768** : demande de TGT pour un compte machine par un utilisateur ordinaire, sans pré-authentification machine attendue.",
+      "**Parade** : correctifs de novembre 2021, et `MAQ` à zéro sur les OU utilisateur."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`noPac.exe scan -domain domaine.local -user user -pass mdp` puis `noPac.exe exploit -domain ... -dc ...`.",
+      "Alternatives : `Impacket` en deux étapes (rename puis U2U), ou `MiniNoPac`."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "ldap"
+   ],
+   "outils": [
+    "Impacket"
+   ]
+  },
+  {
+   "slug": "spn-jacking",
+   "nom": "SPN-jacking",
+   "niveau": "fort",
+   "chemin": "kerberos/compte-machine/spn-jacking",
+   "pret": true,
+   "accroche": "Avec un compte machine (quota non nul), on écrit le `dNSHostName` de sa propre machine pour le faire pointer sur le contrôleur de domaine. Les modèles ADCS copient cet attribut dans le SAN : la CA signe un certificat au nom du DC, et Kerberos fait le reste.\n",
+   "diagramme": "/diagrams/spn-jacking.html",
+   "titreDiagramme": "SPN-jacking — la CA signe un certificat de DC",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Un compte peut écrire le `dNSHostName` de sa propre machine. Certains modèles de certificat construisent le nom du sujet depuis cet attribut : ce que la CA signe n'est plus votre identité, mais celle du serveur que vous avez écrit.\n",
+     "points": [
+      "**Prérequis** : `MAQ` supérieure à zéro pour posséder une machine, et un modèle qui copie `dNSHostName` (modèle Machine ou copie).",
+      "**Butin** : un certificat de DC — PKINIT, Schannel vers LDAPS, ou S4U2Self pour DCSync.",
+      "Même famille que Certifried (CVE-2022-26941) : les attributs machine nourrissent les certificats."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4662** sur `dNSHostName` : écriture sur un objet machine qui ne correspond pas à une jointure légitime.",
+      "**4886 / 4887** : demandes de certificats Machine émises depuis des postes qui n'en ont pas l'usage.",
+      "**Parade** : correctif de mai 2022, `MAQ` à zéro, et suppression des droits d'écriture inutiles sur les objets machine."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`certipy req -ca REDFISH-CA -template Machine -machine machine1 -dc-ip 10.0.0.10` après la modification d'attribut.",
+      "Énumération : `certipy find` montre les modèles qui construisent le sujet depuis l'annuaire."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "http",
+    "ldap"
+   ],
+   "outils": [
+    "Certipy"
    ]
   },
   {
@@ -4737,6 +6489,52 @@
    ]
   },
   {
+   "slug": "esc13",
+   "nom": "ESC13",
+   "niveau": "fort",
+   "chemin": "adcs/modeles/esc13",
+   "pret": true,
+   "accroche": "Un modèle de certificat peut embarquer une « politique d'émission » dont l'OID est lié à un groupe du domaine. Le certificat émis transporte alors le SID de ce groupe dans son PAC : on devient membre du groupe en s'authentifiant, sans toucher l'annuaire.\n",
+   "diagramme": "/diagrams/esc13.html",
+   "titreDiagramme": "ESC13 — l'OID qui vaut appartenance",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Un OID de politique d'émission peut être lié à un groupe universel du domaine (`msDS-OIDToGroupLink`). Quand le KDC construit le PAC d'un ticket demandé avec un certificat portant cet OID, il ajoute le SID du groupe : l'appartenance vient du certificat.\n",
+     "points": [
+      "**Prérequis** : droits d'inscription sur un modèle dont la politique d'émission est liée à un groupe — et un seul groupe par OID.",
+      "**Butin** : les droits du groupe lié, sans modification d'annuaire et sans jointure visible.",
+      "Rare en pratique : la plupart des domaines n'ont aucun OIDToGroupLink — mais un seul suffit."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Énumérer les OID liés : `certipy find` les affiche ; PowerShell sur `msDS-OIDToGroupLink` aussi.",
+      "**4768 par PKINIT** : tickets obtenus avec un certificat dont la politique est liée à un groupe.",
+      "**Parade** : supprimer les liaisons inutiles, resserrer les droits d'inscription du modèle."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`certipy find` liste les politiques d'émission et leurs groupes liés.",
+      "`certipy req -ca REDFISH-CA -template ModeleLie -dc-ip 10.0.0.10` puis PKINIT."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "http",
+    "ldap"
+   ],
+   "outils": [
+    "Certipy"
+   ]
+  },
+  {
    "slug": "esc8",
    "nom": "ESC8",
    "niveau": "fort",
@@ -5102,6 +6900,148 @@
    "outils": [
     "wsuks",
     "GLPwnIou"
+   ]
+  },
+  {
+   "slug": "esc5",
+   "nom": "ESC5",
+   "niveau": "fort",
+   "chemin": "adcs/admin-ca/esc5",
+   "pret": true,
+   "accroche": "Pas besoin de modèle fautif : un droit d'écriture sur les objets de la PKI — le serveur AD CS, le conteneur des modèles, NTAuthCertificates — suffit à détourner l'infrastructure. Chaque objet ouvre sa propre voie vers un certificat menteur.\n",
+   "diagramme": "/diagrams/esc5.html",
+   "titreDiagramme": "ESC5 — les objets qui portent la PKI",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Toute la chaîne de confiance des certificats est stockée dans l'annuaire. Qui écrit dans ces objets réécrit la confiance : l'identité que la CA signe, la liste des CA acceptées par le domaine, ou les modèles proposés aux utilisateurs.\n",
+     "points": [
+      "**Prérequis** : GenericWrite, Owns, ou un équivalent sur un objet PKI — souvent un héritage d'OU oublié.",
+      "**Butin** : selon l'objet, un certificat de DC (Certifried), une CA pirate acceptée par le domaine, ou un modèle taillé pour ESC1.",
+      "Certipy `find -vulnerable` liste ces droits comme vulnérabilités ESC5."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4662** : écritures sur `ntAuthCertificates`, sur le conteneur d'inscription, ou sur l'objet du serveur CA.",
+      "Audit des ACL PKI : comparer aux groupes légitimes (Cert Publishers, admins PKI).",
+      "**Parade** : cloisonner l'admin PKI, retirer les droits hérités parasites, surveiller NTAuthCertificates."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`certipy find -vulnerable` (voies ESC5 incluses).",
+      "Locksmith (module PowerShell) pour l'audit rapide."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "ldap",
+    "http"
+   ],
+   "outils": [
+    "Certipy"
+   ]
+  },
+  {
+   "slug": "esc7",
+   "nom": "ESC7",
+   "niveau": "fort",
+   "chemin": "adcs/admin-ca/esc7",
+   "pret": true,
+   "accroche": "Le droit ManageCA sur une autorité de certification ne demande aucun modèle fautif : il permet de se nommer officier, puis d'approuver sa propre demande de certificat — avec le nom d'un administrateur dans le SAN.\n",
+   "diagramme": "/diagrams/esc7.html",
+   "titreDiagramme": "ESC7 — se nommer officier de la CA",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "La CA sépare deux droits : administrer la CA (ManageCA) et approuver les demandes (ManageCertificates). ManageCA permet d'ajouter qui l'on veut dans la liste des officiers — et donc de boucler la boucle seul.\n",
+     "points": [
+      "**Prérequis** : le droit ManageCA sur la CA (`certipy ca` le vérifie), ou ManageCertificates directement.",
+      "**Butin** : un certificat au nom de votre choix — PKINIT si la correspondance forte le permet, sinon Schannel.",
+      "Le modèle `SubCA` existe par défaut : sa demande est refusée mais reste en attente, prête à être approuvée."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4882** : modification de la configuration de la CA — dont la liste des officiers.",
+      "**4887 / 4888** : approbation et émission manuelles par un officier inattendu.",
+      "**Parade** : restreindre ManageCA aux vrais administrateurs de la CA, auditer la liste des officiers."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`certipy ca -ca REDFISH-CA -add-officer user` puis demande `SubCA`, approbation et émission avec `certipy req -retrieve ...`.",
+      "`certipy find` affiche les droits ManageCA/ManageCertificates par utilisateur."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "http"
+   ],
+   "outils": [
+    "Certipy"
+   ]
+  },
+  {
+   "slug": "golden-certificate",
+   "nom": "Golden Certificate",
+   "niveau": "fort",
+   "chemin": "adcs/admin-ca/golden-certificate",
+   "pret": true,
+   "accroche": "Voler la clé privée de la CA, c'est pouvoir signer n'importe quel certificat — au nom de n'importe qui, y compris l'administrateur du domaine. Pas de modèle fautif, pas de demande : la forge est entre vos mains, jusqu'au renouvellement du certificat de la CA.\n",
+   "diagramme": "/diagrams/golden-certificate.html",
+   "titreDiagramme": "Golden Certificate — signer comme la CA",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Tout ESC repose sur la signature de la CA. Si vous détenez sa clé privée, vous n'avez plus besoin de faille : vous êtes la CA.\n",
+     "points": [
+      "**Prérequis** : admin local sur le serveur AD CS (export du certificat avec sa clé), accès à une sauvegarde de la CA, ou DPAPI.",
+      "**Butin** : des certificats pour n'importe quel compte, aussi longtemps que le certificat de la CA reste en place.",
+      "La clé de la CA est protégée par DPAPI machine : les outils d'extraction la sortent du magasin local."
+     ]
+    },
+    {
+     "titre": "Les erreurs classiques",
+     "points": [
+      "Oublier que la persistance survit aux resets de mots de passe : seul le **renouvellement** du certificat de la CA invalide les forgeries.",
+      "Confondre avec le Golden Ticket : ici, le hash krbtgt n'est jamais nécessaire."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Exports de certificats avec clé privée sur le serveur CA (événements Schannel **36868/36869**, audit du magasin).",
+      "**4768 par PKINIT** : TGT demandés avec des certificats dont la chaîne remonte à la CA mais sans demande préalable (4886/4887).",
+      "**Parade** : HSM ou isolation de la clé, admins locaux du serveur CA restreints, sauvegardes de la CA protégées."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "mimikatz `crypto::certificates /export` (sur le serveur CA, en SYSTEM).",
+      "`certipy forge -ca-pfx REDFISH-CA.pfx -upn administrateur -domain domaine.local` puis `certipy auth`."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "http"
+   ],
+   "outils": [
+    "Certipy",
+    "Mimikatz"
    ]
   },
   {
@@ -5502,6 +7442,51 @@
    ]
   },
   {
+   "slug": "krbrelayup",
+   "nom": "KrbRelayUp",
+   "niveau": "fort",
+   "chemin": "relay/relais-kerberos/krbrelayup",
+   "pret": true,
+   "accroche": "Sur un poste du domaine où vous avez un pied, on provoque l'authentification Kerberos du compte machine (SYSTEM) vers un relais local, puis vers LDAPS. Le LDAP accepte l'ajout d'un attribut de délégation restreinte : votre compte devient admin du poste sans jamais toucher un hash.\n",
+   "diagramme": "/diagrams/krbrelayup.html",
+   "titreDiagramme": "KrbRelayUp — relais Kerberos vers LDAPS",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Kerberos n'est pas protégé contre le relais quand l'AP-REQ est réutilisé tel quel : le LDAP croit authentifier le compte machine, qui a le droit de modifier les attributs de son propre poste — dont la délégation restreinte. Le correctif de mai 2022 (CVE-2022-33647) durcit ce scénario côté Windows.\n",
+     "points": [
+      "**Prérequis** : un pied sur un poste joint au domaine, LDAP signing non appliqué, et un compte du domaine à enregistrer en RBCD.",
+      "**Butin** : admin local sur le poste — et par extension les secrets d'un poste nominatif (LSASS, fichiers utilisateur).",
+      "Pas d'empreinte sur le DC : tout passe pour une authentification machine légitime."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4624** : ouverture de session Kerberos du compte machine depuis lui-même (relais local).",
+      "**4662** : écriture de `msDS-AllowedToActOnBehalfOfOtherIdentity` sur le poste, peu après.",
+      "**Parade** : correctif de mai 2022, LDAP signing et channel binding appliqués, WebDAV désactivé si inutile."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`KrbRelayUp.exe relay -Domain domaine.local -CreateNewComputerAccount` puis `KrbRelayUp.exe spawn -Method RBCD -Domain ...`.",
+      "Variantes : relais vers ADCS (modèle vulnérable) ou vers LDAP sans signing."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "ldap"
+   ],
+   "outils": [
+    "KrbRelayUp"
+   ]
+  },
+  {
    "slug": "empoisonnement-llmnr",
    "nom": "LLMNR, NBT-NS & mDNS",
    "niveau": "fort",
@@ -5771,6 +7756,109 @@
    ]
   },
   {
+   "slug": "zerologon",
+   "nom": "ZeroLogon",
+   "niveau": "fort",
+   "chemin": "credentials/compte-dc/zerologon",
+   "pret": true,
+   "accroche": "Une faiblesse de chiffrement dans le protocole Netlogon (CVE-2020-1472) laisse deviner une session « toute nulle » en 256 essais. Une fois la session validée, on se fait passer pour le contrôleur de domaine et on vide son mot de passe machine : le domaine entier se réplique vers nous.\n",
+   "diagramme": "/diagrams/zerologon.html",
+   "titreDiagramme": "ZeroLogon — vider le mot de passe du DC",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Netlogon chiffre l'échange de validation avec AES-CFB8, un mode qui exige un IV aléatoire. Le protocole fixait l'IV à 16 octets nuls : quand la clé de session est nulle aussi, tout le chiffrement sort des zéros. En renvoyant systématiquement un credential nul, une session sur 256 est validée d'elle-même.\n",
+     "points": [
+      "**Prérequis** : atteindre le port 135/49664 du contrôleur — aucun compte nécessaire.",
+      "**Butin** : l'identité du DC, qui a le droit de répliquer tout l'annuaire via DRSUAPI.",
+      "Le credential nul n'est accepté qu'en moyenne après 256 tentatives — le PoC boucle jusqu'à la réussite."
+     ]
+    },
+    {
+     "titre": "Les erreurs classiques",
+     "points": [
+      "Ne pas réinitialiser le mot de passe machine du DC **deux fois** (ou sur deux DC) : le domaine ne se réplique plus.",
+      "Oublier que la validation fonctionne en moyenne à la 256e tentative : un PoC qui s'arrête trop tôt a simplement raté son tir."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4742** : changement de mot de passe sur le compte machine du DC sans opération planifiée.",
+      "**5805 et 5827–5831** : échecs de canal sécurisé Netlogon après le vidage du mot de passe.",
+      "**Parade** : correctif d'août 2020 puis mode d'application (enforcement) de Netlogon en février 2021."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`zerologon.py DC01 IP_DC` (PoC Secura) puis `secretsdump.py -no-pass -just-dc domaine/DC01$`.",
+      "Réparation : `reset-zerologon` du PoC, ou réinitialisation du mot de passe machine du DC depuis un second DC."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "moyen",
+   "protocoles": [
+    "rpc"
+   ],
+   "outils": [
+    "Impacket"
+   ]
+  },
+  {
+   "slug": "rodc",
+   "nom": "RODC — le DC en lecture seule",
+   "niveau": "moyen",
+   "chemin": "credentials/compte-dc/rodc",
+   "pret": true,
+   "accroche": "Un contrôleur en lecture seule garde une copie partielle de l'annuaire et sa propre clé krbtgt numérotée. Qui le compromet obtient ces secrets — limités, mais réels : les mots de passe des comptes mis en cache sur le site, forgés en tickets sans toucher le DC principal.\n",
+   "diagramme": "/diagrams/rodc.html",
+   "titreDiagramme": "RODC — la clé numérotée du site",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Un RODC détient sa propre clé krbtgt, numérotée (krbtgt_12345), et une base partielle : seuls les comptes autorisés par la politique de réplication y stockent leur mot de passe. La compromission reste locale — mais suffit pour durer sur un site.\n",
+     "points": [
+      "**Prérequis** : admin local (ou SYSTEM) sur le RODC — souvent un site distant peu surveillé.",
+      "**Butin** : la clé krbtgt du RODC et les hash des comptes cachés sur le site (liste « Autorisés » de la réplication).",
+      "Les comptes protégés (admins du domaine) sont exclus de la réplication par défaut."
+     ]
+    },
+    {
+     "titre": "Les erreurs classiques",
+     "points": [
+      "Croire qu'un RODC compromis donne le domaine entier : la clé numérotée ne forge pas de Golden Ticket global.",
+      "Oublier le lien inverse : un compte compromis **autorisé** en réplication finit en cache sur le RODC — et donc attaquable ici."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Ouvertures de session administrateur inattendues sur le RODC (4624/4672 depuis le site).",
+      "Usage de VSS ou ntdsutil sur un serveur qui n'en a jamais l'usage.",
+      "**Parade** : liste « Refusés » de la réplication à jour, admins locaux du RODC restreints (LAPS), supervision du site."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`secretsdump.py -use-vss domaine/rodc01$@IP_RODC` — base et secrets locaux.",
+      "`ntdsutil` en local, ou mimikatz `lsadump::dcsync /dc:RODC01` pour un compte précis."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "kerberos",
+    "ldap"
+   ],
+   "outils": [
+    "Impacket"
+   ]
+  },
+  {
    "slug": "gpp-cpassword",
    "nom": "GPP cpassword",
    "niveau": "fort",
@@ -5904,6 +7992,52 @@
    "outils": [
     "gMSADumper",
     "NetExec"
+   ]
+  },
+  {
+   "slug": "dpapi-backup",
+   "nom": "Clé de sauvegarde DPAPI",
+   "niveau": "fort",
+   "chemin": "credentials/secrets/dpapi-backup",
+   "pret": true,
+   "accroche": "DPAPI chiffre les secrets des utilisateurs avec des masterkeys, elles-mêmes sauvegardées par une clé de domaine. Un admin du domaine peut lire cette clé sur un contrôleur : tous les mots de passe enregistrés des postes du domaine se déchiffrent alors comme un simple fichier.\n",
+   "diagramme": "/diagrams/dpapi-backup.html",
+   "titreDiagramme": "DPAPI — une clé pour tous les secrets",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Chaque utilisateur dérive ses masterkeys de son mot de passe, mais DPAPI en garde une sauvegarde chiffrée par la clé de domaine `{GUID}kd`, stockée dans le dossier de protection du DC. La lire demande d'être admin du domaine — puis tout le domaine se déchiffre hors ligne.\n",
+     "points": [
+      "**Prérequis** : admin du domaine sur un contrôleur (lecture du dossier de protection), puis les fichiers de profils des postes.",
+      "**Butin** : mots de passe enregistrés (Chrome, Edge, IE), Credential Manager, mots de passe de tâches planifiées, fichiers EFS.",
+      "Fonctionne même après changement de mot de passe : la sauvegarde de masterkey reste valide."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Accès inattendu au dossier `Protection` du DC (`C:\\Users\\All Users\\Microsoft\\Crypto\\Protect`).",
+      "Trafic SMB massif vers les profils utilisateurs depuis un poste d'admin.",
+      "**Parade** : limiter les sessions DA (workstation attack inverse), Credential Guard, LAPS pour les comptes locaux."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "mimikatz `lsadump::backupkeys /server:DC01 /system`.",
+      "`DonPAPI` ou `SharpDPAPI triage` après récupération de la clé."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "smb",
+    "rpc"
+   ],
+   "outils": [
+    "SharpDPAPI",
+    "DonPAPI"
    ]
   },
   {
@@ -6081,6 +8215,139 @@
    "outils": [
     "NetExec",
     "kerbrute"
+   ]
+  },
+  {
+   "slug": "dcc2",
+   "nom": "Identifiants en cache (DCC2)",
+   "niveau": "moyen",
+   "chemin": "credentials/poste/dcc2",
+   "pret": true,
+   "accroche": "Un portable qui se connecte rarement au contrôleur garde les hash de ses dernières sessions en local (DCC2). Admin du poste, on les extrait et on les casse hors ligne : le mot de passe du compte du domaine ressort — même sans jamais parler au DC.\n",
+   "diagramme": "/diagrams/dcc2.html",
+   "titreDiagramme": "DCC2 — le cache qui parle trop",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Windows garde par défaut les 10 dernières ouvertures de session (`CachedLogonsCount`) sous forme de hash DCC2 dans la ruche SECURITY. L'objectif : permettre la connexion hors ligne — y compris pour un attaquant qui casse le hash hors ligne.\n",
+     "points": [
+      "**Prérequis** : admin local sur le poste (portable de nomade = cible idéale).",
+      "**Butin** : le mot de passe en clair d'un compte du domaine — parfois un compte admin.",
+      "DCC2 résiste mieux que NTLM (itérations PBKDF2) : les mots de passe faibles tombent quand même."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "`reg save HKLM\\SECURITY` et `reg save HKLM\\SYSTEM` par un processus inconnu.",
+      "**Parade** : `CachedLogonsCount` à 1 ou 2, Credential Guard, mots de passe longs pour les nomades."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`secretsdump.py -system system.save -security security.save LOCAL`.",
+      "mimikatz `lsadump::cache` ; `hashcat -m 2100 dcc2.txt dico.txt`."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "smb"
+   ],
+   "outils": [
+    "Impacket",
+    "Hashcat"
+   ]
+  },
+  {
+   "slug": "secrets-locaux",
+   "nom": "Secrets des postes et scripts",
+   "niveau": "moyen",
+   "chemin": "credentials/poste/secrets-locaux",
+   "pret": true,
+   "accroche": "Les identifiants traînent partout hors de l'annuaire : fichiers unattend.xml, registre AutoLogon, historique PowerShell, scripts de déploiement. Une lecture méthodique des postes et des partages fournit souvent un mot de passe d'admin — réutilisé partout.\n",
+   "diagramme": "/diagrams/secrets-locaux.html",
+   "titreDiagramme": "Secrets locaux — la lecture méthodique",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les déploiements Windows ont toujours traîné des identifiants : compte admin local dans `unattend.xml`, session AutoLogon en clair dans le registre, commandes avec mot de passe dans l'historique PowerShell. Ces artefacts survivent aux projets qui les ont créés.\n",
+     "points": [
+      "**Prérequis** : un compte du domaine pour lire les partages ; un admin local pour le registre des postes.",
+      "**Butin** : mots de passe d'admin local (souvent identiques partout avant LAPS), comptes de service, secrets d'applications.",
+      "L'historique PSReadLine garde les commandes tapées — y compris `net user ... /domain` avec mot de passe."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Inventaire : chercher `unattend.xml`, `sysprep.inf`, clés `AutoAdminLogon`, fichiers `ConsoleHost_history.txt`.",
+      "Détecter la lecture en masse des partages (4663 en rafale depuis un même poste).",
+      "**Parade** : LAPS (admin local unique par poste), purge des scripts historiques, Credential Guard pour AutoLogon."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`Snaffler`, `winPEAS`, `Seatbelt` pour la collecte.",
+      "Historique PowerShell : `ConsoleHost_history.txt` dans `%APPDATA%\\Microsoft\\Windows\\PowerShell\\PSReadLine`."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "smb"
+   ],
+   "outils": [
+    "Snaffler",
+    "Seatbelt"
+   ]
+  },
+  {
+   "slug": "partages",
+   "nom": "Chasse aux partages",
+   "niveau": "moyen",
+   "chemin": "credentials/partages/partages",
+   "pret": true,
+   "accroche": "Les partages de fichiers du domaine concentrent les secrets oubliés : scripts avec mots de passe, configurations applicatives, coffres de mots de passe, sauvegardes de machines. Un compte lambda suffit pour tout lire — et l'outil fait le tri.\n",
+   "diagramme": "/diagrams/partages.html",
+   "titreDiagramme": "Partages — où traînent les secrets",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les partages accumulent tout ce que les équipes y déposent depuis des années : scripts de login, exports de configuration, sauvegardes de machines virtuelles, coffres personnels. Les ACL suivent rarement — la lecture reste ouverte au premier compte venu.\n",
+     "points": [
+      "**Prérequis** : n'importe quel compte du domaine (l'énumération des partages est libre).",
+      "**Butin** : mots de passe dans les scripts, comptes de service dans les configs, coffres à casser hors ligne.",
+      "Un `.kdbx` oublié + un dictionnaire valent souvent un admin local."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Lectures massives de partages par un seul compte (4663/5145 en rafale).",
+      "Inventaire des ACL de partages : qui peut lire quoi, et pourquoi.",
+      "**Parade** : ACL de partages revues, secrets déplacés dans un gestionnaire, purge des scripts historiques."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`Snaffler.exe -s -d domaine.local` — cherche les secrets dans les partages accessibles.",
+      "`crackmapexec smb IP --shares` pour l'énumération, `net share` en local."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "smb"
+   ],
+   "outils": [
+    "Snaffler"
    ]
   },
   {
@@ -6574,6 +8841,95 @@
    "outils": []
   },
   {
+   "slug": "proxynotshell",
+   "nom": "ProxyNotShell & OWASSRF",
+   "niveau": "fort",
+   "chemin": "exchange/proxynotshell",
+   "pret": true,
+   "accroche": "La suite des failles Exchange de 2022 : une SSRF authentifiée (CVE-2022-41040) glisse vers le backend PowerShell, la désérialisation (CVE-2022-41082) exécute du code en SYSTEM, et le rôle Exchange Windows Permissions termine le travail vers l'annuaire.\n",
+   "diagramme": "/diagrams/proxynotshell.html",
+   "titreDiagramme": "ProxyNotShell — d'OWA au domaine",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Exchange expose un frontal IIS qui parle au backend PowerShell. La SSRF authentifiée contourne le filtrage du frontal, le backend désérialise sans limites, et le processus Exchange — exécuté en SYSTEM avec des droits étendus — devient le tremplin parfait vers l'annuaire.\n",
+     "points": [
+      "**Prérequis** : un compte OWA valide (ProxyNotShell) ou un accès OWA pour OWASSRF — et un Exchange exposé, non patché.",
+      "**Butin** : webshell SYSTEM sur Exchange, puis chemin vers DA via le groupe Exchange Windows Permissions.",
+      "Les deux variantes laissent des traces IIS : URLs anormales vers `PowerShell` et `Autodiscover`."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux IIS : requêtes vers `autodiscover.json` contenant `PowerShell` ou `mscorlib`.",
+      "Fichiers `.aspx` inattendus dans `FrontEnd\\HttpProxy\\` — webshells classiques.",
+      "**Parade** : correctifs de novembre 2022, règles de réécriture d'URL en attendant, ECP/OWA non exposés à Internet."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "PoC publics ProxyNotShell / OWASSRF, webshell en `.aspx` déposé via la SSRF.",
+      "Vérification d'exposition : page `/owa/` accessible depuis Internet = à surveiller."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "moyen",
+   "protocoles": [
+    "http"
+   ],
+   "outils": [
+    "PowerShell"
+   ]
+  },
+  {
+   "slug": "applicationimpersonation",
+   "nom": "Rôle ApplicationImpersonation",
+   "niveau": "moyen",
+   "chemin": "exchange/applicationimpersonation",
+   "pret": true,
+   "accroche": "Le rôle RBAC Exchange ApplicationImpersonation autorise l'emprunt d'identité EWS : une application (ou un attaquant qui l'a obtenu) lit toutes les boîtes du tenant comme si elle en était le propriétaire — messages, brouillons, pièces jointes.\n",
+   "diagramme": "/diagrams/applicationimpersonation.html",
+   "titreDiagramme": "ApplicationImpersonation — toutes les boîtes",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le rôle ApplicationImpersonation existe pour les applications (archivage, eDiscovery). Il est souvent attribué « au coup par cours » et jamais retiré : qui détient le rôle (ou le compte de l'app concernée) lit chaque boîte sans alerte.\n",
+     "points": [
+      "**Prérequis** : le rôle ApplicationImpersonation — ou un compte d'application qui l'a déjà.",
+      "**Butin** : lecture intégrale des boîtes, sans toucher aux mots de passe ni déclencher d'alerte de connexion inhabituelle.",
+      "L'emprunt se fait via EWS avec l'en-tête `ExchangeImpersonation` — un seul compte, toutes les boîtes."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Audit des attributions de rôle : `Get-ManagementRoleAssignment -Role ApplicationImpersonation` — retirer ce qui n'est plus utilisé.",
+      "Journaux IIS/EWS : volume d'appels `ExchangeImpersonation` par application, à comparer aux usages légitimes.",
+      "**Parade** : scoper le rôle (CustomResourceScope), révoquer les attributions dormantes, comptes d'app dédiés et MFA."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`Get-ManagementRoleAssignment -Role ApplicationImpersonation | fl RoleAssignee` (audit).",
+      "Lecture via EWS : bibliothèque `exchangelib` avec emprunt d'identité."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "http"
+   ],
+   "outils": [
+    "MailSniper",
+    "PowerShell"
+   ]
+  },
+  {
    "slug": "sccm-pxe",
    "nom": "PXE : secrets dans les images",
    "niveau": "fort",
@@ -6705,6 +9061,51 @@
    "bruit": "discret",
    "protocoles": [
     "http"
+   ],
+   "outils": [
+    "SharpSCCM"
+   ]
+  },
+  {
+   "slug": "sccm-adminservice",
+   "nom": "AdminService & relais NTLM",
+   "niveau": "fort",
+   "chemin": "ecosysteme/sccm/sccm-adminservice",
+   "pret": true,
+   "accroche": "L'AdminService de SCCM (l'API REST du fournisseur SMS) accepte l'authentification NTLM. On contraint une authentification machine du site, on la relaie vers l'AdminService, et on crée une application dont le script s'exécutera en SYSTEM sur tous les clients visés.\n",
+   "diagramme": "/diagrams/sccm-adminservice.html",
+   "titreDiagramme": "AdminService — du relais NTLM au SYSTEM",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le fournisseur SCCM (AdminService/WMI) fait confiance à l'authentification de l'ordinateur : l'agent et les serveurs du site l'utilisent en permanence. Relayer une authentification machine, c'est hériter de ces droits — dont la création d'applications exécutées sur les clients.\n",
+     "points": [
+      "**Prérequis** : atteindre le serveur SCCM/SMS Provider, et une coercition NTLM possible (pas de SMB signing appliqué côté client).",
+      "**Butin** : exécution en SYSTEM sur tout client SCCM de la collection visée.",
+      "Sans coercition possible : les secrets NAA ou PXE (voir fiches dédiées) sont les alternatives."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Applications créées hors fenêtre de change, par des comptes/ordinateurs inattendus.",
+      "Relais : connexion NTLM d'un ordinateur vers l'AdminService, sans outil d'administration derrière.",
+      "**Parade** : SMB signing appliqué, restreindre l'AdminService, audit des créations d'application (ConfigMgr audit)."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`SharpSCCM get secret` et interactions AdminService ; relais avec `ntlmrelayx` vers l'AdminService.",
+      "Énumération : `SharpSCCM get site-info -dc IP` pour repérer le site."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "discret",
+   "protocoles": [
+    "http",
+    "ntlm"
    ],
    "outils": [
     "SharpSCCM"
@@ -7220,6 +9621,91 @@
    "outils": []
   },
   {
+   "slug": "always-install-elevated",
+   "nom": "Always Install Elevated",
+   "niveau": "moyen",
+   "chemin": "local/always-install-elevated",
+   "pret": true,
+   "accroche": "Deux clés de registre à 1 — une posée par une GPO côté machine, une écrivable par l'utilisateur — et Windows installe n'importe quel MSI avec les droits SYSTEM. La mise à jour d'applications mal configurée devient une escalade en deux commandes.\n",
+   "diagramme": "/diagrams/always-install-elevated.html",
+   "titreDiagramme": "Always Install Elevated — deux clés, un SYSTEM",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Cette politique existe pour laisser des utilisateurs installer des logiciels gérés. Windows exige que **les deux clés** (machine et utilisateur) soient à 1 : la machine est posée par une GPO, l'utilisateur écrit la sienne — et l'installateur devient SYSTEM.\n",
+     "points": [
+      "**Prérequis** : utilisateur local, et la clé machine posée (souvent une GPO d'applications héritée).",
+      "**Butin** : exécution en SYSTEM sur le poste.",
+      "Vérification instantanée : `powerup.bat` / `Get-AlwaysInstallElevated`."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4657** : écriture de la valeur `AlwaysInstallElevated` côté utilisateur.",
+      "**4688** : `msiexec` lancé avec les droits SYSTEM hors déploiement légitime.",
+      "**Parade** : retirer la GPO qui pose la clé machine — sans elle, l'attaque est morte."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`powerup.bat` ou `Get-AlwaysInstallElevated` pour la vérification.",
+      "`msfvenom -p windows/x64/exec CMD='...' -f msi > payload.msi` puis `msiexec /q /i payload.msi`."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [],
+   "outils": [
+    "PowerUp"
+   ]
+  },
+  {
+   "slug": "services-faibles",
+   "nom": "Services Windows faibles",
+   "niveau": "moyen",
+   "chemin": "local/services-faibles",
+   "pret": true,
+   "accroche": "Un service Windows tourne en SYSTEM — mais son chemin n'est pas quoté, son binaire est modifiable, ou sa configuration se réécrit. Trois faiblesses classiques, un même résultat : l'exécution en SYSTEM au prochain démarrage ou redémarrage du service.\n",
+   "diagramme": "/diagrams/services-faibles.html",
+   "titreDiagramme": "Services faibles — trois chemins vers SYSTEM",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les services s'exécutent en SYSTEM, mais leur définition (chemin, ACL du binaire, configuration) est parfois accessible à un utilisateur simple. Windows exécute ce qui est configuré — pas ce qui était prévu.\n",
+     "points": [
+      "**Prérequis** : utilisateur local, et une des trois faiblesses présente.",
+      "**Butin** : SYSTEM au prochain démarrage du service (souvent immédiat avec `sc start`).",
+      "Les trois se vérifient en une commande avec PowerUp ou accesschk."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**7045 / 4697** : installation ou modification de service par un compte inattendu.",
+      "**4657** : écritures dans `HKLM\\SYSTEM\\CurrentControlSet\\Services`.",
+      "**Parade** : ACL par défaut Windows (ne pas desserrer), chemins quotés, audit des services tiers."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`accesschk.exe -uwcqv user *` (Sysinternals) — droits sur les services.",
+      "`powerup.bat` / `Invoke-AllChecks` — les trois faiblesses d'un coup."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [],
+   "outils": [
+    "PowerUp",
+    "Accesschk"
+   ]
+  },
+  {
    "slug": "skeleton-key",
    "nom": "Skeleton Key",
    "niveau": "fort",
@@ -7433,6 +9919,50 @@
    "bruit": "moyen",
    "protocoles": [],
    "outils": []
+  },
+  {
+   "slug": "ssp",
+   "nom": "SSP personnalisé",
+   "niveau": "fort",
+   "chemin": "persistence/ssp",
+   "pret": true,
+   "accroche": "Un Security Support Provider est une DLL que LSASS charge pour authentifier. En en enregistrant une sur le contrôleur de domaine, chaque ouverture de session du domaine passe dedans — et les mots de passe arrivent en clair dans un journal, en persistance.\n",
+   "diagramme": "/diagrams/ssp.html",
+   "titreDiagramme": "SSP personnalisé — LSASS enregistre tout",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "LSASS charge les SSP déclarés dans la clé `LSA\\\\Security Packages` (ou `OSConfig`). La DLL reçoit chaque négociation d'authentification — dont les mots de passe en clair au moment du logon interactif ou du service.\n",
+     "points": [
+      "**Prérequis** : SYSTEM sur le contrôleur de domaine (admin du domaine, ou accès SYSTEM via une autre voie).",
+      "**Butin** : les mots de passe en clair de chaque compte qui se connecte — en persistance, jusqu'au retrait de la DLL.",
+      "Variante en mémoire : `misc::memssp` injecte un SSP sans DLL sur disque (perdu au reboot)."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "**4657** : écritures dans la clé `HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa`.",
+      "DLL non signées chargées dans LSASS (Sysmon événement 7, `lsass.exe`).",
+      "**Parade** : LSA Protection (RunAsPPL) bloque le chargement de SSP non signés, signature requise, audit de la clé LSA."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "mimikatz `misc::memssp` (en mémoire) ou dépôt de `mimilib.dll` + clé LSA.",
+      "Recherche : `Get-ItemProperty HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa | select Security Packages`."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "rpc"
+   ],
+   "outils": [
+    "Mimikatz"
+   ]
   },
   {
    "slug": "adsync",
@@ -7662,6 +10192,629 @@
    "outils": [
     "AADInternals"
    ]
+  },
+  {
+   "slug": "device-code-phishing",
+   "nom": "Phishing par code d'appareil",
+   "niveau": "fort",
+   "chemin": "azure/jetons/device-code-phishing",
+   "pret": true,
+   "accroche": "L'attaquant demande un code d'appareil OAuth, le fait saisir par la victime sur la page Microsoft de connexion d'appareil, et récupère les jetons — MFA incluse, sans jamais toucher au mot de passe.\n",
+   "diagramme": "/diagrams/device-code-phishing.html",
+   "titreDiagramme": "Code d'appareil — la victime approuve pour vous",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le flux « code d'appareil » existe pour les écrans sans clavier (TV, consoles). Il n'exige aucune validation côté appareil demandeur : qui saisit le code et approuve fournit les jetons à qui les demande. La victime voit la page Microsoft officielle — et l'attaque passe les MFA classiques.\n",
+     "points": [
+      "**Prérequis** : aucun compte. La victime suffit — et un tenant qui autorise le flux device code.",
+      "**Butin** : jetons de rafraîchissement durables, accès Graph et Office, MFA déjà validée.",
+      "Campagne célèbre de 2023 : pièces jointes PowerPoint « Fastfile » avec code d'appareil Russe."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux de connexion : flux « Device code » avec applications ou adresses IP inhabituelles.",
+      "Alertes : approbation d'appareil depuis un endroit où la victime n'est pas.",
+      "**Parade** : bloquer le flux device code par accès conditionnel, MFA résistante au phishing (FIDO2), sensibilisation."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`ROADtools` et scripts OAuth pour le polling du jeton.",
+      "Page officielle : `microsoft.com/devicelogin` — l'attaque n'héberge rien."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "discret",
+   "protocoles": [
+    "graph",
+    "http"
+   ],
+   "outils": [
+    "ROADtools"
+   ]
+  },
+  {
+   "slug": "consentement-illicite",
+   "nom": "Consentement illicite",
+   "niveau": "fort",
+   "chemin": "azure/jetons/consentement-illicite",
+   "pret": true,
+   "accroche": "Une application « multi-tenant » crédible demande l'accès à la boîte et aux fichiers. L'utilisateur consent sur la page officielle Microsoft — et l'application extrait les données via Graph avec un jeton durable, sans mot de passe ni MFA à contourner.\n",
+   "diagramme": "/diagrams/consentement-illicite.html",
+   "titreDiagramme": "Consentement — le oui qui ouvre la boîte",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le consentement utilisateur est un raccourci pratique : il évite de demander à un admin pour chaque application. Mais il met le pouvoir d'autorisation entre les mains de chaque utilisateur — et une page d'autorisation Microsoft convainc plus qu'un faux login.\n",
+     "points": [
+      "**Prérequis** : un tenant qui autorise le consentement utilisateur (réglage par défaut dans beaucoup de tenants).",
+      "**Butin** : jetons Graph durables — boîte, fichiers, Teams — sans mot de passe ni MFA à contourner.",
+      "Si un admin consent : l'application touche tout le tenant (consentement à l'échelle)."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux d'audit : « Consent to application » — nom de l'app, scopes, éditeur inconnu.",
+      "Applications enterprise inconnues avec des scopes larges et des connexions Graph massives.",
+      "**Parade** : consentement utilisateur désactivé (ou limité aux éditeurs vérifiés, scopes bas), flux d'admin consent, revue des apps enterprise."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Enregistrement d'app (portail ou Graph), génération du lien de consentement, puis `ROADtools` pour l'extraction.",
+      "Audit : `Get-MgServicePrincipal` et journaux d'audit de consentement."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "discret",
+   "protocoles": [
+    "graph"
+   ],
+   "outils": [
+    "ROADtools"
+   ]
+  },
+  {
+   "slug": "mfa-fatigue",
+   "nom": "Fatigue MFA",
+   "niveau": "moyen",
+   "chemin": "azure/jetons/mfa-fatigue",
+   "pret": true,
+   "accroche": "Le mot de passe est connu (fuite, spraying), mais la MFA bloque. L'attaquant déclenche des notifications Authenticator en rafale — souvent la nuit — jusqu'à ce que la victime approuve pour que ça s'arrête.\n",
+   "diagramme": "/diagrams/mfa-fatigue.html",
+   "titreDiagramme": "MFA fatigue — l'approbation par lassitude",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "La MFA par notification transforme la sécurité en sollicitation : chaque tentative de connexion déclenche une demande à l'utilisateur. En répétant, l'attaquant inverse la charge — c'est la victime qui finit par valider.\n",
+     "points": [
+      "**Prérequis** : le mot de passe d'un compte en MFA push (fuite, spraying, rejeu).",
+      "**Butin** : une session authentifiée, MFA satisfaite — puis souvent l'enrôlement d'un nouvel appareil MFA pour durer.",
+      "Après l'accès, l'attaquant s'auto-inscrit souvent une seconde méthode MFA : la persistance suit."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Rafales de demandes MFA pour un même compte (journaux de connexion, échecs MFA en série).",
+      "Connexions réussies à des heures inhabituelles, suivies d'un enrôlement MFA supplémentaire.",
+      "**Parade** : number matching (le numéro à saisir casse le réflexe « approuver tout »), MFA résistante au phishing, verrouillage après N échecs."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Déclenchement par simple connexion répétée (OWA, Teams) — le push part à chaque tentative.",
+      "Scripts publics de « MFA push bombing » automatisent la rafale."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "moyen",
+   "protocoles": [
+    "graph",
+    "http"
+   ],
+   "outils": []
+  },
+  {
+   "slug": "foci",
+   "nom": "Jetons FOCI (apps first-party)",
+   "niveau": "moyen",
+   "chemin": "azure/jetons/foci",
+   "pret": true,
+   "accroche": "Les applications Microsoft officielles partagent une surface d'échange de jetons (FOCI) : un jeton de rafraîchissement obtenu sur Office peut être échangé contre des jetons Azure CLI, Graph, ou d'autres applications first-party — et donner sur l'abonnement Azure.\n",
+   "diagramme": "/diagrams/foci.html",
+   "titreDiagramme": "FOCI — un jeton, toutes les apps",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Microsoft classe ses applications par « famille » (FOCI) : un jeton de rafraîchissement émis pour une app de la famille est accepté pour en émettre d'autres. Le jeton volé sur Office devient un jeton Azure CLI — sans consentement, sans re-authentification.\n",
+     "points": [
+      "**Prérequis** : un jeton de rafraîchissement first-party (phishing, vol de PRT, code d'appareil).",
+      "**Butin** : accès Azure CLI / ARM, Graph, Outlook — la surface complète de la famille.",
+      "Redoutable en chaîne : le phishing Office devient un accès Azure."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux de connexion : app demandée ≠ app d'origine du jeton, plateforme inhabituelle (CLI depuis une IP de résidentiel).",
+      "Connexions Azure CLI sans usage légitime côté utilisateur.",
+      "**Parade** : token protection (liaison du jeton au poste), accès conditionnel strict sur les apps CLI, révoquer les refresh tokens après incident."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`ROADtools` et scripts d'échange FOCI (famille OAuth de Microsoft).",
+      "Détection : journaux de connexion avec `incomingTokenType` et app IDs incohérents."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "graph"
+   ],
+   "outils": [
+    "ROADtools"
+   ]
+  },
+  {
+   "slug": "pta-fantome",
+   "nom": "Agent PTA fantôme",
+   "niveau": "fort",
+   "chemin": "azure/roles/pta-fantome",
+   "pret": true,
+   "accroche": "L'authentification pass-through valide les mots de passe via des agents installés sur vos serveurs. Un attaquant qui contrôle un Global Admin enregistre son propre agent : chaque connexion du tenant passe par lui, en clair — et tout mot de passe devient acceptable.\n",
+   "diagramme": "/diagrams/pta-fantome.html",
+   "titreDiagramme": "PTA fantôme — intercepter toutes les connexions",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "En PTA, la validation du mot de passe se fait on-prem par des agents que le tenant peut enregistrer à distance. L'API d'enregistrement fait confiance au rôle — elle ne vérifie pas où l'agent s'exécute. Un agent pirate, c'est un trojan d'identité : il reçoit tout et décide de tout.\n",
+     "points": [
+      "**Prérequis** : Global Admin ou Administrateur d'identité hybride (volé via une autre fiche).",
+      "**Butin** : les identifiants de chaque compte qui se connecte — et la validation de n'importe quel mot de passe.",
+      "Persistance idéale : changer tous les mots de passe ne coupe pas l'accès."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Portail Entra : liste des agents PTA — tout agent inconnu est critique (alerte dédiée Microsoft).",
+      "Journaux d'enregistrement d'agent (`onPremisesPublishingProfiles`) hors fenêtre de change.",
+      "**Parade** : PIM sur les rôles sensibles, alertes sur l'enregistrement d'agent, revoir les agents après tout incident d'admin."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`AADInternals` : `Get-AADIntAccessTokenForPTA` puis installation d'un agent pirate.",
+      "Audit : portail Entra → « Authentification pass-through » → agents."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "graph",
+    "http"
+   ],
+   "outils": [
+    "AADInternals"
+   ]
+  },
+  {
+   "slug": "sp-secrets",
+   "nom": "Secrets de principal de service",
+   "niveau": "fort",
+   "chemin": "azure/roles/sp-secrets",
+   "pret": true,
+   "accroche": "Un Administrateur d'applications peut ajouter un secret à n'importe quel principal de service. Sur une app privilégiée — Exchange, Intune, Graph avec des rôles à rallonge — ce secret donne des jetons d'application durables, sans utilisateur ni MFA.\n",
+   "diagramme": "/diagrams/sp-secrets.html",
+   "titreDiagramme": "Secrets de SP — le jeton sans utilisateur",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le rôle Administrateur d'applications existe pour gérer les applications — dont l'ajout de secrets. Il s'applique aussi aux enterprise apps d'éditeurs et aux SP Microsoft, qui portent souvent des rôles privilégiés. Un secret ajouté, un flux `client_credentials`, et l'application parle avec ses droits.\n",
+     "points": [
+      "**Prérequis** : Administrateur d'applications (ou Développeur d'applications sur ses propres apps) et un SP cible privilégié.",
+      "**Butin** : des jetons d'application durables — pas de MFA, pas de compte, pas de reset qui coupe l'accès.",
+      "Chaîne classique : secret sur le SP Exchange → EWS sur toutes les boîtes → chasse aux secrets."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux d'audit : événements « Update application — Certificates and secrets management » sur les SP non gérés par votre processus.",
+      "Connexions de principal de service inhabituelles (nouvelle IP, nouveau secret, volume anormal).",
+      "**Parade** : ne pas utiliser le rôle d'admin d'app pour les SP d'éditeurs, managed identities quand c'est possible, alertes sur les nouveaux secrets."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Portail Entra → Applications d'entreprise → Secrets ; ou Graph API.",
+      "`ROADtools` / `AADInternals` pour les jetons `client_credentials` après l'ajout du secret."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "graph"
+   ],
+   "outils": [
+    "AADInternals",
+    "ROADtools"
+   ]
+  },
+  {
+   "slug": "intune-scripts",
+   "nom": "Intune : scripts en SYSTEM",
+   "niveau": "fort",
+   "chemin": "azure/roles/intune-scripts",
+   "pret": true,
+   "accroche": "Intune déploie des scripts PowerShell qui s'exécutent en SYSTEM sur les appareils gérés. Qui tient le rôle Intune pousse un script ciblé sur le poste d'un administrateur du domaine — et devient SYSTEM sur ce poste.\n",
+   "diagramme": "/diagrams/intune-scripts.html",
+   "titreDiagramme": "Intune — un script sur le poste du DA",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Intune est un canal de déploiement légitime avec des droits SYSTEM sur les appareils. Le contenu du script est visible par l'utilisateur — mais il s'exécute en SYSTEM, et l'affectation peut viser n'importe quel appareil du tenant, y compris ceux des admins.\n",
+     "points": [
+      "**Prérequis** : Administrateur Intune (ou rôle avec droits sur les scripts) — souvent confondu avec un rôle « IT support ».",
+      "**Butin** : SYSTEM sur les postes gérés, dont ceux des admins du domaine.",
+      "Le pont hybride parfait : Intune est dans le cloud, les postes sont dans le domaine."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Audit Intune : création de scripts et affectations hors fenêtre de change.",
+      "Sur les postes : scripts Intune inconnus dans les journaux d'exécution (IntuneManagementExtension.log).",
+      "**Parade** : rôles Intune restreints (pas de Global Admin), affectations revues, EDR sur les postes des admins."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Portail Intune → Appareils → Scripts ; ou Graph API.",
+      "Chaîne classique : SYSTEM sur poste → dump de LSASS (voir fiche « Dump de LSASS »)."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "moyen",
+   "protocoles": [
+    "graph"
+   ],
+   "outils": [
+    "PowerShell"
+   ]
+  },
+  {
+   "slug": "app-proxy",
+   "nom": "Application Proxy",
+   "niveau": "fort",
+   "chemin": "azure/roles/app-proxy",
+   "pret": true,
+   "accroche": "Application Proxy publie des applications internes sur Internet via des connecteurs. Qui tient le rôle d'Administrateur d'applications publie une app interne de son choix — portail, RDP web, file serve — et y accède sans VPN, depuis l'extérieur.\n",
+   "diagramme": "/diagrams/app-proxy.html",
+   "titreDiagramme": "Application Proxy — l'interne sur Internet",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Application Proxy est un reverse proxy : un connecteur installé à l'intérieur ouvre une connexion sortante vers Entra, qui republie l'application sur une URL externe. Le rôle qui gère les applications gère donc implicitement le périmètre réseau exposé.\n",
+     "points": [
+      "**Prérequis** : Administrateur d'applications (ou d'applications cloud) et un serveur interne où installer le connecteur.",
+      "**Butin** : accès HTTP(S) aux applications internes depuis Internet — et un pied dans le réseau interne.",
+      "Erreur classique des équipes : installer le connecteur sur un contrôleur de domaine."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Applications enterprise publiées via Application Proxy : revue régulière de la liste.",
+      "Installations de connecteur hors fenêtre de change (audit Entra + journaux des serveurs).",
+      "**Parade** : rôles restreints, connecteurs jamais sur un DC, pré-authentification Entra obligatoire."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Portail Entra → Application Proxy → publier une app ; connecteur à télécharger.",
+      "Énumération : `Get-MgApplication` ou journaux d'audit « Publish application »."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "http"
+   ],
+   "outils": [
+    "AzureCli"
+   ]
+  },
+  {
+   "slug": "auth-heritage",
+   "nom": "Authentification héritée",
+   "niveau": "fort",
+   "chemin": "azure/config/auth-heritage",
+   "pret": true,
+   "accroche": "POP, IMAP, SMTP AUTH : les protocoles hérités ne supportent pas la MFA moderne et contournent les accès conditionnels qui exigent une authentification forte. Un simple spray de mots de passe sur IMAP ouvre le compte — MFA pourtant activée.\n",
+   "diagramme": "/diagrams/auth-heritage.html",
+   "titreDiagramme": "Héritée — la porte sans MFA",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les accès conditionnels s'appliquent aux authentifications modernes. Les protocoles hérités (authentification basique POP/IMAP/SMTP) ne transportent pas la MFA : tant qu'ils sont actifs, ils sont le contournement de tout le reste.\n",
+     "points": [
+      "**Prérequis** : authentification basique encore active sur Exchange Online (ou un service fédéré qui l'accepte).",
+      "**Butin** : accès à la boîte, puis jetons via OWA/Graph — le compte entier, MFA comprise.",
+      "Le spray hérité est aussi le plus silencieux : peu d'alertes nativement."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journaux de connexion : « Client App » = IMAP, POP3, SMTP, Exchange ActiveSync — en rafale pour un même compte ou une même IP.",
+      "Tentatives réussies sur protocole hérité pour des comptes « MFA everywhere ».",
+      "**Parade** : accès conditionnel « Bloquer l'authentification héritée », désactivation de l'auth basique Exchange Online (imposée par Microsoft), MFA partout."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`MSOLSpray` (Office 365) — spray via l'endpoint Entra, détectable mais réel.",
+      "Pour IMAP : `curl --url 'imaps://outlook.office365.com/'` avec AUTH PLAIN."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "moyen",
+   "protocoles": [
+    "http"
+   ],
+   "outils": [
+    "MSOLSpray"
+   ]
+  },
+  {
+   "slug": "groupes-dynamiques",
+   "nom": "Groupes dynamiques",
+   "niveau": "moyen",
+   "chemin": "azure/config/groupes-dynamiques",
+   "pret": true,
+   "accroche": "Un groupe dynamique recrute ses membres par une règle sur les attributs. Si la règle porte sur un attribut que vous pouvez modifier, vous entrez dans le groupe — et héritez de ses rôles, licences ou exemptions d'accès conditionnel.\n",
+   "diagramme": "/diagrams/groupes-dynamiques.html",
+   "titreDiagramme": "Dynamique — l'attribut qui décide",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les groupes dynamiques déplacent la décision d'appartenance vers les attributs. Si un attribut de la règle est écrit par l'utilisateur lui-même (ou par un processus à sa portée), l'appartenance devient auto-service — sans jamais toucher au groupe.\n",
+     "points": [
+      "**Prérequis** : Entra ID P1 (les groupes dynamiques le demandent) et un groupe dynamique sur un attribut modifiable.",
+      "**Butin** : les droits du groupe — rôles attribués au groupe, exemptions CA, licences premium.",
+      "Inventaire d'abord : lister les groupes dynamiques et leurs règles, puis tester les attributs."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Audit : changements d'attributs utilisateurs suivis d'une entrée dans un groupe à privilèges.",
+      "Revue des règles dynamiques : quels attributs, écrits par qui ?",
+      "**Parade** : règles sur des attributs admin-only (extensionAttribute on-prem), PIM sur les rôles, revue des groupes dynamiques."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`Get-MgGroup -Filter \"membershipRuleProcessingState eq 'On'\"` — les groupes dynamiques.",
+      "Modification : Graph Explorer ou `Update-MgUser` sur l'attribut ciblé."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "graph"
+   ],
+   "outils": [
+    "AzureCli"
+   ]
+  },
+  {
+   "slug": "dns-abandonne",
+   "nom": "Domaine DNS abandonné",
+   "niveau": "moyen",
+   "chemin": "azure/config/dns-abandonne",
+   "pret": true,
+   "accroche": "Un domaine ou sous-domaine abandonné — entrée CNAME pendentif vers un service cloud, ou domaine personnalisé supprimé d'un tenant — se réclame chez le même service. Le trafic web et les mails du domaine arrivent alors chez l'attaquant.\n",
+   "diagramme": "/diagrams/dns-abandonne.html",
+   "titreDiagramme": "DNS abandonné — réclamer le nom",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Les services cloud vérifient l'appartenance d'un nom par un enregistrement DNS. Quand le nom est abandonné — ressource supprimée, domaine sorti du tenant — la vérification redevient disponible pour le premier arrivé. L'entrée DNS d'origine pointe toujours : le trafic suit.\n",
+     "points": [
+      "**Prérequis** : repérer le nom abandonné (énumération de sous-domaines, certstream, outils de takeover).",
+      "**Butin** : le trafic web du sous-domaine, les mails du domaine (MX), et la crédibilité du nom pour le phishing.",
+      "Variante Entra : un domaine personnalisé supprimé d'un tenant peut être ajouté et vérifié dans un autre."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Surveiller les CNAME pendentifs vers vos services cloud (`*.azurewebsites.net`, `*.cloudapp.azure.com`).",
+      "Alertes de création de ressources sur des noms connus de l'entreprise.",
+      "**Parade** : inventaire des noms externes, suppression des entrées DNS orphelines, verrouillage du tenant (domaines réservés)."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`can-i-take-over-xyz` (référence des services vulnérables), `subjack`, `nuclei -t takeover`.",
+      "Entra : `Get-MgDomain` sur le domaine suspect."
+     ]
+    }
+   ],
+   "prerequis": "aucun",
+   "bruit": "discret",
+   "protocoles": [
+    "dns",
+    "http"
+   ],
+   "outils": []
+  },
+  {
+   "slug": "imds-identity",
+   "nom": "Identités managées (IMDS)",
+   "niveau": "fort",
+   "chemin": "azure/pivot/imds-identity",
+   "pret": true,
+   "accroche": "Sur une VM Azure, l'identité managée fournit des jetons via un service local non authentifié (IMDS). Qui exécute du code sur la VM interroge l'IMDS et obtient les jetons de l'identité — vers Key Vault, Graph ou l'abonnement, selon ses rôles.\n",
+   "diagramme": "/diagrams/imds-identity.html",
+   "titreDiagramme": "IMDS — le jeton local de la VM",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "L'IMDS est un service local (169.254.169.254) qui répond sans authentification à toute requête avec l'en-tête `Metadata: true`. Il est conçu pour l'application — pas pour un attaquant qui a pris sa place. La limite est la documentation : peu d'équipes savent dire quels rôles porte chaque identité.\n",
+     "points": [
+      "**Prérequis** : exécution de code (ou SSRF) sur une VM avec identité managée — ou App Service avec identité activée.",
+      "**Butin** : jetons selon les rôles de l'identité : secrets de Key Vault, Graph, ressources ARM.",
+      "Enchaînement classique : jeton Key Vault → secrets d'infrastructure → pivot vers d'autres ressources."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Connexions de principal de service (l'identité) depuis la VM — volumes et ressources inhabituels.",
+      "Accès Key Vault anormaux depuis des VM qui n'en ont pas l'usage.",
+      "**Parade** : rôles de l'identité au strict minimum, filtrer l'IMDS (pas d'accès réseau à 169.254.169.254 pour les process non approuvés), logs d'accès Key Vault."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`curl -H 'Metadata: true' 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://vault.azure.net'`.",
+      "`ROADtools`, `AzureCli` pour consommer les jetons obtenus."
+     ]
+    }
+   ],
+   "prerequis": "compte",
+   "bruit": "discret",
+   "protocoles": [
+    "http",
+    "graph"
+   ],
+   "outils": [
+    "AzureCli",
+    "ROADtools"
+   ]
+  },
+  {
+   "slug": "hybrid-runbook",
+   "nom": "Runbook hybride",
+   "niveau": "fort",
+   "chemin": "azure/pivot/hybrid-runbook",
+   "pret": true,
+   "accroche": "Les runbooks Azure Automation peuvent s'exécuter sur un « worker hybride » : une machine de votre réseau interne, en SYSTEM. Qui peut créer ou modifier des runbooks exécute du code dans le réseau interne — sans VPN, sans accès direct.\n",
+   "diagramme": "/diagrams/hybrid-runbook.html",
+   "titreDiagramme": "Runbook hybride — du cloud au réseau interne",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Le worker hybride tire ses travaux depuis Azure : il exécute localement ce que le compte Automation lui envoie. C'est le pont cloud → interne le plus direct — et le moins surveillé, car les runbooks passent pour de l'automatisation légitime.\n",
+     "points": [
+      "**Prérequis** : Contributeur Automation (ou droits sur les runbooks) et un worker hybride existant.",
+      "**Butin** : exécution en SYSTEM sur une machine du réseau interne, souvent un serveur technique.",
+      "Chaîne cloud → AD par excellence : à croiser avec les fiches hybrides (Entra Connect, PRT)."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Audit Automation : créations et modifications de runbooks hors fenêtre de change.",
+      "Sur le worker : exécutions de runbooks inattendues, processus PowerShell parentAutomationAgent.",
+      "**Parade** : rôles Automation restreints, workers épinglés et surveillés (EDR), runbooks sous revue de code."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "Portail Azure → Automation → Runbooks ; ou `Az` PowerShell (`Start-AzAutomationRunbook`).",
+      "Chaîne vers l'AD : `secretsdump` local, mouvement latéral (voir fiches dédiées)."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "moyen",
+   "protocoles": [
+    "http",
+    "graph"
+   ],
+   "outils": [
+    "AzureCli",
+    "PowerShell"
+   ]
+  },
+  {
+   "slug": "dc-dans-azure",
+   "nom": "DC dans Azure",
+   "niveau": "fort",
+   "chemin": "azure/pivot/dc-dans-azure",
+   "pret": true,
+   "accroche": "Les contrôleurs de domaine hébergés en VM Azure partagent le sort de l'abonnement : un Contributeur sur la ressource exporte le disque, le monte hors ligne, et extrait la base AD complète — ntds.dit comprise.\n",
+   "diagramme": "/diagrams/dc-dans-azure.html",
+   "titreDiagramme": "DC dans Azure — le disque raconte tout",
+   "sections": [
+    {
+     "titre": "Pourquoi ça marche",
+     "texte": "Un instantané de disque ne touche pas à la VM : ni arrêt, ni alerte côté Windows. L'export produit une URL signée — le téléchargement ne passe pas par le réseau interne. Toute la sécurité du DC se résume alors aux droits Azure du groupe de ressources.\n",
+     "points": [
+      "**Prérequis** : Contributeur (ou Data Operator) sur la VM ou son groupe de ressources — un rôle souvent trop distribué.",
+      "**Butin** : ntds.dit et ruches système : hash de tous les comptes, krbtgt compris.",
+      "Variante : la fonction « Run command » exécute du script dans la VM sans credentials."
+     ]
+    },
+    {
+     "titre": "Comment le détecter",
+     "points": [
+      "Journal d'activité Azure : `Microsoft.Compute/snapshots/write` et `beginGetAccess` (exports) hors fenêtre de change.",
+      "Alertes sur les exports de disques vers des URL signées.",
+      "**Parade** : rôles Azure au strict minimum (PIM), DC hors des abonnements partagés, chiffrement de disque avec clés gérées (CMK)."
+     ]
+    },
+    {
+     "titre": "Outils",
+     "points": [
+      "`az snapshot create` puis `az disk grant-access -s 3600` pour l'URL signée.",
+      "`guestmount` / `7z` sur le VHD, puis `secretsdump.py` avec SYSTEM + ntds.dit."
+     ]
+    }
+   ],
+   "prerequis": "prive",
+   "bruit": "discret",
+   "protocoles": [
+    "http",
+    "smb"
+   ],
+   "outils": [
+    "AzureCli",
+    "Impacket"
+   ]
   }
  ],
  "chemins": [
@@ -7785,6 +10938,33 @@
     {
      "slug": "prt-theft",
      "note": "voler une identité d'appareil pour parler au cloud"
+    }
+   ]
+  },
+  {
+   "slug": "cloud-vers-ad",
+   "nom": "Du cloud vers l'AD",
+   "texte": "Le pont existe dans les deux sens : un phishing cloud suffit parfois à atteindre le domaine. Des jetons volés mènent aux abonnements Azure, l'abonnement mène aux VM internes, et un disque de contrôleur de domaine exporté donne la base entière.",
+   "etapes": [
+    {
+     "slug": "device-code-phishing",
+     "note": "jetons MFA-validés d'un utilisateur, sans son mot de passe"
+    },
+    {
+     "slug": "foci",
+     "note": "échanger le jeton vers Azure CLI : accès aux abonnements"
+    },
+    {
+     "slug": "imds-identity",
+     "note": "sur une VM interne, jetons de l'identité managée"
+    },
+    {
+     "slug": "dc-dans-azure",
+     "note": "instantané du disque du DC, export et montage hors ligne"
+    },
+    {
+     "slug": "golden-ticket",
+     "note": "avec le hash krbtgt extrait : dix ans de tickets"
     }
    ]
   }

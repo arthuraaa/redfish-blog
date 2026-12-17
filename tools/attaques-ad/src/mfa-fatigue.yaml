@@ -1,0 +1,41 @@
+nom: Fatigue MFA
+accroche: >
+  Le mot de passe est connu (fuite, spraying), mais la MFA bloque. L'attaquant déclenche des
+  notifications Authenticator en rafale — souvent la nuit — jusqu'à ce que la victime approuve
+  pour que ça s'arrête.
+diagramme:
+  surtitre: "Séquence · Azure & Entra ID"
+  titre: MFA fatigue — l'approbation par lassitude
+  description: >
+    Séquence de fatigue MFA : mot de passe connu, rafale de notifications Authenticator, la victime
+    approuve une notification par épuisement, jetons MFA-validés pour l'attaquant.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "a le mot de passe", tag: OPS, type: input}
+    - {id: V, nom: Victime, sous: "téléphone en main", tag: CIBLE, type: cible}
+    - {id: T, nom: Entra ID, sous: "MFA · Authenticator", tag: IDP, type: backend}
+  légende:
+    butin: "Session MFA-validée"
+  etapes:
+    - {etape: 1, de: A, a: T, message: MOT DE PASSE, encart: "fuite ou spraying", note: "la première barrière tombe : le mot de passe est correct"}
+    - {etape: 2, de: A, a: V, message: PUSH EN RAFALE, note: "notifications Authenticator répétées — jusqu'à 30 fois, souvent entre 2 h et 5 h"}
+    - {etape: 3, de: V, a: T, message: APPROUVÉ, encart: "pour que ça s'arrête", note: "la victime valide par lassitude, ou croit à une erreur de sa part"}
+    - {etape: 4, de: T, a: A, message: JETONS, type: butin, note: "session MFA-validée : l'attaquant entre comme la victime"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      La MFA par notification transforme la sécurité en sollicitation : chaque tentative de
+      connexion déclenche une demande à l'utilisateur. En répétant, l'attaquant inverse la charge —
+      c'est la victime qui finit par valider.
+    points:
+      - "**Prérequis** : le mot de passe d'un compte en MFA push (fuite, spraying, rejeu)."
+      - "**Butin** : une session authentifiée, MFA satisfaite — puis souvent l'enrôlement d'un nouvel appareil MFA pour durer."
+      - "Après l'accès, l'attaquant s'auto-inscrit souvent une seconde méthode MFA : la persistance suit."
+  - titre: Comment le détecter
+    points:
+      - "Rafales de demandes MFA pour un même compte (journaux de connexion, échecs MFA en série)."
+      - "Connexions réussies à des heures inhabituelles, suivies d'un enrôlement MFA supplémentaire."
+      - "**Parade** : number matching (le numéro à saisir casse le réflexe « approuver tout »), MFA résistante au phishing, verrouillage après N échecs."
+  - titre: Outils
+    points:
+      - "Déclenchement par simple connexion répétée (OWA, Teams) — le push part à chaque tentative."
+      - "Scripts publics de « MFA push bombing » automatisent la rafale."

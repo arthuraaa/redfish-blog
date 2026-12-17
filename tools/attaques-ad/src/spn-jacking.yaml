@@ -1,0 +1,43 @@
+nom: SPN-jacking
+accroche: >
+  Avec un compte machine (quota non nul), on écrit le `dNSHostName` de sa propre machine pour le
+  faire pointer sur le contrôleur de domaine. Les modèles ADCS copient cet attribut dans le SAN :
+  la CA signe un certificat au nom du DC, et Kerberos fait le reste.
+diagramme:
+  titre: SPN-jacking — la CA signe un certificat de DC
+  description: >
+    Séquence du SPN-jacking : écriture du dNSHostName de sa machine vers le nom du DC, demande de
+    certificat sur un modèle Machine, certificat signé au nom du DC, PKINIT puis S4U2Self et
+    DCSync.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "compte du domaine · MAQ>0", tag: OPS, type: input}
+    - {id: AD, nom: Annuaire AD, sous: LDAP, tag: AD, type: backend}
+    - {id: CA, nom: Autorité CA, sous: "ADCS · HTTP", tag: CA, type: backend}
+  légende:
+    butin: "Certificat au nom du DC"
+  etapes:
+    - {etape: 1, de: A, a: AD, message: DNSHOSTNAME, note: "dNSHostName de sa propre machine : on le pointe vers le contrôleur de domaine"}
+    - {etape: 2, de: A, a: CA, message: CERT-REQ, encart: "modèle Machine : le SAN copie dNSHostName", note: "demande d'inscription — le SAN portera le nom du DC"}
+    - {etape: 3, de: CA, a: A, message: CERT DC, type: butin, note: "la CA signe : un certificat qui authentifie comme le DC"}
+    - {etape: 4, de: A, a: AD, message: PKINIT, note: "TGT avec l'identité du DC — ou Schannel si la correspondance forte s'applique"}
+    - {etape: 5, de: A, a: AD, message: S4U2SELF, note: "le KDC émet un ticket de service en tant que n'importe quel utilisateur"}
+    - {etape: 6, de: A, a: AD, message: DCSYNC, type: butin, note: "réplication des secrets du domaine"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Un compte peut écrire le `dNSHostName` de sa propre machine. Certains modèles de certificat
+      construisent le nom du sujet depuis cet attribut : ce que la CA signe n'est plus votre
+      identité, mais celle du serveur que vous avez écrit.
+    points:
+      - "**Prérequis** : `MAQ` supérieure à zéro pour posséder une machine, et un modèle qui copie `dNSHostName` (modèle Machine ou copie)."
+      - "**Butin** : un certificat de DC — PKINIT, Schannel vers LDAPS, ou S4U2Self pour DCSync."
+      - "Même famille que Certifried (CVE-2022-26941) : les attributs machine nourrissent les certificats."
+  - titre: Comment le détecter
+    points:
+      - "**4662** sur `dNSHostName` : écriture sur un objet machine qui ne correspond pas à une jointure légitime."
+      - "**4886 / 4887** : demandes de certificats Machine émises depuis des postes qui n'en ont pas l'usage."
+      - "**Parade** : correctif de mai 2022, `MAQ` à zéro, et suppression des droits d'écriture inutiles sur les objets machine."
+  - titre: Outils
+    points:
+      - "`certipy req -ca REDFISH-CA -template Machine -machine machine1 -dc-ip 10.0.0.10` après la modification d'attribut."
+      - "Énumération : `certipy find` montre les modèles qui construisent le sujet depuis l'annuaire."

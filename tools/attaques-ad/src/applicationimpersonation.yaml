@@ -1,0 +1,41 @@
+nom: "Rôle ApplicationImpersonation"
+accroche: >
+  Le rôle RBAC Exchange ApplicationImpersonation autorise l'emprunt d'identité EWS : une application
+  (ou un attaquant qui l'a obtenu) lit toutes les boîtes du tenant comme si elle en était le
+  propriétaire — messages, brouillons, pièces jointes.
+diagramme:
+  kind: etapes
+  titre: ApplicationImpersonation — toutes les boîtes
+  description: >
+    Quatre temps : le rôle RBAC est acquis (ou déjà attribué à une app oubliée), EWS emprunte
+    l'identité de n'importe quelle boîte, la lecture est totale, et les secrets des messages
+    tombent.
+  etapes:
+    - titre: "Le rôle RBAC"
+      description: ["ApplicationImpersonation,", "acquis ou déjà attribué"]
+    - titre: "Emprunt EWS"
+      description: ["En-tête ImpersonatedId", "avec l'adresse cible"]
+      focal: true
+    - titre: "Lecture totale"
+      description: ["messages, brouillons,", "pièces jointes"]
+    - titre: "Chasse aux secrets"
+      description: ["reset de mots de passe,", "codes, documents RH"]
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le rôle ApplicationImpersonation existe pour les applications (archivage, eDiscovery). Il est
+      souvent attribué « au coup par cours » et jamais retiré : qui détient le rôle (ou le compte de
+      l'app concernée) lit chaque boîte sans alerte.
+    points:
+      - "**Prérequis** : le rôle ApplicationImpersonation — ou un compte d'application qui l'a déjà."
+      - "**Butin** : lecture intégrale des boîtes, sans toucher aux mots de passe ni déclencher d'alerte de connexion inhabituelle."
+      - "L'emprunt se fait via EWS avec l'en-tête `ExchangeImpersonation` — un seul compte, toutes les boîtes."
+  - titre: Comment le détecter
+    points:
+      - "Audit des attributions de rôle : `Get-ManagementRoleAssignment -Role ApplicationImpersonation` — retirer ce qui n'est plus utilisé."
+      - "Journaux IIS/EWS : volume d'appels `ExchangeImpersonation` par application, à comparer aux usages légitimes."
+      - "**Parade** : scoper le rôle (CustomResourceScope), révoquer les attributions dormantes, comptes d'app dédiés et MFA."
+  - titre: Outils
+    points:
+      - "`Get-ManagementRoleAssignment -Role ApplicationImpersonation | fl RoleAssignee` (audit)."
+      - "Lecture via EWS : bibliothèque `exchangelib` avec emprunt d'identité."

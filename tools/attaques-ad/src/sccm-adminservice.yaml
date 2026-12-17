@@ -1,0 +1,56 @@
+nom: "AdminService & relais NTLM"
+accroche: >
+  L'AdminService de SCCM (l'API REST du fournisseur SMS) accepte l'authentification NTLM. On
+  contraint une authentification machine du site, on la relaie vers l'AdminService, et on crée une
+  application dont le script s'exécutera en SYSTEM sur tous les clients visés.
+diagramme:
+  kind: flux
+  disposition: chaine
+  titre: AdminService — du relais NTLM au SYSTEM
+  description: >
+    La chaîne SCCM : coercition d'une authentification NTLM d'un ordinateur du site, relais vers
+    l'AdminService, création d'une application avec script, déploiement puis exécution en SYSTEM
+    sur les clients.
+  legende: {butin: "SYSTEM sur les clients"}
+  noeuds:
+    - nom: "Coercition NTLM"
+      sous: "ordinateur du site"
+      type: depart
+      encart: "PetitPotam/PrinterBug vers votre poste"
+    - nom: "Relais AdminService"
+      sous: "API REST du SMS Provider"
+      libelle: RELAIS
+      encart: "l'API croit parler à l'ordinateur"
+    - nom: "Application créée"
+      sous: "script de déploiement"
+      libelle: APP
+      encart: "le contenu du script est à vous"
+    - nom: "Déploiement ciblé"
+      sous: "collection d'appareils"
+      libelle: DÉPLOIE
+      encart: "clients SCCM de la collection"
+    - nom: "SYSTEM sur les clients"
+      sous: "agent SCCM exécute"
+      type: butin
+      libelle: SYSTÈME
+      encart: "l'agent lance le script en SYSTEM"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le fournisseur SCCM (AdminService/WMI) fait confiance à l'authentification de l'ordinateur :
+      l'agent et les serveurs du site l'utilisent en permanence. Relayer une authentification
+      machine, c'est hériter de ces droits — dont la création d'applications exécutées sur les
+      clients.
+    points:
+      - "**Prérequis** : atteindre le serveur SCCM/SMS Provider, et une coercition NTLM possible (pas de SMB signing appliqué côté client)."
+      - "**Butin** : exécution en SYSTEM sur tout client SCCM de la collection visée."
+      - "Sans coercition possible : les secrets NAA ou PXE (voir fiches dédiées) sont les alternatives."
+  - titre: Comment le détecter
+    points:
+      - "Applications créées hors fenêtre de change, par des comptes/ordinateurs inattendus."
+      - "Relais : connexion NTLM d'un ordinateur vers l'AdminService, sans outil d'administration derrière."
+      - "**Parade** : SMB signing appliqué, restreindre l'AdminService, audit des créations d'application (ConfigMgr audit)."
+  - titre: Outils
+    points:
+      - "`SharpSCCM get secret` et interactions AdminService ; relais avec `ntlmrelayx` vers l'AdminService."
+      - "Énumération : `SharpSCCM get site-info -dc IP` pour repérer le site."

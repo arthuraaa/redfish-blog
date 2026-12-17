@@ -1,0 +1,55 @@
+nom: "Application Proxy"
+accroche: >
+  Application Proxy publie des applications internes sur Internet via des connecteurs. Qui tient le
+  rôle d'Administrateur d'applications publie une app interne de son choix — portail, RDP web, file
+  serve — et y accède sans VPN, depuis l'extérieur.
+diagramme:
+  surtitre: "Organigramme · Azure & Entra ID"
+  kind: flux
+  disposition: chaine
+  titre: Application Proxy — l'interne sur Internet
+  description: >
+    La chaîne Application Proxy : rôle d'administrateur d'applications, connecteur installé (sortie
+    HTTPS), application interne publiée, URL externe du tenant, accès au réseau interne sans VPN.
+  legende: {butin: "Le réseau interne, sans VPN"}
+  noeuds:
+    - nom: "Admin d'applications"
+      sous: "rôle cloud, facile à voler"
+      type: depart
+      encart: "souvent sous-estimé : il publie ce qu'il veut"
+    - nom: "Connecteur installé"
+      sous: "sortie HTTPS vers Entra"
+      libelle: CONNECTE
+      encart: "un serveur interne parle au cloud"
+    - nom: "App interne publiée"
+      sous: "portail, RDP web, fichiers"
+      libelle: PUBLIE
+      encart: "n'importe quelle URL interne"
+    - nom: "URL externe"
+      sous: "sur le domaine du tenant"
+      libelle: EXPOSE
+      encart: "authentification Entra en façade"
+    - nom: "Réseau interne"
+      sous: "depuis n'importe où"
+      type: butin
+      libelle: ACCÈS
+      encart: "sans VPN, sans exposer le pare-feu"
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Application Proxy est un reverse proxy : un connecteur installé à l'intérieur ouvre une
+      connexion sortante vers Entra, qui republie l'application sur une URL externe. Le rôle qui
+      gère les applications gère donc implicitement le périmètre réseau exposé.
+    points:
+      - "**Prérequis** : Administrateur d'applications (ou d'applications cloud) et un serveur interne où installer le connecteur."
+      - "**Butin** : accès HTTP(S) aux applications internes depuis Internet — et un pied dans le réseau interne."
+      - "Erreur classique des équipes : installer le connecteur sur un contrôleur de domaine."
+  - titre: Comment le détecter
+    points:
+      - "Applications enterprise publiées via Application Proxy : revue régulière de la liste."
+      - "Installations de connecteur hors fenêtre de change (audit Entra + journaux des serveurs)."
+      - "**Parade** : rôles restreints, connecteurs jamais sur un DC, pré-authentification Entra obligatoire."
+  - titre: Outils
+    points:
+      - "Portail Entra → Application Proxy → publier une app ; connecteur à télécharger."
+      - "Énumération : `Get-MgApplication` ou journaux d'audit « Publish application »."

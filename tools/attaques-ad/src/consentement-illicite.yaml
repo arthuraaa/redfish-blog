@@ -1,0 +1,43 @@
+nom: Consentement illicite
+accroche: >
+  Une application « multi-tenant » crédible demande l'accès à la boîte et aux fichiers. L'utilisateur
+  consent sur la page officielle Microsoft — et l'application extrait les données via Graph avec un
+  jeton durable, sans mot de passe ni MFA à contourner.
+diagramme:
+  surtitre: "Séquence · Azure & Entra ID"
+  titre: Consentement — le oui qui ouvre la boîte
+  description: >
+    Séquence du consentement illicite : application enregistrée avec scopes larges, lien de
+    consentement envoyé, l'utilisateur accepte sur la page Microsoft, jetons durables pour
+    l'attaquant, extraction continue via Graph.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "app multi-tenant", tag: OPS, type: input}
+    - {id: V, nom: Victime, sous: "consentement utilisateur autorisé", tag: CIBLE, type: cible}
+    - {id: T, nom: Entra ID, sous: "OAuth · consentement", tag: IDP, type: backend}
+  légende:
+    butin: "Graph : boîte et fichiers"
+  etapes:
+    - {etape: 1, de: A, a: T, message: APP CRÉÉE, note: "application multi-tenant crédible (« Office Antispam »), scopes : Mail, Files, offline_access"}
+    - {etape: 2, de: A, a: V, message: LIEN, encart: "page de consentement Microsoft", note: "le lien mène à la page officielle : rien à imiter, tout est authentique"}
+    - {etape: 3, de: V, a: T, message: ACCEPTÉ, note: "l'utilisateur consent — ou un admin consent pour tout le tenant"}
+    - {etape: 4, de: T, a: A, message: REFRESH, type: butin, note: "jeton de rafraîchissement durable pour l'application de l'attaquant"}
+    - {etape: 5, de: A, a: T, message: GRAPH, type: butin, note: "extraction continue : boîte, fichiers, équipes — jusqu'à révocation de l'app"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Le consentement utilisateur est un raccourci pratique : il évite de demander à un admin pour
+      chaque application. Mais il met le pouvoir d'autorisation entre les mains de chaque
+      utilisateur — et une page d'autorisation Microsoft convainc plus qu'un faux login.
+    points:
+      - "**Prérequis** : un tenant qui autorise le consentement utilisateur (réglage par défaut dans beaucoup de tenants)."
+      - "**Butin** : jetons Graph durables — boîte, fichiers, Teams — sans mot de passe ni MFA à contourner."
+      - "Si un admin consent : l'application touche tout le tenant (consentement à l'échelle)."
+  - titre: Comment le détecter
+    points:
+      - "Journaux d'audit : « Consent to application » — nom de l'app, scopes, éditeur inconnu."
+      - "Applications enterprise inconnues avec des scopes larges et des connexions Graph massives."
+      - "**Parade** : consentement utilisateur désactivé (ou limité aux éditeurs vérifiés, scopes bas), flux d'admin consent, revue des apps enterprise."
+  - titre: Outils
+    points:
+      - "Enregistrement d'app (portail ou Graph), génération du lien de consentement, puis `ROADtools` pour l'extraction."
+      - "Audit : `Get-MgServicePrincipal` et journaux d'audit de consentement."

@@ -1,0 +1,38 @@
+nom: "Chasse aux partages"
+accroche: >
+  Les partages de fichiers du domaine concentrent les secrets oubliés : scripts avec mots de passe,
+  configurations applicatives, coffres de mots de passe, sauvegardes de machines. Un compte lambda
+  suffit pour tout lire — et l'outil fait le tri.
+diagramme:
+  kind: arbre
+  titre: Partages — où traînent les secrets
+  description: >
+    Avec un simple compte du domaine, trois familles de partages méritent une lecture
+    méthodique — chacune livre des identifiants réutilisables.
+  noeuds:
+    - {id: R, nom: "Partages lisibles", sous: "avec un compte lambda", focal: true}
+    - {id: A, parent: R, nom: "SYSVOL & NETLOGON", sous: "scripts, GPP"}
+    - {id: A1, parent: A, nom: "Scripts de connexion", type: cible}
+    - {id: B, parent: R, nom: "Partages métier", sous: "docs, configs"}
+    - {id: B1, parent: B, nom: "Identifiants oubliés", type: cible}
+    - {id: C, parent: R, nom: "Dépôts IT", sous: "coffres, sauvegardes"}
+    - {id: C1, parent: C, nom: "Coffres .kdbx", type: cible}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Les partages accumulent tout ce que les équipes y déposent depuis des années : scripts de
+      login, exports de configuration, sauvegardes de machines virtuelles, coffres personnels.
+      Les ACL suivent rarement — la lecture reste ouverte au premier compte venu.
+    points:
+      - "**Prérequis** : n'importe quel compte du domaine (l'énumération des partages est libre)."
+      - "**Butin** : mots de passe dans les scripts, comptes de service dans les configs, coffres à casser hors ligne."
+      - "Un `.kdbx` oublié + un dictionnaire valent souvent un admin local."
+  - titre: Comment le détecter
+    points:
+      - "Lectures massives de partages par un seul compte (4663/5145 en rafale)."
+      - "Inventaire des ACL de partages : qui peut lire quoi, et pourquoi."
+      - "**Parade** : ACL de partages revues, secrets déplacés dans un gestionnaire, purge des scripts historiques."
+  - titre: Outils
+    points:
+      - "`Snaffler.exe -s -d domaine.local` — cherche les secrets dans les partages accessibles."
+      - "`crackmapexec smb IP --shares` pour l'énumération, `net share` en local."

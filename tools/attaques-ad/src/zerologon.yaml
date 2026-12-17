@@ -1,0 +1,46 @@
+nom: ZeroLogon
+accroche: >
+  Une faiblesse de chiffrement dans le protocole Netlogon (CVE-2020-1472) laisse deviner une
+  session « toute nulle » en 256 essais. Une fois la session validée, on se fait passer pour le
+  contrôleur de domaine et on vide son mot de passe machine : le domaine entier se réplique vers nous.
+diagramme:
+  titre: ZeroLogon — vider le mot de passe du DC
+  description: >
+    Séquence de ZeroLogon : négociation Netlogon, authentification avec un credential nul répétée
+    jusqu'à la validation, réinitialisation du mot de passe machine du DC, puis réplication des
+    secrets du domaine via DCSync.
+  acteurs:
+    - {id: A, nom: Attaquant, sous: "sur le réseau interne", tag: OPS, type: input}
+    - {id: DC, nom: "Contrôleur AD", sous: "Netlogon · MS-NRPC", tag: DC, type: backend}
+  légende:
+    butin: "Tous les secrets du domaine"
+  etapes:
+    - {etape: 1, de: A, a: DC, message: NEGOCIATE, note: "session Netlogon négociée en AES-CFB8 — la faille tient dans l'IV fixé à zéro"}
+    - {etape: 2, de: A, a: DC, message: AUTH NULLE, encart: "256 essais : 1 chance sur 256", note: "l'attaquant renvoie un credential de zéros ; la clé de session vaut alors zéro"}
+    - {etape: 3, de: DC, a: A, message: VALIDÉ, type: reponse, rapproche: true, note: "le DC compare et accepte : la session est « authentifiée » sans secret"}
+    - {etape: 4, de: A, a: DC, message: PWD VIDE, encart: "NetrServerPasswordSet2", note: "le mot de passe machine du contrôleur est réinitialisé à vide"}
+    - {etape: 5, de: A, a: DC, message: DCSYNC, type: butin, note: "on se réplique comme un DC : ntds.dit logique, hash krbtgt compris"}
+sections:
+  - titre: Pourquoi ça marche
+    texte: >
+      Netlogon chiffre l'échange de validation avec AES-CFB8, un mode qui exige un IV aléatoire.
+      Le protocole fixait l'IV à 16 octets nuls : quand la clé de session est nulle aussi, tout le
+      chiffrement sort des zéros. En renvoyant systématiquement un credential nul, une session sur
+      256 est validée d'elle-même.
+    points:
+      - "**Prérequis** : atteindre le port 135/49664 du contrôleur — aucun compte nécessaire."
+      - "**Butin** : l'identité du DC, qui a le droit de répliquer tout l'annuaire via DRSUAPI."
+      - "Le credential nul n'est accepté qu'en moyenne après 256 tentatives — le PoC boucle jusqu'à la réussite."
+  - titre: Les erreurs classiques
+    points:
+      - "Ne pas réinitialiser le mot de passe machine du DC **deux fois** (ou sur deux DC) : le domaine ne se réplique plus."
+      - "Oublier que la validation fonctionne en moyenne à la 256e tentative : un PoC qui s'arrête trop tôt a simplement raté son tir."
+  - titre: Comment le détecter
+    points:
+      - "**4742** : changement de mot de passe sur le compte machine du DC sans opération planifiée."
+      - "**5805 et 5827–5831** : échecs de canal sécurisé Netlogon après le vidage du mot de passe."
+      - "**Parade** : correctif d'août 2020 puis mode d'application (enforcement) de Netlogon en février 2021."
+  - titre: Outils
+    points:
+      - "`zerologon.py DC01 IP_DC` (PoC Secura) puis `secretsdump.py -no-pass -just-dc domaine/DC01$`."
+      - "Réparation : `reset-zerologon` du PoC, ou réinitialisation du mot de passe machine du DC depuis un second DC."
