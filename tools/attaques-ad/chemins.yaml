@@ -1,0 +1,62 @@
+# Chemins d'attaque : scénarios complets qui enchaînent plusieurs fiches.
+# Chaque étape pointe vers un slug de l'arborescence ; la note explique ce que l'étape apporte.
+chemins:
+  - slug: compte-vers-domaine
+    nom: "D'un compte standard au Domain Admin"
+    texte: >
+      Un compte du domaine, même sans droits particuliers, suffit si un compte de service est mal
+      protégé : on extrait son hash, on craque le mot de passe hors ligne, on récupère une session
+      à privilèges, puis on réplique la base entière.
+    etapes:
+      - {slug: kerberoasting, note: "extraire le hash d'un compte de service"}
+      - {slug: execution-distante, note: "ouvrir une session avec le mot de passe retrouvé"}
+      - {slug: token-impersonation, note: "voler le token d'un admin du domaine connecté"}
+      - {slug: dcsync, note: "répliquer toute la base des hashes"}
+      - {slug: golden-ticket, note: "forger un TGT d'administrateur, valable dix ans"}
+
+  - slug: sans-compte
+    nom: "Sans aucun compte"
+    texte: >
+      Une simple position sur le réseau local suffit : on empoisonne la résolution de noms, on
+      relaie l'authentification NTLM vers LDAP, on plante une délégation sur un serveur, puis on
+      récolte les hashes qui y circulent.
+    etapes:
+      - {slug: empoisonnement-llmnr, note: "intercepter les authentifications NTLM du réseau"}
+      - {slug: relais-ldap-rbcd, note: "relayer vers LDAP et planter une RBCD sur un serveur"}
+      - {slug: rbcd, note: "obtenir un ticket en tant que le serveur ciblé"}
+      - {slug: lsass, note: "récupérer les secrets en mémoire sur ce serveur"}
+      - {slug: dcsync, note: "répliquer la base et dominer le domaine"}
+
+  - slug: chaine-adcs
+    nom: "La chaîne ADCS"
+    texte: >
+      Une coercition sans compte, un relais vers le service web de la CA, et un certificat de
+      contrôleur de domaine : c'est la chaîne la plus courte entre une position réseau et la base
+      NTDS.
+    etapes:
+      - {slug: petitpotam, note: "déclencher une authentification du DC vers l'attaquant"}
+      - {slug: esc8, note: "relayer vers la CA et obtenir un certificat de DC"}
+      - {slug: pass-the-certificate, note: "échanger le certificat contre un ticket"}
+      - {slug: dcsync, note: "répliquer la base avec les droits du DC"}
+      - {slug: golden-ticket, note: "persister dix ans avec un TGT forgé"}
+
+  - slug: un-droit-ecriture
+    nom: "Un droit d'écriture suffit"
+    texte: >
+      Un seul droit d'écriture sur un objet du domaine peut tout débloquer : ici un groupe à
+      privilèges, la session qui porte le nouveau groupe, puis la base qui se réplique.
+    etapes:
+      - {slug: genericall-groupe, note: "s'ajouter dans un groupe à privilèges"}
+      - {slug: execution-distante, note: "ouvrir une session qui porte le nouveau groupe"}
+      - {slug: dcsync, note: "répliquer la base des hashes"}
+      - {slug: golden-ticket, note: "garder l'accès dix ans"}
+
+  - slug: vers-le-cloud
+    nom: "De l'AD vers le cloud"
+    texte: >
+      Une fois l'AD dominé, la synchronisation hybride est le pont vers Entra ID : le compte ADSync
+      porte des droits cloud, et un PRT volé complète l'identité d'appareil.
+    etapes:
+      - {slug: dcsync, note: "dominer l'AD et viser le serveur Entra Connect"}
+      - {slug: adsync, note: "extraire le compte de synchronisation"}
+      - {slug: prt-theft, note: "voler une identité d'appareil pour parler au cloud"}

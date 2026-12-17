@@ -14,7 +14,7 @@
 
 <meta name="author" content="RedFish">
 <meta name="description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche. Le lien dans la barre d&rsquo;adresse (#golden-ticket par exemple) ouvre directement une fiche.">
+Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche ; les puces filtrent aussi par protocole ou par outil. Chaque fiche porte des badges : niveau de la technique, prérequis de départ et bruit laissé pour le blue team. « Vue d&rsquo;ensemble » affiche les 83 fiches avec ta progression de lecture (stockée dans ton navigateur), et « Chemins d&rsquo;attaque » enchaîne plusieurs fiches pour montrer des scénarios complets. Les liens #golden-ticket ouvrent directement une fiche.">
 <meta name="keywords" content="blog,cybersecurity,ctf,personal">
 
 
@@ -22,13 +22,13 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Attaques Active Directory">
 	<meta name="twitter:description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu’il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l’attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche. Le lien dans la barre d’adresse (#golden-ticket par exemple) ouvre directement une fiche.">
+Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche ; les puces filtrent aussi par protocole ou par outil. Chaque fiche porte des badges : niveau de la technique, prérequis de départ et bruit laissé pour le blue team. « Vue d’ensemble » affiche les 83 fiches avec ta progression de lecture (stockée dans ton navigateur), et « Chemins d’attaque » enchaîne plusieurs fiches pour montrer des scénarios complets. Les liens #golden-ticket ouvrent directement une fiche.">
 
 <meta property="og:url" content="https://www.axolol.fr/attaques-ad/">
 	<meta property="og:site_name" content="RedFish">
 	<meta property="og:title" content="Attaques Active Directory">
 	<meta property="og:description" content="Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu’il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l’attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.
-Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche. Le lien dans la barre d’adresse (#golden-ticket par exemple) ouvre directement une fiche.">
+Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche ; les puces filtrent aussi par protocole ou par outil. Chaque fiche porte des badges : niveau de la technique, prérequis de départ et bruit laissé pour le blue team. « Vue d’ensemble » affiche les 83 fiches avec ta progression de lecture (stockée dans ton navigateur), et « Chemins d’attaque » enchaîne plusieurs fiches pour montrer des scénarios complets. Les liens #golden-ticket ouvrent directement une fiche.">
 	<meta property="og:locale" content="fr">
 	<meta property="og:type" content="article">
 		<meta property="article:published_time" content="2026-12-10T00:00:00+00:00">
@@ -163,11 +163,11 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </header>
 
     <p>Des séquences animées pour comprendre la mécanique des attaques Active Directory : qui parle au contrôleur de domaine, ce qu&rsquo;il obtient en retour, et où la faille se trouve exactement. Chaque diagramme se lit comme une conversation entre l&rsquo;attaquant, le DC et la cible — avance étape par étape avec les boutons, ou lance la lecture.</p>
-<p>Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche. Le lien dans la barre d&rsquo;adresse (<code>#golden-ticket</code> par exemple) ouvre directement une fiche.</p>
+<p>Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou cherche une attaque avec la recherche ; les puces filtrent aussi par protocole ou par outil. Chaque fiche porte des badges : niveau de la technique, prérequis de départ et bruit laissé pour le blue team. « Vue d&rsquo;ensemble » affiche les 83 fiches avec ta progression de lecture (stockée dans ton navigateur), et « Chemins d&rsquo;attaque » enchaîne plusieurs fiches pour montrer des scénarios complets. Les liens <code>#golden-ticket</code> ouvrent directement une fiche.</p>
 <style>
-  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); margin: 1.75rem 0 2.5rem; }
-  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); }
-  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); } }
+  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); --ad-alerte: #a34e2a; margin: 1.75rem 0 2.5rem; }
+  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); --ad-alerte: #d08a5f; }
+  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); --ad-alerte: #d08a5f; } }
 
   .ad-controles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 1.25rem 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ad-bord); }
   .ad-choix { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--ad-sourd); font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
@@ -191,7 +191,7 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
   .ad-js [data-panneau] { display: none; }
   .ad-js [data-panneau].est-actif { display: block; }
   .ad-panneau h2 { margin: 1.5rem 0 .25rem; }
-  .ad-panneau__etat { display: inline-block; margin: 0 0 1rem; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-panneau__etat { display: inline-block; margin: 0; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .ad-panneau__etat--avenir { border-color: var(--ad-bord); color: var(--ad-sourd); }
   .ad-point { margin: 0 0 .6rem; padding-left: 12px; border-left: 2px solid var(--ad-bord); }
   .ad-point p { margin: 0 0 .4rem; }
@@ -200,13 +200,54 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
   .ad-schema__cadre { display: block; width: 100%; height: 620px; border: 1px solid var(--ad-bord); border-radius: 6px; background: #212121; }
   .ad-schema__secours { margin: 0; padding: 12px 16px; border: 1px dashed var(--ad-bord); border-radius: 6px; }
 
+  .ad-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 1rem; }
+  .ad-badge { display: inline-block; padding: 3px 10px; border: 1px solid var(--ad-bord); border-radius: 3px; color: var(--ad-sourd); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-badge--fort { border-color: var(--ad-accent); color: var(--ad-accent); }
+  .ad-badge--bruyant { border-color: var(--ad-alerte); color: var(--ad-alerte); }
+
+  .ad-barre { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.25rem; }
+  .ad-bouton { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond); color: var(--ad-texte); font: 500 14px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-bouton:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-bouton.est-actif { border-color: var(--ad-accent); color: var(--ad-accent); background: var(--ad-accent-fond); }
+
+  .ad-puces { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ad-puces[hidden] { display: none; }
+  .ad-puces__titre { margin-right: 4px; color: var(--ad-sourd); font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .ad-puce { min-height: 32px; padding: 5px 12px; border: 1px solid var(--ad-bord); border-radius: 999px; background: var(--ad-fond); color: var(--ad-texte); font: 400 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-puce:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-puce.est-actif { border-color: var(--ad-accent); color: var(--ad-accent); background: var(--ad-accent-fond); }
+
+  .ad-vue, .ad-chemins { margin: 0 0 2rem; }
+  .ad-vue[hidden], .ad-chemins[hidden] { display: none; }
+  .ad-tabs.ad-explore .ad-panneaux { display: none; }
+  .ad-vue__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .ad-vue__famille { grid-column: 1 / -1; margin: 1.1rem 0 .15rem; }
+  .ad-carte { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond); color: var(--ad-texte); text-align: left; font: 500 13.5px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-carte:hover { border-color: var(--ad-accent); }
+  .ad-carte:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-carte.est-lue { opacity: .62; }
+  .ad-carte__niveau { color: var(--ad-sourd); font: 400 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+  .ad-chemins { display: grid; gap: 14px; }
+  .ad-chemin { padding: 14px 16px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond-2); }
+  .ad-chemin h3 { margin: 0 0 .3rem; }
+  .ad-chemin > p { margin: 0 0 .8rem; color: var(--ad-sourd); }
+  .ad-chemin__etapes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ad-etape { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--ad-bord); border-radius: 999px; background: var(--ad-fond); color: var(--ad-accent); text-align: left; font: 500 13px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-etape:hover { border-color: var(--ad-accent); }
+  .ad-etape:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-etape.est-lue { opacity: .55; }
+  .ad-etape__num { color: var(--ad-sourd); font: 400 11px/1 'Geist Mono', monospace; }
+  .ad-chemin__fleche { color: var(--ad-sourd); }
+
   @media (max-width: 768px) {
     .ad-controles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .ad-choix--attaque { grid-column: 1 / -1; }
+    .ad-vue__grille { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   }
 
   @media print {
-    .ad-controles { display: none !important; }
+    .ad-controles, .ad-barre, .ad-puces, .ad-vue, .ad-chemins { display: none !important; }
     .ad-js [data-panneau] { display: none; }
     .ad-js [data-panneau].est-actif { display: block; }
   }
@@ -242,12 +283,23 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
       <input type="search" data-recherche placeholder="Rechercher une attaque…" aria-label="Rechercher une attaque" autocomplete="off" spellcheck="false">
       <ul class="ad-resultats" data-resultats hidden></ul>
     </div>
+    <div class="ad-puces" data-puces hidden></div>
   </div>
+
+  <div class="ad-barre">
+    <button type="button" class="ad-bouton" data-vue-bouton aria-expanded="false" aria-controls="ad-vue"><span data-vue-compte>Vue d'ensemble</span></button>
+    <button type="button" class="ad-bouton" data-chemins-bouton aria-expanded="false" aria-controls="ad-chemins">Chemins d'attaque</button>
+  </div>
+
+  <div class="ad-vue" data-vue id="ad-vue" hidden></div>
+  <div class="ad-chemins" data-chemins id="ad-chemins" hidden></div>
 
   <div class="ad-panneaux">
     <article class="ad-panneau" role="tabpanel" id="ad-p-kerberos-cles" aria-label="Kerberos : qui chiffre quoi" data-panneau="kerberos-cles">
       <h2>Kerberos : qui chiffre quoi</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Trois clés, trois tickets. Avant de lire les attaques, il faut voir qui chiffre quoi : le client scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé <code>krbtgt</code>, et le ticket de service avec la clé du service. Chaque clé volée ouvre une attaque différente.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/kerberos-cles.html" title="Kerberos — trois clés, trois tickets" loading="lazy"></iframe>
@@ -265,7 +317,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-kerberoasting" aria-label="Kerberoasting" data-panneau="kerberoasting">
       <h2>Kerberoasting</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Un compte du domaine, sans privilège particulier, suffit pour demander un ticket de service (TGS). Le contrôleur de domaine le chiffre avec la clé du compte de service : l&rsquo;attaquant n&rsquo;a plus qu&rsquo;à le craquer hors ligne — vite si RC4, lentement si AES-256.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/kerberoasting.html" title="Kerberoasting — le TGS comme butin" loading="lazy"></iframe>
@@ -284,7 +338,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-as-rep-roasting" aria-label="AS-REP Roasting" data-panneau="as-rep-roasting">
       <h2>AS-REP Roasting</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le pendant du Kerberoasting, côté TGT. Pour un compte dont la pré-authentification est désactivée, le KDC répond à n&rsquo;importe qui avec un AS-REP scellé par la clé du compte. Pas de mot de passe demandé, pas de vérification : le hash part dans la nature.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/as-rep-roasting.html" title="AS-REP Roasting — la pré-authentification en option" loading="lazy"></iframe>
@@ -309,7 +365,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-golden-ticket" aria-label="Golden Ticket" data-panneau="golden-ticket">
       <h2>Golden Ticket</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec le hash du compte <code>krbtgt</code>, on ne vole plus de ticket : on les fabrique. Un Golden Ticket est un TGT forgé pour n&rsquo;importe quel utilisateur, avec n&rsquo;importe quels groupes, valable dix ans. Le KDC le déchiffre avec sa propre clé et le reconnaît comme légitime.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/golden-ticket.html" title="Golden Ticket — forger le sésame du domaine" loading="lazy"></iframe>
@@ -331,7 +389,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-silver-ticket" aria-label="Silver Ticket" data-panneau="silver-ticket">
       <h2>Silver Ticket</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Pas besoin du hash <code>krbtgt</code> : avec la clé d&rsquo;un seul compte de service, on forge directement le ticket de service. Le contrôleur de domaine n&rsquo;est jamais sollicité, et le service, lui, déchiffre avec sa propre clé : pour lui, tout est normal.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/silver-ticket.html" title="Silver Ticket — un ticket de service forgé de toutes pièces" loading="lazy"></iframe>
@@ -357,7 +417,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-diamond-ticket" aria-label="Diamond Ticket" data-panneau="diamond-ticket">
       <h2>Diamond Ticket</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Pas un ticket fabriqué de toutes pièces : on demande au KDC un TGT parfaitement légitime pour notre compte, on le déchiffre avec la clé AES de <code>krbtgt</code>, on réécrit le PAC, et on le scelle de nouveau. Presque tout le ticket reste vrai — c&rsquo;est ce qui le rend discret.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/diamond-ticket.html" title="Diamond Ticket — un vrai TGT au PAC réécrit" loading="lazy"></iframe>
@@ -378,7 +440,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-overpass-the-hash" aria-label="Overpass-the-Hash (Pass-the-Key)" data-panneau="overpass-the-hash">
       <h2>Overpass-the-Hash (Pass-the-Key)</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec le hash NTLM d&rsquo;un compte, on fabrique soi-même la pré-authentification Kerberos et on obtient un vrai TGT. Le hash NTLM est littéralement la clé Kerberos RC4 du compte : le KDC ne voit pas la différence.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/overpass-the-hash.html" title="Overpass-the-Hash — le hash devient un ticket" loading="lazy"></iframe>
@@ -401,7 +465,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-rbcd" aria-label="RBCD" data-panneau="rbcd">
       <h2>RBCD</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Resource-Based Constrained Delegation. Aucun mot de passe en poche, mais un droit d&rsquo;écriture sur un serveur : on y inscrit l&rsquo;autorisation « ce compte peut agir au nom de n&rsquo;importe qui ». Le KDC s&rsquo;exécute et délivre un ticket d&rsquo;administrateur pour cette machine.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/rbcd.html" title="RBCD — la délégation s&#39;écrit sur la cible" loading="lazy"></iframe>
@@ -424,7 +490,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-delegation-contrainte" aria-label="Délégation contrainte classique" data-panneau="delegation-contrainte">
       <h2>Délégation contrainte classique</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un compte de service est autorisé par l&rsquo;administrateur à agir au nom des utilisateurs vers une liste de services. En compromettant ce compte, on obtient un ticket d&rsquo;administrateur pour chacun de ces services — sans jamais connaître un mot de passe.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/delegation-contrainte.html" title="Délégation contrainte — la liste du compte qui délègue" loading="lazy"></iframe>
@@ -450,7 +518,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-s4u2self" aria-label="S4U2Self" data-panneau="s4u2self">
       <h2>S4U2Self</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Tout compte qui porte un SPN peut demander au KDC un ticket « pour n&rsquo;importe quel utilisateur, vers lui-même ». Avec la clé du compte machine d&rsquo;un serveur, on obtient un ticket d&rsquo;administrateur pour ce serveur — sans toucher au domaine.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/s4u2self.html" title="S4U2Self — un ticket pour moi, au nom de n&#39;importe qui" loading="lazy"></iframe>
@@ -474,7 +544,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-delegation-non-contrainte" aria-label="Délégation non contrainte" data-panneau="delegation-non-contrainte">
       <h2>Délégation non contrainte</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un serveur en délégation non contrainte conserve en clair, dans LSASS, le TGT de quiconque s&rsquo;authentifie chez lui en Kerberos. On y récolte les TGT de tous — et avec PrinterBug, celui du contrôleur de domaine lui-même.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/delegation-non-contrainte.html" title="Délégation non contrainte — les TGT qui s&#39;empilent" loading="lazy"></iframe>
@@ -495,7 +567,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc1" aria-label="ESC1" data-panneau="esc1">
       <h2>ESC1</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un modèle de certificat mal configuré laisse l&rsquo;inscrit écrire lui-même son identité dans la demande. On demande donc un certificat au nom de l&rsquo;administrateur du domaine, la CA le signe, et ce bout de papier ouvre toutes les portes — y compris Kerberos.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc1.html" title="ESC1 — un certificat au nom de l&#39;admin" loading="lazy"></iframe>
@@ -522,7 +596,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc2-esc3" aria-label="ESC2 &amp; ESC3" data-panneau="esc2-esc3">
       <h2>ESC2 &amp; ESC3</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">ESC2 : un modèle à l&rsquo;EKU « Any Purpose » ou sans EKU sert à tout, dont l&rsquo;authentification client. ESC3 : un modèle à l&rsquo;EKU « Certificate Request Agent » permet de demander des certificats au nom d&rsquo;autres personnes. Deux routes vers le même certificat admin.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc2-esc3.html" title="ESC2 &amp; ESC3 — des EKU trop larges" loading="lazy"></iframe>
@@ -544,7 +620,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc4" aria-label="ESC4" data-panneau="esc4">
       <h2>ESC4</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">On n&rsquo;a aucun droit d&rsquo;inscription spécial, mais un droit d&rsquo;écriture sur l&rsquo;objet « modèle ». On rend le modèle vulnérable (ESC1), on demande le certificat, puis on restaure le modèle : une modification temporaire, jamais visible après coup.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc4.html" title="ESC4 — réécrire le modèle de certificat" loading="lazy"></iframe>
@@ -565,7 +643,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc6" aria-label="ESC6" data-panneau="esc6">
       <h2>ESC6</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Si la CA a le drapeau EDITF_ATTRIBUTESUBJECTALTNAME2, elle accepte un SAN fourni par l&rsquo;inscrit dans n&rsquo;importe quelle demande, quel que soit le modèle. L&rsquo;effet d&rsquo;ESC1 — mais sur tous les modèles d&rsquo;un coup.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc6.html" title="ESC6 — le SAN libre pour tous les modèles" loading="lazy"></iframe>
@@ -584,7 +664,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc15" aria-label="ESC15" data-panneau="esc15">
       <h2>ESC15</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Les modèles « Schema Version 1 », hérités de Windows 2000, ne contrôlent pas les stratégies d&rsquo;application envoyées dans la demande : on injecte l&rsquo;EKU de son choix dans la CSR — Client Authentication, ou agent d&rsquo;inscription. CVE-2024-49019.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc15.html" title="ESC15 — l&#39;EKU injecté dans la demande" loading="lazy"></iframe>
@@ -604,7 +686,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc8" aria-label="ESC8" data-panneau="esc8">
       <h2>ESC8</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">L&rsquo;interface web d&rsquo;inscription de la CA accepte l&rsquo;authentification NTLM. On force une machine à s&rsquo;authentifier chez nous et on relaie sa négociation vers cette interface : elle délivre un certificat au nom de la victime.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc8.html" title="ESC8 — relais NTLM jusqu&#39;au certificat" loading="lazy"></iframe>
@@ -625,7 +709,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc11" aria-label="ESC11" data-panneau="esc11">
       <h2>ESC11</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Même relais NTLM qu&rsquo;ESC8, mais vers l&rsquo;interface RPC d&rsquo;inscription de la CA (ICPR), lorsque la signature RPC n&rsquo;est pas exigée. Résultat identique : un certificat au nom de la machine relayée.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc11.html" title="ESC11 — relais NTLM vers l&#39;enrollment RPC" loading="lazy"></iframe>
@@ -645,7 +731,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc9" aria-label="ESC9" data-panneau="esc9">
       <h2>ESC9</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un modèle sans extension de sécurité (pas de SID dans le certificat) et un DC en correspondance faible : le KDC reconnaît alors le certificat par l&rsquo;UPN qu&rsquo;il porte. Or l&rsquo;UPN se modifie par LDAP sur un compte qu&rsquo;on contrôle déjà.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc9.html" title="ESC9 — sans SID, le KDC se fie à l&#39;UPN" loading="lazy"></iframe>
@@ -667,7 +755,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc10" aria-label="ESC10" data-panneau="esc10">
       <h2>ESC10</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Même scenario qu&rsquo;ESC9, mais la faiblesse est dans les réglages du contrôleur de domaine, pas dans le modèle. Un DC qui accepte la correspondance par UPN — en Kerberos ou en Schannel — se fie au nom plutôt qu&rsquo;au SID.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc10.html" title="ESC10 — la correspondance faible côté DC" loading="lazy"></iframe>
@@ -688,7 +778,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc16" aria-label="ESC16" data-panneau="esc16">
       <h2>ESC16</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">L&rsquo;extension de sécurité est désactivée au niveau de la CA : tous les certificats qu&rsquo;elle émet sortent sans SID, quel que soit le modèle. Combiné à une correspondance faible, même chemin qu&rsquo;ESC9 — mais cette fois aucun modèle n&rsquo;y échappe.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc16.html" title="ESC16 — la CA omet le SID pour tout le monde" loading="lazy"></iframe>
@@ -708,7 +800,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-certifried" aria-label="Certifried" data-panneau="certifried">
       <h2>Certifried</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un compte machine peut modifier son propre <code>dNSHostName</code>. On le remplace par le nom d&rsquo;un contrôleur de domaine, on demande un certificat du modèle « Machine » : le SAN sort de l&rsquo;attribut, et le certificat authentifie… le DC.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/certifried.html" title="Certifried — devenir le DC avec un certificat" loading="lazy"></iframe>
@@ -729,7 +823,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-shadow-credentials" aria-label="Shadow Credentials" data-panneau="shadow-credentials">
       <h2>Shadow Credentials</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">On écrit dans <code>msDS-KeyCredentialLink</code> d&rsquo;un compte notre propre clé publique. Le KDC accepte alors d&rsquo;authentifier ce compte par PKINIT avec notre clé privée : son TGT, sans jamais toucher à son mot de passe.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/shadow-credentials.html" title="Shadow Credentials — ajouter une clé à un compte" loading="lazy"></iframe>
@@ -751,7 +847,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-esc17" aria-label="ESC17" data-panneau="esc17">
       <h2>ESC17</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">ESC17 n&rsquo;attaque pas Kerberos mais les <strong>clients</strong> : avec un certificat serveur obtenu à tort pour le FQDN d&rsquo;un service légitime — WSUS, GLPI — on se fait passer pour ce service, et les agents installent ce qu&rsquo;on leur sert. Exécution de code en SYSTEM, sans toucher au DC.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/esc17.html" title="ESC17 — le faux serveur de mise à jour" loading="lazy"></iframe>
@@ -774,7 +872,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-petitpotam" aria-label="PetitPotam" data-panneau="petitpotam">
       <h2>PetitPotam</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un appel EFSRPC — avant le correctif, sans même s&rsquo;identifier — fait ouvrir à la cible un chemin UNC de notre choix. Pour l&rsquo;ouvrir, elle s&rsquo;authentifie chez nous : son NTLM part dans notre filet.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/petitpotam.html" title="PetitPotam — forcer une authentification NTLM" loading="lazy"></iframe>
@@ -794,7 +894,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-printerbug" aria-label="PrinterBug" data-panneau="printerbug">
       <h2>PrinterBug</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le service Spooler d&rsquo;un serveur accepte qu&rsquo;on lui demande de prévenir un hôte à chaque changement de file d&rsquo;impression. Pour prévenir, il s&rsquo;authentifie chez cet hôte — avec le compte machine, même depuis un contrôleur de domaine.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/printerbug.html" title="PrinterBug — le spooler s&#39;authentifie pour vous" loading="lazy"></iframe>
@@ -814,7 +916,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-dfscoerce-shadowcoerce" aria-label="DFSCoerce &amp; ShadowCoerce" data-panneau="dfscoerce-shadowcoerce">
       <h2>DFSCoerce &amp; ShadowCoerce</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Deux autres façons d&rsquo;obtenir le même résultat qu&rsquo;un PrinterBug : un appel MS-DFSNM (espaces de noms DFS) ou FSSRPC (clichés instantanés) dont un paramètre est un chemin UNC contrôlé par l&rsquo;attaquant.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/dfscoerce-shadowcoerce.html" title="DFSCoerce &amp; ShadowCoerce — deux canaux, un résultat" loading="lazy"></iframe>
@@ -834,7 +938,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-privexchange" aria-label="PrivExchange" data-panneau="privexchange">
       <h2>PrivExchange</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Exchange permet à un utilisateur de s&rsquo;abonner à des notifications « push » vers une URL de son choix. Le serveur Exchange va frapper cette URL et s&rsquo;y authentifier, régulièrement, avec son compte machine — Tier 0.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/privexchange.html" title="PrivExchange — Exchange s&#39;authentifie pour nous" loading="lazy"></iframe>
@@ -854,7 +960,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-relais-ldap-rbcd" aria-label="Relais NTLM vers LDAP" data-panneau="relais-ldap-rbcd">
       <h2>Relais NTLM vers LDAP</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Pas besoin de casser un hash : on le fait passer ailleurs. On force une machine à s&rsquo;authentifier chez nous, et on relaie sa négociation NTLM telle quelle vers le LDAP du contrôleur de domaine. La session qui s&rsquo;ouvre est la sienne — et une machine a le droit d&rsquo;écrire son propre objet.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/relais-ldap-rbcd.html" title="Relais NTLM vers LDAP — jusqu&#39;au RBCD" loading="lazy"></iframe>
@@ -877,7 +985,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-webdav-webclient" aria-label="WebDAV &amp; WebClient" data-panneau="webdav-webclient">
       <h2>WebDAV &amp; WebClient</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Plutôt que de faire s&rsquo;authentifier la victime en SMB — souvent signé — on lui fait ouvrir un chemin HTTP : son service WebClient parle WebDAV avec notre serveur. Même relais, mais en HTTP, avec des signatures rarement exigées.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/webdav-webclient.html" title="WebDAV — le relais qui contourne les signatures" loading="lazy"></iframe>
@@ -898,7 +1008,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-cve-2025-33073" aria-label="CVE-2025-33073" data-panneau="cve-2025-33073">
       <h2>CVE-2025-33073</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Une réflexion NTLM qui bat la signature SMB. La négociation est trompée par un identifiant de cible ajouté au SPN : une session signée est acceptée alors qu&rsquo;elle est relayée vers le SMB de la machine elle-même. SYSTEM, sans même un relais vers un autre hôte.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/cve-2025-33073.html" title="CVE-2025-33073 — la réflexion malgré la signature" loading="lazy"></iframe>
@@ -919,7 +1031,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-drop-the-mic" aria-label="Drop the MIC" data-panneau="drop-the-mic">
       <h2>Drop the MIC</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le message AUTHENTICATE de NTLM porte un code d&rsquo;intégrité (MIC). En le retirant et en rétrogradant les drapeaux de la négociation, on relaye une session vers un serveur qui croit traiter un client sans MIC. Corrigé depuis 2019 : une fiche pour comprendre.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/drop-the-mic.html" title="Drop the MIC — relayer malgré la signature" loading="lazy"></iframe>
@@ -938,7 +1052,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-relais-exchange" aria-label="Relais NTLM vers Exchange" data-panneau="relais-exchange">
       <h2>Relais NTLM vers Exchange</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Exchange accepte NTLM sur ses services web (EWS, autodiscover, PowerShell). Une authentification relayée donne un accès à la boîte de la victime — ou à la console d&rsquo;administration si l&rsquo;on relaie un admin.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/relais-exchange.html" title="Relais NTLM vers Exchange — la boîte de la victime" loading="lazy"></iframe>
@@ -954,7 +1070,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-empoisonnement-llmnr" aria-label="LLMNR, NBT-NS &amp; mDNS" data-panneau="empoisonnement-llmnr">
       <h2>LLMNR, NBT-NS &amp; mDNS</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Quand un nom ne se résout pas par DNS, Windows demande au voisinage : LLMNR, NBT-NS, mDNS. On répond « c&rsquo;est moi » à la place du vrai serveur, et le poste s&rsquo;authentifie chez nous de lui-même.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/empoisonnement-llmnr.html" title="Empoisonnement LLMNR — « c&#39;est moi, PARTAGE01 »" loading="lazy"></iframe>
@@ -974,7 +1092,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-mitm6" aria-label="mitm6" data-panneau="mitm6">
       <h2>mitm6</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Windows préfère IPv6 pour le DNS dès qu&rsquo;un routeur l&rsquo;annonce. On annonce le nôtre en DHCPv6 : le poste nous prend pour serveur DNS, on ne répond qu&rsquo;au nom « wpad », et son authentification NTLM finit dans notre filet.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/mitm6.html" title="mitm6 — prendre le DNS par DHCPv6" loading="lazy"></iframe>
@@ -994,7 +1114,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-adidns" aria-label="ADIDNS" data-panneau="adidns">
       <h2>ADIDNS</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le DNS d&rsquo;un domaine Active Directory est… Active Directory. Tout utilisateur authentifié peut y créer des enregistrements. On y inscrit le nôtre pour un nom que les postes cherchent, et ils viennent s&rsquo;authentifier chez nous — sans aucun empoisonnement sur le réseau.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/adidns.html" title="ADIDNS — détourner le DNS depuis LDAP" loading="lazy"></iframe>
@@ -1015,7 +1137,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-wpad" aria-label="WPAD" data-panneau="wpad">
       <h2>WPAD</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un poste cherche automatiquement un fichier <code>wpad.dat</code> pour configurer son proxy. Si l&rsquo;on répond à sa place, tout son trafic HTTP passe par nous — et la première réponse 401 lui fait envoyer son NTLM.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/wpad.html" title="WPAD — le proxy que le poste choisit tout seul" loading="lazy"></iframe>
@@ -1035,7 +1159,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-dcsync" aria-label="DCSync" data-panneau="dcsync">
       <h2>DCSync</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">On se fait passer pour un contrôleur de domaine auprès d&rsquo;un vrai, et on lui demande de nous répliquer les mots de passe du domaine. Il envoie les hashes de tous les comptes — <code>krbtgt</code> compris — sans rien écrire dans l&rsquo;annuaire.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/dcsync.html" title="DCSync — répliquer le domaine comme un DC" loading="lazy"></iframe>
@@ -1056,7 +1182,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-ntdsdit" aria-label="Extraction de ntds.dit" data-panneau="ntdsdit">
       <h2>Extraction de ntds.dit</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec un accès administrateur à un contrôleur de domaine — ou à sa sauvegarde — on copie la base <code>ntds.dit</code> et la ruche <code>SYSTEM</code>, puis on extrait tous les hashes hors ligne. Le DC ne voit passer qu&rsquo;une copie de fichier.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/ntdsdit.html" title="ntds.dit — la base des mots de passe" loading="lazy"></iframe>
@@ -1077,7 +1205,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-gpp-cpassword" aria-label="GPP cpassword" data-panneau="gpp-cpassword">
       <h2>GPP cpassword</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avant 2014, les préférences de stratégie de groupe permettaient de définir un mot de passe (compte local, tâche planifiée). Il était stocké dans SYSVOL, chiffré avec une clé AES publiée par Microsoft. Tout le domaine peut le lire — et le déchiffrer.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/gpp-cpassword.html" title="GPP cpassword — le mot de passe dans SYSVOL" loading="lazy"></iframe>
@@ -1097,7 +1227,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-laps" aria-label="LAPS" data-panneau="laps">
       <h2>LAPS</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">LAPS stocke le mot de passe de l&rsquo;administrateur local de chaque machine… dans un attribut de l&rsquo;annuaire. Quiconque peut lire cet attribut devient administrateur local sur tous les postes concernés — et tout se joue dans les droits LDAP.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/laps.html" title="LAPS — l&#39;annuaire comme trousseau" loading="lazy"></iframe>
@@ -1118,7 +1250,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-gmsa" aria-label="gMSA" data-panneau="gmsa">
       <h2>gMSA</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un compte de service géré (gMSA) a un mot de passe géré par le contrôleur de domaine. Les comptes autorisés peuvent le lire. Avec un droit d&rsquo;écriture sur le gMSA, on s&rsquo;ajoute à la liste — puis on le lit.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/gmsa.html" title="gMSA — lire le mot de passe d&#39;un service" loading="lazy"></iframe>
@@ -1139,7 +1273,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-lsass" aria-label="Dump de LSASS" data-panneau="lsass">
       <h2>Dump de LSASS</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Le processus LSASS détient les secrets des sessions de la machine : hashes NTLM, tickets Kerberos, parfois mots de passe en clair. Administrateur du poste, on les lui extirpe — et tout ce qui s&rsquo;est connecté ici devient à nous.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/lsass.html" title="LSASS — les secrets des sessions locales" loading="lazy"></iframe>
@@ -1161,7 +1297,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-token-impersonation" aria-label="Impersonation de token" data-panneau="token-impersonation">
       <h2>Impersonation de token</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Sur une machine, chaque session porte un jeton d&rsquo;accès. Avec <code>SeImpersonatePrivilege</code> — typique des comptes de service — un processus peut emprunter le jeton d&rsquo;un autre : celui d&rsquo;un administrateur connecté, par exemple.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/token-impersonation.html" title="Tokens — emprunter la session d&#39;un autre" loading="lazy"></iframe>
@@ -1182,7 +1320,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-ticket-export" aria-label="Export de tickets Kerberos" data-panneau="ticket-export">
       <h2>Export de tickets Kerberos</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Les tickets Kerberos des sessions d&rsquo;une machine sont en mémoire. On les exporte en fichiers, on les injecte ailleurs, et on les utilise tels quels : plus besoin du mot de passe jusqu&rsquo;à leur expiration.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/ticket-export.html" title="Export de tickets — la mémoire Kerberos au complet" loading="lazy"></iframe>
@@ -1203,7 +1343,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-password-spraying" aria-label="Password spraying" data-panneau="password-spraying">
       <h2>Password spraying</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge ad-badge--bruyant" title="Bruit laissé pour le blue team">bruyant</span>
+      </div>
       <div class="ad-texte">Un seul mot de passe, essayé sur des centaines de comptes. On reste sous le seuil de verrouillage de chacun — et au bout du compte, quelques portes s&rsquo;ouvrent.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/password-spraying.html" title="Password spraying — un mot de passe, N comptes" loading="lazy"></iframe>
@@ -1224,7 +1366,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-genericall-groupe" aria-label="GenericAll sur un groupe" data-panneau="genericall-groupe">
       <h2>GenericAll sur un groupe</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte"><code>GenericAll</code> sur un groupe, c&rsquo;est le contrôle total de son objet. Le plus simple des abus : on s&rsquo;y ajoute soi-même. Sur <code>Domain Admins</code>, c&rsquo;est terminé.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/genericall-groupe.html" title="GenericAll sur un groupe — s&#39;ajouter soi-même" loading="lazy"></iframe>
@@ -1245,7 +1389,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-droits-ordinateur" aria-label="Droits d&#39;écriture sur un ordinateur" data-panneau="droits-ordinateur">
       <h2>Droits d&#39;écriture sur un ordinateur</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un droit d&rsquo;écriture sur un compte machine ouvre plusieurs portes : y écrire un RBCD, lui ajouter une clé (Shadow Credentials), lire son LAPS si le droit le permet. Toutes mènent à la machine — et l&rsquo;attaquant choisit sa préférée.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/droits-ordinateur.html" title="Écrire sur un ordinateur — deux chemins vers SRV01" loading="lazy"></iframe>
@@ -1267,7 +1413,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-writeowner-writedacl" aria-label="WriteOwner puis WriteDACL" data-panneau="writeowner-writedacl">
       <h2>WriteOwner puis WriteDACL</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Pouvoir changer le propriétaire d&rsquo;un objet suffit à tout : le propriétaire peut réécrire la liste de droits, et une fois <code>GenericAll</code> accordé à soi-même, on fait ce qu&rsquo;on veut de l&rsquo;objet. Deux droits modestes, enchaînés, valent un contrôle total.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/writeowner-writedacl.html" title="WriteOwner → WriteDACL → contrôle total" loading="lazy"></iframe>
@@ -1288,7 +1436,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-genericall-utilisateur" aria-label="GenericAll sur un utilisateur" data-panneau="genericall-utilisateur">
       <h2>GenericAll sur un utilisateur</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte"><code>GenericAll</code> sur un compte utilisateur ouvre plusieurs chemins : réinitialiser son mot de passe, lui ajouter une clé (Shadow Credentials), lui poser un SPN pour le « roaster », ou lui imposer un script d&rsquo;ouverture de session. On choisit selon le bruit acceptable.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/genericall-utilisateur.html" title="GenericAll sur un utilisateur — quatre portes" loading="lazy"></iframe>
@@ -1309,7 +1459,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-exchange-windows-permissions" aria-label="Exchange Windows Permissions" data-panneau="exchange-windows-permissions">
       <h2>Exchange Windows Permissions</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Installer Exchange crée des groupes aux droits énormes sur le domaine. <code>Exchange Windows Permissions</code> peut réécrire la liste de droits du domaine : on s&rsquo;y ajoute, on s&rsquo;accorde DCSync, on s&rsquo;en va — et Exchange reste Tier 0 pour toujours.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/exchange-windows-permissions.html" title="Exchange Windows Permissions — la route vers DCSync" loading="lazy"></iframe>
@@ -1330,7 +1482,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-badsuccessor" aria-label="BadSuccessor" data-panneau="badsuccessor">
       <h2>BadSuccessor</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Windows Server 2025 introduit les comptes de service managés délégués (dMSA) et un attribut qui désigne le compte « précédent » lors d&rsquo;une migration. On crée un dMSA « précédé » par l&rsquo;administrateur du domaine : le KDC rend ses clés. Un droit sur une OU suffit.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/badsuccessor.html" title="BadSuccessor — hériter des clés d&#39;un admin" loading="lazy"></iframe>
@@ -1353,7 +1507,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-gpo-abuse" aria-label="GPO détournée" data-panneau="gpo-abuse">
       <h2>GPO détournée</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Un droit d&rsquo;écriture sur une GPO — sur son objet dans l&rsquo;annuaire ou sur ses fichiers dans SYSVOL — permet d&rsquo;y ajouter une tâche planifiée immédiate. À la prochaine actualisation de stratégie, toutes les machines liées l&rsquo;exécutent, en SYSTEM.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/gpo-abuse.html" title="GPO détournée — du droit d&#39;écriture au SYSTEM" loading="lazy"></iframe>
@@ -1374,7 +1530,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-extrasid" aria-label="ExtraSID (enfant vers parent)" data-panneau="extrasid">
       <h2>ExtraSID (enfant vers parent)</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Compromettre un domaine enfant ne suffit pas en théorie… sauf si le filtre de SID ne s&rsquo;applique pas entre enfant et parent. On forge alors un TGT d&rsquo;enfant portant dans son SID History le SID d&rsquo;un groupe du parent : administrateur de la forêt.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/extrasid.html" title="ExtraSID — du domaine enfant au parent" loading="lazy"></iframe>
@@ -1395,7 +1553,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-trust-ticket" aria-label="Trust Ticket" data-panneau="trust-ticket">
       <h2>Trust Ticket</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Une confiance entre deux domaines repose sur un compte partagé (comme <code>ENFANT$</code>) dont la clé est connue des deux côtés. Avec ce hash, on forge un TGT inter-domaine et on demande des tickets dans l&rsquo;autre domaine pour n&rsquo;importe qui.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/trust-ticket.html" title="Trust Ticket — forger le ticket de la confiance" loading="lazy"></iframe>
@@ -1415,7 +1575,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-proxylogon" aria-label="ProxyLogon" data-panneau="proxylogon">
       <h2>ProxyLogon</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Une faille SSRF dans Exchange (CVE-2021-26855) permet au serveur de faire des requêtes HTTP vers lui-même, en tant que serveur. On lit la boîte de l&rsquo;administrateur, puis on pose un shell web. Exchange est Tier 0 par défaut : le domaine suit.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/proxylogon.html" title="ProxyLogon — le serveur fait la requête pour nous" loading="lazy"></iframe>
@@ -1434,7 +1596,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-proxyshell" aria-label="ProxyShell" data-panneau="proxyshell">
       <h2>ProxyShell</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Trois failles enchaînées (CVE-2021-34473, 34523, 31207) : contournement de la liste d&rsquo;accès via une confusion d&rsquo;URL, exécution PowerShell en tant que SYSTEM, puis export d&rsquo;un message vers le répertoire web pour en faire un shell.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/proxyshell.html" title="ProxyShell — la requête qui change de sens" loading="lazy"></iframe>
@@ -1453,7 +1617,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-pxe" aria-label="PXE : secrets dans les images" data-panneau="sccm-pxe">
       <h2>PXE : secrets dans les images</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un serveur SCCM avec rôle PXE distribue ses images de démarrage par TFTP, sans authentifier le client. Le fichier de variables chiffré qui accompagne l&rsquo;image contient les comptes du domaine : NAA, comptes de séquence de tâches. Un mot de passe PXE vide, et tout sort en clair.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/sccm-pxe.html" title="PXE SCCM — les secrets du démarrage réseau" loading="lazy"></iframe>
@@ -1475,7 +1641,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-client-push" aria-label="Client push install" data-panneau="sccm-client-push">
       <h2>Client push install</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Quand SCCM installe son agent par « push », le serveur de site s&rsquo;authentifie en NTLM chez la cible. On crée un compte machine et on déclenche le push vers nous : le serveur frappe à notre porte, et le relais mène à la base du site — donc à l&rsquo;admin complet.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/sccm-client-push.html" title="Client push — le serveur de site frappe à notre porte" loading="lazy"></iframe>
@@ -1498,7 +1666,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-sccm-naa" aria-label="NAA et secrets de stratégie" data-panneau="sccm-naa">
       <h2>NAA et secrets de stratégie</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Les clients SCCM conservent leur stratégie en local, dans WMI, avec des secrets chiffrés par DPAPI au nom de la machine. Administrateur du poste, on les déchiffre : le compte NAA en sort — souvent administrateur local partout.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/sccm-naa.html" title="NAA — les secrets du client SCCM" loading="lazy"></iframe>
@@ -1520,7 +1690,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-sauvegardes-ntds" aria-label="Restaurer la base AD" data-panneau="sauvegardes-ntds">
       <h2>Restaurer la base AD</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Les sauvegardes d&rsquo;un contrôleur de domaine contiennent <code>ntds.dit</code> et la ruche <code>SYSTEM</code>. Depuis un serveur de sauvegarde — ou par la faille de sa console — on les récupère : tous les hashes, sans jamais toucher au DC.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/sauvegardes-ntds.html" title="Sauvegardes — le domaine dans le coffre" loading="lazy"></iframe>
@@ -1541,7 +1713,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-mssql-liens" aria-label="MSSQL : liens de confiance" data-panneau="mssql-liens">
       <h2>MSSQL : liens de confiance</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un simple droit d&rsquo;exécuter <code>xp_dirtree</code> sur un serveur SQL suffit à le faire s&rsquo;authentifier chez nous. Et si ce serveur a des liens de confiance vers d&rsquo;autres instances, on rebondit de lien en lien jusqu&rsquo;à <code>xp_cmdshell</code>.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/mssql-liens.html" title="MSSQL — du xp_dirtree au xp_cmdshell" loading="lazy"></iframe>
@@ -1561,7 +1735,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-wsus" aria-label="WSUS" data-panneau="wsus">
       <h2>WSUS</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">sans compte</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Par défaut, WSUS parle HTTP (port 8530) à ses clients, sans TLS. Un homme du milieu sert un faux correctif : les clients l&rsquo;installent et l&rsquo;exécutent en SYSTEM. WSUS est déprécié depuis 2024, mais le HTTP reste vivant sur les parcs.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/wsus.html" title="WSUS — la mise à jour forgée" loading="lazy"></iframe>
@@ -1582,7 +1758,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-hash" aria-label="Pass-the-Hash" data-panneau="pass-the-hash">
       <h2>Pass-the-Hash</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec le hash NTLM d&rsquo;un compte — et sans jamais connaître son mot de passe — on ouvre une session sur une machine. NTLM n&rsquo;utilise jamais le mot de passe en clair : tout repose sur son hash.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/pass-the-hash.html" title="Pass-the-Hash — la session sans le mot de passe" loading="lazy"></iframe>
@@ -1603,7 +1781,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-ticket" aria-label="Pass-the-Ticket" data-panneau="pass-the-ticket">
       <h2>Pass-the-Ticket</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un ticket Kerberos exporté d&rsquo;une machine s&rsquo;injecte dans la mémoire d&rsquo;une autre et s&rsquo;utilise tel quel, jusqu&rsquo;à son expiration. Le ticket n&rsquo;est lié ni à la machine ni à une session : seul compte le fait de le présenter.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/pass-the-ticket.html" title="Pass-the-Ticket — injecter un ticket volé" loading="lazy"></iframe>
@@ -1624,7 +1804,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-pass-the-certificate" aria-label="Pass-the-Certificate" data-panneau="pass-the-certificate">
       <h2>Pass-the-Certificate</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un certificat utilisateur avec sa clé privée s&rsquo;utilise comme un identifiant : PKINIT en tire un TGT, et le PAC rend souvent le hash NTLM du compte par la même occasion. Le certificat remplace le mot de passe.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/pass-the-certificate.html" title="Pass-the-Certificate — authentification par certificat" loading="lazy"></iframe>
@@ -1641,7 +1823,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-execution-distante" aria-label="Exécution distante" data-panneau="execution-distante">
       <h2>Exécution distante</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Administrateur d&rsquo;une machine, on peut y exécuter du code de dix façons : service (PsExec), WMI, WinRM, tâche planifiée, DCOM. Elles laissent des traces très différentes — savoir laquelle choisir est une question d&rsquo;opsec.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/execution-distante.html" title="PsExec — le modèle de l&#39;exécution distante" loading="lazy"></iframe>
@@ -1662,7 +1846,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-potato" aria-label="Potato" data-panneau="potato">
       <h2>Potato</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec <code>SeImpersonatePrivilege</code> — typique d&rsquo;un compte de service IIS, SQL ou WinRM — on force un compte plus privilégié, <code>SYSTEM</code>, à s&rsquo;authentifier chez soi. On relaie cette authentification vers un service local, et on ressort avec son jeton.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/potato.html" title="Potato — forcer SYSTEM à se faire emprunter" loading="lazy"></iframe>
@@ -1683,7 +1869,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-privileges" aria-label="Privilèges abusables" data-panneau="privileges">
       <h2>Privilèges abusables</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Certains privilèges Windows valent une escalade à eux seuls : <code>SeBackupPrivilege</code> lit tout, <code>ntds.dit</code> compris, <code>SeDebugPrivilege</code> lit la mémoire de LSASS, <code>SeImpersonatePrivilege</code> mène aux Potato. <code>whoami /priv</code> vaut mieux qu&rsquo;un exploit.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/privileges.html" title="Privilèges — trois chemins depuis un compte modeste" loading="lazy"></iframe>
@@ -1704,7 +1892,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-groupes-integres" aria-label="Groupes intégrés" data-panneau="groupes-integres">
       <h2>Groupes intégrés</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Certains groupes intégrés semblent anodins et ouvrent la porte du domaine : Backup Operators lit la base du DC, Server Operators pilote ses services, Print Operators charge des pilotes. Les vider vaut une chasse aux failles.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/groupes-integres.html" title="Groupes intégrés — les portes arrière du DC" loading="lazy"></iframe>
@@ -1728,7 +1918,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-printnightmare" aria-label="PrintNightmare" data-panneau="printnightmare">
       <h2>PrintNightmare</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">compte du domaine</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Le service Spooler accepte qu&rsquo;un utilisateur authentifié lui fasse charger un pilote d&rsquo;impression — donc une DLL de notre choix, prise sur un partage. Il la charge en SYSTEM, à distance.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/printnightmare.html" title="PrintNightmare — une DLL pour le spooler" loading="lazy"></iframe>
@@ -1748,7 +1940,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-uac-bypass" aria-label="Contournement d&#39;UAC" data-panneau="uac-bypass">
       <h2>Contournement d&#39;UAC</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge" title="Intérêt offensif de la technique">moyen</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Sur un poste où notre compte est administrateur local (mode « approbation d&rsquo;admin »), certains outils Windows signés s&rsquo;exécutent élevés sans prompt : <code>fodhelper</code>, <code>computerdefaults</code>. On pose une clé de registre, on les déclenche — et le processus est élevé.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/uac-bypass.html" title="UAC — s&#39;élever sans prompt" loading="lazy"></iframe>
@@ -1768,7 +1962,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-skeleton-key" aria-label="Skeleton Key" data-panneau="skeleton-key">
       <h2>Skeleton Key</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Une fois administrateur du domaine, on injecte un correctif dans la mémoire de LSASS sur le contrôleur de domaine : tous les comptes acceptent désormais un mot de passe passe-partout, en plus du leur. Rien n&rsquo;est écrit sur le disque.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/skeleton-key.html" title="Skeleton Key — un mot de passe pour tous" loading="lazy"></iframe>
@@ -1788,7 +1984,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-dcshadow" aria-label="DCShadow" data-panneau="dcshadow">
       <h2>DCShadow</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">On fait temporairement passer une machine contrôlée pour un contrôleur de domaine, et on lui fait « répliquer » vers un vrai DC la modification de notre choix : SID History, SPN, mot de passe. Le journal désigne un DC, pas un attaquant.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/dcshadow.html" title="DCShadow — modifier l&#39;annuaire comme un DC" loading="lazy"></iframe>
@@ -1808,7 +2006,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-adminsdholder" aria-label="AdminSDHolder" data-panneau="adminsdholder">
       <h2>AdminSDHolder</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Toutes les heures, le DC réapplique aux comptes et groupes protégés les droits de l&rsquo;objet AdminSDHolder. Un droit ajouté sur cet objet se retrouve donc sur tous les comptes administrateurs — et revient sans cesse, même après nettoyage.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/adminsdholder.html" title="AdminSDHolder — les droits qui reviennent" loading="lazy"></iframe>
@@ -1828,7 +2028,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-sid-history" aria-label="SID History" data-panneau="sid-history">
       <h2>SID History</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">L&rsquo;attribut <code>SID History</code> d&rsquo;un compte liste des identifiants d&rsquo;un autre domaine, ajoutés à chaque ticket. Avec les droits suffisants, on y inscrit le SID d&rsquo;un groupe privilégié : le compte accède à tout, sans être membre de rien.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/sid-history.html" title="SID History — des droits hérités d&#39;un autre domaine" loading="lazy"></iframe>
@@ -1849,7 +2051,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-krbtgt-double-reset" aria-label="krbtgt : réinitialiser deux fois" data-panneau="krbtgt-double-reset">
       <h2>krbtgt : réinitialiser deux fois</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">bruit moyen</span>
+      </div>
       <div class="ad-texte">Le compte <code>krbtgt</code> a toujours deux mots de passe valides : l&rsquo;actuel et le précédent. Après un vol de sa clé, une seule réinitialisation laisse les Golden Tickets en vie. Il en faut deux, espacées de plus que la durée de vie maximale d&rsquo;un ticket.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/krbtgt-double-reset.html" title="krbtgt — pourquoi une réinitialisation ne suffit pas" loading="lazy"></iframe>
@@ -1869,7 +2073,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-adsync" aria-label="Compte de synchronisation" data-panneau="adsync">
       <h2>Compte de synchronisation</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Entra Connect synchronise l&rsquo;annuaire avec Entra ID grâce à un compte qui a des droits des deux côtés. Administrateur du serveur de synchronisation, on extrait ses secrets depuis sa base SQL locale — et le tenant tombe avec eux.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/adsync.html" title="Entra Connect — les secrets du serveur de synchro" loading="lazy"></iframe>
@@ -1887,7 +2093,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-syncvalence" aria-label="Syncvalence" data-panneau="syncvalence">
       <h2>Syncvalence</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le mécanisme derrière le nom : compromettre la synchronisation, réécrire les identités, finir administrateur global. Le compte de synchronisation peut écrire les attributs et les mots de passe de n&rsquo;importe quel utilisateur synchronisé — administrateur global compris.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/syncvalence.html" title="Syncvalence — du serveur de synchro au tenant" loading="lazy"></iframe>
@@ -1905,7 +2113,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-seamless-sso" aria-label="Seamless SSO" data-panneau="seamless-sso">
       <h2>Seamless SSO</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">La connexion unique d&rsquo;Entra Connect repose sur un ticket Kerberos demandé au KDC de l&rsquo;Active Directory pour le compte AZUREADSSOACC. Avec sa clé AES 256, on forge ce ticket pour n&rsquo;importe quel utilisateur — et on entre dans le tenant sans MFA.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/seamless-sso.html" title="Seamless SSO — un ticket pour le cloud" loading="lazy"></iframe>
@@ -1928,7 +2138,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-cloud-kerberos-trust" aria-label="Cloud Kerberos trust" data-panneau="cloud-kerberos-trust">
       <h2>Cloud Kerberos trust</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Avec la « confiance Kerberos cloud », Entra ID délivre des TGT partiels scellés avec la clé d&rsquo;un objet de l&rsquo;annuaire local : AZUREADKERBEROS. La clé se réplique comme celle de n&rsquo;importe quel compte — et le PAC des TGT partiels suit le SID History.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/cloud-kerberos-trust.html" title="Cloud Kerberos trust — la clé partagée des deux mondes" loading="lazy"></iframe>
@@ -1946,7 +2158,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-prt-theft" aria-label="Vol de PRT" data-panneau="prt-theft">
       <h2>Vol de PRT</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Le Primary Refresh Token est le sésame d&rsquo;un appareil inscrit dans Entra ID. Volé avec sa clé de session depuis CloudAP, il sert depuis n&rsquo;importe où — et les jetons obtenus valent une authentification multifacteur.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/prt-theft.html" title="PRT — le sésame de l&#39;appareil inscrit" loading="lazy"></iframe>
@@ -1964,7 +2178,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
     <article class="ad-panneau" role="tabpanel" id="ad-p-adfs-golden" aria-label="Golden Federation" data-panneau="adfs-golden">
       <h2>Golden Federation</h2>
-      <p class="ad-panneau__etat">Schéma animé</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat">Schéma animé</p><span class="ad-badge ad-badge--fort" title="Intérêt offensif de la technique">fort</span><span class="ad-badge" title="Prérequis de départ">accès privilégié</span><span class="ad-badge" title="Bruit laissé pour le blue team">discret</span>
+      </div>
       <div class="ad-texte">Un serveur ADFS signe les jetons SAML avec son certificat de signature. Avec ce certificat — et la clé DKM qui protège sa clé privée, stockée dans l&rsquo;annuaire — on forge des jetons pour n&rsquo;importe quel utilisateur, pour toujours.</div>
       <div class="ad-schema">
         <iframe class="ad-schema__cadre" data-src="/diagrams/adfs-golden.html" title="Golden SAML — signer à la place d&#39;ADFS" loading="lazy"></iframe>
@@ -1984,7 +2200,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
     </article>
   </div>
 
-  <script data-ad-arbre type="application/json">[{"attaques":[],"nom":"Kerberos","slug":"kerberos","sous":[{"attaques":[{"nom":"Kerberos : qui chiffre quoi","slug":"kerberos-cles"}],"nom":"Fondamentaux","slug":"fondamentaux"},{"attaques":[{"nom":"Kerberoasting","slug":"kerberoasting"},{"nom":"AS-REP Roasting","slug":"as-rep-roasting"}],"nom":"Roasting","slug":"roasting"},{"attaques":[{"nom":"Golden Ticket","slug":"golden-ticket"},{"nom":"Silver Ticket","slug":"silver-ticket"},{"nom":"Diamond Ticket","slug":"diamond-ticket"}],"nom":"Forges de tickets","slug":"forges"},{"attaques":[{"nom":"Overpass-the-Hash (Pass-the-Key)","slug":"overpass-the-hash"}],"nom":"Hash vers ticket","slug":"conversion"}]},{"attaques":[],"nom":"Délégations","slug":"delegations","sous":[{"attaques":[{"nom":"RBCD","slug":"rbcd"},{"nom":"Délégation contrainte classique","slug":"delegation-contrainte"},{"nom":"S4U2Self","slug":"s4u2self"}],"nom":"Délégation contrainte (S4U)","slug":"s4u"},{"attaques":[{"nom":"Délégation non contrainte","slug":"delegation-non-contrainte"}],"nom":"Délégation non contrainte","slug":"non-contrainte"}]},{"attaques":[],"nom":"Certificats (ADCS)","slug":"adcs","sous":[{"attaques":[{"nom":"ESC1","slug":"esc1"},{"nom":"ESC2 \u0026 ESC3","slug":"esc2-esc3"},{"nom":"ESC4","slug":"esc4"},{"nom":"ESC6","slug":"esc6"},{"nom":"ESC15","slug":"esc15"}],"nom":"Modèles de certificat","slug":"modeles"},{"attaques":[{"nom":"ESC8","slug":"esc8"},{"nom":"ESC11","slug":"esc11"}],"nom":"Relais vers la CA","slug":"relais"},{"attaques":[{"nom":"ESC9","slug":"esc9"},{"nom":"ESC10","slug":"esc10"},{"nom":"ESC16","slug":"esc16"}],"nom":"Correspondance de certificats","slug":"mapping"},{"attaques":[{"nom":"Certifried","slug":"certifried"},{"nom":"Shadow Credentials","slug":"shadow-credentials"},{"nom":"ESC17","slug":"esc17"}],"nom":"Comptes et objets","slug":"objets"}]},{"attaques":[],"nom":"Relais NTLM \u0026 coercition","slug":"relay","sous":[{"attaques":[{"nom":"PetitPotam","slug":"petitpotam"},{"nom":"PrinterBug","slug":"printerbug"},{"nom":"DFSCoerce \u0026 ShadowCoerce","slug":"dfscoerce-shadowcoerce"},{"nom":"PrivExchange","slug":"privexchange"}],"nom":"Coercition","slug":"coercition"},{"attaques":[{"nom":"Relais NTLM vers LDAP","slug":"relais-ldap-rbcd"},{"nom":"WebDAV \u0026 WebClient","slug":"webdav-webclient"},{"nom":"CVE-2025-33073","slug":"cve-2025-33073"},{"nom":"Drop the MIC","slug":"drop-the-mic"},{"nom":"Relais NTLM vers Exchange","slug":"relais-exchange"}],"nom":"Relais","slug":"relais"}]},{"attaques":[],"nom":"Empoisonnement réseau","slug":"reseau","sous":[{"attaques":[{"nom":"LLMNR, NBT-NS \u0026 mDNS","slug":"empoisonnement-llmnr"},{"nom":"mitm6","slug":"mitm6"}],"nom":"Résolution de noms","slug":"noms"},{"attaques":[{"nom":"ADIDNS","slug":"adidns"},{"nom":"WPAD","slug":"wpad"}],"nom":"DHCP, DNS \u0026 proxy","slug":"dns"}]},{"attaques":[],"nom":"Credentials","slug":"credentials","sous":[{"attaques":[{"nom":"DCSync","slug":"dcsync"},{"nom":"Extraction de ntds.dit","slug":"ntdsdit"}],"nom":"Réplication et base","slug":"replication"},{"attaques":[{"nom":"GPP cpassword","slug":"gpp-cpassword"},{"nom":"LAPS","slug":"laps"},{"nom":"gMSA","slug":"gmsa"}],"nom":"Secrets du domaine","slug":"secrets"},{"attaques":[{"nom":"Dump de LSASS","slug":"lsass"},{"nom":"Impersonation de token","slug":"token-impersonation"},{"nom":"Export de tickets Kerberos","slug":"ticket-export"},{"nom":"Password spraying","slug":"password-spraying"}],"nom":"Poste de travail","slug":"poste"}]},{"attaques":[],"nom":"ACL \u0026 GPO","slug":"acl","sous":[{"attaques":[{"nom":"GenericAll sur un groupe","slug":"genericall-groupe"},{"nom":"Droits d'écriture sur un ordinateur","slug":"droits-ordinateur"},{"nom":"WriteOwner puis WriteDACL","slug":"writeowner-writedacl"},{"nom":"GenericAll sur un utilisateur","slug":"genericall-utilisateur"}],"nom":"Droits sur les objets","slug":"droits"},{"attaques":[{"nom":"Exchange Windows Permissions","slug":"exchange-windows-permissions"},{"nom":"BadSuccessor","slug":"badsuccessor"}],"nom":"Groupes et délégations d'OU","slug":"groupes"},{"attaques":[{"nom":"GPO détournée","slug":"gpo-abuse"}],"nom":"GPO","slug":"gpo"}]},{"attaques":[{"nom":"ExtraSID (enfant vers parent)","slug":"extrasid"},{"nom":"Trust Ticket","slug":"trust-ticket"}],"nom":"Confiances","slug":"confiances","sous":[]},{"attaques":[{"nom":"ProxyLogon","slug":"proxylogon"},{"nom":"ProxyShell","slug":"proxyshell"}],"nom":"Exchange","slug":"exchange","sous":[]},{"attaques":[],"nom":"Écosystème","slug":"ecosysteme","sous":[{"attaques":[{"nom":"PXE : secrets dans les images","slug":"sccm-pxe"},{"nom":"Client push install","slug":"sccm-client-push"},{"nom":"NAA et secrets de stratégie","slug":"sccm-naa"}],"nom":"SCCM / MECM","slug":"sccm"},{"attaques":[{"nom":"Restaurer la base AD","slug":"sauvegardes-ntds"}],"nom":"Sauvegardes","slug":"sauvegardes"},{"attaques":[{"nom":"MSSQL : liens de confiance","slug":"mssql-liens"}],"nom":"Bases de données","slug":"bdd"},{"attaques":[{"nom":"WSUS","slug":"wsus"}],"nom":"Mises à jour","slug":"maj"}]},{"attaques":[{"nom":"Pass-the-Hash","slug":"pass-the-hash"},{"nom":"Pass-the-Ticket","slug":"pass-the-ticket"},{"nom":"Pass-the-Certificate","slug":"pass-the-certificate"},{"nom":"Exécution distante","slug":"execution-distante"}],"nom":"Mouvement latéral","slug":"lateral","sous":[]},{"attaques":[{"nom":"Potato","slug":"potato"},{"nom":"Privilèges abusables","slug":"privileges"},{"nom":"Groupes intégrés","slug":"groupes-integres"},{"nom":"PrintNightmare","slug":"printnightmare"},{"nom":"Contournement d'UAC","slug":"uac-bypass"}],"nom":"Escalade locale Windows","slug":"local","sous":[]},{"attaques":[{"nom":"Skeleton Key","slug":"skeleton-key"},{"nom":"DCShadow","slug":"dcshadow"},{"nom":"AdminSDHolder","slug":"adminsdholder"},{"nom":"SID History","slug":"sid-history"},{"nom":"krbtgt : réinitialiser deux fois","slug":"krbtgt-double-reset"}],"nom":"Persistance domaine","slug":"persistence","sous":[]},{"attaques":[],"nom":"Hybride Entra ID \u0026 ADFS","slug":"hybride","sous":[{"attaques":[{"nom":"Compte de synchronisation","slug":"adsync"},{"nom":"Syncvalence","slug":"syncvalence"},{"nom":"Seamless SSO","slug":"seamless-sso"}],"nom":"Entra Connect","slug":"connect"},{"attaques":[{"nom":"Cloud Kerberos trust","slug":"cloud-kerberos-trust"},{"nom":"Vol de PRT","slug":"prt-theft"}],"nom":"AD vers le cloud","slug":"cloud"},{"attaques":[{"nom":"Golden Federation","slug":"adfs-golden"}],"nom":"ADFS","slug":"adfs"}]}]</script>
+  <script data-ad-chemins type="application/json">[{"etapes":[{"note":"extraire le hash d'un compte de service","slug":"kerberoasting"},{"note":"ouvrir une session avec le mot de passe retrouvé","slug":"execution-distante"},{"note":"voler le token d'un admin du domaine connecté","slug":"token-impersonation"},{"note":"répliquer toute la base des hashes","slug":"dcsync"},{"note":"forger un TGT d'administrateur, valable dix ans","slug":"golden-ticket"}],"nom":"D'un compte standard au Domain Admin","slug":"compte-vers-domaine","texte":"Un compte du domaine, même sans droits particuliers, suffit si un compte de service est mal protégé : on extrait son hash, on craque le mot de passe hors ligne, on récupère une session à privilèges, puis on réplique la base entière."},{"etapes":[{"note":"intercepter les authentifications NTLM du réseau","slug":"empoisonnement-llmnr"},{"note":"relayer vers LDAP et planter une RBCD sur un serveur","slug":"relais-ldap-rbcd"},{"note":"obtenir un ticket en tant que le serveur ciblé","slug":"rbcd"},{"note":"récupérer les secrets en mémoire sur ce serveur","slug":"lsass"},{"note":"répliquer la base et dominer le domaine","slug":"dcsync"}],"nom":"Sans aucun compte","slug":"sans-compte","texte":"Une simple position sur le réseau local suffit : on empoisonne la résolution de noms, on relaie l'authentification NTLM vers LDAP, on plante une délégation sur un serveur, puis on récolte les hashes qui y circulent."},{"etapes":[{"note":"déclencher une authentification du DC vers l'attaquant","slug":"petitpotam"},{"note":"relayer vers la CA et obtenir un certificat de DC","slug":"esc8"},{"note":"échanger le certificat contre un ticket","slug":"pass-the-certificate"},{"note":"répliquer la base avec les droits du DC","slug":"dcsync"},{"note":"persister dix ans avec un TGT forgé","slug":"golden-ticket"}],"nom":"La chaîne ADCS","slug":"chaine-adcs","texte":"Une coercition sans compte, un relais vers le service web de la CA, et un certificat de contrôleur de domaine : c'est la chaîne la plus courte entre une position réseau et la base NTDS."},{"etapes":[{"note":"s'ajouter dans un groupe à privilèges","slug":"genericall-groupe"},{"note":"ouvrir une session qui porte le nouveau groupe","slug":"execution-distante"},{"note":"répliquer la base des hashes","slug":"dcsync"},{"note":"garder l'accès dix ans","slug":"golden-ticket"}],"nom":"Un droit d'écriture suffit","slug":"un-droit-ecriture","texte":"Un seul droit d'écriture sur un objet du domaine peut tout débloquer : ici un groupe à privilèges, la session qui porte le nouveau groupe, puis la base qui se réplique."},{"etapes":[{"note":"dominer l'AD et viser le serveur Entra Connect","slug":"dcsync"},{"note":"extraire le compte de synchronisation","slug":"adsync"},{"note":"voler une identité d'appareil pour parler au cloud","slug":"prt-theft"}],"nom":"De l'AD vers le cloud","slug":"vers-le-cloud","texte":"Une fois l'AD dominé, la synchronisation hybride est le pont vers Entra ID : le compte ADSync porte des droits cloud, et un PRT volé complète l'identité d'appareil."}]</script>
+
+  <script data-ad-arbre type="application/json">[{"attaques":[],"nom":"Kerberos","slug":"kerberos","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"Kerberos : qui chiffre quoi","outils":[],"p":"aucun","proto":["kerberos"],"slug":"kerberos-cles"}],"nom":"Fondamentaux","slug":"fondamentaux"},{"attaques":[{"b":"moyen","n":"fort","nom":"Kerberoasting","outils":["Rubeus","Impacket","PowerView"],"p":"compte","proto":["kerberos"],"slug":"kerberoasting"},{"b":"discret","n":"fort","nom":"AS-REP Roasting","outils":["Impacket","Rubeus"],"p":"aucun","proto":["kerberos"],"slug":"as-rep-roasting"}],"nom":"Roasting","slug":"roasting"},{"attaques":[{"b":"discret","n":"fort","nom":"Golden Ticket","outils":["Mimikatz","Rubeus"],"p":"prive","proto":["kerberos"],"slug":"golden-ticket"},{"b":"discret","n":"fort","nom":"Silver Ticket","outils":["Mimikatz","Rubeus"],"p":"prive","proto":["kerberos"],"slug":"silver-ticket"},{"b":"discret","n":"moyen","nom":"Diamond Ticket","outils":["Rubeus"],"p":"prive","proto":["kerberos"],"slug":"diamond-ticket"}],"nom":"Forges de tickets","slug":"forges"},{"attaques":[{"b":"discret","n":"fort","nom":"Overpass-the-Hash (Pass-the-Key)","outils":["Impacket","Rubeus"],"p":"compte","proto":["kerberos","ntlm"],"slug":"overpass-the-hash"}],"nom":"Hash vers ticket","slug":"conversion"}]},{"attaques":[],"nom":"Délégations","slug":"delegations","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"RBCD","outils":["Impacket","Rubeus","PowerView"],"p":"compte","proto":["kerberos","ldap"],"slug":"rbcd"},{"b":"discret","n":"fort","nom":"Délégation contrainte classique","outils":["Impacket","Rubeus"],"p":"compte","proto":["kerberos","ldap"],"slug":"delegation-contrainte"},{"b":"discret","n":"fort","nom":"S4U2Self","outils":["Rubeus","Impacket"],"p":"compte","proto":["kerberos"],"slug":"s4u2self"}],"nom":"Délégation contrainte (S4U)","slug":"s4u"},{"attaques":[{"b":"discret","n":"moyen","nom":"Délégation non contrainte","outils":["Impacket","Rubeus"],"p":"prive","proto":["kerberos","ldap"],"slug":"delegation-non-contrainte"}],"nom":"Délégation non contrainte","slug":"non-contrainte"}]},{"attaques":[],"nom":"Certificats (ADCS)","slug":"adcs","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"ESC1","outils":["Certipy"],"p":"compte","proto":["kerberos","http","ldap"],"slug":"esc1"},{"b":"discret","n":"moyen","nom":"ESC2 \u0026 ESC3","outils":["Certipy"],"p":"compte","proto":["kerberos","http","ldap"],"slug":"esc2-esc3"},{"b":"discret","n":"fort","nom":"ESC4","outils":["Certipy"],"p":"compte","proto":["kerberos","http","ldap"],"slug":"esc4"},{"b":"discret","n":"moyen","nom":"ESC6","outils":["Certipy"],"p":"compte","proto":["http","ldap"],"slug":"esc6"},{"b":"discret","n":"moyen","nom":"ESC15","outils":["Certipy"],"p":"compte","proto":["kerberos","http"],"slug":"esc15"}],"nom":"Modèles de certificat","slug":"modeles"},{"attaques":[{"b":"discret","n":"fort","nom":"ESC8","outils":["Certipy","Impacket"],"p":"aucun","proto":["ntlm","http","ldap"],"slug":"esc8"},{"b":"discret","n":"moyen","nom":"ESC11","outils":["Impacket"],"p":"aucun","proto":["ntlm","rpc"],"slug":"esc11"}],"nom":"Relais vers la CA","slug":"relais"},{"attaques":[{"b":"discret","n":"fort","nom":"ESC9","outils":["Certipy"],"p":"compte","proto":["kerberos","http","ldap"],"slug":"esc9"},{"b":"discret","n":"fort","nom":"ESC10","outils":["Certipy"],"p":"compte","proto":["kerberos","http"],"slug":"esc10"},{"b":"discret","n":"fort","nom":"ESC16","outils":["Certipy"],"p":"compte","proto":["kerberos","http","ldap"],"slug":"esc16"}],"nom":"Correspondance de certificats","slug":"mapping"},{"attaques":[{"b":"discret","n":"fort","nom":"Certifried","outils":["Certipy"],"p":"compte","proto":["kerberos","ldap"],"slug":"certifried"},{"b":"discret","n":"fort","nom":"Shadow Credentials","outils":["pywhisker","Certipy"],"p":"compte","proto":["kerberos","ldap"],"slug":"shadow-credentials"},{"b":"discret","n":"fort","nom":"ESC17","outils":["wsuks","GLPwnIou"],"p":"aucun","proto":["http","kerberos"],"slug":"esc17"}],"nom":"Comptes et objets","slug":"objets"}]},{"attaques":[],"nom":"Relais NTLM \u0026 coercition","slug":"relay","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"PetitPotam","outils":["Coercer","Impacket"],"p":"aucun","proto":["ntlm","smb","http"],"slug":"petitpotam"},{"b":"discret","n":"fort","nom":"PrinterBug","outils":["Coercer","Impacket"],"p":"aucun","proto":["ntlm","rpc","smb"],"slug":"printerbug"},{"b":"discret","n":"moyen","nom":"DFSCoerce \u0026 ShadowCoerce","outils":["Coercer"],"p":"aucun","proto":["ntlm","smb"],"slug":"dfscoerce-shadowcoerce"},{"b":"moyen","n":"moyen","nom":"PrivExchange","outils":["Impacket"],"p":"compte","proto":["ntlm","http"],"slug":"privexchange"}],"nom":"Coercition","slug":"coercition"},{"attaques":[{"b":"discret","n":"fort","nom":"Relais NTLM vers LDAP","outils":["Impacket"],"p":"aucun","proto":["ntlm","ldap"],"slug":"relais-ldap-rbcd"},{"b":"discret","n":"fort","nom":"WebDAV \u0026 WebClient","outils":["Impacket"],"p":"aucun","proto":["ntlm","http","smb"],"slug":"webdav-webclient"},{"b":"discret","n":"fort","nom":"CVE-2025-33073","outils":["Impacket"],"p":"aucun","proto":["ntlm","smb"],"slug":"cve-2025-33073"},{"b":"discret","n":"moyen","nom":"Drop the MIC","outils":[],"p":"aucun","proto":["ntlm","smb"],"slug":"drop-the-mic"},{"b":"discret","n":"moyen","nom":"Relais NTLM vers Exchange","outils":["Impacket"],"p":"aucun","proto":["ntlm","http"],"slug":"relais-exchange"}],"nom":"Relais","slug":"relais"}]},{"attaques":[],"nom":"Empoisonnement réseau","slug":"reseau","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"LLMNR, NBT-NS \u0026 mDNS","outils":["Responder"],"p":"aucun","proto":["ntlm","smb","dns"],"slug":"empoisonnement-llmnr"},{"b":"discret","n":"fort","nom":"mitm6","outils":["mitm6","Impacket"],"p":"aucun","proto":["dns","ntlm","http"],"slug":"mitm6"}],"nom":"Résolution de noms","slug":"noms"},{"attaques":[{"b":"discret","n":"moyen","nom":"ADIDNS","outils":["adidnsdump"],"p":"compte","proto":["dns","ldap"],"slug":"adidns"},{"b":"discret","n":"moyen","nom":"WPAD","outils":["Responder"],"p":"aucun","proto":["dns","http","ntlm"],"slug":"wpad"}],"nom":"DHCP, DNS \u0026 proxy","slug":"dns"}]},{"attaques":[],"nom":"Credentials","slug":"credentials","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"DCSync","outils":["Impacket","Mimikatz"],"p":"prive","proto":["rpc","ldap"],"slug":"dcsync"},{"b":"discret","n":"moyen","nom":"Extraction de ntds.dit","outils":["Impacket"],"p":"prive","proto":[],"slug":"ntdsdit"}],"nom":"Réplication et base","slug":"replication"},{"attaques":[{"b":"discret","n":"fort","nom":"GPP cpassword","outils":["NetExec","Impacket"],"p":"compte","proto":["smb","ldap"],"slug":"gpp-cpassword"},{"b":"discret","n":"fort","nom":"LAPS","outils":["NetExec","PowerView"],"p":"compte","proto":["ldap"],"slug":"laps"},{"b":"discret","n":"fort","nom":"gMSA","outils":["gMSADumper","NetExec"],"p":"compte","proto":["ldap","kerberos"],"slug":"gmsa"}],"nom":"Secrets du domaine","slug":"secrets"},{"attaques":[{"b":"moyen","n":"moyen","nom":"Dump de LSASS","outils":["Mimikatz","NetExec"],"p":"prive","proto":[],"slug":"lsass"},{"b":"discret","n":"moyen","nom":"Impersonation de token","outils":["Mimikatz"],"p":"prive","proto":[],"slug":"token-impersonation"},{"b":"discret","n":"moyen","nom":"Export de tickets Kerberos","outils":["Mimikatz","Rubeus"],"p":"prive","proto":["kerberos"],"slug":"ticket-export"},{"b":"bruyant","n":"moyen","nom":"Password spraying","outils":["NetExec","kerbrute"],"p":"aucun","proto":["kerberos","smb"],"slug":"password-spraying"}],"nom":"Poste de travail","slug":"poste"}]},{"attaques":[],"nom":"ACL \u0026 GPO","slug":"acl","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"GenericAll sur un groupe","outils":["PowerView","BloodHound"],"p":"compte","proto":["ldap","kerberos"],"slug":"genericall-groupe"},{"b":"discret","n":"fort","nom":"Droits d'écriture sur un ordinateur","outils":["PowerView","BloodHound"],"p":"compte","proto":["ldap","kerberos"],"slug":"droits-ordinateur"},{"b":"discret","n":"fort","nom":"WriteOwner puis WriteDACL","outils":["PowerView","BloodHound"],"p":"compte","proto":["ldap"],"slug":"writeowner-writedacl"},{"b":"discret","n":"moyen","nom":"GenericAll sur un utilisateur","outils":["PowerView","BloodHound"],"p":"compte","proto":["ldap","kerberos"],"slug":"genericall-utilisateur"}],"nom":"Droits sur les objets","slug":"droits"},{"attaques":[{"b":"discret","n":"fort","nom":"Exchange Windows Permissions","outils":["PowerView","BloodHound"],"p":"compte","proto":["ldap"],"slug":"exchange-windows-permissions"},{"b":"discret","n":"fort","nom":"BadSuccessor","outils":["SharpSuccessor","PowerView"],"p":"compte","proto":["ldap","kerberos"],"slug":"badsuccessor"}],"nom":"Groupes et délégations d'OU","slug":"groupes"},{"attaques":[{"b":"moyen","n":"fort","nom":"GPO détournée","outils":["SharpGPOAbuse","BloodHound"],"p":"prive","proto":["ldap","smb"],"slug":"gpo-abuse"}],"nom":"GPO","slug":"gpo"}]},{"attaques":[{"b":"discret","n":"fort","nom":"ExtraSID (enfant vers parent)","outils":["Impacket"],"p":"prive","proto":["kerberos"],"slug":"extrasid"},{"b":"discret","n":"fort","nom":"Trust Ticket","outils":["Impacket"],"p":"prive","proto":["kerberos"],"slug":"trust-ticket"}],"nom":"Confiances","slug":"confiances","sous":[]},{"attaques":[{"b":"moyen","n":"fort","nom":"ProxyLogon","outils":[],"p":"aucun","proto":["http"],"slug":"proxylogon"},{"b":"moyen","n":"fort","nom":"ProxyShell","outils":[],"p":"aucun","proto":["http"],"slug":"proxyshell"}],"nom":"Exchange","slug":"exchange","sous":[]},{"attaques":[],"nom":"Écosystème","slug":"ecosysteme","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"PXE : secrets dans les images","outils":["PXEThief"],"p":"aucun","proto":["http"],"slug":"sccm-pxe"},{"b":"discret","n":"fort","nom":"Client push install","outils":["SharpSCCM"],"p":"compte","proto":["http","smb"],"slug":"sccm-client-push"},{"b":"discret","n":"moyen","nom":"NAA et secrets de stratégie","outils":["SharpSCCM"],"p":"compte","proto":["http"],"slug":"sccm-naa"}],"nom":"SCCM / MECM","slug":"sccm"},{"attaques":[{"b":"discret","n":"fort","nom":"Restaurer la base AD","outils":[],"p":"prive","proto":[],"slug":"sauvegardes-ntds"}],"nom":"Sauvegardes","slug":"sauvegardes"},{"attaques":[{"b":"discret","n":"fort","nom":"MSSQL : liens de confiance","outils":["PowerUpSQL","Impacket"],"p":"compte","proto":["mssql"],"slug":"mssql-liens"}],"nom":"Bases de données","slug":"bdd"},{"attaques":[{"b":"discret","n":"moyen","nom":"WSUS","outils":[],"p":"aucun","proto":["http"],"slug":"wsus"}],"nom":"Mises à jour","slug":"maj"}]},{"attaques":[{"b":"discret","n":"fort","nom":"Pass-the-Hash","outils":["Impacket","Mimikatz"],"p":"compte","proto":["ntlm","smb"],"slug":"pass-the-hash"},{"b":"discret","n":"fort","nom":"Pass-the-Ticket","outils":["Rubeus","Mimikatz"],"p":"prive","proto":["kerberos","smb"],"slug":"pass-the-ticket"},{"b":"discret","n":"fort","nom":"Pass-the-Certificate","outils":["Rubeus","Certipy"],"p":"compte","proto":["kerberos"],"slug":"pass-the-certificate"},{"b":"discret","n":"fort","nom":"Exécution distante","outils":["Impacket","NetExec"],"p":"prive","proto":["smb","winrm"],"slug":"execution-distante"}],"nom":"Mouvement latéral","slug":"lateral","sous":[]},{"attaques":[{"b":"discret","n":"fort","nom":"Potato","outils":[],"p":"compte","proto":["rpc"],"slug":"potato"},{"b":"discret","n":"fort","nom":"Privilèges abusables","outils":[],"p":"compte","proto":[],"slug":"privileges"},{"b":"discret","n":"fort","nom":"Groupes intégrés","outils":[],"p":"compte","proto":[],"slug":"groupes-integres"},{"b":"moyen","n":"fort","nom":"PrintNightmare","outils":["Impacket"],"p":"compte","proto":["rpc","smb"],"slug":"printnightmare"},{"b":"discret","n":"moyen","nom":"Contournement d'UAC","outils":[],"p":"prive","proto":[],"slug":"uac-bypass"}],"nom":"Escalade locale Windows","slug":"local","sous":[]},{"attaques":[{"b":"discret","n":"fort","nom":"Skeleton Key","outils":["Mimikatz"],"p":"prive","proto":["smb","rpc"],"slug":"skeleton-key"},{"b":"discret","n":"fort","nom":"DCShadow","outils":["Impacket"],"p":"prive","proto":["rpc","ldap"],"slug":"dcshadow"},{"b":"discret","n":"fort","nom":"AdminSDHolder","outils":["PowerView"],"p":"prive","proto":["ldap"],"slug":"adminsdholder"},{"b":"discret","n":"fort","nom":"SID History","outils":["Mimikatz"],"p":"prive","proto":["ldap","rpc"],"slug":"sid-history"},{"b":"moyen","n":"fort","nom":"krbtgt : réinitialiser deux fois","outils":[],"p":"prive","proto":[],"slug":"krbtgt-double-reset"}],"nom":"Persistance domaine","slug":"persistence","sous":[]},{"attaques":[],"nom":"Hybride Entra ID \u0026 ADFS","slug":"hybride","sous":[{"attaques":[{"b":"discret","n":"fort","nom":"Compte de synchronisation","outils":["AADInternals"],"p":"prive","proto":["mssql"],"slug":"adsync"},{"b":"discret","n":"fort","nom":"Syncvalence","outils":[],"p":"prive","proto":["kerberos","http"],"slug":"syncvalence"},{"b":"discret","n":"fort","nom":"Seamless SSO","outils":["AADInternals"],"p":"prive","proto":["kerberos","http"],"slug":"seamless-sso"}],"nom":"Entra Connect","slug":"connect"},{"attaques":[{"b":"discret","n":"fort","nom":"Cloud Kerberos trust","outils":[],"p":"prive","proto":["kerberos"],"slug":"cloud-kerberos-trust"},{"b":"discret","n":"fort","nom":"Vol de PRT","outils":[],"p":"prive","proto":["http"],"slug":"prt-theft"}],"nom":"AD vers le cloud","slug":"cloud"},{"attaques":[{"b":"discret","n":"fort","nom":"Golden Federation","outils":["AADInternals"],"p":"prive","proto":["http"],"slug":"adfs-golden"}],"nom":"ADFS","slug":"adfs"}]}]</script>
 
   <script>
     (function () {
@@ -2000,16 +2218,31 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
       var resBox = root.querySelector('[data-resultats]');
       var panneaux = Array.prototype.slice.call(root.querySelectorAll('[data-panneau]'));
       var index = {}, courant = null, survol = -1;
+      var boutonTout = root.querySelector('[data-vue-bouton]');
+      var boutonChemins = root.querySelector('[data-chemins-bouton]');
+      var spanCompte = root.querySelector('[data-vue-compte]');
+      var vueEl = root.querySelector('[data-vue]');
+      var cheminsEl = root.querySelector('[data-chemins]');
+      var pucesEl = root.querySelector('[data-puces]');
+      var chemins = [];
+      try { chemins = JSON.parse(root.querySelector('[data-ad-chemins]').textContent) || []; } catch (e) { chemins = []; }
+      if (!Array.isArray(chemins)) chemins = [];
+      var lues = new Set();
+      try {
+        JSON.parse(localStorage.getItem('ad-lues') || '[]').forEach(function (s) { lues.add(s); });
+      } catch (e) {   }
+      var totalAttaques = 0;
 
       arbre.forEach(function (f) {
         if (f.sous.length) {
           f.sous.forEach(function (s) {
-            s.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: s, nom: a.nom }; });
+            s.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: s, nom: a.nom, n: a.n, p: a.p, b: a.b, proto: a.proto || [], outils: a.outils || [] }; });
           });
         } else {
-          f.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: null, nom: a.nom }; });
+          f.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: null, nom: a.nom, n: a.n, p: a.p, b: a.b, proto: a.proto || [], outils: a.outils || [] }; });
         }
       });
+      totalAttaques = Object.keys(index).length;
 
       function panneauActif(slug) {
         panneaux.forEach(function (p) { p.classList.toggle('est-actif', p.getAttribute('data-panneau') === slug); });
@@ -2024,7 +2257,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
       function activer(slug, majHash) {
         if (majHash && location.hash !== '#' + slug) { location.hash = slug; return; }
         courant = slug;
+        fermerExplore();
         panneauActif(slug);
+        marquerLue(slug);
         var info = index[slug];
         if (!info) return;
         selFam.value = info.fam.slug;
@@ -2032,6 +2267,28 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
         if (info.sous) selSous.value = info.fam.slug + '/' + info.sous.slug;
         remplirAttaques(info.sous ? info.sous.attaques : info.fam.attaques);
         selAtt.value = slug;
+      }
+
+      function marquerLue(slug) {
+        if (slug && !lues.has(slug)) {
+          lues.add(slug);
+          try { localStorage.setItem('ad-lues', JSON.stringify(Array.from(lues))); } catch (e) {   }
+        }
+        majCompte();
+      }
+
+      function majCompte() {
+        if (spanCompte && totalAttaques) spanCompte.textContent = "Vue d'ensemble · " + lues.size + "/" + totalAttaques;
+      }
+
+      function fermerExplore() {
+        vueEl.hidden = true;
+        cheminsEl.hidden = true;
+        root.classList.remove('ad-explore');
+        boutonTout.classList.remove('est-actif');
+        boutonChemins.classList.remove('est-actif');
+        boutonTout.setAttribute('aria-expanded', 'false');
+        boutonChemins.setAttribute('aria-expanded', 'false');
       }
 
       function remplirSous(fam) {
@@ -2140,7 +2397,9 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
             slug: slug,
             nom: info ? info.nom : slug,
             fil: info ? (info.sous ? info.sous.nom + ' · ' + info.fam.nom : info.fam.nom) : '',
-            texte: normaliser(p.textContent)
+            texte: normaliser(p.textContent),
+            proto: info ? info.proto : [],
+            outils: info ? info.outils : []
           };
         });
         return catalogue;
@@ -2150,8 +2409,16 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
 
       function resultatsAfficher(q) {
         var liste = catalogueConstruire().filter(function (r) {
-          return normaliser(r.nom).indexOf(q) !== -1 || r.texte.indexOf(q) !== -1;
-        }).slice(0, 8);
+          if (q && normaliser(r.nom).indexOf(q) === -1 && r.texte.indexOf(q) === -1) return false;
+          if (!filtres.size) return true;
+          var ok = false;
+          filtres.forEach(function (v) {
+            if (ok) return;
+            if (v.indexOf('proto:') === 0) ok = (r.proto || []).indexOf(v.slice(6)) !== -1;
+            else ok = (r.outils || []).indexOf(v.slice(7)) !== -1;
+          });
+          return ok;
+        }).slice(0, 30);
         resBox.innerHTML = '';
         if (!liste.length) {
           var li = document.createElement('li');
@@ -2187,7 +2454,7 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
 
       input.addEventListener('input', function () {
         var q = normaliser(input.value.trim());
-        if (q.length < 2) { resultatsFermer(); return; }
+        if (q.length < 2 && !filtres.size) { resultatsFermer(); return; }
         resultatsAfficher(q);
       });
 
@@ -2208,6 +2475,176 @@ Choisis une famille, une sous-famille et une attaque dans les menus en haut, ou 
       });
 
       input.addEventListener('blur', function () { setTimeout(resultatsFermer, 150); });
+
+       
+      var panneauVueConstruit = false, cheminsConstruits = false;
+
+      function majMarques() {
+        Array.prototype.forEach.call(root.querySelectorAll('.ad-carte, .ad-etape'), function (el) {
+          el.classList.toggle('est-lue', lues.has(el.getAttribute('data-slug')));
+        });
+      }
+
+      function carteAttaque(a) {
+        var carte = document.createElement('button');
+        carte.type = 'button';
+        carte.className = 'ad-carte';
+        carte.setAttribute('data-slug', a.slug);
+        var nom = document.createElement('span');
+        nom.textContent = a.nom;
+        carte.appendChild(nom);
+        if (a.n) {
+          var niveau = document.createElement('span');
+          niveau.className = 'ad-carte__niveau';
+          niveau.textContent = a.n;
+          carte.appendChild(niveau);
+        }
+        carte.addEventListener('click', function () { activer(a.slug, true); });
+        return carte;
+      }
+
+      function construireVue() {
+        if (panneauVueConstruit) return;
+        panneauVueConstruit = true;
+        var grille = document.createElement('div');
+        grille.className = 'ad-vue__grille';
+        arbre.forEach(function (f) {
+          var titre = document.createElement('h3');
+          titre.className = 'ad-vue__famille';
+          titre.textContent = f.nom;
+          grille.appendChild(titre);
+          var liste = [];
+          f.sous.forEach(function (s) { liste = liste.concat(s.attaques); });
+          liste = liste.concat(f.attaques);
+          liste.forEach(function (a) { grille.appendChild(carteAttaque(a)); });
+        });
+        vueEl.appendChild(grille);
+      }
+
+      function construireChemins() {
+        if (cheminsConstruits) return;
+        cheminsConstruits = true;
+        if (!chemins.length) {
+          var vide = document.createElement('p');
+          vide.textContent = 'Aucun chemin décrit pour le moment.';
+          cheminsEl.appendChild(vide);
+          return;
+        }
+        chemins.forEach(function (c) {
+          var bloc = document.createElement('article');
+          bloc.className = 'ad-chemin';
+          var titre = document.createElement('h3');
+          titre.textContent = c.nom;
+          var texte = document.createElement('p');
+          texte.textContent = c.texte;
+          var etapes = document.createElement('div');
+          etapes.className = 'ad-chemin__etapes';
+          c.etapes.forEach(function (e, i) {
+            if (i) {
+              var fleche = document.createElement('span');
+              fleche.className = 'ad-chemin__fleche';
+              fleche.textContent = '→';
+              fleche.setAttribute('aria-hidden', 'true');
+              etapes.appendChild(fleche);
+            }
+            var info = index[e.slug];
+            var bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'ad-etape';
+            bouton.setAttribute('data-slug', e.slug);
+            bouton.setAttribute('title', e.note);
+            var num = document.createElement('span');
+            num.className = 'ad-etape__num';
+            num.textContent = String(i + 1);
+            var nomEtape = document.createElement('span');
+            nomEtape.textContent = info ? info.nom : e.slug;
+            bouton.appendChild(num);
+            bouton.appendChild(nomEtape);
+            bouton.addEventListener('click', function () { activer(e.slug, true); });
+            etapes.appendChild(bouton);
+          });
+          bloc.appendChild(titre);
+          bloc.appendChild(texte);
+          bloc.appendChild(etapes);
+          cheminsEl.appendChild(bloc);
+        });
+      }
+
+      boutonTout.addEventListener('click', function () {
+        if (vueEl.hidden) {
+          construireVue();
+          majMarques();
+          cheminsEl.hidden = true;
+          boutonChemins.classList.remove('est-actif');
+          boutonChemins.setAttribute('aria-expanded', 'false');
+          vueEl.hidden = false;
+          root.classList.add('ad-explore');
+          boutonTout.classList.add('est-actif');
+          boutonTout.setAttribute('aria-expanded', 'true');
+        } else fermerExplore();
+      });
+
+      boutonChemins.addEventListener('click', function () {
+        if (cheminsEl.hidden) {
+          construireChemins();
+          majMarques();
+          vueEl.hidden = true;
+          boutonTout.classList.remove('est-actif');
+          boutonTout.setAttribute('aria-expanded', 'false');
+          cheminsEl.hidden = false;
+          root.classList.add('ad-explore');
+          boutonChemins.classList.add('est-actif');
+          boutonChemins.setAttribute('aria-expanded', 'true');
+        } else fermerExplore();
+      });
+
+       
+      var LIBELLES_PROTO = { kerberos: 'Kerberos', ntlm: 'NTLM', ldap: 'LDAP', smb: 'SMB', http: 'HTTP', dns: 'DNS', mssql: 'MSSQL', rpc: 'RPC', winrm: 'WinRM' };
+      var filtres = new Set();
+
+      function puceBasculer(valeur) {
+        if (filtres.has(valeur)) filtres.delete(valeur); else filtres.add(valeur);
+        Array.prototype.forEach.call(pucesEl.querySelectorAll('.ad-puce'), function (b) {
+          b.classList.toggle('est-actif', filtres.has(b.getAttribute('data-filtre')));
+        });
+        var q = normaliser(input.value.trim());
+        if (!filtres.size && q.length < 2) { resultatsFermer(); return; }
+        resultatsAfficher(q);
+      }
+
+      function pucesConstruire() {
+        var protos = [], outilsD = [], vuP = {}, vuO = {};
+        Object.keys(index).forEach(function (slug) {
+          (index[slug].proto || []).forEach(function (p) { if (!vuP[p]) { vuP[p] = 1; protos.push(p); } });
+          (index[slug].outils || []).forEach(function (t) { if (!vuO[t]) { vuO[t] = 1; outilsD.push(t); } });
+        });
+        protos.sort(function (a, b) { return (LIBELLES_PROTO[a] || a).localeCompare(LIBELLES_PROTO[b] || b); });
+        outilsD.sort(function (a, b) { return a.localeCompare(b); });
+        function groupe(titre) {
+          var span = document.createElement('span');
+          span.className = 'ad-puces__titre';
+          span.textContent = titre;
+          pucesEl.appendChild(span);
+        }
+        function puce(libelle, valeur) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ad-puce';
+          b.setAttribute('data-filtre', valeur);
+          b.textContent = libelle;
+          b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+          b.addEventListener('click', function () { puceBasculer(valeur); });
+          pucesEl.appendChild(b);
+        }
+        groupe('Protocoles');
+        protos.forEach(function (p) { puce(LIBELLES_PROTO[p] || p, 'proto:' + p); });
+        groupe('Outils');
+        outilsD.forEach(function (t) { puce(t, 'outil:' + t); });
+        pucesEl.hidden = false;
+      }
+
+      pucesConstruire();
+      majCompte();
 
        
       function ajuster(cadre) {

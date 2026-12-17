@@ -1,9 +1,9 @@
 {{- $d := hugo.Data.attaquesAd -}}
 {{- if $d -}}
 <style>
-  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); margin: 1.75rem 0 2.5rem; }
-  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); }
-  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); } }
+  .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); --ad-alerte: #a34e2a; margin: 1.75rem 0 2.5rem; }
+  body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); --ad-alerte: #d08a5f; }
+  @media (prefers-color-scheme: dark) { body.colorscheme-auto .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); --ad-alerte: #d08a5f; } }
 
   .ad-controles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 1.25rem 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ad-bord); }
   .ad-choix { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--ad-sourd); font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
@@ -27,7 +27,7 @@
   .ad-js [data-panneau] { display: none; }
   .ad-js [data-panneau].est-actif { display: block; }
   .ad-panneau h2 { margin: 1.5rem 0 .25rem; }
-  .ad-panneau__etat { display: inline-block; margin: 0 0 1rem; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-panneau__etat { display: inline-block; margin: 0; padding: 3px 10px; border: 1px solid var(--ad-accent); border-radius: 3px; color: var(--ad-accent); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
   .ad-panneau__etat--avenir { border-color: var(--ad-bord); color: var(--ad-sourd); }
   .ad-point { margin: 0 0 .6rem; padding-left: 12px; border-left: 2px solid var(--ad-bord); }
   .ad-point p { margin: 0 0 .4rem; }
@@ -36,13 +36,54 @@
   .ad-schema__cadre { display: block; width: 100%; height: 620px; border: 1px solid var(--ad-bord); border-radius: 6px; background: #212121; }
   .ad-schema__secours { margin: 0; padding: 12px 16px; border: 1px dashed var(--ad-bord); border-radius: 6px; }
 
+  .ad-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 1rem; }
+  .ad-badge { display: inline-block; padding: 3px 10px; border: 1px solid var(--ad-bord); border-radius: 3px; color: var(--ad-sourd); font: 500 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .ad-badge--fort { border-color: var(--ad-accent); color: var(--ad-accent); }
+  .ad-badge--bruyant { border-color: var(--ad-alerte); color: var(--ad-alerte); }
+
+  .ad-barre { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 1.25rem; }
+  .ad-bouton { min-height: 44px; padding: 8px 14px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond); color: var(--ad-texte); font: 500 14px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-bouton:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-bouton.est-actif { border-color: var(--ad-accent); color: var(--ad-accent); background: var(--ad-accent-fond); }
+
+  .ad-puces { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ad-puces[hidden] { display: none; }
+  .ad-puces__titre { margin-right: 4px; color: var(--ad-sourd); font: 500 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .ad-puce { min-height: 32px; padding: 5px 12px; border: 1px solid var(--ad-bord); border-radius: 999px; background: var(--ad-fond); color: var(--ad-texte); font: 400 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-puce:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-puce.est-actif { border-color: var(--ad-accent); color: var(--ad-accent); background: var(--ad-accent-fond); }
+
+  .ad-vue, .ad-chemins { margin: 0 0 2rem; }
+  .ad-vue[hidden], .ad-chemins[hidden] { display: none; }
+  .ad-tabs.ad-explore .ad-panneaux { display: none; }
+  .ad-vue__grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .ad-vue__famille { grid-column: 1 / -1; margin: 1.1rem 0 .15rem; }
+  .ad-carte { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 12px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond); color: var(--ad-texte); text-align: left; font: 500 13.5px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-carte:hover { border-color: var(--ad-accent); }
+  .ad-carte:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-carte.est-lue { opacity: .62; }
+  .ad-carte__niveau { color: var(--ad-sourd); font: 400 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+
+  .ad-chemins { display: grid; gap: 14px; }
+  .ad-chemin { padding: 14px 16px; border: 1px solid var(--ad-bord); border-radius: 6px; background: var(--ad-fond-2); }
+  .ad-chemin h3 { margin: 0 0 .3rem; }
+  .ad-chemin > p { margin: 0 0 .8rem; color: var(--ad-sourd); }
+  .ad-chemin__etapes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .ad-etape { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--ad-bord); border-radius: 999px; background: var(--ad-fond); color: var(--ad-accent); text-align: left; font: 500 13px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
+  .ad-etape:hover { border-color: var(--ad-accent); }
+  .ad-etape:focus-visible { outline: 3px solid var(--ad-accent); outline-offset: 2px; }
+  .ad-etape.est-lue { opacity: .55; }
+  .ad-etape__num { color: var(--ad-sourd); font: 400 11px/1 'Geist Mono', monospace; }
+  .ad-chemin__fleche { color: var(--ad-sourd); }
+
   @media (max-width: 768px) {
     .ad-controles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .ad-choix--attaque { grid-column: 1 / -1; }
+    .ad-vue__grille { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   }
 
   @media print {
-    .ad-controles { display: none !important; }
+    .ad-controles, .ad-barre, .ad-puces, .ad-vue, .ad-chemins { display: none !important; }
     .ad-js [data-panneau] { display: none; }
     .ad-js [data-panneau].est-actif { display: block; }
   }
@@ -67,14 +108,28 @@
       <input type="search" data-recherche placeholder="Rechercher une attaque…" aria-label="Rechercher une attaque" autocomplete="off" spellcheck="false">
       <ul class="ad-resultats" data-resultats hidden></ul>
     </div>
+    <div class="ad-puces" data-puces hidden></div>
   </div>
+
+  <div class="ad-barre">
+    <button type="button" class="ad-bouton" data-vue-bouton aria-expanded="false" aria-controls="ad-vue"><span data-vue-compte>Vue d'ensemble</span></button>
+    <button type="button" class="ad-bouton" data-chemins-bouton aria-expanded="false" aria-controls="ad-chemins">Chemins d'attaque</button>
+  </div>
+
+  <div class="ad-vue" data-vue id="ad-vue" hidden></div>
+  <div class="ad-chemins" data-chemins id="ad-chemins" hidden></div>
 
   <div class="ad-panneaux">
     {{- range $a := $d.attaques }}
     {{- $pret := and $a.pret $a.diagramme }}
     <article class="ad-panneau" role="tabpanel" id="ad-p-{{ $a.slug }}" aria-label="{{ $a.nom }}" data-panneau="{{ $a.slug }}">
       <h2>{{ $a.nom }}</h2>
-      <p class="ad-panneau__etat{{ if not $pret }} ad-panneau__etat--avenir{{ end }}">{{ if $pret }}Schéma animé{{ else }}Fiche à venir{{ end }}</p>
+      <div class="ad-badges">
+        <p class="ad-panneau__etat{{ if not $pret }} ad-panneau__etat--avenir{{ end }}">{{ if $pret }}Schéma animé{{ else }}Fiche à venir{{ end }}</p>
+        {{- with $a.niveau }}<span class="ad-badge{{ if eq . "fort" }} ad-badge--fort{{ end }}" title="Intérêt offensif de la technique">{{ . }}</span>{{ end }}
+        {{- with $a.prerequis }}<span class="ad-badge" title="Prérequis de départ">{{ if eq . "aucun" }}sans compte{{ else if eq . "compte" }}compte du domaine{{ else }}accès privilégié{{ end }}</span>{{ end }}
+        {{- with $a.bruit }}<span class="ad-badge{{ if eq . "bruyant" }} ad-badge--bruyant{{ end }}" title="Bruit laissé pour le blue team">{{ if eq . "discret" }}discret{{ else if eq . "moyen" }}bruit moyen{{ else }}bruyant{{ end }}</span>{{ end }}
+      </div>
       {{- with $a.accroche }}
       <div class="ad-texte">{{ . | markdownify }}</div>
       {{- end }}
@@ -97,7 +152,9 @@
     {{- end }}
   </div>
 
-  <script data-ad-arbre type="application/json">{{- $arbre := slice -}}{{- range $f := $d.familles -}}{{- $sous := slice -}}{{- range $s := $f.sous -}}{{- $ats := slice -}}{{- range $a := $s.attaques -}}{{- $ats = $ats | append (dict "slug" $a.slug "nom" $a.nom) -}}{{- end -}}{{- $sous = $sous | append (dict "slug" $s.slug "nom" $s.nom "attaques" $ats) -}}{{- end -}}{{- $ats := slice -}}{{- range $a := $f.attaques -}}{{- $ats = $ats | append (dict "slug" $a.slug "nom" $a.nom) -}}{{- end -}}{{- $arbre = $arbre | append (dict "slug" $f.slug "nom" $f.nom "sous" $sous "attaques" $ats) -}}{{- end -}}{{ $arbre | jsonify | safeJS -}}</script>
+  <script data-ad-chemins type="application/json">{{- $chemins := slice -}}{{- range $c := $d.chemins -}}{{- $etapes := slice -}}{{- range $e := $c.etapes -}}{{- $etapes = $etapes | append (dict "slug" $e.slug "note" $e.note) -}}{{- end -}}{{- $chemins = $chemins | append (dict "slug" $c.slug "nom" $c.nom "texte" $c.texte "etapes" $etapes) -}}{{- end -}}{{ $chemins | jsonify | safeJS -}}</script>
+
+  <script data-ad-arbre type="application/json">{{- $arbre := slice -}}{{- range $f := $d.familles -}}{{- $sous := slice -}}{{- range $s := $f.sous -}}{{- $ats := slice -}}{{- range $a := $s.attaques -}}{{- $ats = $ats | append (dict "slug" $a.slug "nom" $a.nom "n" $a.niveau "p" $a.prerequis "b" $a.bruit "proto" $a.protocoles "outils" $a.outils) -}}{{- end -}}{{- $sous = $sous | append (dict "slug" $s.slug "nom" $s.nom "attaques" $ats) -}}{{- end -}}{{- $ats := slice -}}{{- range $a := $f.attaques -}}{{- $ats = $ats | append (dict "slug" $a.slug "nom" $a.nom "n" $a.niveau "p" $a.prerequis "b" $a.bruit "proto" $a.protocoles "outils" $a.outils) -}}{{- end -}}{{- $arbre = $arbre | append (dict "slug" $f.slug "nom" $f.nom "sous" $sous "attaques" $ats) -}}{{- end -}}{{ $arbre | jsonify | safeJS -}}</script>
 
   <script>
     (function () {
@@ -113,16 +170,31 @@
       var resBox = root.querySelector('[data-resultats]');
       var panneaux = Array.prototype.slice.call(root.querySelectorAll('[data-panneau]'));
       var index = {}, courant = null, survol = -1;
+      var boutonTout = root.querySelector('[data-vue-bouton]');
+      var boutonChemins = root.querySelector('[data-chemins-bouton]');
+      var spanCompte = root.querySelector('[data-vue-compte]');
+      var vueEl = root.querySelector('[data-vue]');
+      var cheminsEl = root.querySelector('[data-chemins]');
+      var pucesEl = root.querySelector('[data-puces]');
+      var chemins = [];
+      try { chemins = JSON.parse(root.querySelector('[data-ad-chemins]').textContent) || []; } catch (e) { chemins = []; }
+      if (!Array.isArray(chemins)) chemins = [];
+      var lues = new Set();
+      try {
+        JSON.parse(localStorage.getItem('ad-lues') || '[]').forEach(function (s) { lues.add(s); });
+      } catch (e) { /* stockage indisponible */ }
+      var totalAttaques = 0;
 
       arbre.forEach(function (f) {
         if (f.sous.length) {
           f.sous.forEach(function (s) {
-            s.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: s, nom: a.nom }; });
+            s.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: s, nom: a.nom, n: a.n, p: a.p, b: a.b, proto: a.proto || [], outils: a.outils || [] }; });
           });
         } else {
-          f.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: null, nom: a.nom }; });
+          f.attaques.forEach(function (a) { index[a.slug] = { fam: f, sous: null, nom: a.nom, n: a.n, p: a.p, b: a.b, proto: a.proto || [], outils: a.outils || [] }; });
         }
       });
+      totalAttaques = Object.keys(index).length;
 
       function panneauActif(slug) {
         panneaux.forEach(function (p) { p.classList.toggle('est-actif', p.getAttribute('data-panneau') === slug); });
@@ -137,7 +209,9 @@
       function activer(slug, majHash) {
         if (majHash && location.hash !== '#' + slug) { location.hash = slug; return; }
         courant = slug;
+        fermerExplore();
         panneauActif(slug);
+        marquerLue(slug);
         var info = index[slug];
         if (!info) return;
         selFam.value = info.fam.slug;
@@ -145,6 +219,28 @@
         if (info.sous) selSous.value = info.fam.slug + '/' + info.sous.slug;
         remplirAttaques(info.sous ? info.sous.attaques : info.fam.attaques);
         selAtt.value = slug;
+      }
+
+      function marquerLue(slug) {
+        if (slug && !lues.has(slug)) {
+          lues.add(slug);
+          try { localStorage.setItem('ad-lues', JSON.stringify(Array.from(lues))); } catch (e) { /* stockage indisponible */ }
+        }
+        majCompte();
+      }
+
+      function majCompte() {
+        if (spanCompte && totalAttaques) spanCompte.textContent = "Vue d'ensemble · " + lues.size + "/" + totalAttaques;
+      }
+
+      function fermerExplore() {
+        vueEl.hidden = true;
+        cheminsEl.hidden = true;
+        root.classList.remove('ad-explore');
+        boutonTout.classList.remove('est-actif');
+        boutonChemins.classList.remove('est-actif');
+        boutonTout.setAttribute('aria-expanded', 'false');
+        boutonChemins.setAttribute('aria-expanded', 'false');
       }
 
       function remplirSous(fam) {
@@ -253,7 +349,9 @@
             slug: slug,
             nom: info ? info.nom : slug,
             fil: info ? (info.sous ? info.sous.nom + ' · ' + info.fam.nom : info.fam.nom) : '',
-            texte: normaliser(p.textContent)
+            texte: normaliser(p.textContent),
+            proto: info ? info.proto : [],
+            outils: info ? info.outils : []
           };
         });
         return catalogue;
@@ -263,8 +361,16 @@
 
       function resultatsAfficher(q) {
         var liste = catalogueConstruire().filter(function (r) {
-          return normaliser(r.nom).indexOf(q) !== -1 || r.texte.indexOf(q) !== -1;
-        }).slice(0, 8);
+          if (q && normaliser(r.nom).indexOf(q) === -1 && r.texte.indexOf(q) === -1) return false;
+          if (!filtres.size) return true;
+          var ok = false;
+          filtres.forEach(function (v) {
+            if (ok) return;
+            if (v.indexOf('proto:') === 0) ok = (r.proto || []).indexOf(v.slice(6)) !== -1;
+            else ok = (r.outils || []).indexOf(v.slice(7)) !== -1;
+          });
+          return ok;
+        }).slice(0, 30);
         resBox.innerHTML = '';
         if (!liste.length) {
           var li = document.createElement('li');
@@ -300,7 +406,7 @@
 
       input.addEventListener('input', function () {
         var q = normaliser(input.value.trim());
-        if (q.length < 2) { resultatsFermer(); return; }
+        if (q.length < 2 && !filtres.size) { resultatsFermer(); return; }
         resultatsAfficher(q);
       });
 
@@ -321,6 +427,176 @@
       });
 
       input.addEventListener('blur', function () { setTimeout(resultatsFermer, 150); });
+
+      /* ---- vue d'ensemble et chemins d'attaque ---- */
+      var panneauVueConstruit = false, cheminsConstruits = false;
+
+      function majMarques() {
+        Array.prototype.forEach.call(root.querySelectorAll('.ad-carte, .ad-etape'), function (el) {
+          el.classList.toggle('est-lue', lues.has(el.getAttribute('data-slug')));
+        });
+      }
+
+      function carteAttaque(a) {
+        var carte = document.createElement('button');
+        carte.type = 'button';
+        carte.className = 'ad-carte';
+        carte.setAttribute('data-slug', a.slug);
+        var nom = document.createElement('span');
+        nom.textContent = a.nom;
+        carte.appendChild(nom);
+        if (a.n) {
+          var niveau = document.createElement('span');
+          niveau.className = 'ad-carte__niveau';
+          niveau.textContent = a.n;
+          carte.appendChild(niveau);
+        }
+        carte.addEventListener('click', function () { activer(a.slug, true); });
+        return carte;
+      }
+
+      function construireVue() {
+        if (panneauVueConstruit) return;
+        panneauVueConstruit = true;
+        var grille = document.createElement('div');
+        grille.className = 'ad-vue__grille';
+        arbre.forEach(function (f) {
+          var titre = document.createElement('h3');
+          titre.className = 'ad-vue__famille';
+          titre.textContent = f.nom;
+          grille.appendChild(titre);
+          var liste = [];
+          f.sous.forEach(function (s) { liste = liste.concat(s.attaques); });
+          liste = liste.concat(f.attaques);
+          liste.forEach(function (a) { grille.appendChild(carteAttaque(a)); });
+        });
+        vueEl.appendChild(grille);
+      }
+
+      function construireChemins() {
+        if (cheminsConstruits) return;
+        cheminsConstruits = true;
+        if (!chemins.length) {
+          var vide = document.createElement('p');
+          vide.textContent = 'Aucun chemin décrit pour le moment.';
+          cheminsEl.appendChild(vide);
+          return;
+        }
+        chemins.forEach(function (c) {
+          var bloc = document.createElement('article');
+          bloc.className = 'ad-chemin';
+          var titre = document.createElement('h3');
+          titre.textContent = c.nom;
+          var texte = document.createElement('p');
+          texte.textContent = c.texte;
+          var etapes = document.createElement('div');
+          etapes.className = 'ad-chemin__etapes';
+          c.etapes.forEach(function (e, i) {
+            if (i) {
+              var fleche = document.createElement('span');
+              fleche.className = 'ad-chemin__fleche';
+              fleche.textContent = '→';
+              fleche.setAttribute('aria-hidden', 'true');
+              etapes.appendChild(fleche);
+            }
+            var info = index[e.slug];
+            var bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.className = 'ad-etape';
+            bouton.setAttribute('data-slug', e.slug);
+            bouton.setAttribute('title', e.note);
+            var num = document.createElement('span');
+            num.className = 'ad-etape__num';
+            num.textContent = String(i + 1);
+            var nomEtape = document.createElement('span');
+            nomEtape.textContent = info ? info.nom : e.slug;
+            bouton.appendChild(num);
+            bouton.appendChild(nomEtape);
+            bouton.addEventListener('click', function () { activer(e.slug, true); });
+            etapes.appendChild(bouton);
+          });
+          bloc.appendChild(titre);
+          bloc.appendChild(texte);
+          bloc.appendChild(etapes);
+          cheminsEl.appendChild(bloc);
+        });
+      }
+
+      boutonTout.addEventListener('click', function () {
+        if (vueEl.hidden) {
+          construireVue();
+          majMarques();
+          cheminsEl.hidden = true;
+          boutonChemins.classList.remove('est-actif');
+          boutonChemins.setAttribute('aria-expanded', 'false');
+          vueEl.hidden = false;
+          root.classList.add('ad-explore');
+          boutonTout.classList.add('est-actif');
+          boutonTout.setAttribute('aria-expanded', 'true');
+        } else fermerExplore();
+      });
+
+      boutonChemins.addEventListener('click', function () {
+        if (cheminsEl.hidden) {
+          construireChemins();
+          majMarques();
+          vueEl.hidden = true;
+          boutonTout.classList.remove('est-actif');
+          boutonTout.setAttribute('aria-expanded', 'false');
+          cheminsEl.hidden = false;
+          root.classList.add('ad-explore');
+          boutonChemins.classList.add('est-actif');
+          boutonChemins.setAttribute('aria-expanded', 'true');
+        } else fermerExplore();
+      });
+
+      /* ---- filtres par protocole et par outil ---- */
+      var LIBELLES_PROTO = { kerberos: 'Kerberos', ntlm: 'NTLM', ldap: 'LDAP', smb: 'SMB', http: 'HTTP', dns: 'DNS', mssql: 'MSSQL', rpc: 'RPC', winrm: 'WinRM' };
+      var filtres = new Set();
+
+      function puceBasculer(valeur) {
+        if (filtres.has(valeur)) filtres.delete(valeur); else filtres.add(valeur);
+        Array.prototype.forEach.call(pucesEl.querySelectorAll('.ad-puce'), function (b) {
+          b.classList.toggle('est-actif', filtres.has(b.getAttribute('data-filtre')));
+        });
+        var q = normaliser(input.value.trim());
+        if (!filtres.size && q.length < 2) { resultatsFermer(); return; }
+        resultatsAfficher(q);
+      }
+
+      function pucesConstruire() {
+        var protos = [], outilsD = [], vuP = {}, vuO = {};
+        Object.keys(index).forEach(function (slug) {
+          (index[slug].proto || []).forEach(function (p) { if (!vuP[p]) { vuP[p] = 1; protos.push(p); } });
+          (index[slug].outils || []).forEach(function (t) { if (!vuO[t]) { vuO[t] = 1; outilsD.push(t); } });
+        });
+        protos.sort(function (a, b) { return (LIBELLES_PROTO[a] || a).localeCompare(LIBELLES_PROTO[b] || b); });
+        outilsD.sort(function (a, b) { return a.localeCompare(b); });
+        function groupe(titre) {
+          var span = document.createElement('span');
+          span.className = 'ad-puces__titre';
+          span.textContent = titre;
+          pucesEl.appendChild(span);
+        }
+        function puce(libelle, valeur) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ad-puce';
+          b.setAttribute('data-filtre', valeur);
+          b.textContent = libelle;
+          b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+          b.addEventListener('click', function () { puceBasculer(valeur); });
+          pucesEl.appendChild(b);
+        }
+        groupe('Protocoles');
+        protos.forEach(function (p) { puce(LIBELLES_PROTO[p] || p, 'proto:' + p); });
+        groupe('Outils');
+        outilsD.forEach(function (t) { puce(t, 'outil:' + t); });
+        pucesEl.hidden = false;
+      }
+
+      pucesConstruire();
+      majCompte();
 
       /* ---- hauteur des schémas et lecture automatique ---- */
       function ajuster(cadre) {

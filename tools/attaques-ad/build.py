@@ -30,6 +30,9 @@ ROOT = HERE.parents[1]
 SRC = HERE / "src"
 GABARIT = HERE / "gabarit.html"
 ARBRE = HERE / "arborescence.yaml"
+BADGES = HERE / "badges.yaml"
+CHEMINS = HERE / "chemins.yaml"
+PROTOCOLES = ("kerberos", "ntlm", "ldap", "smb", "http", "dns", "mssql", "rpc", "winrm")
 SORTIE_JSON = ROOT / "data" / "attaquesAd.json"
 SORTIE_HTML = ROOT / "static" / "diagrams"
 APERÇUS = HERE / "apercus"
@@ -697,6 +700,65 @@ def charger_arbre():
     return parcourir(arbre.get("familles"), [], "familles"), erreurs
 
 
+def charger_badges(slugs):
+    """badges.yaml : slug → {prerequis, bruit, protocoles, outils}. Une entrée par attaque."""
+    erreurs = []
+    brut = yaml.safe_load(BADGES.read_text()) or {}
+    badges = {}
+    for slug, b in brut.items():
+        b = b or {}
+        if slug not in slugs:
+            erreurs.append(f"badges.yaml : {slug} n'est pas dans l'arborescence.")
+        if b.get("prerequis") not in ("aucun", "compte", "prive"):
+            erreurs.append(f"badges.yaml {slug} : « prerequis » inconnu ({b.get('prerequis')}). Utiliser aucun, compte ou prive.")
+        if b.get("bruit") not in ("discret", "moyen", "bruyant"):
+            erreurs.append(f"badges.yaml {slug} : « bruit » inconnu ({b.get('bruit')}). Utiliser discret, moyen ou bruyant.")
+        for p in b.get("protocoles") or []:
+            if p not in PROTOCOLES:
+                erreurs.append(f"badges.yaml {slug} : protocole inconnu ({p}). Utiliser : {', '.join(PROTOCOLES)}.")
+        if not isinstance(b.get("outils") or [], list):
+            erreurs.append(f"badges.yaml {slug} : « outils » doit être une liste.")
+        badges[slug] = {
+            "prerequis": b.get("prerequis"),
+            "bruit": b.get("bruit"),
+            "protocoles": list(b.get("protocoles") or []),
+            "outils": list(b.get("outils") or []),
+        }
+    manquants = sorted(slugs - set(badges))
+    if manquants:
+        erreurs.append("badges.yaml : entrées manquantes pour " + ", ".join(manquants))
+    return badges, erreurs
+
+
+def charger_chemins(slugs):
+    """chemins.yaml : scénarios qui enchaînent des fiches existantes."""
+    erreurs = []
+    donnees = yaml.safe_load(CHEMINS.read_text()) or {}
+    chemins, vus = [], set()
+    for c in donnees.get("chemins") or []:
+        slug = str(c.get("slug") or "")
+        if not SLUG.match(slug):
+            erreurs.append(f"chemins.yaml : slug invalide ({slug!r}).")
+        if slug in vus:
+            erreurs.append(f"chemins.yaml : slug en double ({slug}).")
+        vus.add(slug)
+        etapes = c.get("etapes") or []
+        if len(etapes) < 2:
+            erreurs.append(f"chemins {slug} : au moins 2 étapes.")
+        for e in etapes:
+            if e.get("slug") not in slugs:
+                erreurs.append(f"chemins {slug} : étape {e.get('slug')!r} inconnue dans l'arborescence.")
+            if not e.get("note"):
+                erreurs.append(f"chemins {slug} : étape {e.get('slug')!r} sans « note ».")
+        chemins.append({
+            "slug": slug,
+            "nom": str(c.get("nom") or slug),
+            "texte": str(c.get("texte") or "").strip(),
+            "etapes": [{"slug": e["slug"], "note": str(e.get("note") or "")} for e in etapes],
+        })
+    return chemins, erreurs
+
+
 def main():
     args = sys.argv[1:]
     familles, erreurs_arbre = charger_arbre()
@@ -707,6 +769,19 @@ def main():
                     fiche = SRC / f"{a['slug']}.yaml"
                     print(f"{a['slug']:<34} {a['niveau'] or '?':<6} {'fiche' if fiche.exists() else '—':<6} {f['nom']}" + (f" / {s['nom']}" if s["nom"] else ""))
         return 0
+
+    slugs = set()
+
+    def collecter(noeuds):
+        for n in noeuds:
+            slugs.add(n["slug"])
+            collecter(n["sous"])
+            collecter(n["attaques"])
+
+    collecter(familles)
+    badges, erreurs_badges = charger_badges(slugs)
+    chemins, erreurs_chemins = charger_chemins(slugs)
+    erreurs_arbre += erreurs_badges + erreurs_chemins
 
     cibles = [a for a in args if not a.startswith("--")]
     avec_apercus = "--sans-apercu" not in args
@@ -738,6 +813,7 @@ def main():
                     accroche=donnees.get("accroche") or "",
                     sections=donnees.get("sections") or [],
                 )
+                entree.update(badges.get(slug) or {})
                 spec = donnees.get("diagramme")
                 pret = lambda: entree.update(pret=True, diagramme=f"/diagrams/{slug}.html", titreDiagramme=spec.get("titre") or a["nom"])
                 if not spec:
@@ -791,7 +867,7 @@ def main():
         return sortie
 
     SORTIE_JSON.parent.mkdir(parents=True, exist_ok=True)
-    SORTIE_JSON.write_text(json.dumps({"familles": arbre_sortie(familles), "attaques": toutes}, ensure_ascii=False, indent=1) + "\n")
+    SORTIE_JSON.write_text(json.dumps({"familles": arbre_sortie(familles), "attaques": toutes, "chemins": chemins}, ensure_ascii=False, indent=1) + "\n")
     if echecs:
         print(f"\n{len(echecs)} problème(s) : {', '.join(dict.fromkeys(echecs))}")
         return 1

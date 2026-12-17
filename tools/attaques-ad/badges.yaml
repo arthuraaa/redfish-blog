@@ -1,0 +1,88 @@
+# Badges des fiches « Attaques AD », par slug.
+#   prerequis : aucun | compte | prive   (ce qu'il faut avoir avant de lancer l'attaque)
+#   bruit     : discret | moyen | bruyant (volume d'événements laissés pour le blue team)
+#   protocoles : liste fermée {kerberos, ntlm, ldap, smb, http, dns, mssql, rpc, winrm}
+#   outils    : noms libres, affichés comme filtres
+kerberos-cles: {prerequis: aucun, bruit: discret, protocoles: [kerberos], outils: []}
+kerberoasting: {prerequis: compte, bruit: moyen, protocoles: [kerberos], outils: [Rubeus, Impacket, PowerView]}
+as-rep-roasting: {prerequis: aucun, bruit: discret, protocoles: [kerberos], outils: [Impacket, Rubeus]}
+golden-ticket: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Mimikatz, Rubeus]}
+silver-ticket: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Mimikatz, Rubeus]}
+diamond-ticket: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Rubeus]}
+overpass-the-hash: {prerequis: compte, bruit: discret, protocoles: [kerberos, ntlm], outils: [Impacket, Rubeus]}
+rbcd: {prerequis: compte, bruit: discret, protocoles: [kerberos, ldap], outils: [Impacket, Rubeus, PowerView]}
+delegation-contrainte: {prerequis: compte, bruit: discret, protocoles: [kerberos, ldap], outils: [Impacket, Rubeus]}
+s4u2self: {prerequis: compte, bruit: discret, protocoles: [kerberos], outils: [Rubeus, Impacket]}
+delegation-non-contrainte: {prerequis: prive, bruit: discret, protocoles: [kerberos, ldap], outils: [Impacket, Rubeus]}
+esc1: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+esc2-esc3: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+esc4: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+esc6: {prerequis: compte, bruit: discret, protocoles: [http, ldap], outils: [Certipy]}
+esc15: {prerequis: compte, bruit: discret, protocoles: [kerberos, http], outils: [Certipy]}
+esc8: {prerequis: aucun, bruit: discret, protocoles: [ntlm, http, ldap], outils: [Certipy, Impacket]}
+esc11: {prerequis: aucun, bruit: discret, protocoles: [ntlm, rpc], outils: [Impacket]}
+esc9: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+esc10: {prerequis: compte, bruit: discret, protocoles: [kerberos, http], outils: [Certipy]}
+esc16: {prerequis: compte, bruit: discret, protocoles: [kerberos, http, ldap], outils: [Certipy]}
+certifried: {prerequis: compte, bruit: discret, protocoles: [kerberos, ldap], outils: [Certipy]}
+shadow-credentials: {prerequis: compte, bruit: discret, protocoles: [kerberos, ldap], outils: [pywhisker, Certipy]}
+esc17: {prerequis: aucun, bruit: discret, protocoles: [http, kerberos], outils: [wsuks, GLPwnIou]}
+petitpotam: {prerequis: aucun, bruit: discret, protocoles: [ntlm, smb, http], outils: [Coercer, Impacket]}
+printerbug: {prerequis: aucun, bruit: discret, protocoles: [ntlm, rpc, smb], outils: [Coercer, Impacket]}
+dfscoerce-shadowcoerce: {prerequis: aucun, bruit: discret, protocoles: [ntlm, smb], outils: [Coercer]}
+privexchange: {prerequis: compte, bruit: moyen, protocoles: [ntlm, http], outils: [Impacket]}
+relais-ldap-rbcd: {prerequis: aucun, bruit: discret, protocoles: [ntlm, ldap], outils: [Impacket]}
+webdav-webclient: {prerequis: aucun, bruit: discret, protocoles: [ntlm, http, smb], outils: [Impacket]}
+cve-2025-33073: {prerequis: aucun, bruit: discret, protocoles: [ntlm, smb], outils: [Impacket]}
+drop-the-mic: {prerequis: aucun, bruit: discret, protocoles: [ntlm, smb], outils: []}
+relais-exchange: {prerequis: aucun, bruit: discret, protocoles: [ntlm, http], outils: [Impacket]}
+empoisonnement-llmnr: {prerequis: aucun, bruit: discret, protocoles: [ntlm, smb, dns], outils: [Responder]}
+mitm6: {prerequis: aucun, bruit: discret, protocoles: [dns, ntlm, http], outils: [mitm6, Impacket]}
+adidns: {prerequis: compte, bruit: discret, protocoles: [dns, ldap], outils: [adidnsdump]}
+wpad: {prerequis: aucun, bruit: discret, protocoles: [dns, http, ntlm], outils: [Responder]}
+dcsync: {prerequis: prive, bruit: discret, protocoles: [rpc, ldap], outils: [Impacket, Mimikatz]}
+ntdsdit: {prerequis: prive, bruit: discret, protocoles: [], outils: [Impacket]}
+gpp-cpassword: {prerequis: compte, bruit: discret, protocoles: [smb, ldap], outils: [NetExec, Impacket]}
+laps: {prerequis: compte, bruit: discret, protocoles: [ldap], outils: [NetExec, PowerView]}
+gmsa: {prerequis: compte, bruit: discret, protocoles: [ldap, kerberos], outils: [gMSADumper, NetExec]}
+lsass: {prerequis: prive, bruit: moyen, protocoles: [], outils: [Mimikatz, NetExec]}
+token-impersonation: {prerequis: prive, bruit: discret, protocoles: [], outils: [Mimikatz]}
+ticket-export: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Mimikatz, Rubeus]}
+password-spraying: {prerequis: aucun, bruit: bruyant, protocoles: [kerberos, smb], outils: [NetExec, kerbrute]}
+genericall-groupe: {prerequis: compte, bruit: discret, protocoles: [ldap, kerberos], outils: [PowerView, BloodHound]}
+droits-ordinateur: {prerequis: compte, bruit: discret, protocoles: [ldap, kerberos], outils: [PowerView, BloodHound]}
+writeowner-writedacl: {prerequis: compte, bruit: discret, protocoles: [ldap], outils: [PowerView, BloodHound]}
+genericall-utilisateur: {prerequis: compte, bruit: discret, protocoles: [ldap, kerberos], outils: [PowerView, BloodHound]}
+exchange-windows-permissions: {prerequis: compte, bruit: discret, protocoles: [ldap], outils: [PowerView, BloodHound]}
+badsuccessor: {prerequis: compte, bruit: discret, protocoles: [ldap, kerberos], outils: [SharpSuccessor, PowerView]}
+gpo-abuse: {prerequis: prive, bruit: moyen, protocoles: [ldap, smb], outils: [SharpGPOAbuse, BloodHound]}
+extrasid: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Impacket]}
+trust-ticket: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: [Impacket]}
+proxylogon: {prerequis: aucun, bruit: moyen, protocoles: [http], outils: []}
+proxyshell: {prerequis: aucun, bruit: moyen, protocoles: [http], outils: []}
+sccm-pxe: {prerequis: aucun, bruit: discret, protocoles: [http], outils: [PXEThief]}
+sccm-client-push: {prerequis: compte, bruit: discret, protocoles: [http, smb], outils: [SharpSCCM]}
+sccm-naa: {prerequis: compte, bruit: discret, protocoles: [http], outils: [SharpSCCM]}
+sauvegardes-ntds: {prerequis: prive, bruit: discret, protocoles: [], outils: []}
+mssql-liens: {prerequis: compte, bruit: discret, protocoles: [mssql], outils: [PowerUpSQL, Impacket]}
+wsus: {prerequis: aucun, bruit: discret, protocoles: [http], outils: []}
+pass-the-hash: {prerequis: compte, bruit: discret, protocoles: [ntlm, smb], outils: [Impacket, Mimikatz]}
+pass-the-ticket: {prerequis: prive, bruit: discret, protocoles: [kerberos, smb], outils: [Rubeus, Mimikatz]}
+pass-the-certificate: {prerequis: compte, bruit: discret, protocoles: [kerberos], outils: [Rubeus, Certipy]}
+execution-distante: {prerequis: prive, bruit: discret, protocoles: [smb, winrm], outils: [Impacket, NetExec]}
+potato: {prerequis: compte, bruit: discret, protocoles: [rpc], outils: []}
+privileges: {prerequis: compte, bruit: discret, protocoles: [], outils: []}
+groupes-integres: {prerequis: compte, bruit: discret, protocoles: [], outils: []}
+printnightmare: {prerequis: compte, bruit: moyen, protocoles: [rpc, smb], outils: [Impacket]}
+uac-bypass: {prerequis: prive, bruit: discret, protocoles: [], outils: []}
+skeleton-key: {prerequis: prive, bruit: discret, protocoles: [smb, rpc], outils: [Mimikatz]}
+dcshadow: {prerequis: prive, bruit: discret, protocoles: [rpc, ldap], outils: [Impacket]}
+adminsdholder: {prerequis: prive, bruit: discret, protocoles: [ldap], outils: [PowerView]}
+sid-history: {prerequis: prive, bruit: discret, protocoles: [ldap, rpc], outils: [Mimikatz]}
+krbtgt-double-reset: {prerequis: prive, bruit: moyen, protocoles: [], outils: []}
+adsync: {prerequis: prive, bruit: discret, protocoles: [mssql], outils: [AADInternals]}
+syncvalence: {prerequis: prive, bruit: discret, protocoles: [kerberos, http], outils: []}
+seamless-sso: {prerequis: prive, bruit: discret, protocoles: [kerberos, http], outils: [AADInternals]}
+cloud-kerberos-trust: {prerequis: prive, bruit: discret, protocoles: [kerberos], outils: []}
+prt-theft: {prerequis: prive, bruit: discret, protocoles: [http], outils: []}
+adfs-golden: {prerequis: prive, bruit: discret, protocoles: [http], outils: [AADInternals]}
