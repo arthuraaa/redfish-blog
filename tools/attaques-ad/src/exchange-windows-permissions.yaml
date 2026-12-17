@@ -4,22 +4,35 @@ accroche: >
   Permissions` peut réécrire la liste de droits du domaine : on s'y ajoute, on s'accorde DCSync,
   on s'en va — et Exchange reste Tier 0 pour toujours.
 diagramme:
-  titre: "Exchange Windows Permissions — la route vers DCSync"
+  kind: flux
+  disposition: chaine
+  titre: Exchange Windows Permissions — la route vers DCSync
   description: >
-    Séquence d'un abus du groupe Exchange Windows Permissions : l'attaquant qui en devient membre
-    réécrit la DACL du domaine pour s'accorder les droits de réplication, demande la réplication
-    au DC, reçoit tous les hashes, puis ouvre une session administrateur.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "membre du groupe", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · DRSUAPI", tag: KDC, type: backend}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Les hashes du domaine"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "DACL DOMAINE ← DCSYNC", encart: "WriteDACL sur le domaine", note: "le groupe permet de réécrire la DACL du domaine : les droits de réplication pour l'attaquant"}
-    - {etape: 2, de: A, a: DC, message: DRSGETNCCHANGES, note: "demande de réplication — voir la fiche DCSync"}
-    - {etape: 3, de: DC, a: A, message: TOUS LES HASHES, type: butin, rapproche: true, note: "tous les hashes du domaine arrivent"}
-    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec le hash de l'administrateur"}
+    Le groupe peut réécrire la DACL du domaine : un membre s'y accorde les droits de réplication
+    et obtient tous les hashes, comme un contrôleur de domaine.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Membre d'Exchange Windows Permissions"
+      sous: "ou contrôle d'un compte du groupe"
+      type: depart
+      encart: "des droits étendus, jamais revus après l'installation d'Exchange"
+    - nom: "Réécrire la DACL du domaine"
+      sous: "Add-DomainObjectAcl -Rights DCSync"
+      libelle: PERMET
+      encart: "le groupe peut modifier les droits sur l'objet domaine lui-même"
+    - nom: "S'accorder les droits de réplication"
+      sous: "Get-Changes et Get-Changes-All"
+      libelle: PUIS
+      encart: "les mêmes droits qu'un contrôleur de domaine"
+    - nom: "Demander la réplication au DC"
+      sous: "DCSync"
+      libelle: ALORS
+      encart: "le DC envoie toute la base, hashes compris"
+    - nom: "Tous les hashes du domaine"
+      sous: "donc n'importe quelle session"
+      type: butin
+      libelle: DONNE
+      encart: "Exchange et ses groupes sont Tier 0 par défaut"
 sections:
   - titre: Pourquoi ça marche
     texte: >

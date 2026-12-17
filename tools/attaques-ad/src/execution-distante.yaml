@@ -4,21 +4,18 @@ accroche: >
   WinRM, tâche planifiée, DCOM. Elles laissent des traces très différentes — savoir laquelle choisir
   est une question d'opsec.
 diagramme:
-  titre: PsExec — le modèle de l'exécution distante
+  kind: flux
+  disposition: chaine
+  titre: PsExec — la vie brève d'un service
   description: >
-    Séquence d'une exécution distante type PsExec : l'attaquant copie son binaire dans ADMIN$, crée
-    un service via le gestionnaire de services, le service s'exécute en SYSTEM, puis il supprime
-    le service pour effacer ses traces.
-  acteurs:
-    - {id: SRV, nom: SRV01, sous: "cible", tag: CIBLE, type: cible}
-    - {id: A, nom: Attaquant, sous: "admin du poste", tag: OPS, type: input}
-  légende:
-    butin: "Session SYSTEM"
-  etapes:
-    - {etape: 1, de: A, a: SRV, message: "SMB · ADMIN$ · COPIE", note: "copie du binaire dans le partage ADMIN$ (SMB)"}
-    - {etape: 2, de: A, a: SRV, message: "SCM · CRÉER LE SERVICE", encart: "un service, créé puis supprimé", note: "création d'un service pointant vers le binaire via le gestionnaire de services"}
-    - {etape: 3, local: SRV, message: "EXÉCUTION · SYSTEM", note: "le service démarre : exécution en SYSTEM"}
-    - {etape: 4, de: A, a: SRV, message: "SUPPRIMER LE SERVICE", type: reponse, note: "suppression du service pour effacer les traces"}
+    Le cycle de vie du service que crée PsExec, état après état : copié, installé, démarré,
+    exécuté en SYSTEM, puis supprimé pour effacer les traces.
+  legende: {butin: "Le moment critique"}
+  noeuds:
+    - {nom: "Binaire copié dans ADMIN$", sous: "par SMB, avec les droits admin locaux", type: etat}
+    - {nom: "Service installé", sous: "une entrée dans le gestionnaire de services", type: etat, libelle: "SC CREATE · 7045 / 4697"}
+    - {nom: "En exécution, en SYSTEM", sous: "sur la machine distante", type: etat, focal: true, libelle: "SC START"}
+    - {nom: "Service arrêté, supprimé", sous: "disque touché, journaux 7045 et 4697 restés", type: etat, libelle: "SC STOP · SC DELETE"}
 sections:
   - titre: Les méthodes et leurs traces
     texte: >

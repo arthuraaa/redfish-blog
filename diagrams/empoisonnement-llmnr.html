@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>empoisonnement-llmnr · Séquence</title>
+  <title>empoisonnement-llmnr · Cascade</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 4320ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>Empoisonnement LLMNR — « c&#x27;est moi, PARTAGE01 »</h1>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Cascade · Attaques Active Directory</p>
+    <h1>LLMNR, NBT-NS, mDNS — trois secours qui n&#x27;authentifient personne</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 532" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="empoisonnement-llmnr-title empoisonnement-llmnr-desc">
-        <title id="empoisonnement-llmnr-title">Empoisonnement LLMNR — « c&#x27;est moi, PARTAGE01 »</title>
-        <desc id="empoisonnement-llmnr-desc">Séquence d&#x27;un empoisonnement LLMNR : le poste cherche le nom PARTAGE01, l&#x27;attaquant répond en premier, le poste s&#x27;authentifie en NTLM chez l&#x27;attaquant, puis le NetNTLMv2 est cassé hors ligne ou relayé.
+<svg viewBox="0 0 960 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="empoisonnement-llmnr-title empoisonnement-llmnr-desc">
+        <title id="empoisonnement-llmnr-title">LLMNR, NBT-NS, mDNS — trois secours qui n&#x27;authentifient personne</title>
+        <desc id="empoisonnement-llmnr-desc">Quand un poste cherche un nom, il interroge d&#x27;abord son cache puis le DNS ; à défaut, trois protocoles de multidiffusion où le premier à répondre gagne, sans aucune preuve d&#x27;identité.
 </desc>
         <defs>
           <pattern id="empoisonnement-llmnr-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,79 +211,50 @@
           <marker id="empoisonnement-llmnr-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="532" fill="#212121"/>
-        <rect width="960" height="532" fill="url(#empoisonnement-llmnr-dots)" opacity="0.55"/>
+        <rect width="960" height="396" fill="#212121"/>
+        <rect width="960" height="396" fill="url(#empoisonnement-llmnr-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="472" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="472" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="88" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="292" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : le poste demande au voisinage qui est PARTAGE01, faute de réponse DNS">
-  <line x1="244" y1="168" x2="712" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-  <rect x="408" y="152" width="145" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LLMNR · QUI EST PARTAGE01</text>
+<text x="40" y="36" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LE POSTE CHERCHE LE NOM · CACHE, PUIS DNS · À DÉFAUT, LA MULTIDIFFUSION</text>
+<path d="M 28 86 V 326" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#empoisonnement-llmnr-arrow)"/>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Cache et fichier hosts — une réponse déjà connue suffit">
+  <rect x="56" y="56" width="864" height="60" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="72" y="90" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">01</text>
+  <text x="128" y="91" fill="#dadada" font-size="14" font-weight="600" font-family="'Geist', sans-serif">Cache et fichier hosts</text>
+  <text x="904" y="90" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">une réponse déjà connue suffit</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : l&#x27;attaquant répond le premier : c&#x27;est lui, PARTAGE01">
-  <line x1="716" y1="196" x2="248" y2="196" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-  <rect x="435" y="180" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="190" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MOI · PARTAGE01</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : DNS — le serveur du domaine répond, lui, de façon fiable">
+  <rect x="56" y="116" width="864" height="60" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="72" y="150" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">02</text>
+  <text x="128" y="151" fill="#42a5f5" font-size="14" font-weight="600" font-family="'Geist', sans-serif">DNS</text>
+  <text x="904" y="150" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">le serveur du domaine répond, lui, de façon fiable</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le poste tente d&#x27;ouvrir le partage et s&#x27;authentifie en NTLM chez l&#x27;attaquant">
-  <line x1="244" y1="248" x2="712" y2="248" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#empoisonnement-llmnr-arrow-accent)"/>
-  <rect x="419" y="232" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="242" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTIFICATION NTLM</text>
-  <text x="704" y="214" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le poste s&#x27;authentifie tout seul</text>
-  <path d="M 600 220 Q 645 234 690 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="248" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : LLMNR — en multidiffusion : le premier qui répond gagne">
+  <rect x="56" y="176" width="864" height="60" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="72" y="210" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">03</text>
+  <rect x="112" y="198" width="61" height="16" rx="2" fill="none" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="142" y="209" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SANS AUTH</text>
+  <text x="205" y="211" fill="#dadada" font-size="14" font-weight="600" font-family="'Geist', sans-serif">LLMNR</text>
+  <text x="904" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">en multidiffusion : le premier qui répond gagne</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : le NetNTLMv2 part au cassage hors ligne, ou au relais vers un autre service">
-  <rect x="176" y="272" width="720" height="192" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <rect x="176" y="272" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <text x="196" y="283" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
-  <text x="188" y="300" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[casser hors ligne]</text>
-  <text x="188" y="400" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[relais · ldap]</text>
-  <line x1="184" y1="376" x2="888" y2="376" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : NBT-NS — les anciens noms NetBIOS, mêmes règles">
+  <rect x="56" y="236" width="864" height="60" rx="6" fill="none" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="72" y="270" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">04</text>
+  <rect x="112" y="258" width="61" height="16" rx="2" fill="none" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="142" y="269" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SANS AUTH</text>
+  <text x="205" y="271" fill="#dadada" font-size="14" font-weight="600" font-family="'Geist', sans-serif">NBT-NS</text>
+  <text x="904" y="270" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">les anciens noms NetBIOS, mêmes règles</text>
         </g>
-        <g data-motion-item data-step="5" aria-label="Étape 5 : cassage hors ligne du NetNTLMv2 avec un dictionnaire">
-  <path d="M 724 324 L 792 324 L 792 352 L 724 352" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-  <rect x="800" y="330" width="53" height="12" rx="2" fill="#212121"/>
-  <text x="804" y="339" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK V2</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : mDNS — noms en .local, mêmes règles">
+  <rect x="56" y="296" width="864" height="60" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="72" y="330" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">05</text>
+  <rect x="112" y="318" width="61" height="16" rx="2" fill="none" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
+  <text x="142" y="329" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SANS AUTH</text>
+  <text x="205" y="331" fill="#dadada" font-size="14" font-weight="600" font-family="'Geist', sans-serif">mDNS</text>
+  <text x="904" y="330" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">noms en .local, mêmes règles</text>
         </g>
-        <g data-motion-item data-step="6" aria-label="Étape 6 : relais de la négociation vers LDAP ou une CA — voir les fiches relais">
-  <path d="M 724 424 L 792 424 L 792 452 L 724 452" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-  <rect x="800" y="430" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="804" y="439" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">RELAIS</text>
-        </g>
-
-<rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="168" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="176" y="80" width="52" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="202" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VICTIME</text>
-<text x="240" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Poste</text>
-<text x="240" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">utilisateur connecté</text>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="656" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="672" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Responder</text>
-
-<line x1="48" y1="472" x2="912" y2="472" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="488" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="508" x2="76" y2="508" stroke="#8b949e" stroke-width="1.2" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-<text x="84" y="511" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="508" x2="186" y2="508" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#empoisonnement-llmnr-arrow)"/>
-<text x="194" y="511" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="508" x2="296" y2="508" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#empoisonnement-llmnr-arrow-accent)"/>
-<text x="304" y="511" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">NetNTLMv2 récolté</text>
-<rect x="427" y="498" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-<text x="439" y="510" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
-<text x="461" y="511" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
-<rect x="559" y="498" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="571" y="511" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -292,7 +263,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>6</span> sur 6</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

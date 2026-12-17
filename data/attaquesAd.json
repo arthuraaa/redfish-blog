@@ -17,7 +17,7 @@
        "pret": true,
        "accroche": "Trois clés, trois tickets. Avant de lire les attaques, il faut voir qui chiffre quoi : le client scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé `krbtgt`, et le ticket de service avec la clé du service. Chaque clé volée ouvre une attaque différente.\n",
        "diagramme": "/diagrams/kerberos-cles.html",
-       "titreDiagramme": "Kerberos — trois clés, trois tickets",
+       "titreDiagramme": "Kerberos — qui chiffre quoi",
        "sections": [
         {
          "titre": "Les trois clés",
@@ -597,7 +597,7 @@
        "pret": true,
        "accroche": "Un modèle de certificat mal configuré laisse l'inscrit écrire lui-même son identité dans la demande. On demande donc un certificat au nom de l'administrateur du domaine, la CA le signe, et ce bout de papier ouvre toutes les portes — y compris Kerberos.\n",
        "diagramme": "/diagrams/esc1.html",
-       "titreDiagramme": "ESC1 — un certificat au nom de l'admin",
+       "titreDiagramme": "ESC1 — quatre cases cochées, un certificat d'administrateur",
        "sections": [
         {
          "titre": "Le modèle fautif",
@@ -653,7 +653,7 @@
        "pret": true,
        "accroche": "ESC2 : un modèle à l'EKU « Any Purpose » ou sans EKU sert à tout, dont l'authentification client. ESC3 : un modèle à l'EKU « Certificate Request Agent » permet de demander des certificats au nom d'autres personnes. Deux routes vers le même certificat admin.\n",
        "diagramme": "/diagrams/esc2-esc3.html",
-       "titreDiagramme": "ESC2 & ESC3 — des EKU trop larges",
+       "titreDiagramme": "ESC2 & ESC3 — quand l'EKU ne garde plus rien",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -700,7 +700,7 @@
        "pret": true,
        "accroche": "On n'a aucun droit d'inscription spécial, mais un droit d'écriture sur l'objet « modèle ». On rend le modèle vulnérable (ESC1), on demande le certificat, puis on restaure le modèle : une modification temporaire, jamais visible après coup.\n",
        "diagramme": "/diagrams/esc4.html",
-       "titreDiagramme": "ESC4 — réécrire le modèle de certificat",
+       "titreDiagramme": "ESC4 — le modèle devient vulnérable sur demande",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -746,7 +746,7 @@
        "pret": true,
        "accroche": "Si la CA a le drapeau EDITF_ATTRIBUTESUBJECTALTNAME2, elle accepte un SAN fourni par l'inscrit dans n'importe quelle demande, quel que soit le modèle. L'effet d'ESC1 — mais sur tous les modèles d'un coup.\n",
        "diagramme": "/diagrams/esc6.html",
-       "titreDiagramme": "ESC6 — le SAN libre pour tous les modèles",
+       "titreDiagramme": "ESC6 — le réglage global de la CA",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -938,7 +938,7 @@
        "pret": true,
        "accroche": "Un modèle sans extension de sécurité (pas de SID dans le certificat) et un DC en correspondance faible : le KDC reconnaît alors le certificat par l'UPN qu'il porte. Or l'UPN se modifie par LDAP sur un compte qu'on contrôle déjà.\n",
        "diagramme": "/diagrams/esc9.html",
-       "titreDiagramme": "ESC9 — sans SID, le KDC se fie à l'UPN",
+       "titreDiagramme": "ESC9 — sans SID dans le certificat",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -1654,7 +1654,7 @@
        "pret": true,
        "accroche": "Quand un nom ne se résout pas par DNS, Windows demande au voisinage : LLMNR, NBT-NS, mDNS. On répond « c'est moi » à la place du vrai serveur, et le poste s'authentifie chez nous de lui-même.\n",
        "diagramme": "/diagrams/empoisonnement-llmnr.html",
-       "titreDiagramme": "Empoisonnement LLMNR — « c'est moi, PARTAGE01 »",
+       "titreDiagramme": "LLMNR, NBT-NS, mDNS — trois secours qui n'authentifient personne",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -2094,7 +2094,7 @@
        "pret": true,
        "accroche": "Le processus LSASS détient les secrets des sessions de la machine : hashes NTLM, tickets Kerberos, parfois mots de passe en clair. Administrateur du poste, on les lui extirpe — et tout ce qui s'est connecté ici devient à nous.\n",
        "diagramme": "/diagrams/lsass.html",
-       "titreDiagramme": "LSASS — les secrets des sessions locales",
+       "titreDiagramme": "LSASS — ce que sa mémoire rend",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -2285,7 +2285,7 @@
        "pret": true,
        "accroche": "`GenericAll` sur un groupe, c'est le contrôle total de son objet. Le plus simple des abus : on s'y ajoute soi-même. Sur `Domain Admins`, c'est terminé.\n",
        "diagramme": "/diagrams/genericall-groupe.html",
-       "titreDiagramme": "GenericAll sur un groupe — s'ajouter soi-même",
+       "titreDiagramme": "GenericAll sur un groupe — s'ajouter, puis redemander un ticket",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -2331,7 +2331,7 @@
        "pret": true,
        "accroche": "Un droit d'écriture sur un compte machine ouvre plusieurs portes : y écrire un RBCD, lui ajouter une clé (Shadow Credentials), lire son LAPS si le droit le permet. Toutes mènent à la machine — et l'attaquant choisit sa préférée.\n",
        "diagramme": "/diagrams/droits-ordinateur.html",
-       "titreDiagramme": "Écrire sur un ordinateur — deux chemins vers SRV01",
+       "titreDiagramme": "Écrire sur un compte machine — trois portes vers SRV01",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -2378,7 +2378,7 @@
        "pret": true,
        "accroche": "Pouvoir changer le propriétaire d'un objet suffit à tout : le propriétaire peut réécrire la liste de droits, et une fois `GenericAll` accordé à soi-même, on fait ce qu'on veut de l'objet. Deux droits modestes, enchaînés, valent un contrôle total.\n",
        "diagramme": "/diagrams/writeowner-writedacl.html",
-       "titreDiagramme": "WriteOwner → WriteDACL → contrôle total",
+       "titreDiagramme": "WriteOwner puis WriteDACL — l'escalade des droits sur un objet",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -2576,7 +2576,7 @@
        "pret": true,
        "accroche": "Un droit d'écriture sur une GPO — sur son objet dans l'annuaire ou sur ses fichiers dans SYSVOL — permet d'y ajouter une tâche planifiée immédiate. À la prochaine actualisation de stratégie, toutes les machines liées l'exécutent, en SYSTEM.\n",
        "diagramme": "/diagrams/gpo-abuse.html",
-       "titreDiagramme": "GPO détournée — du droit d'écriture au SYSTEM",
+       "titreDiagramme": "GPO détournée — la portée fait le dégât",
        "sections": [
         {
          "titre": "Pourquoi ça marche",
@@ -3240,7 +3240,7 @@
      "pret": true,
      "accroche": "Administrateur d'une machine, on peut y exécuter du code de dix façons : service (PsExec), WMI, WinRM, tâche planifiée, DCOM. Elles laissent des traces très différentes — savoir laquelle choisir est une question d'opsec.\n",
      "diagramme": "/diagrams/execution-distante.html",
-     "titreDiagramme": "PsExec — le modèle de l'exécution distante",
+     "titreDiagramme": "PsExec — la vie brève d'un service",
      "sections": [
       {
        "titre": "Les méthodes et leurs traces",
@@ -3331,7 +3331,7 @@
      "pret": true,
      "accroche": "Certains privilèges Windows valent une escalade à eux seuls : `SeBackupPrivilege` lit tout, `ntds.dit` compris, `SeDebugPrivilege` lit la mémoire de LSASS, `SeImpersonatePrivilege` mène aux Potato. `whoami /priv` vaut mieux qu'un exploit.\n",
      "diagramme": "/diagrams/privileges.html",
-     "titreDiagramme": "Privilèges — trois chemins depuis un compte modeste",
+     "titreDiagramme": "Privilèges — qui donne quoi",
      "sections": [
       {
        "titre": "Pourquoi ça marche",
@@ -3984,7 +3984,7 @@
    "pret": true,
    "accroche": "Trois clés, trois tickets. Avant de lire les attaques, il faut voir qui chiffre quoi : le client scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé `krbtgt`, et le ticket de service avec la clé du service. Chaque clé volée ouvre une attaque différente.\n",
    "diagramme": "/diagrams/kerberos-cles.html",
-   "titreDiagramme": "Kerberos — trois clés, trois tickets",
+   "titreDiagramme": "Kerberos — qui chiffre quoi",
    "sections": [
     {
      "titre": "Les trois clés",
@@ -4508,7 +4508,7 @@
    "pret": true,
    "accroche": "Un modèle de certificat mal configuré laisse l'inscrit écrire lui-même son identité dans la demande. On demande donc un certificat au nom de l'administrateur du domaine, la CA le signe, et ce bout de papier ouvre toutes les portes — y compris Kerberos.\n",
    "diagramme": "/diagrams/esc1.html",
-   "titreDiagramme": "ESC1 — un certificat au nom de l'admin",
+   "titreDiagramme": "ESC1 — quatre cases cochées, un certificat d'administrateur",
    "sections": [
     {
      "titre": "Le modèle fautif",
@@ -4564,7 +4564,7 @@
    "pret": true,
    "accroche": "ESC2 : un modèle à l'EKU « Any Purpose » ou sans EKU sert à tout, dont l'authentification client. ESC3 : un modèle à l'EKU « Certificate Request Agent » permet de demander des certificats au nom d'autres personnes. Deux routes vers le même certificat admin.\n",
    "diagramme": "/diagrams/esc2-esc3.html",
-   "titreDiagramme": "ESC2 & ESC3 — des EKU trop larges",
+   "titreDiagramme": "ESC2 & ESC3 — quand l'EKU ne garde plus rien",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -4611,7 +4611,7 @@
    "pret": true,
    "accroche": "On n'a aucun droit d'inscription spécial, mais un droit d'écriture sur l'objet « modèle ». On rend le modèle vulnérable (ESC1), on demande le certificat, puis on restaure le modèle : une modification temporaire, jamais visible après coup.\n",
    "diagramme": "/diagrams/esc4.html",
-   "titreDiagramme": "ESC4 — réécrire le modèle de certificat",
+   "titreDiagramme": "ESC4 — le modèle devient vulnérable sur demande",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -4657,7 +4657,7 @@
    "pret": true,
    "accroche": "Si la CA a le drapeau EDITF_ATTRIBUTESUBJECTALTNAME2, elle accepte un SAN fourni par l'inscrit dans n'importe quelle demande, quel que soit le modèle. L'effet d'ESC1 — mais sur tous les modèles d'un coup.\n",
    "diagramme": "/diagrams/esc6.html",
-   "titreDiagramme": "ESC6 — le SAN libre pour tous les modèles",
+   "titreDiagramme": "ESC6 — le réglage global de la CA",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -4835,7 +4835,7 @@
    "pret": true,
    "accroche": "Un modèle sans extension de sécurité (pas de SID dans le certificat) et un DC en correspondance faible : le KDC reconnaît alors le certificat par l'UPN qu'il porte. Or l'UPN se modifie par LDAP sur un compte qu'on contrôle déjà.\n",
    "diagramme": "/diagrams/esc9.html",
-   "titreDiagramme": "ESC9 — sans SID, le KDC se fie à l'UPN",
+   "titreDiagramme": "ESC9 — sans SID dans le certificat",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -5509,7 +5509,7 @@
    "pret": true,
    "accroche": "Quand un nom ne se résout pas par DNS, Windows demande au voisinage : LLMNR, NBT-NS, mDNS. On répond « c'est moi » à la place du vrai serveur, et le poste s'authentifie chez nous de lui-même.\n",
    "diagramme": "/diagrams/empoisonnement-llmnr.html",
-   "titreDiagramme": "Empoisonnement LLMNR — « c'est moi, PARTAGE01 »",
+   "titreDiagramme": "LLMNR, NBT-NS, mDNS — trois secours qui n'authentifient personne",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -5914,7 +5914,7 @@
    "pret": true,
    "accroche": "Le processus LSASS détient les secrets des sessions de la machine : hashes NTLM, tickets Kerberos, parfois mots de passe en clair. Administrateur du poste, on les lui extirpe — et tout ce qui s'est connecté ici devient à nous.\n",
    "diagramme": "/diagrams/lsass.html",
-   "titreDiagramme": "LSASS — les secrets des sessions locales",
+   "titreDiagramme": "LSASS — ce que sa mémoire rend",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -6091,7 +6091,7 @@
    "pret": true,
    "accroche": "`GenericAll` sur un groupe, c'est le contrôle total de son objet. Le plus simple des abus : on s'y ajoute soi-même. Sur `Domain Admins`, c'est terminé.\n",
    "diagramme": "/diagrams/genericall-groupe.html",
-   "titreDiagramme": "GenericAll sur un groupe — s'ajouter soi-même",
+   "titreDiagramme": "GenericAll sur un groupe — s'ajouter, puis redemander un ticket",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -6137,7 +6137,7 @@
    "pret": true,
    "accroche": "Un droit d'écriture sur un compte machine ouvre plusieurs portes : y écrire un RBCD, lui ajouter une clé (Shadow Credentials), lire son LAPS si le droit le permet. Toutes mènent à la machine — et l'attaquant choisit sa préférée.\n",
    "diagramme": "/diagrams/droits-ordinateur.html",
-   "titreDiagramme": "Écrire sur un ordinateur — deux chemins vers SRV01",
+   "titreDiagramme": "Écrire sur un compte machine — trois portes vers SRV01",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -6184,7 +6184,7 @@
    "pret": true,
    "accroche": "Pouvoir changer le propriétaire d'un objet suffit à tout : le propriétaire peut réécrire la liste de droits, et une fois `GenericAll` accordé à soi-même, on fait ce qu'on veut de l'objet. Deux droits modestes, enchaînés, valent un contrôle total.\n",
    "diagramme": "/diagrams/writeowner-writedacl.html",
-   "titreDiagramme": "WriteOwner → WriteDACL → contrôle total",
+   "titreDiagramme": "WriteOwner puis WriteDACL — l'escalade des droits sur un objet",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -6368,7 +6368,7 @@
    "pret": true,
    "accroche": "Un droit d'écriture sur une GPO — sur son objet dans l'annuaire ou sur ses fichiers dans SYSVOL — permet d'y ajouter une tâche planifiée immédiate. À la prochaine actualisation de stratégie, toutes les machines liées l'exécutent, en SYSTEM.\n",
    "diagramme": "/diagrams/gpo-abuse.html",
-   "titreDiagramme": "GPO détournée — du droit d'écriture au SYSTEM",
+   "titreDiagramme": "GPO détournée — la portée fait le dégât",
    "sections": [
     {
      "titre": "Pourquoi ça marche",
@@ -6973,7 +6973,7 @@
    "pret": true,
    "accroche": "Administrateur d'une machine, on peut y exécuter du code de dix façons : service (PsExec), WMI, WinRM, tâche planifiée, DCOM. Elles laissent des traces très différentes — savoir laquelle choisir est une question d'opsec.\n",
    "diagramme": "/diagrams/execution-distante.html",
-   "titreDiagramme": "PsExec — le modèle de l'exécution distante",
+   "titreDiagramme": "PsExec — la vie brève d'un service",
    "sections": [
     {
      "titre": "Les méthodes et leurs traces",
@@ -7057,7 +7057,7 @@
    "pret": true,
    "accroche": "Certains privilèges Windows valent une escalade à eux seuls : `SeBackupPrivilege` lit tout, `ntds.dit` compris, `SeDebugPrivilege` lit la mémoire de LSASS, `SeImpersonatePrivilege` mène aux Potato. `whoami /priv` vaut mieux qu'un exploit.\n",
    "diagramme": "/diagrams/privileges.html",
-   "titreDiagramme": "Privilèges — trois chemins depuis un compte modeste",
+   "titreDiagramme": "Privilèges — qui donne quoi",
    "sections": [
     {
      "titre": "Pourquoi ça marche",

@@ -4,22 +4,16 @@ accroche: >
   administrateur global. Le compte de synchronisation peut écrire les attributs et les mots de
   passe de n'importe quel utilisateur synchronisé — administrateur global compris.
 diagramme:
+  kind: etapes
   titre: Syncvalence — du serveur de synchro au tenant
   description: >
-    Séquence d'une attaque Syncvalence : l'attaquant compromet le compte ADSync, extrait ses
-    secrets de la base SQL du serveur, obtient un compte équivalent administrateur global, puis
-    contrôle le tenant.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "sur le serveur", tag: OPS, type: input}
-    - {id: SYNC, nom: "Entra Connect", sous: "compte ADSync", tag: CIBLE, type: cible}
-    - {id: CLOUD, nom: "Entra ID", sous: "tenant", tag: CIBLE, type: cible}
-  légende:
-    butin: "Admin global"
+    Quatre étapes : le compte ADSync compromis, ses secrets extraits de la base SQL du serveur,
+    l'écriture des attributs et mots de passe synchronisés, jusqu'à un administrateur global.
   etapes:
-    - {etape: 1, local: A, message: "COMPROMETTRE ADSYNC", encart: "le service tourne en SYSTEM", note: "compromission du compte ADSync sur le serveur de synchronisation"}
-    - {etape: 2, de: A, a: SYNC, message: "EXTRAIRE · SQL + DPAPI", encart: "SyncAttack, AADConnectAuthentication", note: "extraction des identifiants depuis la base SQL locale, déchiffrement DPAPI"}
-    - {etape: 3, de: CLOUD, a: A, message: "COMPTE = ADMIN GLOBAL", type: butin, rapproche: true, note: "le compte de synchronisation détient des droits d'administrateur global"}
-    - {etape: 4, de: A, a: CLOUD, message: "TENANT PRIS", type: http, note: "contrôle complet du tenant : identités, applications, consentements"}
+    - {titre: "Compte ADSync compromis", description: ["depuis l'AD, ou le", "serveur Entra Connect"]}
+    - {titre: "Ses secrets extraits", description: ["de la base SQL du", "serveur de synchro"]}
+    - {titre: "Écrire les attributs", description: ["et les mots de passe", "des comptes synchronisés"], focal: true}
+    - {titre: "Administrateur global", description: ["celui d'un admin global", "compris"]}
 sections:
   - titre: Pourquoi ça marche
     texte: >

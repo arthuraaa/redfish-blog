@@ -4,22 +4,21 @@ accroche: >
   permet d'y ajouter une tâche planifiée immédiate. À la prochaine actualisation de stratégie,
   toutes les machines liées l'exécutent, en SYSTEM.
 diagramme:
-  titre: GPO détournée — du droit d'écriture au SYSTEM
+  kind: arbre
+  titre: GPO détournée — la portée fait le dégât
   description: >
-    Séquence d'un abus de GPO : l'attaquant ayant un droit d'écriture sur une GPO y ajoute une tâche
-    planifiée dans SYSVOL, le poste lié actualise sa stratégie et exécute la tâche en SYSTEM, puis
-    l'attaquant récupère la session.
-  acteurs:
-    - {id: P, nom: Poste, sous: "GPO liée", tag: CIBLE, type: cible}
-    - {id: A, nom: Attaquant, sous: "droit sur la GPO", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "SYSVOL · LDAP", tag: KDC, type: backend}
-  légende:
-    butin: "Exécution en SYSTEM"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "SYSVOL · TÂCHE PLANIFIÉE", encart: "droit d'écriture sur la GPO", note: "ajout d'une tâche planifiée immédiate dans les fichiers de la GPO (SYSVOL)"}
-    - {etape: 2, de: DC, a: P, message: "ACTUALISATION · 90 MIN MAX", note: "le poste actualise sa stratégie : la tâche arrive"}
-    - {etape: 3, local: P, message: "EXÉCUTION · SYSTEM", encart: "aucune signature n'atteste l'administrateur", note: "le poste exécute la tâche en SYSTEM"}
-    - {etape: 4, de: P, a: A, message: SESSION SYSTEM, type: butin, note: "l'attaquant récupère la session SYSTEM du poste"}
+    Une GPO liée à une unité d'organisation s'applique à toutes les machines qu'elle contient :
+    qui peut écrire dans la GPO y place une tâche immédiate, exécutée sur chacune.
+  legende: {butin: "Ton écriture"}
+  noeuds:
+    - {id: R, nom: "Une GPO liée à des machines", sous: "stockée dans SYSVOL", focal: true}
+    - {id: O, parent: R, nom: "OU Serveurs", sous: "toutes les machines de l'OU"}
+    - {id: S1, parent: O, nom: "SRV01", sous: "tâche en SYSTEM", type: cible}
+    - {id: S2, parent: O, nom: "SRV02", sous: "en SYSTEM", type: cible}
+    - {id: S3, parent: O, nom: "SRV03", sous: "comme l'utilisateur connecté", type: cible}
+    - {id: T, parent: R, nom: "Toi", sous: "GenericWrite, Edit Settings", type: depart, sans_lien: true}
+  fleches:
+    - {de: T, a: R, libelle: "TÂCHE PIÉGÉE", type: butin, cote: "cote"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

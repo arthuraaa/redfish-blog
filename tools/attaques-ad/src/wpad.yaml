@@ -4,21 +4,35 @@ accroche: >
   à sa place, tout son trafic HTTP passe par nous — et la première réponse 401 lui fait envoyer
   son NTLM.
 diagramme:
+  kind: flux
+  disposition: chaine
   titre: WPAD — le proxy que le poste choisit tout seul
   description: >
-    Séquence d'un détournement WPAD : le poste demande le fichier wpad.dat, l'attaquant sert un PAC
-    qui désigne son propre serveur comme proxy, tout le trafic HTTP du poste passe chez lui, et la
-    réponse 401 récolte son authentification NTLM.
-  acteurs:
-    - {id: P, nom: Poste, sous: "WPAD activé", tag: CIBLE, type: cible}
-    - {id: A, nom: Attaquant, sous: "proxy pirate", tag: OPS, type: input}
-  légende:
-    butin: "Le trafic HTTP"
-  etapes:
-    - {etape: 1, de: P, a: A, message: "GET /WPAD.DAT", type: http, note: "le poste cherche wpad.dat (via LLMNR, DNS, mitm6 ou ADIDNS)"}
-    - {etape: 2, de: A, a: P, message: "PAC · PROXY = ATTAQUANT", type: reponse, rapproche: true, note: "le PAC désigne le serveur de l'attaquant comme proxy"}
-    - {etape: 3, de: P, a: A, message: "TOUT LE TRAFIC HTTP", type: butin, note: "tout le trafic HTTP du poste transite chez l'attaquant"}
-    - {etape: 4, de: A, a: P, message: "401 · NTLM", type: reponse, rapproche: true, note: "une réponse 401 au bon moment : le poste s'authentifie en NTLM"}
+    La découverte automatique de proxy est active par défaut : qui répond au nom wpad sert son
+    propre fichier PAC, devient le proxy du poste, et récolte son trafic et son NTLM.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Répondre au nom wpad"
+      sous: "LLMNR, mitm6, ADIDNS ou rogue DHCP"
+      type: depart
+      encart: "la découverte automatique de proxy est active par défaut sur les postes"
+    - nom: "Servir wpad.dat"
+      sous: "un fichier PAC à toi"
+      libelle: ALORS
+      encart: "le poste demande le fichier au nom qu'il vient de résoudre"
+    - nom: "Le PAC te désigne comme proxy"
+      sous: "tout le trafic HTTP passe chez toi"
+      libelle: ET
+      encart: "y compris les secrets envoyés en clair"
+    - nom: "Ton proxy répond 401"
+      sous: "authentification requise"
+      libelle: PUIS
+      encart: "le poste s'authentifie en NTLM auprès de ce qu'il croit être son proxy"
+    - nom: "Trafic HTTP et NTLM du poste"
+      sous: "à relayer, ou à casser"
+      type: butin
+      libelle: DONNE
+      encart: "WPAD n'est pas une attaque isolée : c'est la cible des quatre techniques"
 sections:
   - titre: Pourquoi ça marche
     texte: >

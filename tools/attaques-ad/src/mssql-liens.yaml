@@ -4,23 +4,35 @@ accroche: >
   nous. Et si ce serveur a des liens de confiance vers d'autres instances, on rebondit de lien en
   lien jusqu'à `xp_cmdshell`.
 diagramme:
+  kind: flux
+  disposition: chaine
   titre: MSSQL — du xp_dirtree au xp_cmdshell
   description: >
-    Séquence d'un abus MSSQL : l'attaquant déclenche xp_dirtree vers son hôte pour capturer
-    l'authentification NTLM du serveur SQL, relaie vers le LDAP du domaine, puis exploite les
-    liens de confiance et xp_cmdshell pour exécuter des commandes.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "droit EXECUTE", tag: OPS, type: input}
-    - {id: SQL, nom: SQL01, sous: "MSSQL · svc-sql", tag: CIBLE, type: cible}
-    - {id: DC, nom: "Contrôleur AD", sous: "LDAP", tag: KDC, type: backend}
-  légende:
-    butin: "Authentification SQL"
-    locale: "Liens et shell"
-  etapes:
-    - {etape: 1, de: A, a: SQL, message: "XP_DIRTREE · CHEMIN UNC", encart: "un simple droit d'exécuter suffit", note: "xp_dirtree vers un chemin UNC chez l'attaquant : SQL01 s'authentifie chez lui"}
-    - {etape: 2, de: SQL, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le serveur SQL s'authentifie avec son compte de service"}
-    - {etape: 3, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine"}
-    - {etape: 4, local: A, message: "LIENS · XP_CMDSHELL", encart: "de lien en lien jusqu'au shell", note: "exploitation des liens de confiance et de xp_cmdshell pour exécuter des commandes"}
+    Un compte SQL ordinaire fait ouvrir un chemin UNC au service SQL, récupère son authentification
+    NTLM, la relaie vers le LDAP du domaine, puis suit les liens de confiance jusqu'au shell.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Un compte SQL avec EXECUTE"
+      sous: "le rôle public suffit"
+      type: depart
+      encart: "xp_dirtree demande à peine plus que rien"
+    - nom: "xp_dirtree vers un partage de l'attaquant"
+      sous: "un chemin UNC, ouvert par le service SQL"
+      libelle: DECLENCHE
+      encart: "le serveur SQL s'authentifie en NTLM vers ta machine"
+    - nom: "Relais vers le LDAP du domaine"
+      sous: "ntlmrelayx"
+      libelle: PUIS
+      encart: "l'authentification du compte de service SQL, souvent élevé"
+    - nom: "Liens de confiance entre instances"
+      sous: "exec … at [SERVEUR]"
+      libelle: PUIS
+      encart: "les liens relaient l'authentification d'une instance à l'autre"
+    - nom: "xp_cmdshell"
+      sous: "activé sur l'instance atteinte"
+      type: butin
+      libelle: DONNE
+      encart: "des commandes sur le serveur ; variante : EXECUTE AS, OPENROWSET"
 sections:
   - titre: Pourquoi ça marche
     texte: >

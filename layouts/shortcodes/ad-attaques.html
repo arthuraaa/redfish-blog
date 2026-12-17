@@ -608,6 +608,18 @@
         } catch (e) { /* document d'une autre origine : hauteur par défaut */ }
       }
 
+      function centrer(cadre) {
+        /* un schéma déclaré « à centrer » (hiérarchie) s'ouvre sur sa racine quand il déborde du téléphone */
+        try {
+          var doc = cadre.contentDocument;
+          var racine = doc && doc.querySelector('[data-motion-root]');
+          var zone = doc && doc.querySelector('.diagram-container');
+          if (racine && racine.hasAttribute('data-motion-align') && zone && zone.scrollWidth > zone.clientWidth + 8) {
+            zone.scrollLeft = (zone.scrollWidth - zone.clientWidth) / 2;
+          }
+        } catch (e) { /* document d'une autre origine */ }
+      }
+
       function lancer(cadre) {
         try {
           var doc = cadre.contentDocument;
@@ -639,6 +651,7 @@
           setTimeout(function () { if (observateurVisible(p)) lancer(cadre); }, 600);
           ajuster(cadre);
           [300, 1000, 2500].forEach(function (delai) { setTimeout(function () { ajuster(cadre); }, delai); });
+          setTimeout(function () { centrer(cadre); }, 300);
         });
       });
 

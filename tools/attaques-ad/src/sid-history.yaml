@@ -4,22 +4,31 @@ accroche: >
   ticket. Avec les droits suffisants, on y inscrit le SID d'un groupe privilégié : le compte accède
   à tout, sans être membre de rien.
 diagramme:
+  kind: flux
+  disposition: chaine
   titre: SID History — des droits hérités d'un autre domaine
   description: >
-    Séquence d'une injection de SID History : l'attaquant écrit le SID d'un groupe privilégié dans
-    le SID History d'un compte par LDAPS, demande un ticket, et ouvre une session avec les droits
-    du groupe injecté.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "droit LDAPS", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "LDAPS · 636", tag: KDC, type: backend}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Droits du groupe injecté"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "SIDHISTORY ← SID DA", encart: "LDAPS obligatoire", note: "écriture du SID d'un groupe privilégié dans le SID History d'un compte"}
-    - {etape: 2, de: A, a: DC, message: TGS-REQ, note: "demande de ticket — le KDC ajoute le SID History au PAC"}
-    - {etape: 3, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le ticket contient le groupe injecté, comme s'il était réel"}
-    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, note: "ouverture de session avec les droits du groupe injecté"}
+    Un attribut prévu pour les migrations : on y écrit le SID d'un groupe privilégié, le KDC le
+    place dans le PAC, et le compte agit avec les droits du groupe, sans en être membre.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Droit d'écrire sIDHistory"
+      sous: "admin du domaine, ou WriteProperty dessus"
+      type: depart
+      encart: "et passer par LDAPS : l'écriture en LDAP simple est refusée"
+    - nom: "Copier le SID d'un groupe privilégié"
+      sous: "addsid.py, ou mimikatz sid::modify"
+      libelle: PERMET
+      encart: "quand un domaine fusionne dans un autre, les anciens identifiants suivent les comptes"
+    - nom: "Le KDC l'ajoute au PAC"
+      sous: "comme un groupe de plus"
+      libelle: AU TICKET
+      encart: "aucune appartenance visible dans l'annuaire"
+    - nom: "Les droits du groupe copié"
+      sous: "de façon discrète"
+      type: butin
+      libelle: DONNE
+      encart: "à ne pas confondre avec ExtraSID : là, rien n'est écrit"
 sections:
   - titre: Pourquoi ça marche
     texte: >

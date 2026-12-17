@@ -11,7 +11,8 @@ L'ordre conseillé des lots est en fin de fichier (§2).
 
 Tu rédiges des fiches pour l'onglet « Attaques AD » du blog RedFish (Hugo, page `/attaques-ad/`). Chaque fiche est un
 fichier `tools/attaques-ad/src/<slug>.yaml` qui contient le texte de la fiche **et** la spécification d'un schéma animé
-(séquence). Le schéma et la page sont générés à partir de ce fichier : tu ne les écris jamais à la main.
+(dont la forme est choisie selon l'attaque : voir « Les autres formes »). Le schéma et la page sont générés à partir de ce
+fichier : tu ne les écris jamais à la main.
 
 ### La chaîne
 
@@ -74,6 +75,52 @@ demande), `note_lifeline: {acteur: DC, texte: "…"}` (remarque pointant une lig
 Types d'acteur : `input` (attaquant), `backend` (DC, CA, service), `cible`, `focal` (encadré accent), `option` (pointillé :
 présent mais muet).
 
+### Les autres formes
+
+Toutes les fiches n'ont pas à être des séquences. Dans `diagramme:`, la clé `kind` choisit la forme la plus lisible pour
+l'attaque ; absente, c'est la séquence. Dans ces formes, les étapes d'animation sont **attribuées automatiquement** (un
+élément par rang) et les `note` sont facultatives ; un `type: butin` (ou `focal: true`) pose l'accent, une seule fois.
+
+| `kind` | Pour quoi | Exemple à recopier |
+|---|---|---|
+| `flux` + `disposition: chaine` | des conditions à réunir, une recette d'étapes (les encarts expliquent chaque étape) | `esc1`, `esc4`, `sid-history` |
+| `flux` + `disposition: grille` | un parcours avec une décision (losange, sorties OUI / NON) | `uac-bypass`, `badsuccessor` |
+| `etapes` | une méthode ordonnée, hors dialogue réseau (3 à 7 étapes, une focale) | `ntdsdit`, `prt-theft` |
+| `arbre` | un droit qui ouvre plusieurs portes, une portée (racine, 2 à 5 branches, feuilles facultatives, 9 nœuds maximum) | `genericall-utilisateur`, `gpo-abuse` |
+| `chronologie` | le temps est l'argument (positions proportionnelles, `pauses` pour les attentes) | `krbtgt-double-reset` |
+| `matrice` | croiser deux dimensions (2 à 5 colonnes, 2 à 7 lignes) | `kerberos-cles`, `password-spraying` |
+| `couches` | un ordre de passage ou de secours (3 à 6 bandes) | `empoisonnement-llmnr` |
+
+```yaml
+diagramme:
+  kind: flux                     # etapes, arbre, chronologie, matrice, couches
+  disposition: chaine            # ou grille, pour flux
+  titre: Titre du schéma — son déclic
+  description: >
+    Une phrase longue qui décrit tout le schéma (lecteurs d'écran).
+  noeuds:                        # flux
+    - {nom: "Une condition", sous: "détail technique", type: depart, encart: "une remarque en italique, à droite"}
+    - {nom: "L'étape suivante", sous: "commande ou attribut", libelle: "PUIS", encart: "…"}
+    - {nom: "Le résultat", type: butin, libelle: "DONNE", encart: "…"}
+  liaisons: []                   # facultatif en chaîne (chaque nœud reçoit `libelle`, l'étiquette de sa flèche)
+```
+
+- `flux` chaîne : 3 à 7 nœuds, du haut en bas. `type` parmi `depart` (ovale), `etape`, `etat` (arrondi : une chaîne
+  d'états devient une machine à états), `cible`, `blocage` (pointillé), `butin`. Nom ≤ 41 caractères, `sous` ≤ 53,
+  `encart` ≤ 90 par ligne (1 ou 2 lignes), `libelle` ≤ 60.
+- `flux` grille : chaque nœud a un `id`, une `colonne` (0 à 4, chemin principal de gauche à droite) et un `rang` (0 à 2,
+  les sorties vers le bas) ; `liaisons: [{de, a, libelle, type}]`. Décision : `type: decision`, `nom` en liste de 1 à 2
+  lignes courtes. Un nœud `blocage` se révèle après le chemin principal.
+- `etapes` : `etapes: [{titre, description: [ligne 1, ligne 2], focal: true}]`. Titre ≤ 26 caractères, chaque ligne ≤ 26
+  (19 avec 7 étapes). Exactement une `focal`.
+- `arbre` : `noeuds: [{id, parent, nom, sous, focal: true}]`, le nœud sans `parent` est la racine (déclaré avant ses
+  enfants) ; `fleches: [{de, a, libelle, type: butin, cote: cote}]` pour une action extérieure (`cote: cote` fait arriver
+  la flèche par le bord qui lui fait face), `sans_lien: true` pour un nœud hors de l'arbre.
+- `chronologie` : `debut`, `fin`, `unite`, `pauses: [{de, a}]`, `evenements: [{t, titre, texte, en: "+10 h", cote: dessus}]`,
+  `periodes: [{de, a, libelle}]` (barres), `marques: [{t, libelle}]`.
+- `matrice` : `colonnes` et `lignes` (`nom`, `sous`), `cellules: [{ligne, colonne, valeur, niveau: oui|partiel|non, focal: true}]`.
+- `couches` : `sens` (texte au-dessus), `couches: [{index, nom, sous, tag, focal: true}]`.
+
 ### Règles de rédaction
 
 - Français, ton factuel, phrases courtes. Le « on » narratif, pas de tutoiement.
@@ -86,15 +133,17 @@ présent mais muet).
 
 ### Concevoir le schéma
 
-- 2 à 5 acteurs. Au plus **12 flèches, 8 étapes, 12 éléments animés, 2 éléments par étape, 1 fragment, 2 messages
-  `butin`** (vise 1 : l'accent bleu marque le butin, rien d'autre).
+- Choisis la forme d'abord : une **séquence** quand l'attaque est un dialogue (qui parle à qui, dans quel ordre : relais,
+  coercition, tickets) ; sinon l'une des autres formes du tableau ci-dessus.
+- Pour une séquence : 2 à 5 acteurs. Au plus **12 flèches, 8 étapes, 12 éléments animés, 2 éléments par étape, 1 fragment,
+  2 messages `butin`** (vise 1 : l'accent bleu marque le butin, rien d'autre).
 - Récit : prérequis → action clé → butin → usage. Chaque étape apporte une idée nouvelle ; sinon, fusionner.
 - Une étiquette `message` est courte et en capitales (`AS-REQ`, `LDAP · ÉCRITURE`). Un `encart` fait ≤ 55 caractères.
 - Chaque `note` décrit l'étape pour un lecteur d'écran (répète l'étiquette et l'encart en clair).
 - Une boucle s'étend **à droite** de sa ligne de vie : avec trois acteurs ou plus, ne pas mettre de boucle sur le
   dernier. La cible muette d'un fragment, ou un acteur qui ne participe pas, doit être en dehors du fragment.
 - Exemples à recopier : `kerberoasting` (fragment ALT), `relais-ldap-rbcd` (trois lignes de vie, relais),
-  `rbcd` (encart sur deux lignes), `silver-ticket` (acteur `option` + `note_lifeline`), `esc1` (messages `http`).
+  `rbcd` (encart sur deux lignes), `silver-ticket` (acteur `option` + `note_lifeline`), `mitm6` (messages `http`).
 
 ### Boucle de travail
 
@@ -122,10 +171,17 @@ présent mais muet).
 | Pas d'encart sur une boucle à l'intérieur d'un fragment | La garde occupe l'espace | Mettre l'idée dans la garde ou la `note` |
 | le fragment englobe la ligne de vie de X | Acteur muet entre les participants | Réordonner les acteurs |
 | `<svg>` opens… ou autre échec du skill | Générateur, pas la fiche | Signaler, ne pas toucher à la sortie |
+| … est trop long pour une boîte de N px | Nom ou sous-titre trop long (autre forme) | Raccourcir, ou passer le `nom` en liste de 2 lignes (grille) |
+| la flèche traverse le nœud X (grille, arbre) | Un nœud sur le trajet | Changer sa `colonne` ou son `rang`, ou viser un autre bord avec `cote` |
+| Les libellés de « A » et « B » se chevauchent (chronologie) | Deux événements proches, même côté | Mettre l'un `cote: dessus`, l'autre `cote: dessous`, ou écarter leurs instants |
+| … éléments animés (2 maximum par étape) (grille) | Une fourche arrive en même temps que le chemin | Donner un `etape` explicite au nœud ou à la liaison de l'embranchement |
 
 ---
 
 ## 1. Prompts par attaque
+
+> Ces prompts ont servi à écrire les fiches et demandaient tous une **séquence**. Depuis, 39 fiches sur 83 utilisent une
+> autre forme (voir « Les autres formes ») : pour reprendre une fiche existante, lis son YAML avant de suivre le prompt.
 
 Chaque bloc se colle tel quel. « Fort » = schéma complet (5 à 7 étapes) ; « moyen » = schéma plus simple (3 à 4 étapes).
 

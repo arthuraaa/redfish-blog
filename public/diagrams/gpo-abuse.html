@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>gpo-abuse · Séquence</title>
+  <title>gpo-abuse · Hiérarchie</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2880ms;
+      --motion-total: 2160ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>GPO détournée — du droit d&#x27;écriture au SYSTEM</h1>
+  <main data-motion-root data-motion-align="center" data-motion-mode="step" data-step-count="3" data-step-current="3" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Hiérarchie · Attaques Active Directory</p>
+    <h1>GPO détournée — la portée fait le dégât</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gpo-abuse-title gpo-abuse-desc">
-        <title id="gpo-abuse-title">GPO détournée — du droit d&#x27;écriture au SYSTEM</title>
-        <desc id="gpo-abuse-desc">Séquence d&#x27;un abus de GPO : l&#x27;attaquant ayant un droit d&#x27;écriture sur une GPO y ajoute une tâche planifiée dans SYSVOL, le poste lié actualise sa stratégie et exécute la tâche en SYSTEM, puis l&#x27;attaquant récupère la session.
+<svg viewBox="0 0 960 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gpo-abuse-title gpo-abuse-desc">
+        <title id="gpo-abuse-title">GPO détournée — la portée fait le dégât</title>
+        <desc id="gpo-abuse-desc">Une GPO liée à une unité d&#x27;organisation s&#x27;applique à toutes les machines qu&#x27;elle contient : qui peut écrire dans la GPO y place une tâche immédiate, exécutée sur chacune.
 </desc>
         <defs>
           <pattern id="gpo-abuse-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,74 +211,61 @@
           <marker id="gpo-abuse-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#gpo-abuse-dots)" opacity="0.55"/>
+        <rect width="960" height="464" fill="#212121"/>
+        <rect width="960" height="464" fill="url(#gpo-abuse-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="248" width="8" height="128" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="168" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="208" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : ajout d&#x27;une tâche planifiée immédiate dans les fichiers de la GPO (SYSVOL)">
-  <line x1="484" y1="212" x2="832" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
-  <rect x="590" y="196" width="140" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SYSVOL · TÂCHE PLANIFIÉE</text>
-  <text x="824" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">droit d&#x27;écriture sur la GPO</text>
-  <path d="M 720 184 Q 765 198 810 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="212" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : T agit sur Une GPO liée à des machines">
+  <path d="M 780 184 V 84 H 600" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#gpo-abuse-arrow-accent)"/>
+  <rect x="653" y="64" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="690" y="73" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TÂCHE PIÉGÉE</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : le poste actualise sa stratégie : la tâche arrive">
-  <line x1="836" y1="252" x2="128" y2="252" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
-  <rect x="225" y="236" width="150" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="246" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ACTUALISATION · 90 MIN MAX</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Une GPO liée à des machines">
+  <rect x="360" y="56" width="240" height="56" rx="6" fill="#212121"/>
+  <rect x="360" y="56" width="240" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="480" y="79" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Une GPO liée à des machines</text>
+  <text x="480" y="95" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">stockée dans SYSVOL</text>
+  <path d="M 480 112 V 136" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 380 136 H 780" fill="none" stroke="#8b949e" stroke-width="1"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le poste exécute la tâche en SYSTEM">
-  <path d="M 124 304 L 192 304 L 192 332 L 124 332" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
-  <rect x="200" y="310" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="319" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EXÉCUTION · SYSTEM</text>
-  <text x="124" y="290" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">aucune signature n&#x27;atteste l&#x27;administrateur</text>
-  <path d="M 234 294 Q 195 300 156 302" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="304" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : OU Serveurs — SRV01, SRV02, SRV03">
+  <path d="M 380 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="260" y="184" width="240" height="56" rx="6" fill="#212121"/>
+  <rect x="260" y="184" width="240" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="380" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">OU Serveurs</text>
+  <text x="380" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">toutes les machines de l&#x27;OU</text>
+  <path d="M 380 240 V 264" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 180 264 H 580" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 180 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 380 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 580 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="92" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="92" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="180" y="335" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
+  <text x="180" y="351" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tâche en SYSTEM</text>
+  <rect x="292" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="292" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="380" y="335" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV02</text>
+  <text x="380" y="351" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">en SYSTEM</text>
+  <rect x="492" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="492" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="580" y="335" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV03</text>
+  <text x="580" y="351" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">comme l&#x27;utilisateur connecté</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : l&#x27;attaquant récupère la session SYSTEM du poste">
-  <line x1="124" y1="372" x2="472" y2="372" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#gpo-abuse-arrow-accent)"/>
-  <rect x="258" y="356" width="85" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="366" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SESSION SYSTEM</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Toi">
+  <rect x="692" y="184" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="692" y="184" width="176" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="780" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Toi</text>
+  <text x="780" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GenericWrite, Edit Settings</text>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="56" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="77" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Poste</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GPO liée</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">droit sur la GPO</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="776" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="792" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">SYSVOL · LDAP</text>
-
-<line x1="48" y1="380" x2="912" y2="380" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="396" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="416" x2="76" y2="416" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
-<text x="84" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="416" x2="186" y2="416" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#gpo-abuse-arrow-accent)"/>
-<text x="194" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Exécution en SYSTEM</text>
-<path d="M 327 412 L 339 412 L 339 420 L 327 420" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
-<text x="347" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="465" y="406" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="477" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="40" y1="384" x2="920" y2="384" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="411" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="407" x2="176" y2="407" stroke="#8b949e" stroke-width="1.2" marker-end="url(#gpo-abuse-arrow)"/>
+<text x="184" y="411" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Action</text>
+<line x1="253" y1="407" x2="281" y2="407" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#gpo-abuse-arrow-accent)"/>
+<text x="289" y="411" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ton écriture</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -287,7 +274,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>3</span> sur 3</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

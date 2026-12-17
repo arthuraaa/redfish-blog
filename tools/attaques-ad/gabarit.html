@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="{{ETAPES}}" data-step-current="{{ETAPES}}" data-frame="static" data-static-frame="complete">
+  <main data-motion-root{{RACINE}} data-motion-mode="step" data-step-count="{{ETAPES}}" data-step-current="{{ETAPES}}" data-frame="static" data-static-frame="complete">
     <p class="eyebrow">{{SURTITRE}}</p>
     <h1>{{TITRE}}</h1>
 
     <div class="diagram-container">
 {{SVG}}
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>

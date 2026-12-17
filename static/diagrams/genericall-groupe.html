@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>genericall-groupe · Séquence</title>
+  <title>genericall-groupe · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -194,13 +194,13 @@
 </head>
 <body>
   <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>GenericAll sur un groupe — s&#x27;ajouter soi-même</h1>
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
+    <h1>GenericAll sur un groupe — s&#x27;ajouter, puis redemander un ticket</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="genericall-groupe-title genericall-groupe-desc">
-        <title id="genericall-groupe-title">GenericAll sur un groupe — s&#x27;ajouter soi-même</title>
-        <desc id="genericall-groupe-desc">Séquence d&#x27;un abus GenericAll sur un groupe : l&#x27;attaquant s&#x27;ajoute membre du groupe Domain Admins par LDAP, demande un ticket pour que le groupe figure dans le PAC, obtient le ticket de service, puis ouvre une session administrateur sur SRV01.
+<svg viewBox="0 0 960 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="genericall-groupe-title genericall-groupe-desc">
+        <title id="genericall-groupe-title">GenericAll sur un groupe — s&#x27;ajouter, puis redemander un ticket</title>
+        <desc id="genericall-groupe-desc">L&#x27;appartenance à un groupe est un attribut qui s&#x27;écrit par LDAP : on s&#x27;ajoute, puis on demande un nouveau ticket, car le groupe ne figure que dans les tickets émis après l&#x27;ajout.
 </desc>
         <defs>
           <pattern id="genericall-groupe-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,70 +211,60 @@
           <marker id="genericall-groupe-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#genericall-groupe-dots)" opacity="0.55"/>
+        <rect width="960" height="552" fill="#212121"/>
+        <rect width="960" height="552" fill="url(#genericall-groupe-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="116" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="76" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : écriture de l&#x27;attribut member du groupe : l&#x27;attaquant devient membre">
-  <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
-  <rect x="250" y="196" width="101" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP · MEMBER ← A</text>
-  <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">GenericAll : on s&#x27;ajoute soi-même</text>
-  <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="212" r="2" fill="#dadada"/>
+<line x1="40" y1="460" x2="920" y2="460" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="487" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="483" x2="176" y2="483" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
+<text x="184" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="483" x2="276" y2="483" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#genericall-groupe-arrow-accent)"/>
+<text x="284" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : GenericAll ou GenericWrite sur le groupe puis ou WriteProperty sur member, ou Self-Membership puis l&#x27;appartenance à un groupe est un attribut de l&#x27;objet, comme un autre">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">GenericAll ou GenericWrite sur le groupe</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou WriteProperty sur member, ou Self-Membership</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">l&#x27;appartenance à un groupe est un attribut de l&#x27;objet, comme un autre</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : demande de ticket — le nouveau groupe doit figurer dans le PAC">
-  <line x1="124" y1="252" x2="472" y2="252" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
-  <rect x="277" y="236" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="246" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : S&#x27;ajouter au groupe puis net group « Domain Admins » utilisateur /add puis un ajout comme un autre aux yeux de l&#x27;annuaire">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PERMET</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">S&#x27;ajouter au groupe</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">net group « Domain Admins » utilisateur /add</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">un ajout comme un autre aux yeux de l&#x27;annuaire</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le ticket contient désormais le groupe">
-  <line x1="476" y1="280" x2="128" y2="280" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#genericall-groupe-arrow)"/>
-  <rect x="277" y="264" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="274" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Demander un nouveau ticket puis le groupe entre dans le PAC puis le nouveau groupe ne figure que dans les tickets émis après l&#x27;ajout">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PUIS</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Demander un nouveau ticket</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">le groupe entre dans le PAC</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le nouveau groupe ne figure que dans les tickets émis après l&#x27;ajout</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : ouverture de session avec les droits du groupe">
-  <line x1="124" y1="320" x2="838" y2="320" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#genericall-groupe-arrow-accent)"/>
-  <rect x="263" y="304" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="314" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Les droits du groupe puis sur Domain Admins : tout le domaine puis visible dans 4728 et 4756, pour un compte hors processus légitime">
+  <path d="M 240 328 V 384" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#genericall-groupe-arrow-accent)"/>
+  <text x="252" y="362" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Les droits du groupe</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sur Domain Admins : tout le domaine</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">visible dans 4728 et 4756, pour un compte hors processus légitime</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GenericAll</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · KDC</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
-
-<line x1="48" y1="328" x2="912" y2="328" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="344" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="364" x2="76" y2="364" stroke="#8b949e" stroke-width="1.2" marker-end="url(#genericall-groupe-arrow)"/>
-<text x="84" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="364" x2="186" y2="364" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#genericall-groupe-arrow)"/>
-<text x="194" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="364" x2="296" y2="364" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#genericall-groupe-arrow-accent)"/>
-<text x="304" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Session administrateur</text>
-<rect x="451" y="354" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="463" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>

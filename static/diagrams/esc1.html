@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>esc1 · Séquence</title>
+  <title>esc1 · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 4320ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>ESC1 — un certificat au nom de l&#x27;admin</h1>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
+    <h1>ESC1 — quatre cases cochées, un certificat d&#x27;administrateur</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc1-title esc1-desc">
-        <title id="esc1-title">ESC1 — un certificat au nom de l&#x27;admin</title>
-        <desc id="esc1-desc">Séquence d&#x27;une attaque ESC1 : l&#x27;attaquant repère un modèle de certificat vulnérable, envoie une demande avec le nom de l&#x27;administrateur dans le SAN, reçoit le certificat signé par la CA, puis l&#x27;utilise en PKINIT pour obtenir un TGT de l&#x27;administrateur.
+<svg viewBox="0 0 960 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc1-title esc1-desc">
+        <title id="esc1-title">ESC1 — quatre cases cochées, un certificat d&#x27;administrateur</title>
+        <desc id="esc1-desc">Les quatre réglages d&#x27;un modèle de certificat ESC1, lus de haut en bas, et le certificat d&#x27;administrateur qu&#x27;ils produisent ensemble.
 </desc>
         <defs>
           <pattern id="esc1-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,99 +211,71 @@
           <marker id="esc1-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="548" fill="#212121"/>
-        <rect width="960" height="548" fill="url(#esc1-dots)" opacity="0.55"/>
+        <rect width="960" height="664" fill="#212121"/>
+        <rect width="960" height="664" fill="url(#esc1-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="276" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="116" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="368" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : énumération des modèles — repérage d&#x27;un modèle où l&#x27;inscrit fournit le SAN, avec l&#x27;EKU Client Auth">
-  <line x1="124" y1="212" x2="472" y2="212" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#esc1-arrow-link)"/>
-  <rect x="263" y="196" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="206" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GET /CERTSRV</text>
-  <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">modèle où l&#x27;inscrit fournit le SAN, EKU Client Auth</text>
-  <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="212" r="2" fill="#dadada"/>
+<line x1="40" y1="572" x2="920" y2="572" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="599" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="595" x2="176" y2="595" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
+<text x="184" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="595" x2="276" y2="595" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc1-arrow-accent)"/>
+<text x="284" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Inscription ouverte à tout le monde puis Domain Users ou Authenticated Users puis n&#x27;importe quel compte ordinaire peut demander ce certificat">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Inscription ouverte à tout le monde</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Domain Users ou Authenticated Users</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">n&#x27;importe quel compte ordinaire peut demander ce certificat</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : un modèle vulnérable est identifié">
-  <line x1="476" y1="240" x2="128" y2="240" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc1-arrow)"/>
-  <rect x="244" y="224" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="234" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TEMPLATE VULNÉRABLE</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Le nom est fourni par l&#x27;inscrivant puis CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT puis le certificat portera le nom qu&#x27;on écrit dans la demande">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ET</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Le nom est fourni par l&#x27;inscrivant</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le certificat portera le nom qu&#x27;on écrit dans la demande</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : demande de certificat avec l&#x27;UPN de l&#x27;administrateur dans le SAN — la CA signe l&#x27;identité qu&#x27;on lui donne, sans la vérifier">
-  <line x1="124" y1="292" x2="472" y2="292" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#esc1-arrow-link)"/>
-  <rect x="239" y="276" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="286" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CSR · SAN = UPN ADMIN</text>
-  <text x="464" y="258" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la CA signe l&#x27;identité qu&#x27;on lui donne, sans la vérifier</text>
-  <path d="M 360 264 Q 405 278 450 290" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="292" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Un EKU qui autorise à s&#x27;authentifier puis Client Authentication, Any Purpose, ou aucun puis le KDC n&#x27;aura rien à objecter à l&#x27;usage">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ET</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Un EKU qui autorise à s&#x27;authentifier</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Client Authentication, Any Purpose, ou aucun</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le KDC n&#x27;aura rien à objecter à l&#x27;usage</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : la CA émet un certificat au nom de l&#x27;administrateur">
-  <line x1="476" y1="320" x2="128" y2="320" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc1-arrow)"/>
-  <rect x="252" y="304" width="96" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="314" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERTIFICAT ADMIN</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Aucun garde-fou puis ni approbation, ni nombre de signatures puis personne ne relit la demande avant l&#x27;émission">
+  <path d="M 240 328 V 384" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
+  <text x="252" y="362" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ET</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Aucun garde-fou</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ni approbation, ni nombre de signatures</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">personne ne relit la demande avant l&#x27;émission</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : PKINIT — le certificat remplace le mot de passe dans la pré-authentification">
-  <line x1="124" y1="372" x2="832" y2="372" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
-  <rect x="255" y="356" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="366" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REQ · PKINIT</text>
-  <text x="824" y="338" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le certificat remplace le mot de passe dans la pré-auth</text>
-  <path d="M 720 344 Q 765 358 810 370" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="372" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : Certificat au nom d&#x27;un administrateur puis émis par la CA comme n&#x27;importe quel autre puis PKINIT si le domaine n&#x27;exige pas la correspondance forte, sinon Schannel">
+  <path d="M 240 440 V 496" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc1-arrow-accent)"/>
+  <text x="252" y="474" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ENSEMBLE</text>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="519" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Certificat au nom d&#x27;un administrateur</text>
+  <text x="240" y="535" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">émis par la CA comme n&#x27;importe quel autre</text>
+  <text x="432" y="529" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">PKINIT si le domaine n&#x27;exige pas la correspondance forte, sinon Schannel</text>
+  <circle cx="406" cy="524" r="2" fill="#dadada"/>
+  <path d="M 412 524 Q 418 514 424 524" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="5" aria-label="Étape 5 : le KDC délivre un TGT pour l&#x27;administrateur">
-  <line x1="836" y1="400" x2="128" y2="400" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc1-arrow-accent)"/>
-  <rect x="247" y="384" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="394" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP · TGT ADMIN</text>
-        </g>
-        <g data-motion-item data-step="6" aria-label="Étape 6 : à partir de ce TGT, un ticket de service pour n&#x27;importe quel service, comme le ferait l&#x27;administrateur">
-  <path d="M 124 452 L 192 452 L 192 480 L 124 480" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
-  <rect x="200" y="458" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="467" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">UTILISER LE TGT</text>
-  <text x="124" y="438" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">de là, un TGS pour n&#x27;importe quel service, comme l&#x27;admin</text>
-  <path d="M 234 442 Q 195 448 156 450" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="452" r="2" fill="#dadada"/>
-        </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">poste offensif</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="28" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="430" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CA</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CA d&#x27;entreprise</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ADCS · enrollment</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="776" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="792" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">KDC · PKINIT</text>
-
-<line x1="48" y1="488" x2="912" y2="488" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="504" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="524" x2="76" y2="524" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
-<text x="84" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="524" x2="186" y2="524" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc1-arrow)"/>
-<text x="194" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="524" x2="296" y2="524" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#esc1-arrow-link)"/>
-<text x="304" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="393" y1="524" x2="421" y2="524" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc1-arrow-accent)"/>
-<text x="429" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGT de l&#x27;admin</text>
-<path d="M 537 520 L 549 520 L 549 528 L 537 528" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc1-arrow)"/>
-<text x="557" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Suite de l&#x27;attaque</text>
-<rect x="685" y="514" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="697" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -312,7 +284,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>6</span> sur 6</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

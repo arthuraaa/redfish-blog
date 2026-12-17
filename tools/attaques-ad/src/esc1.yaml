@@ -4,65 +4,35 @@ accroche: >
   demande. On demande donc un certificat au nom de l'administrateur du domaine, la CA le signe, et
   ce bout de papier ouvre toutes les portes — y compris Kerberos.
 diagramme:
-  titre: ESC1 — un certificat au nom de l'admin
+  kind: flux
+  disposition: chaine
+  titre: ESC1 — quatre cases cochées, un certificat d'administrateur
   description: >
-    Séquence d'une attaque ESC1 : l'attaquant repère un modèle de certificat vulnérable, envoie une
-    demande avec le nom de l'administrateur dans le SAN, reçoit le certificat signé par la CA, puis
-    l'utilise en PKINIT pour obtenir un TGT de l'administrateur.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "poste offensif", tag: OPS, type: input}
-    - {id: CA, nom: "CA d'entreprise", sous: "ADCS · enrollment", tag: CA, type: backend}
-    - {id: DC, nom: "Contrôleur AD", sous: "KDC · PKINIT", tag: KDC, type: backend}
-  légende:
-    butin: "TGT de l'admin"
-    locale: "Suite de l'attaque"
-  etapes:
-    - etape: 1
-      de: A
-      a: CA
-      message: "GET /CERTSRV"
-      type: http
-      encart: "modèle où l'inscrit fournit le SAN, EKU Client Auth"
-      note: "énumération des modèles — repérage d'un modèle où l'inscrit fournit le SAN, avec l'EKU Client Auth"
-    - etape: 1
-      de: CA
-      a: A
-      message: TEMPLATE VULNÉRABLE
-      type: reponse
-      rapproche: true
-      note: "un modèle vulnérable est identifié"
-    - etape: 2
-      de: A
-      a: CA
-      message: "CSR · SAN = UPN ADMIN"
-      type: http
-      encart: "la CA signe l'identité qu'on lui donne, sans la vérifier"
-      note: "demande de certificat avec l'UPN de l'administrateur dans le SAN — la CA signe l'identité qu'on lui donne, sans la vérifier"
-    - etape: 3
-      de: CA
-      a: A
-      message: CERTIFICAT ADMIN
-      type: reponse
-      rapproche: true
-      note: "la CA émet un certificat au nom de l'administrateur"
-    - etape: 4
-      de: A
-      a: DC
-      message: "AS-REQ · PKINIT"
-      encart: "le certificat remplace le mot de passe dans la pré-auth"
-      note: "PKINIT — le certificat remplace le mot de passe dans la pré-authentification"
-    - etape: 5
-      de: DC
-      a: A
-      message: "AS-REP · TGT ADMIN"
+    Les quatre réglages d'un modèle de certificat ESC1, lus de haut en bas, et le certificat
+    d'administrateur qu'ils produisent ensemble.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "Inscription ouverte à tout le monde"
+      sous: "Domain Users ou Authenticated Users"
+      type: depart
+      encart: "n'importe quel compte ordinaire peut demander ce certificat"
+    - nom: "Le nom est fourni par l'inscrivant"
+      sous: "CT_FLAG_ENROLLEE_SUPPLIES_SUBJECT"
+      libelle: ET
+      encart: "le certificat portera le nom qu'on écrit dans la demande"
+    - nom: "Un EKU qui autorise à s'authentifier"
+      sous: "Client Authentication, Any Purpose, ou aucun"
+      libelle: ET
+      encart: "le KDC n'aura rien à objecter à l'usage"
+    - nom: "Aucun garde-fou"
+      sous: "ni approbation, ni nombre de signatures"
+      libelle: ET
+      encart: "personne ne relit la demande avant l'émission"
+    - nom: "Certificat au nom d'un administrateur"
+      sous: "émis par la CA comme n'importe quel autre"
       type: butin
-      rapproche: true
-      note: "le KDC délivre un TGT pour l'administrateur"
-    - etape: 6
-      local: A
-      message: UTILISER LE TGT
-      encart: "de là, un TGS pour n'importe quel service, comme l'admin"
-      note: "à partir de ce TGT, un ticket de service pour n'importe quel service, comme le ferait l'administrateur"
+      libelle: ENSEMBLE
+      encart: "PKINIT si le domaine n'exige pas la correspondance forte, sinon Schannel"
 sections:
   - titre: Le modèle fautif
     texte: >

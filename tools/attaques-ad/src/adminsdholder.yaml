@@ -4,23 +4,23 @@ accroche: >
   AdminSDHolder. Un droit ajouté sur cet objet se retrouve donc sur tous les comptes administrateurs
   — et revient sans cesse, même après nettoyage.
 diagramme:
+  kind: chronologie
   titre: AdminSDHolder — les droits qui reviennent
   description: >
-    Séquence d'une persistance par AdminSDHolder : l'attaquant écrit un droit sur l'objet AdminSDHolder,
-    le processus SDProp le réapplique toutes les heures à tous les comptes protégés, et l'attaquant
-    obtient des droits durables sur les administrateurs du domaine.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "droit d'écriture", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "SDProp · 1 h", tag: KDC, type: backend}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Droits sur tous les admins"
-    locale: "Réapplication"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "DACL ADMINSDHOLDER ← A", encart: "un droit ajouté une seule fois", note: "écriture d'un droit (par exemple GenericAll) sur l'objet AdminSDHolder"}
-    - {etape: 2, local: DC, message: "SDPROP · CHAQUE HEURE", encart: "les droits se réappliquent aux comptes protégés", note: "le processus SDProp réapplique la liste de droits de AdminSDHolder à tous les comptes protégés"}
-    - {etape: 3, de: DC, a: A, message: DROITS SUR TOUS LES ADMINS, type: butin, note: "l'attaquant détient désormais des droits sur tous les comptes administrateurs"}
-    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec ces droits"}
+    Un droit écrit sur l'objet AdminSDHolder ne semble rien faire, puis est recopié sur tous les
+    comptes protégés au passage suivant de SDProp, au plus tard une heure plus tard — et revient ensuite.
+  unite: "minutes après l'écriture sur AdminSDHolder"
+  debut: 0
+  fin: 120
+  pauses: [{de: 10, a: 50}]
+  periodes:
+    - {de: 0, a: 60, libelle: "RIEN NE SEMBLE S'ÊTRE PASSÉ"}
+    - {de: 60, a: 120, libelle: "DROITS SUR TOUS LES COMPTES PROTÉGÉS", focal: true}
+  evenements:
+    - {t: 0, titre: "Un droit écrit sur AdminSDHolder", texte: "Add-DomainObjectAcl -Rights All", focal: true, cote: dessus, en: "T0"}
+    - {t: 60, titre: "SDProp recopie la DACL", texte: "sur tous les comptes protégés, en bloc", cote: dessous, en: "+60 min au plus tard"}
+  marques:
+    - {t: 120, libelle: "à chaque passage suivant"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

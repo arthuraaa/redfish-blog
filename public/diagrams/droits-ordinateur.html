@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>droits-ordinateur · Séquence</title>
+  <title>droits-ordinateur · Hiérarchie</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 3600ms;
+      --motion-total: 2880ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>Écrire sur un ordinateur — deux chemins vers SRV01</h1>
+  <main data-motion-root data-motion-align="center" data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Hiérarchie · Attaques Active Directory</p>
+    <h1>Écrire sur un compte machine — trois portes vers SRV01</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="droits-ordinateur-title droits-ordinateur-desc">
-        <title id="droits-ordinateur-title">Écrire sur un ordinateur — deux chemins vers SRV01</title>
-        <desc id="droits-ordinateur-desc">Séquence d&#x27;un abus de droits d&#x27;écriture sur un compte machine : l&#x27;attaquant choisit entre écrire un RBCD ou ajouter une clé Shadow Credentials sur l&#x27;ordinateur, puis obtient un ticket d&#x27;administrateur pour cette machine.
+<svg viewBox="0 0 960 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="droits-ordinateur-title droits-ordinateur-desc">
+        <title id="droits-ordinateur-title">Écrire sur un compte machine — trois portes vers SRV01</title>
+        <desc id="droits-ordinateur-desc">Un compte d&#x27;ordinateur est un objet de l&#x27;annuaire : selon le droit détenu, on écrit une délégation RBCD, une clé Shadow Credentials, ou on lit simplement le mot de passe LAPS.
 </desc>
         <defs>
           <pattern id="droits-ordinateur-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,79 +211,59 @@
           <marker id="droits-ordinateur-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#droits-ordinateur-dots)" opacity="0.55"/>
+        <rect width="960" height="432" fill="#212121"/>
+        <rect width="960" height="432" fill="url(#droits-ordinateur-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="216" width="8" height="188" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="216" width="8" height="108" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : deux attributs possibles : délégation ou clé">
-  <rect x="56" y="168" width="488" height="136" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <rect x="56" y="168" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <text x="76" y="179" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
-  <text x="68" y="196" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[RBCD]</text>
-  <text x="68" y="268" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[Shadow Credentials]</text>
-  <line x1="64" y1="244" x2="536" y2="244" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Écrire sur un compte machine">
+  <rect x="360" y="56" width="240" height="56" rx="6" fill="#212121"/>
+  <rect x="360" y="56" width="240" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="480" y="79" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Écrire sur un compte machine</text>
+  <text x="480" y="95" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GenericWrite, GenericAll, propriétaire…</text>
+  <path d="M 480 112 V 136" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 280 136 H 680" fill="none" stroke="#8b949e" stroke-width="1"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : écriture de msDS-AllowedToActOnBehalfOfOtherIdentity — voir la fiche RBCD">
-  <line x1="124" y1="220" x2="472" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#droits-ordinateur-arrow)"/>
-  <rect x="255" y="204" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RBCD ← SID DE A</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Écrire un RBCD — Admin de la machine">
+  <path d="M 280 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="192" y="184" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="192" y="184" width="176" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="280" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Écrire un RBCD</text>
+  <text x="280" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">attribut RBCD, par LDAP</text>
+  <path d="M 280 240 V 264" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 280 264 H 280" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 280 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="192" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="192" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="280" y="343" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Admin de la machine</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : écriture de msDS-KeyCredentialLink — voir la fiche Shadow Credentials">
-  <line x1="124" y1="292" x2="472" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#droits-ordinateur-arrow)"/>
-  <rect x="225" y="276" width="150" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KEYCREDENTIALLINK ← MA CLÉ</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Shadow Credentials — La machine elle-même">
+  <path d="M 480 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="392" y="184" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="392" y="184" width="176" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Shadow Credentials</text>
+  <text x="480" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">msDS-KeyCredentialLink</text>
+  <path d="M 480 240 V 264" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 480 264 H 480" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 480 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="392" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="392" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="480" y="343" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">La machine elle-même</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : dans les deux cas, le KDC délivre un ticket d&#x27;administrateur pour SRV01">
-  <line x1="476" y1="320" x2="128" y2="320" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#droits-ordinateur-arrow-accent)"/>
-  <rect x="233" y="304" width="134" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="314" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TICKET · CLÉ POUR SRV01</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Lire le LAPS — Mot de passe local">
+  <path d="M 680 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="592" y="184" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="592" y="184" width="176" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="680" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Lire le LAPS</text>
+  <text x="680" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">droit de lecture seulement</text>
+  <path d="M 680 240 V 264" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 680 264 H 680" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 680 264 V 312" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="592" y="312" width="176" height="56" rx="6" fill="#212121"/>
+  <rect x="592" y="312" width="176" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
+  <text x="680" y="343" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Mot de passe local</text>
         </g>
-        <g data-motion-item data-step="5" aria-label="Étape 5 : ouverture de session sur SRV01 en tant qu&#x27;administrateur">
-  <path d="M 124 372 L 192 372 L 192 400 L 124 400" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#droits-ordinateur-arrow)"/>
-  <rect x="200" y="378" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="387" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CIFS · ADMIN</text>
-  <text x="124" y="358" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">la suite dépend du chemin choisi</text>
-  <path d="M 220 362 Q 188 368 156 370" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="372" r="2" fill="#dadada"/>
-        </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GenericWrite</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · KDC</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ordinateur visé</text>
-
-<line x1="48" y1="408" x2="912" y2="408" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="424" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="444" x2="76" y2="444" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#droits-ordinateur-arrow-accent)"/>
-<text x="84" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ticket pour SRV01</text>
-<path d="M 207 440 L 219 440 L 219 448 L 207 448" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#droits-ordinateur-arrow)"/>
-<text x="227" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Suite</text>
-<rect x="291" y="434" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-<text x="303" y="446" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
-<text x="325" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
-<rect x="423" y="434" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="435" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -292,7 +272,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>exchange-windows-permissions · Séquence</title>
+  <title>exchange-windows-permissions · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2880ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
     <h1>Exchange Windows Permissions — la route vers DCSync</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="exchange-windows-permissions-title exchange-windows-permissions-desc">
+<svg viewBox="0 0 960 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="exchange-windows-permissions-title exchange-windows-permissions-desc">
         <title id="exchange-windows-permissions-title">Exchange Windows Permissions — la route vers DCSync</title>
-        <desc id="exchange-windows-permissions-desc">Séquence d&#x27;un abus du groupe Exchange Windows Permissions : l&#x27;attaquant qui en devient membre réécrit la DACL du domaine pour s&#x27;accorder les droits de réplication, demande la réplication au DC, reçoit tous les hashes, puis ouvre une session administrateur.
+        <desc id="exchange-windows-permissions-desc">Le groupe peut réécrire la DACL du domaine : un membre s&#x27;y accorde les droits de réplication et obtient tous les hashes, comme un contrôleur de domaine.
 </desc>
         <defs>
           <pattern id="exchange-windows-permissions-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,68 +211,71 @@
           <marker id="exchange-windows-permissions-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#exchange-windows-permissions-dots)" opacity="0.55"/>
+        <rect width="960" height="664" fill="#212121"/>
+        <rect width="960" height="664" fill="url(#exchange-windows-permissions-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="116" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="76" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : le groupe permet de réécrire la DACL du domaine : les droits de réplication pour l&#x27;attaquant">
-  <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
-  <rect x="239" y="196" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DACL DOMAINE ← DCSYNC</text>
-  <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">WriteDACL sur le domaine</text>
-  <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="212" r="2" fill="#dadada"/>
+<line x1="40" y1="572" x2="920" y2="572" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="599" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="595" x2="176" y2="595" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
+<text x="184" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="595" x2="276" y2="595" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#exchange-windows-permissions-arrow-accent)"/>
+<text x="284" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Membre d&#x27;Exchange Windows Permissions puis ou contrôle d&#x27;un compte du groupe puis des droits étendus, jamais revus après l&#x27;installation d&#x27;Exchange">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Membre d&#x27;Exchange Windows Permissions</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou contrôle d&#x27;un compte du groupe</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">des droits étendus, jamais revus après l&#x27;installation d&#x27;Exchange</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : demande de réplication — voir la fiche DCSync">
-  <line x1="124" y1="252" x2="472" y2="252" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
-  <rect x="255" y="236" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="246" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DRSGETNCCHANGES</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Réécrire la DACL du domaine puis Add-DomainObjectAcl -Rights DCSync puis le groupe peut modifier les droits sur l&#x27;objet domaine lui-même">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PERMET</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Réécrire la DACL du domaine</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Add-DomainObjectAcl -Rights DCSync</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le groupe peut modifier les droits sur l&#x27;objet domaine lui-même</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : tous les hashes du domaine arrivent">
-  <line x1="476" y1="280" x2="128" y2="280" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#exchange-windows-permissions-arrow-accent)"/>
-  <rect x="255" y="264" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="274" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TOUS LES HASHES</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : S&#x27;accorder les droits de réplication puis Get-Changes et Get-Changes-All puis les mêmes droits qu&#x27;un contrôleur de domaine">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PUIS</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">S&#x27;accorder les droits de réplication</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Get-Changes et Get-Changes-All</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">les mêmes droits qu&#x27;un contrôleur de domaine</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : ouverture de session avec le hash de l&#x27;administrateur">
-  <line x1="124" y1="320" x2="838" y2="320" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
-  <rect x="263" y="304" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="314" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Demander la réplication au DC puis DCSync puis le DC envoie toute la base, hashes compris">
+  <path d="M 240 328 V 384" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
+  <text x="252" y="362" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ALORS</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Demander la réplication au DC</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">DCSync</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le DC envoie toute la base, hashes compris</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">membre du groupe</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · DRSUAPI</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
-
-<line x1="48" y1="328" x2="912" y2="328" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="344" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="364" x2="76" y2="364" stroke="#8b949e" stroke-width="1.2" marker-end="url(#exchange-windows-permissions-arrow)"/>
-<text x="84" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="364" x2="186" y2="364" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#exchange-windows-permissions-arrow-accent)"/>
-<text x="194" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Les hashes du domaine</text>
-<rect x="336" y="354" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="348" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : Tous les hashes du domaine puis donc n&#x27;importe quelle session puis Exchange et ses groupes sont Tier 0 par défaut">
+  <path d="M 240 440 V 496" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#exchange-windows-permissions-arrow-accent)"/>
+  <text x="252" y="474" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="519" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Tous les hashes du domaine</text>
+  <text x="240" y="535" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">donc n&#x27;importe quelle session</text>
+  <text x="432" y="529" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">Exchange et ses groupes sont Tier 0 par défaut</text>
+  <circle cx="406" cy="524" r="2" fill="#dadada"/>
+  <path d="M 412 524 Q 418 514 424 524" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -281,7 +284,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

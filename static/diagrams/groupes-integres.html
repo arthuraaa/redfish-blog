@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>groupes-integres · Séquence</title>
+  <title>groupes-integres · Hiérarchie</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 3600ms;
+      --motion-total: 4320ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-align="center" data-motion-mode="step" data-step-count="6" data-step-current="6" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Hiérarchie · Attaques Active Directory</p>
     <h1>Groupes intégrés — les portes arrière du DC</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="groupes-integres-title groupes-integres-desc">
+<svg viewBox="0 0 960 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="groupes-integres-title groupes-integres-desc">
         <title id="groupes-integres-title">Groupes intégrés — les portes arrière du DC</title>
-        <desc id="groupes-integres-desc">Séquence d&#x27;un abus de groupes intégrés : l&#x27;attaquant membre de Backup Operators lit la base via wbadmin, ou membre de Server Operators réécrit le binaire d&#x27;un service, puis extrait les hashes et ouvre une session administrateur.
+        <desc id="groupes-integres-desc">Cinq groupes natifs héritent de droits sur les contrôleurs de domaine : ils sont Tier 0, mais rarement surveillés comme tels.
 </desc>
         <defs>
           <pattern id="groupes-integres-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,76 +211,55 @@
           <marker id="groupes-integres-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#groupes-integres-dots)" opacity="0.55"/>
+        <rect width="960" height="304" fill="#212121"/>
+        <rect width="960" height="304" fill="url(#groupes-integres-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="216" width="8" height="188" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="216" width="8" height="80" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : deux groupes intégrés, deux mécaniques">
-  <rect x="56" y="168" width="488" height="136" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <rect x="56" y="168" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <text x="76" y="179" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
-  <text x="68" y="196" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[Backup Operators]</text>
-  <text x="68" y="268" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[Server Operators]</text>
-  <line x1="64" y1="244" x2="536" y2="244" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Groupes intégrés du domaine">
+  <rect x="358" y="56" width="240" height="56" rx="6" fill="#212121"/>
+  <rect x="358" y="56" width="240" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="478" y="79" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Groupes intégrés du domaine</text>
+  <text x="478" y="95" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Tier 0, rarement surveillés</text>
+  <path d="M 478 112 V 136" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <path d="M 118 136 H 838" fill="none" stroke="#8b949e" stroke-width="1"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : SeBackupPrivilege : lecture de la base du DC avec wbadmin ou robocopy /B">
-  <line x1="124" y1="220" x2="472" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#groupes-integres-arrow)"/>
-  <rect x="247" y="204" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WBADMIN · NTDS.DIT</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Backup Operators">
+  <path d="M 118 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="40" y="184" width="156" height="56" rx="6" fill="#212121"/>
+  <rect x="40" y="184" width="156" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="118" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Backup Operators</text>
+  <text x="118" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">lit ntds.dit du DC</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : Server Operators : réécriture du binaire d&#x27;un service du DC, puis démarrage">
-  <line x1="124" y1="292" x2="472" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#groupes-integres-arrow)"/>
-  <rect x="244" y="276" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SC CONFIG · BINPATH</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Server Operators">
+  <path d="M 298 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="220" y="184" width="156" height="56" rx="6" fill="#212121"/>
+  <rect x="220" y="184" width="156" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="298" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Server Operators</text>
+  <text x="298" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">réécrit un service du DC</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : la base ou la session SYSTEM donne les hashes du domaine">
-  <path d="M 124 332 L 192 332 L 192 360 L 124 360" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#groupes-integres-arrow)"/>
-  <rect x="200" y="338" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="347" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EXTRAIRE LES HASHES</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Print Operators">
+  <path d="M 478 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="400" y="184" width="156" height="56" rx="6" fill="#212121"/>
+  <rect x="400" y="184" width="156" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="478" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Print Operators</text>
+  <text x="478" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">pilote chargé sur le DC</text>
         </g>
-        <g data-motion-item data-step="5" aria-label="Étape 5 : ouverture de session avec le hash de l&#x27;administrateur">
-  <line x1="124" y1="400" x2="838" y2="400" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#groupes-integres-arrow-accent)"/>
-  <rect x="263" y="384" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="394" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : DNSAdmins">
+  <path d="M 658 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="580" y="184" width="156" height="56" rx="6" fill="#212121"/>
+  <rect x="580" y="184" width="156" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="658" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">DNSAdmins</text>
+  <text x="658" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">DLL dans le service DNS</text>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">membre du groupe</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
-
-<line x1="48" y1="408" x2="912" y2="408" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="424" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="444" x2="76" y2="444" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#groupes-integres-arrow-accent)"/>
-<text x="84" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Session administrateur</text>
-<path d="M 231 440 L 243 440 L 243 448 L 231 448" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#groupes-integres-arrow)"/>
-<text x="251" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Extraction</text>
-<rect x="340" y="434" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-<text x="352" y="446" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
-<text x="374" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
-<rect x="472" y="434" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="484" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="6" aria-label="Étape 6 : Hyper-V Admins">
+  <path d="M 838 136 V 184" fill="none" stroke="#8b949e" stroke-width="1"/>
+  <rect x="760" y="184" width="156" height="56" rx="6" fill="#212121"/>
+  <rect x="760" y="184" width="156" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="838" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hyper-V Admins</text>
+  <text x="838" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">lit la mémoire des VM</text>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -289,7 +268,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>6</span> sur 6</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

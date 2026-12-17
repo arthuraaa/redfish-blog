@@ -4,20 +4,26 @@ accroche: >
   outils Windows signés s'exécutent élevés sans prompt : `fodhelper`, `computerdefaults`. On pose
   une clé de registre, on les déclenche — et le processus est élevé.
 diagramme:
+  kind: flux
+  disposition: grille
   titre: UAC — s'élever sans prompt
   description: >
-    Séquence d'un contournement d'UAC : l'attaquant pose une clé de registre dans HKCU, déclenche
-    fodhelper qui s'élève automatiquement sans prompt, et obtient un processus élevé sur le poste.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "admin non élevé", tag: OPS, type: input}
-    - {id: P, nom: Poste, sous: "admin local", tag: CIBLE, type: cible}
-  légende:
-    butin: "Processus élevé"
-    locale: "Élévation"
-  etapes:
-    - {etape: 1, de: A, a: P, message: "HKCU · REGISTRE", note: "écriture de HKCU\\Software\\Classes\\ms-settings\\Shell\\Open\\command : le programme à élever"}
-    - {etape: 2, de: A, a: P, message: "FODHELPER · AUTO-ÉLEVÉ", type: butin, encart: "aucun prompt", note: "fodhelper s'exécute élevé et lit notre clé : le programme démarre élevé"}
-    - {etape: 3, local: A, message: "PROCESSUS ÉLEVÉ", note: "l'attaquant tient un processus élevé, sans interaction de l'utilisateur"}
+    Un administrateur local non élevé pose une clé de registre que tout utilisateur peut écrire,
+    puis lance un binaire Windows signé qui s'élève tout seul : UAC ne demande rien.
+  legende: {chemin: "Parcours", blocage: "Sans effet", butin: "Résultat"}
+  noeuds:
+    - {id: D, nom: ["Admin local,", "non élevé"], type: depart, colonne: 0, rang: 0, sous: "mode approbation"}
+    - {id: Q, nom: ["Compte", "standard ?"], type: decision, colonne: 1, rang: 0}
+    - {id: X, nom: "Impasse", sous: "rien à élever", type: blocage, colonne: 1, rang: 1}
+    - {id: A, nom: ["Écrire la clé", "ms-settings"], colonne: 2, rang: 0, sous: "dans HKCU, par tous"}
+    - {id: B, nom: ["Lancer fodhelper"], colonne: 3, rang: 0, sous: "ou computerdefaults"}
+    - {id: F, nom: "Processus élevé", type: butin, colonne: 4, rang: 0, sous: "sur cette machine"}
+  liaisons:
+    - {de: D, a: Q}
+    - {de: Q, a: X, libelle: "OUI"}
+    - {de: Q, a: A, libelle: "NON"}
+    - {de: A, a: B}
+    - {de: B, a: F}
 sections:
   - titre: Pourquoi ça marche
     texte: >

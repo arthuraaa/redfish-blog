@@ -4,23 +4,16 @@ accroche: >
   la clé DKM qui protège sa clé privée, stockée dans l'annuaire — on forge des jetons pour
   n'importe quel utilisateur, pour toujours.
 diagramme:
+  kind: etapes
   titre: Golden SAML — signer à la place d'ADFS
   description: >
-    Séquence d'une attaque Golden Federation : l'attaquant administre le serveur ADFS, extrait le
-    certificat de signature et la clé DKM depuis l'annuaire, forge des jetons SAML signés pour
-    n'importe quel utilisateur, et se connecte aux applications fédérées.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "admin ADFS", tag: OPS, type: input}
-    - {id: ADFS, nom: ADFS, sous: "fédération", tag: CIBLE, type: cible}
-    - {id: CLOUD, nom: "Applications fédérées", sous: "SAML", tag: CIBLE, type: cible}
-  légende:
-    butin: "Certificat de signature"
-    locale: "Forge SAML"
+    Quatre étapes depuis le serveur ADFS : lire la clé DKM dans l'annuaire, en sortir la clé du
+    certificat de signature, forger des jetons SAML, entrer dans toutes les applications.
   etapes:
-    - {etape: 1, de: A, a: ADFS, message: "ADMIN · SERVEUR ADFS", encart: "compte de service ADFS", note: "compromission du serveur ADFS et de son compte de service"}
-    - {etape: 2, de: ADFS, a: A, message: "CERT + CLÉ DKM", type: butin, encart: "la clé DKM vit dans l'annuaire", note: "ADFSDump extrait le certificat de signature et la clé DKM de msDS-GroupKeyContainer"}
-    - {etape: 3, local: A, message: "JETON SAML FORGÉ", encart: "signé, MFA contournée", note: "forge de jetons SAML signés pour n'importe quel utilisateur"}
-    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · N'IMPORTE QUI", type: http, note: "les applications fédérées acceptent les jetons : Office 365, applications métiers"}
+    - {titre: "Admin du serveur ADFS", description: ["et lecture de la clé", "DKM par LDAP"]}
+    - {titre: "Certificat + clé DKM", description: ["ADFSDump : la clé du", "certificat de signature"]}
+    - {titre: "Forger des jetons SAML", description: ["pour n'importe quel", "utilisateur"], focal: true}
+    - {titre: "Toutes les apps fédérées", description: ["même après un reset", "des mots de passe"]}
 sections:
   - titre: Pourquoi ça marche
     texte: >

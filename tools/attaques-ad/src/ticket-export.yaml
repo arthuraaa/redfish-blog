@@ -4,23 +4,21 @@ accroche: >
   les injecte ailleurs, et on les utilise tels quels : plus besoin du mot de passe jusqu'à leur
   expiration.
 diagramme:
+  kind: etapes
   titre: Export de tickets — la mémoire Kerberos au complet
   description: >
-    Séquence d'un export de tickets : l'attaquant administrateur local liste et exporte les tickets
-    Kerberos de la machine, les injecte dans sa propre session, puis présente un ticket de
-    l'administrateur au serveur SRV01.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
-    - {id: P, nom: Poste, sous: "sessions Kerberos", tag: CIBLE, type: cible}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Tickets exportés"
-    locale: "Injection"
+    Quatre étapes sur une machine où l'on est administrateur local : lister les tickets de toutes
+    les sessions, les exporter, les réinjecter dans la sienne, s'en servir ailleurs.
   etapes:
-    - {etape: 1, de: A, a: P, message: "RUBEUS TRIAGE", note: "liste des tickets en mémoire de la machine (Rubeus triage)"}
-    - {etape: 2, de: P, a: A, message: "TICKETS KIRBI", type: butin, rapproche: true, note: "export des tickets en fichiers .kirbi"}
-    - {etape: 3, local: A, message: INJECTER, note: "injection des tickets dans la session de l'attaquant"}
-    - {etape: 4, de: A, a: SRV, message: "AP-REQ · TICKET DE L'ADMIN", note: "présentation du ticket de l'administrateur au serveur"}
+    - titre: "Administrateur local"
+      description: ["la mémoire Kerberos de", "tous les users est lisible"]
+    - titre: "Lister les tickets"
+      description: ["Rubeus triage : un ticket", "par session de la machine"]
+    - titre: "Exporter"
+      description: ["Rubeus dump /luid, ou", "kerberos::list /export"]
+      focal: true
+    - titre: "Réinjecter ailleurs"
+      description: ["Pass-the-Ticket : il vaut", "une session, tel quel"]
 sections:
   - titre: Pourquoi ça marche
     texte: >

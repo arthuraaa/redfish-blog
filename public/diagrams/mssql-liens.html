@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>mssql-liens · Séquence</title>
+  <title>mssql-liens · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2880ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
     <h1>MSSQL — du xp_dirtree au xp_cmdshell</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mssql-liens-title mssql-liens-desc">
+<svg viewBox="0 0 960 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mssql-liens-title mssql-liens-desc">
         <title id="mssql-liens-title">MSSQL — du xp_dirtree au xp_cmdshell</title>
-        <desc id="mssql-liens-desc">Séquence d&#x27;un abus MSSQL : l&#x27;attaquant déclenche xp_dirtree vers son hôte pour capturer l&#x27;authentification NTLM du serveur SQL, relaie vers le LDAP du domaine, puis exploite les liens de confiance et xp_cmdshell pour exécuter des commandes.
+        <desc id="mssql-liens-desc">Un compte SQL ordinaire fait ouvrir un chemin UNC au service SQL, récupère son authentification NTLM, la relaie vers le LDAP du domaine, puis suit les liens de confiance jusqu&#x27;au shell.
 </desc>
         <defs>
           <pattern id="mssql-liens-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,73 +211,71 @@
           <marker id="mssql-liens-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#mssql-liens-dots)" opacity="0.55"/>
+        <rect width="960" height="664" fill="#212121"/>
+        <rect width="960" height="664" fill="url(#mssql-liens-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="168" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : xp_dirtree vers un chemin UNC chez l&#x27;attaquant : SQL01 s&#x27;authentifie chez lui">
-  <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
-  <rect x="233" y="196" width="134" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">XP_DIRTREE · CHEMIN UNC</text>
-  <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">un simple droit d&#x27;exécuter suffit</text>
-  <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="212" r="2" fill="#dadada"/>
+<line x1="40" y1="572" x2="920" y2="572" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="599" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="595" x2="176" y2="595" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
+<text x="184" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="595" x2="276" y2="595" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#mssql-liens-arrow-accent)"/>
+<text x="284" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Un compte SQL avec EXECUTE puis le rôle public suffit puis xp_dirtree demande à peine plus que rien">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Un compte SQL avec EXECUTE</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">le rôle public suffit</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">xp_dirtree demande à peine plus que rien</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : le serveur SQL s&#x27;authentifie avec son compte de service">
-  <line x1="476" y1="252" x2="128" y2="252" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#mssql-liens-arrow-accent)"/>
-  <rect x="239" y="236" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="246" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTIFICATION NTLM</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : xp_dirtree vers un partage de l&#x27;attaquant puis un chemin UNC, ouvert par le service SQL puis le serveur SQL s&#x27;authentifie en NTLM vers ta machine">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DECLENCHE</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">xp_dirtree vers un partage de l&#x27;attaquant</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">un chemin UNC, ouvert par le service SQL</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le serveur SQL s&#x27;authentifie en NTLM vers ta machine</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : relais de la négociation vers le LDAP du domaine">
-  <line x1="124" y1="292" x2="838" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
-  <rect x="260" y="276" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RELAIS · LDAP</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Relais vers le LDAP du domaine puis ntlmrelayx puis l&#x27;authentification du compte de service SQL, souvent élevé">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PUIS</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Relais vers le LDAP du domaine</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ntlmrelayx</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">l&#x27;authentification du compte de service SQL, souvent élevé</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : exploitation des liens de confiance et de xp_cmdshell pour exécuter des commandes">
-  <path d="M 124 344 L 192 344 L 192 372 L 124 372" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
-  <rect x="200" y="350" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="359" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">LIENS · XP_CMDSHELL</text>
-  <text x="124" y="330" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">de lien en lien jusqu&#x27;au shell</text>
-  <path d="M 214 334 Q 185 340 156 342" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="344" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Liens de confiance entre instances puis exec … at [SERVEUR] puis les liens relaient l&#x27;authentification d&#x27;une instance à l&#x27;autre">
+  <path d="M 240 328 V 384" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
+  <text x="252" y="362" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PUIS</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Liens de confiance entre instances</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">exec … at [SERVEUR]</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">les liens relaient l&#x27;authentification d&#x27;une instance à l&#x27;autre</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">droit EXECUTE</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="416" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="437" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SQL01</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">MSSQL · svc-sql</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="776" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="792" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP</text>
-
-<line x1="48" y1="380" x2="912" y2="380" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="396" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="416" x2="76" y2="416" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
-<text x="84" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="416" x2="186" y2="416" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#mssql-liens-arrow-accent)"/>
-<text x="194" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Authentification SQL</text>
-<path d="M 332 412 L 344 412 L 344 420 L 332 420" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#mssql-liens-arrow)"/>
-<text x="352" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Liens et shell</text>
-<rect x="460" y="406" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="472" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : xp_cmdshell puis activé sur l&#x27;instance atteinte puis des commandes sur le serveur ; variante : EXECUTE AS, OPENROWSET">
+  <path d="M 240 440 V 496" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#mssql-liens-arrow-accent)"/>
+  <text x="252" y="474" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="519" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">xp_cmdshell</text>
+  <text x="240" y="535" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">activé sur l&#x27;instance atteinte</text>
+  <text x="432" y="529" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">des commandes sur le serveur ; variante : EXECUTE AS, OPENROWSET</text>
+  <circle cx="406" cy="524" r="2" fill="#dadada"/>
+  <path d="M 412 524 Q 418 514 424 524" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -286,7 +284,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

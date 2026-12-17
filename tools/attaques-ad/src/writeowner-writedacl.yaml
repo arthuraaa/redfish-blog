@@ -4,22 +4,19 @@ accroche: >
   de droits, et une fois `GenericAll` accordé à soi-même, on fait ce qu'on veut de l'objet. Deux
   droits modestes, enchaînés, valent un contrôle total.
 diagramme:
-  titre: WriteOwner → WriteDACL → contrôle total
+  kind: flux
+  disposition: chaine
+  titre: WriteOwner puis WriteDACL — l'escalade des droits sur un objet
   description: >
-    Séquence d'une chaîne WriteOwner puis WriteDACL : l'attaquant devient propriétaire d'un
-    objet, réécrit la DACL pour s'attribuer GenericAll, obtient le contrôle total de l'objet,
-    puis ouvre une session avec les droits acquis.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "WriteOwner", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "LDAP · 636", tag: KDC, type: backend}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Contrôle total de l'objet"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "PROPRIÉTAIRE ← A", encart: "WriteOwner : on devient propriétaire", note: "changement du propriétaire de l'objet cible vers le compte de l'attaquant"}
-    - {etape: 2, de: A, a: DC, message: "DACL ← GENERICALL", encart: "le propriétaire réécrit les droits", note: "le propriétaire réécrit la DACL : GenericAll pour lui-même"}
-    - {etape: 3, de: A, a: DC, message: "OBJET CONTRÔLÉ", type: butin, note: "contrôle total de l'objet : mot de passe, membres, attributs, délégation"}
-    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec les droits acquis sur l'objet"}
+    Deux droits modestes qui s'enchaînent, lus comme une machine à états : chaque action fait
+    monter d'un cran le contrôle de l'objet, jusqu'au contrôle total.
+  legende: {butin: "État final"}
+  noeuds:
+    - {nom: "Tu détiens WriteOwner", sous: "ou WriteDACL, sur un objet quelconque", type: etat}
+    - {nom: "Propriétaire de l'objet", sous: "le propriétaire peut toujours réécrire les droits", type: etat, libelle: "TAKE OWNERSHIP · 4670"}
+    - {nom: "Tu peux réécrire la DACL", sous: "c'est le privilège du propriétaire", type: etat, libelle: DONC}
+    - {nom: "GenericAll sur l'objet", sous: "contrôle total", type: etat, libelle: "ADD-DOMAINOBJECTACL -RIGHTS ALL"}
+    - {nom: "DCSync, un groupe, une machine…", sous: "tout ce que l'objet permet", type: etat, focal: true, libelle: "SUIVANT LA CIBLE"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -13,9 +13,7 @@ Usage :
 """
 from __future__ import annotations
 
-import html
 import json
-import math
 import os
 import re
 import shutil
@@ -24,6 +22,9 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from commun import ACCENT, DOUX, ENCRE, ETIQUETTE, FLECHES, FOND_VIE, LARGEUR, LIEN, MONO, PAPIER, SANS, SERIF, SOURD, arrondi4, echappe, largeur_mono, texte_svg, verifier_budget
+import formes
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -38,23 +39,13 @@ SORTIE_HTML = ROOT / "static" / "diagrams"
 APERÇUS = HERE / "apercus"
 SKILL = Path(os.environ.get("DIAGRAM_SKILL", Path.home() / ".claude/skills/diagram-design")) / "scripts"
 
-# Peau « blog dark » (profil diagram-design redfish-blog)
-PAPIER = "#212121"
-ENCRE = "#dadada"
-SOURD = "#8b949e"
-DOUX = "#a3abb5"
-ACCENT = "#42a5f5"
-LIEN = "#79c0ff"
-FOND_VIE = "rgba(218,218,218,0.22)"
-
-LARGEUR = 960
+# Palette, polices et primitives SVG : commun.py (partagé avec formes.py)
+# Formes de schémas : la séquence (build.py) et les autres kinds (formes.py), avec leur surtitre.
+FORMES = {"sequence": "Séquence", "flux": "Organigramme", "etapes": "Étapes", "arbre": "Hiérarchie",
+          "chronologie": "Chronologie", "matrice": "Matrice", "couches": "Cascade"}
 HAUTEUR_MIN = 480
 PREMIER_Y = 168
-ETIQUETTE = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .·:/_+\-\[\]→←%#*='’$]+$")
 SLUG = re.compile(r"^[a-z0-9-]+$")
-MONO = "'Geist Mono', monospace"
-SANS = "'Geist', sans-serif"
-SERIF = "'Instrument Serif', serif"
 
 TYPES_ACTEUR = {
     "input": ("rgba(139,148,158,0.10)", DOUX, "rgba(163,171,181,0.40)", DOUX, ""),
@@ -72,10 +63,6 @@ TYPES_MESSAGE = {
 }
 
 
-def echappe(texte):
-    return html.escape(str(texte), quote=True)
-
-
 def positions_x(n):
     if n <= 1:
         return [480]
@@ -84,34 +71,12 @@ def positions_x(n):
     return [round(120 + i * 720 / (n - 1)) for i in range(n)]
 
 
-def largeur_mono(txt):
-    return int(round(len(txt) * 5.44 + 9))
-
-
 def largeur_encart(txt):
     return len(txt) * 5.0
 
 
-def arrondi4(v):
-    return int(math.ceil(v / 4.0) * 4)
-
-
 def lignes_de(v):
     return list(v) if isinstance(v, list) else [v]
-
-
-def texte_svg(x, y, contenu, taille, famille, couleur, ancre=None, gras=None, italique=False, espacement=None):
-    attrs = f'x="{x}" y="{y}" fill="{couleur}" font-size="{taille}"'
-    if gras:
-        attrs += f' font-weight="{gras}"'
-    if italique:
-        attrs += ' font-style="italic"'
-    attrs += f' font-family="{famille}"'
-    if ancre:
-        attrs += f' text-anchor="{ancre}"'
-    if espacement:
-        attrs += f' letter-spacing="{espacement}"'
-    return f"<text {attrs}>{echappe(contenu)}</text>"
 
 
 # ---------------------------------------------------------------- séquence
@@ -481,18 +446,7 @@ def construire(slug, spec):
     for el in elts:
         {"msg": rendu_message, "loop": rendu_boucle, "frame": rendu_cadre}[el["kind"]](el)
 
-    if marques:
-        nb = max(marques)
-        if nb > 8:
-            err(f"{nb} étapes : 8 maximum.")
-        if len(marques) > 12:
-            err(f"{len(marques)} éléments animés : 12 maximum.")
-        manquantes = [s for s in range(1, nb + 1) if s not in marques]
-        if manquantes:
-            err(f"Étapes non contiguës : il manque {manquantes}. Les étapes vont de 1 à N sans trou.")
-        for s in range(1, nb + 1):
-            if marques.count(s) > 2:
-                err(f"Étape {s} : {marques.count(s)} éléments animés (2 maximum par étape). Regrouper ou répartir sur une autre étape.")
+    nb = verifier_budget(marques, err)
     if erreurs:
         return None, 0, 0, erreurs
 
@@ -598,7 +552,7 @@ def construire(slug, spec):
 
 {chr(10).join(legende)}
       </svg>'''
-    return svg, hauteur, max(marques), erreurs
+    return svg, hauteur, nb, erreurs
 
 
 # ---------------------------------------------------------------- vérifications et aperçus
@@ -774,9 +728,11 @@ def main():
 
     def collecter(noeuds):
         for n in noeuds:
-            slugs.add(n["slug"])
-            collecter(n["sous"])
-            collecter(n["attaques"])
+            if n["sous"] or n["attaques"]:
+                collecter(n["sous"])
+                collecter(n["attaques"])
+            else:
+                slugs.add(n["slug"])
 
     collecter(familles)
     badges, erreurs_badges = charger_badges(slugs)
@@ -824,7 +780,13 @@ def main():
                         pret()
                     toutes.append(entree)
                     continue
-                svg, hauteur, nb_etapes, erreurs = construire(slug, spec)
+                kind = str(spec.get("kind") or "sequence")
+                if kind not in FORMES:
+                    echecs.append(slug)
+                    print(f"[ERREUR] {slug} — « kind » inconnu ({kind}). Utiliser : {', '.join(FORMES)}.")
+                    toutes.append(entree)
+                    continue
+                svg, hauteur, nb_etapes, erreurs = construire(slug, spec) if kind == "sequence" else formes.construire(slug, spec)
                 if erreurs:
                     echecs.append(slug)
                     print(f"[ERREUR] {slug} — spec du diagramme invalide :")
@@ -832,11 +794,13 @@ def main():
                         print(f"    - {e}")
                     toutes.append(entree)
                     continue
+                forme = FORMES[kind]
                 page = GABARIT.read_text()
                 for cle, valeur in {
-                    "{{TITLE}}": f"{slug} · Séquence",
+                    "{{TITLE}}": f"{slug} · {forme}",
                     "{{TITRE}}": echappe(spec.get("titre") or a["nom"]),
-                    "{{SURTITRE}}": echappe(spec.get("surtitre") or "Séquence · Attaques Active Directory"),
+                    "{{SURTITRE}}": echappe(spec.get("surtitre") or f"{forme} · Attaques Active Directory"),
+                    "{{RACINE}}": ' data-motion-align="center"' if kind == "arbre" else "",
                     "{{SVG}}": svg,
                     "{{ETAPES}}": str(nb_etapes),
                     "{{DUREE}}": str(nb_etapes * 720),

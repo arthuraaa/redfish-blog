@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>token-impersonation · Séquence</title>
+  <title>token-impersonation · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2160ms;
+      --motion-total: 2880ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="3" data-step-current="3" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
     <h1>Tokens — emprunter la session d&#x27;un autre</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="token-impersonation-title token-impersonation-desc">
+<svg viewBox="0 0 960 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="token-impersonation-title token-impersonation-desc">
         <title id="token-impersonation-title">Tokens — emprunter la session d&#x27;un autre</title>
-        <desc id="token-impersonation-desc">Séquence d&#x27;une impersonation de token : l&#x27;attaquant sur un poste énumère les tokens disponibles, emprunte celui d&#x27;un administrateur connecté, puis ouvre une session sur un serveur en tant que cet administrateur.
+        <desc id="token-impersonation-desc">Un privilège d&#x27;emprunt, une session d&#x27;administrateur sur la machine, et un outil qui prend son token : on agit en tant que lui, sans posséder ni son mot de passe ni son hash.
 </desc>
         <defs>
           <pattern id="token-impersonation-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,60 +211,60 @@
           <marker id="token-impersonation-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#token-impersonation-dots)" opacity="0.55"/>
+        <rect width="960" height="552" fill="#212121"/>
+        <rect width="960" height="552" fill="url(#token-impersonation-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="244" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="244" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="244" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="76" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="164" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : énumération des tokens des sessions de la machine (Incognito, SharpImpersonation)">
-  <line x1="124" y1="168" x2="472" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
-  <rect x="244" y="152" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ÉNUMÉRER LES TOKENS</text>
+<line x1="40" y1="460" x2="920" y2="460" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="487" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="483" x2="176" y2="483" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
+<text x="184" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="483" x2="276" y2="483" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#token-impersonation-arrow-accent)"/>
+<text x="284" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : SeImpersonatePrivilege puis ou SeAssignPrimaryTokenPrivilege puis les comptes de service l&#x27;ont : IIS, SQL, WinRM">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SeImpersonatePrivilege</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou SeAssignPrimaryTokenPrivilege</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">les comptes de service l&#x27;ont : IIS, SQL, WinRM</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : le token d&#x27;un administrateur connecté est emprunté">
-  <line x1="476" y1="196" x2="128" y2="196" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#token-impersonation-arrow-accent)"/>
-  <rect x="236" y="180" width="129" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="190" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TOKEN · ADMIN CONNECTÉ</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Un admin a une session ici puis ou un processus SYSTEM tourne puis les privilèges d&#x27;emprunt servent aux services, sans distinguer l&#x27;abus">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ET</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Un admin a une session ici</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou un processus SYSTEM tourne</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">les privilèges d&#x27;emprunt servent aux services, sans distinguer l&#x27;abus</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : ouverture de session avec l&#x27;identité de l&#x27;administrateur, sans son mot de passe ni son hash">
-  <line x1="124" y1="236" x2="838" y2="236" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
-  <rect x="233" y="220" width="134" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="230" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · EN TANT QU&#x27;ADMIN</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Emprunter son token puis incognito, token::elevate puis un token vaut une session : ni mot de passe, ni hash nécessaires">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ALORS</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Emprunter son token</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">incognito, token::elevate</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">un token vaut une session : ni mot de passe, ni hash nécessaires</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">service compromis</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="416" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="437" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Poste</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">admin connecté</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
-
-<line x1="48" y1="244" x2="912" y2="244" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="260" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="280" x2="76" y2="280" stroke="#8b949e" stroke-width="1.2" marker-end="url(#token-impersonation-arrow)"/>
-<text x="84" y="283" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="280" x2="186" y2="280" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#token-impersonation-arrow-accent)"/>
-<text x="194" y="283" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Token de l&#x27;admin</text>
-<rect x="312" y="270" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="324" y="283" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Agir en tant que l&#x27;administrateur puis sur cette machine, et au-delà puis la famille Potato force un SYSTEM à se faire emprunter">
+  <path d="M 240 328 V 384" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#token-impersonation-arrow-accent)"/>
+  <text x="252" y="362" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Agir en tant que l&#x27;administrateur</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sur cette machine, et au-delà</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">la famille Potato force un SYSTEM à se faire emprunter</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -273,7 +273,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>3</span> sur 3</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

@@ -4,55 +4,29 @@ accroche: >
   scelle sa demande avec la clé de son compte, le KDC scelle le TGT avec la clé `krbtgt`, et le ticket
   de service avec la clé du service. Chaque clé volée ouvre une attaque différente.
 diagramme:
-  titre: Kerberos — trois clés, trois tickets
+  kind: matrice
+  titre: Kerberos — qui chiffre quoi
   description: >
-    Échange Kerberos normal entre un client, le KDC du contrôleur de domaine et un service : AS-REQ
-    scellé avec la clé du compte, AS-REP contenant le TGT scellé avec la clé krbtgt, TGS-REQ, TGS-REP
-    contenant le ticket de service scellé avec la clé du service, puis AP-REQ et AP-REP.
-  acteurs:
-    - {id: CLT, nom: Client, sous: "poste utilisateur", tag: CLT, type: input}
-    - {id: KDC, nom: "Contrôleur AD", sous: "AS · TGS", tag: KDC, type: backend}
-    - {id: SRV, nom: Service, sous: "cifs · http", tag: SERVICE, type: cible}
-  légende:
-    butin: "TGT scellé par le KDC"
-  etapes:
-    - etape: 1
-      de: CLT
-      a: KDC
-      message: AS-REQ
-      encart: "scellé avec la clé du compte : le hash du mot de passe"
-      note: "AS-REQ — la pré-authentification est scellée avec la clé du compte, dérivée du mot de passe"
-    - etape: 2
-      de: KDC
-      a: CLT
-      message: AS-REP
-      type: butin
-      encart: "TGT scellé avec la clé krbtgt — seul le KDC peut l'ouvrir"
-      note: "AS-REP — le TGT est scellé avec la clé du compte krbtgt"
-    - etape: 3
-      de: CLT
-      a: KDC
-      message: TGS-REQ
-      note: "TGS-REQ — le client présente son TGT et demande l'accès à un service"
-    - etape: 4
-      de: KDC
-      a: CLT
-      message: TGS-REP
-      type: reponse
-      encart: "ticket scellé avec la clé du service"
-      note: "TGS-REP — le ticket de service est scellé avec la clé du compte de service"
-    - etape: 5
-      de: CLT
-      a: SRV
-      message: AP-REQ
-      note: "AP-REQ — le client envoie le ticket de service au service"
-    - etape: 6
-      de: SRV
-      a: CLT
-      message: AP-REP
-      type: reponse
-      rapproche: true
-      note: "AP-REP — le service ouvre le ticket avec sa propre clé et accepte la session"
+    Croisement des objets Kerberos et des clés : chaque ligne indique quelle clé protège quel
+    objet, et donc quelle clé voler pour forger quoi.
+  legende: {oui: "scellé avec cette clé", focal: "la clé qui ouvre tout : Golden Ticket"}
+  colonnes:
+    - {nom: "Clé du compte", sous: "hash du mot de passe"}
+    - {nom: "Clé krbtgt", sous: "deux fois par domaine"}
+    - {nom: "Clé du service", sous: "hash du compte à SPN"}
+    - {nom: "Clé de session", sous: "temporaire, négociée"}
+  lignes:
+    - {nom: "TGT", sous: "clé krbtgt volée : Golden Ticket"}
+    - {nom: "Ticket de service", sous: "à craquer ou à forger : Silver Ticket"}
+    - {nom: "AS-REP", sous: "sans pré-auth : AS-REP Roasting"}
+    - {nom: "TGS-REP", sous: "la réponse, autour du ticket"}
+    - {nom: "Authentificateur", sous: "prouve la possession de la clé"}
+  cellules:
+    - {ligne: "TGT", colonne: "Clé krbtgt", focal: true, note: "scellé avec la clé krbtgt"}
+    - {ligne: "Ticket de service", colonne: "Clé du service", note: "scellé avec la clé du service"}
+    - {ligne: "AS-REP", colonne: "Clé du compte", note: "scellé avec la clé du compte"}
+    - {ligne: "TGS-REP", colonne: "Clé de session", note: "scellé avec la clé de session"}
+    - {ligne: "Authentificateur", colonne: "Clé de session", note: "scellé avec la clé de session"}
 sections:
   - titre: Les trois clés
     texte: >

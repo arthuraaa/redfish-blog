@@ -4,21 +4,31 @@ accroche: >
   des comptes de service — un processus peut emprunter le jeton d'un autre : celui d'un
   administrateur connecté, par exemple.
 diagramme:
+  kind: flux
+  disposition: chaine
   titre: Tokens — emprunter la session d'un autre
   description: >
-    Séquence d'une impersonation de token : l'attaquant sur un poste énumère les tokens
-    disponibles, emprunte celui d'un administrateur connecté, puis ouvre une session sur un
-    serveur en tant que cet administrateur.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "service compromis", tag: OPS, type: input}
-    - {id: P, nom: Poste, sous: "admin connecté", tag: CIBLE, type: cible}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Token de l'admin"
-  etapes:
-    - {etape: 1, de: A, a: P, message: "ÉNUMÉRER LES TOKENS", note: "énumération des tokens des sessions de la machine (Incognito, SharpImpersonation)"}
-    - {etape: 2, de: P, a: A, message: "TOKEN · ADMIN CONNECTÉ", type: butin, rapproche: true, note: "le token d'un administrateur connecté est emprunté"}
-    - {etape: 3, de: A, a: SRV, message: "CIFS · EN TANT QU'ADMIN", note: "ouverture de session avec l'identité de l'administrateur, sans son mot de passe ni son hash"}
+    Un privilège d'emprunt, une session d'administrateur sur la machine, et un outil qui prend son
+    token : on agit en tant que lui, sans posséder ni son mot de passe ni son hash.
+  legende: {butin: "Ce qu'on obtient"}
+  noeuds:
+    - nom: "SeImpersonatePrivilege"
+      sous: "ou SeAssignPrimaryTokenPrivilege"
+      type: depart
+      encart: "les comptes de service l'ont : IIS, SQL, WinRM"
+    - nom: "Un admin a une session ici"
+      sous: "ou un processus SYSTEM tourne"
+      libelle: ET
+      encart: "les privilèges d'emprunt servent aux services, sans distinguer l'abus"
+    - nom: "Emprunter son token"
+      sous: "incognito, token::elevate"
+      libelle: ALORS
+      encart: "un token vaut une session : ni mot de passe, ni hash nécessaires"
+    - nom: "Agir en tant que l'administrateur"
+      sous: "sur cette machine, et au-delà"
+      type: butin
+      libelle: DONNE
+      encart: "la famille Potato force un SYSTEM à se faire emprunter"
 sections:
   - titre: Pourquoi ça marche
     texte: >

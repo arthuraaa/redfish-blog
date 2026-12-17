@@ -4,21 +4,16 @@ accroche: >
   serveur de sauvegarde — ou par la faille de sa console — on les récupère : tous les hashes, sans
   jamais toucher au DC.
 diagramme:
+  kind: etapes
   titre: Sauvegardes — le domaine dans le coffre
   description: >
-    Séquence d'une attaque par les sauvegardes : l'attaquant accède à la console du serveur de
-    sauvegarde, extrait une sauvegarde de contrôleur de domaine, puis extrait tous les hashes hors
-    ligne avec secretsdump.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "compte de backup", tag: OPS, type: input}
-    - {id: BK, nom: Sauvegardes, sous: "serveur de backup", tag: CIBLE, type: cible}
-  légende:
-    butin: "La base du domaine"
-    locale: "Extraction"
+    Quatre étapes qui ne touchent jamais le contrôleur de domaine : un accès aux sauvegardes, une
+    sauvegarde de DC extraite, une lecture hors ligne, et rien côté DC.
   etapes:
-    - {etape: 1, de: A, a: BK, message: "CONSOLE · EXTRAIRE", type: http, note: "accès à la console du produit de sauvegarde, extraction d'une sauvegarde de DC"}
-    - {etape: 2, de: BK, a: A, message: "NTDS.DIT + SYSTEM", type: butin, rapproche: true, note: "les fichiers de la sauvegarde arrivent : la base et sa clé"}
-    - {etape: 3, local: A, message: "SECRETDUMP HORS LIGNE", encart: "tous les hashes, sans toucher au DC", note: "extraction hors ligne des hashes avec secretsdump en mode LOCAL"}
+    - {titre: "Un accès aux sauvegardes", description: ["compte du produit,", "opérateurs, faille (Veeam)"]}
+    - {titre: "Extraire une sauvegarde", description: ["celle d'un contrôleur", "de domaine"]}
+    - {titre: "Lecture, hors ligne", description: ["secretsdump : tous les", "hashes de la copie"], focal: true}
+    - {titre: "Rien côté DC", description: ["le DC qui a sauvegardé", "ne voit rien"]}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>writeowner-writedacl · Séquence</title>
+  <title>writeowner-writedacl · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2880ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>WriteOwner → WriteDACL → contrôle total</h1>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
+    <h1>WriteOwner puis WriteDACL — l&#x27;escalade des droits sur un objet</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="writeowner-writedacl-title writeowner-writedacl-desc">
-        <title id="writeowner-writedacl-title">WriteOwner → WriteDACL → contrôle total</title>
-        <desc id="writeowner-writedacl-desc">Séquence d&#x27;une chaîne WriteOwner puis WriteDACL : l&#x27;attaquant devient propriétaire d&#x27;un objet, réécrit la DACL pour s&#x27;attribuer GenericAll, obtient le contrôle total de l&#x27;objet, puis ouvre une session avec les droits acquis.
+<svg viewBox="0 0 960 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="writeowner-writedacl-title writeowner-writedacl-desc">
+        <title id="writeowner-writedacl-title">WriteOwner puis WriteDACL — l&#x27;escalade des droits sur un objet</title>
+        <desc id="writeowner-writedacl-desc">Deux droits modestes qui s&#x27;enchaînent, lus comme une machine à états : chaque action fait monter d&#x27;un cran le contrôle de l&#x27;objet, jusqu&#x27;au contrôle total.
 </desc>
         <defs>
           <pattern id="writeowner-writedacl-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,71 +211,61 @@
           <marker id="writeowner-writedacl-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#writeowner-writedacl-dots)" opacity="0.55"/>
+        <rect width="960" height="716" fill="#212121"/>
+        <rect width="960" height="716" fill="url(#writeowner-writedacl-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="140" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="100" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : changement du propriétaire de l&#x27;objet cible vers le compte de l&#x27;attaquant">
-  <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
-  <rect x="252" y="196" width="96" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PROPRIÉTAIRE ← A</text>
-  <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">WriteOwner : on devient propriétaire</text>
-  <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="212" r="2" fill="#dadada"/>
+<circle cx="480" cy="44" r="6" fill="#dadada"/>
+<line x1="480" y1="50" x2="480" y2="72" stroke="#8b949e" stroke-width="1.2"/>
+<line x1="480" y1="576" x2="480" y2="596" stroke="#8b949e" stroke-width="1.2"/>
+<circle cx="480" cy="604" r="8" fill="none" stroke="#dadada" stroke-width="1"/>
+<circle cx="480" cy="604" r="5" fill="#dadada"/>
+<line x1="40" y1="624" x2="920" y2="624" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="651" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="647" x2="176" y2="647" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
+<text x="184" y="651" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Transition</text>
+<line x1="273" y1="647" x2="301" y2="647" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#writeowner-writedacl-arrow-accent)"/>
+<text x="309" y="651" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">État final</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Tu détiens WriteOwner puis ou WriteDACL, sur un objet quelconque">
+  <rect x="280" y="72" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="72" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="95" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Tu détiens WriteOwner</text>
+  <text x="480" y="111" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou WriteDACL, sur un objet quelconque</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : le propriétaire réécrit la DACL : GenericAll pour lui-même">
-  <line x1="124" y1="264" x2="472" y2="264" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
-  <rect x="250" y="248" width="101" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="258" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DACL ← GENERICALL</text>
-  <text x="464" y="230" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le propriétaire réécrit les droits</text>
-  <path d="M 360 236 Q 405 250 450 262" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="264" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Propriétaire de l&#x27;objet puis le propriétaire peut toujours réécrire les droits">
+  <path d="M 480 128 V 184" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
+  <text x="492" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">TAKE OWNERSHIP · 4670</text>
+  <rect x="280" y="184" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="184" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Propriétaire de l&#x27;objet</text>
+  <text x="480" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">le propriétaire peut toujours réécrire les droits</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : contrôle total de l&#x27;objet : mot de passe, membres, attributs, délégation">
-  <line x1="124" y1="304" x2="472" y2="304" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#writeowner-writedacl-arrow-accent)"/>
-  <rect x="258" y="288" width="85" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="298" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OBJET CONTRÔLÉ</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Tu peux réécrire la DACL puis c&#x27;est le privilège du propriétaire">
+  <path d="M 480 240 V 296" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
+  <text x="492" y="274" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONC</text>
+  <rect x="280" y="296" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="296" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="319" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Tu peux réécrire la DACL</text>
+  <text x="480" y="335" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">c&#x27;est le privilège du propriétaire</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : ouverture de session avec les droits acquis sur l&#x27;objet">
-  <line x1="124" y1="344" x2="838" y2="344" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
-  <rect x="263" y="328" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="338" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : GenericAll sur l&#x27;objet puis contrôle total">
+  <path d="M 480 352 V 408" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
+  <text x="492" y="386" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADD-DOMAINOBJECTACL -RIGHTS ALL</text>
+  <rect x="280" y="408" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="408" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="431" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">GenericAll sur l&#x27;objet</text>
+  <text x="480" y="447" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">contrôle total</text>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">WriteOwner</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="432" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · 636</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
-
-<line x1="48" y1="352" x2="912" y2="352" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="368" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="388" x2="76" y2="388" stroke="#8b949e" stroke-width="1.2" marker-end="url(#writeowner-writedacl-arrow)"/>
-<text x="84" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="388" x2="186" y2="388" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#writeowner-writedacl-arrow-accent)"/>
-<text x="194" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Contrôle total de l&#x27;objet</text>
-<rect x="356" y="378" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="368" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : DCSync, un groupe, une machine… puis tout ce que l&#x27;objet permet">
+  <path d="M 480 464 V 520" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#writeowner-writedacl-arrow-accent)"/>
+  <text x="492" y="498" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SUIVANT LA CIBLE</text>
+  <rect x="280" y="520" width="400" height="56" rx="6" fill="#212121"/>
+  <rect x="280" y="520" width="400" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="480" y="543" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">DCSync, un groupe, une machine…</text>
+  <text x="480" y="559" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tout ce que l&#x27;objet permet</text>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -284,7 +274,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

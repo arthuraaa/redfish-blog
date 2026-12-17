@@ -4,21 +4,21 @@ accroche: >
   compte plus privilégié, `SYSTEM`, à s'authentifier chez soi. On relaie cette authentification vers
   un service local, et on ressort avec son jeton.
 diagramme:
+  kind: etapes
   titre: Potato — forcer SYSTEM à se faire emprunter
   description: >
-    Séquence d'une attaque Potato : l'attaquant avec SeImpersonatePrivilege force SYSTEM à
-    s'authentifier chez lui, relaie l'authentification vers un service local privilégié, puis
-    reçoit le jeton SYSTEM.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "compte de service", tag: OPS, type: input}
-    - {id: SYS, nom: SYSTEM, sous: "service local", tag: CIBLE, type: cible}
-  légende:
-    butin: "Authentification SYSTEM"
+    Quatre temps sur une même machine : un privilège d'emprunt, un service local qui oblige SYSTEM
+    à s'authentifier chez toi, un relais vers un service privilégié, et le jeton SYSTEM emprunté.
   etapes:
-    - {etape: 1, de: A, a: SYS, message: "COERCITION · OXID", encart: "on force SYSTEM à s'authentifier chez nous", note: "coercition via OXID / spooler local : SYSTEM s'authentifie vers l'attaquant"}
-    - {etape: 2, de: SYS, a: A, message: "AUTH · SYSTEM", type: butin, note: "SYSTEM s'authentifie : l'attaquant tient l'authentification"}
-    - {etape: 3, de: A, a: SYS, message: "RELAIS LOCAL · RPCSS", note: "relais local de l'authentification vers un service privilégié"}
-    - {etape: 4, de: SYS, a: A, message: "JETON SYSTEM", type: reponse, rapproche: true, note: "l'attaquant reçoit un jeton SYSTEM : machine compromise"}
+    - titre: "SeImpersonate"
+      description: ["un compte de service", "détient ce privilège"]
+    - titre: "Forcer SYSTEM"
+      description: ["un service local l'oblige à", "s'authentifier chez toi"]
+    - titre: "Relayer en local"
+      description: ["vers un service privilégié", "de la machine même"]
+      focal: true
+    - titre: "Jeton SYSTEM"
+      description: ["emprunté : tu es SYSTEM,", "sans faille ni credential"]
 sections:
   - titre: Pourquoi ça marche
     texte: >

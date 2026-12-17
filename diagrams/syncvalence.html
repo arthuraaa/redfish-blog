@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>syncvalence · Séquence</title>
+  <title>syncvalence · Étapes</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -194,13 +194,13 @@
 </head>
 <body>
   <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+    <p class="eyebrow">Étapes · Attaques Active Directory</p>
     <h1>Syncvalence — du serveur de synchro au tenant</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="syncvalence-title syncvalence-desc">
+<svg viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="syncvalence-title syncvalence-desc">
         <title id="syncvalence-title">Syncvalence — du serveur de synchro au tenant</title>
-        <desc id="syncvalence-desc">Séquence d&#x27;une attaque Syncvalence : l&#x27;attaquant compromet le compte ADSync, extrait ses secrets de la base SQL du serveur, obtient un compte équivalent administrateur global, puis contrôle le tenant.
+        <desc id="syncvalence-desc">Quatre étapes : le compte ADSync compromis, ses secrets extraits de la base SQL du serveur, l&#x27;écriture des attributs et mots de passe synchronisés, jusqu&#x27;à un administrateur global.
 </desc>
         <defs>
           <pattern id="syncvalence-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,75 +211,50 @@
           <marker id="syncvalence-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#syncvalence-dots)" opacity="0.55"/>
+        <rect width="960" height="240" fill="#212121"/>
+        <rect width="960" height="240" fill="url(#syncvalence-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="156" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="272" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : compromission du compte ADSync sur le serveur de synchronisation">
-  <path d="M 124 168 L 192 168 L 192 196 L 124 196" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#syncvalence-arrow)"/>
-  <rect x="200" y="174" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="183" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">COMPROMETTRE ADSYNC</text>
-  <text x="124" y="154" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le service tourne en SYSTEM</text>
-  <path d="M 205 158 Q 180 164 156 166" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="168" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Compte ADSync compromis — depuis l&#x27;AD, ou le — serveur Entra Connect">
+  <rect x="40" y="72" width="220" height="48" fill="rgba(218,218,218,0.05)"/>
+  <circle cx="150" cy="96" r="36" fill="#212121"/>
+  <circle cx="150" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="150" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">01</text>
+  <text x="150" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Compte ADSync compromis</text>
+  <text x="150" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">depuis l&#x27;AD, ou le</text>
+  <text x="150" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">serveur Entra Connect</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : extraction des identifiants depuis la base SQL locale, déchiffrement DPAPI">
-  <line x1="124" y1="248" x2="478" y2="248" stroke="#8b949e" stroke-width="1.2" marker-end="url(#syncvalence-arrow)"/>
-  <rect x="236" y="232" width="129" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="242" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXTRAIRE · SQL + DPAPI</text>
-  <text x="464" y="214" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">SyncAttack, AADConnectAuthentication</text>
-  <path d="M 360 220 Q 405 234 450 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="248" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Ses secrets extraits — de la base SQL du — serveur de synchro">
+  <rect x="260" y="72" width="220" height="48" fill="rgba(218,218,218,0.09)"/>
+  <circle cx="370" cy="96" r="36" fill="#212121"/>
+  <circle cx="370" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="370" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">02</text>
+  <text x="370" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ses secrets extraits</text>
+  <text x="370" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">de la base SQL du</text>
+  <text x="370" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">serveur de synchro</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le compte de synchronisation détient des droits d&#x27;administrateur global">
-  <line x1="836" y1="276" x2="128" y2="276" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#syncvalence-arrow-accent)"/>
-  <rect x="239" y="260" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="270" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">COMPTE = ADMIN GLOBAL</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Écrire les attributs — et les mots de passe — des comptes synchronisés">
+  <rect x="480" y="72" width="220" height="48" fill="rgba(66,165,245,0.10)"/>
+  <line x1="480" y1="72" x2="700" y2="72" stroke="#42a5f5" stroke-width="1"/>
+  <line x1="480" y1="120" x2="700" y2="120" stroke="#42a5f5" stroke-width="1"/>
+  <circle cx="590" cy="96" r="36" fill="#212121"/>
+  <circle cx="590" cy="96" r="36" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="590" y="100" fill="#42a5f5" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">03</text>
+  <text x="590" y="168" fill="#42a5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Écrire les attributs</text>
+  <text x="590" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">et les mots de passe</text>
+  <text x="590" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">des comptes synchronisés</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : contrôle complet du tenant : identités, applications, consentements">
-  <line x1="124" y1="316" x2="832" y2="316" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#syncvalence-arrow-link)"/>
-  <rect x="266" y="300" width="69" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="310" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TENANT PRIS</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Administrateur global — celui d&#x27;un admin global — compris">
+  <rect x="700" y="72" width="220" height="48" fill="rgba(218,218,218,0.09)"/>
+  <circle cx="810" cy="96" r="36" fill="#212121"/>
+  <circle cx="810" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="810" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">04</text>
+  <text x="810" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Administrateur global</text>
+  <text x="810" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">celui d&#x27;un admin global</text>
+  <text x="810" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">compris</text>
         </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sur le serveur</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="416" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="437" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Entra Connect</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">compte ADSync</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="776" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="797" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Entra ID</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tenant</text>
-
-<line x1="48" y1="324" x2="912" y2="324" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="340" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="360" x2="76" y2="360" stroke="#8b949e" stroke-width="1.2" marker-end="url(#syncvalence-arrow)"/>
-<text x="84" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="360" x2="186" y2="360" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#syncvalence-arrow-link)"/>
-<text x="194" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="283" y1="360" x2="311" y2="360" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#syncvalence-arrow-accent)"/>
-<text x="319" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Admin global</text>
-<path d="M 417 356 L 429 356 L 429 364 L 417 364" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#syncvalence-arrow)"/>
-<text x="437" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="555" y="350" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="567" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>

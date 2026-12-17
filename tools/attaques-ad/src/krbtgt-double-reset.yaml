@@ -4,25 +4,22 @@ accroche: >
   de sa clé, une seule réinitialisation laisse les Golden Tickets en vie. Il en faut deux, espacées
   de plus que la durée de vie maximale d'un ticket.
 diagramme:
+  kind: chronologie
   titre: "krbtgt — pourquoi une réinitialisation ne suffit pas"
   description: >
-    Séquence pédagogique de la purge de krbtgt : un ticket forgé avec une clé volée reste accepté
-    après une première réinitialisation, car l'ancienne clé reste valide ; il faut attendre plus de
-    dix heures, réinitialiser une seconde fois, et les tickets forgés sont enfin refusés.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "clé krbtgt volée", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "KDC", tag: KDC, type: backend}
-  légende:
-    butin: "Ticket forgé refusé"
-    locale: "Fabrication du ticket"
-  etapes:
-    - {etape: 1, local: A, message: FORGER UN TGT, encart: "scellé avec la clé krbtgt volée", note: "fabrication d'un Golden Ticket avec la clé volée"}
-    - {etape: 2, de: A, a: DC, message: TGS-REQ, note: "présentation du ticket forgé pour obtenir un ticket de service"}
-    - {etape: 3, de: DC, a: A, message: "TGS-REP · ACCEPTÉ", type: reponse, rapproche: true, note: "le KDC accepte : la clé scellée est toujours valide"}
-    - {etape: 4, de: A, a: DC, message: "RESET 1 · ATTENDRE", encart: "l'ancienne clé reste acceptée 10 h", note: "première réinitialisation du mot de passe krbtgt — l'ancienne clé reste valide plus de dix heures"}
-    - {etape: 5, de: A, a: DC, message: "RESET 2", encart: "les deux clés sont maintenant neuves", note: "seconde réinitialisation, après plus de dix heures et la réplication partout"}
-    - {etape: 6, de: A, a: DC, message: TGS-REQ, note: "nouvelle tentative avec le ticket forgé"}
-    - {etape: 6, de: DC, a: A, message: REFUSÉ, type: butin, rapproche: true, note: "cette fois le KDC refuse : les Golden Tickets sont morts"}
+    Le KDC garde deux clés valides : après une première réinitialisation, les tickets forgés avec
+    la clé volée restent acceptés. Il faut attendre la durée de vie maximale d'un ticket, puis
+    réinitialiser une seconde fois.
+  unite: "heures depuis la première réinitialisation · ticket valable 10 h au maximum"
+  debut: 0
+  fin: 12
+  pauses: [{de: 1, a: 9}]
+  periodes:
+    - {de: 0, a: 10, libelle: "TICKETS FORGÉS ENCORE ACCEPTÉS", focal: true}
+    - {de: 10, a: 12, libelle: "TICKETS FORGÉS REFUSÉS", etape: 2}
+  evenements:
+    - {t: 0, titre: "Réinitialisation n°1", texte: "nouvelle clé ; l'ancienne reste dans la paire du KDC", focal: true, cote: dessus, en: "T0"}
+    - {t: 10, titre: "Réinitialisation n°2", texte: "l'ancienne clé sort de la paire : les tickets forgés meurent", cote: dessus, en: "+10 h au plus tôt"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

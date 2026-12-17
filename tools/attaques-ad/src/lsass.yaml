@@ -4,21 +4,21 @@ accroche: >
   parfois mots de passe en clair. Administrateur du poste, on les lui extirpe — et tout ce qui s'est
   connecté ici devient à nous.
 diagramme:
-  titre: LSASS — les secrets des sessions locales
+  kind: arbre
+  titre: LSASS — ce que sa mémoire rend
   description: >
-    Séquence d'un dump de LSASS : l'attaquant administrateur local crée un minidump du processus
-    LSASS, récupère hashes, tickets et mots de passe des sessions de la machine, puis réutilise
-    ces secrets ailleurs.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
-    - {id: P, nom: Poste, sous: "sessions connectées", tag: CIBLE, type: cible}
-  légende:
-    butin: "Secrets des sessions"
-    locale: "Réutilisation"
-  etapes:
-    - {etape: 1, de: A, a: P, message: "MINIDUMP LSASS", note: "création d'un minidump du processus LSASS (procdump, comsvcs.dll, ou accès direct)"}
-    - {etape: 2, de: P, a: A, message: "HASHES · TICKETS · MDP", type: butin, rapproche: true, note: "le dump donne les secrets de toutes les sessions de la machine"}
-    - {etape: 3, local: A, message: RÉUTILISER, encart: "hash → pass-the-hash, ticket → pass-the-ticket", note: "les secrets servent aux fiches Pass-the-Hash et Pass-the-Ticket"}
+    LSASS garde de quoi authentifier les sessions : un administrateur local qui lit sa mémoire
+    obtient quatre sortes de secrets, et chacune ouvre une suite.
+  noeuds:
+    - {id: R, nom: "Mémoire de LSASS", sous: "lue par un administrateur local", focal: true}
+    - {id: A, parent: R, nom: "Mots de passe", sous: "en clair si WDigest"}
+    - {id: A1, parent: A, nom: "Ouverture de session", type: cible}
+    - {id: B, parent: R, nom: "Hashes NT", sous: "de chaque session"}
+    - {id: B1, parent: B, nom: "Pass-the-Hash", type: cible}
+    - {id: C, parent: R, nom: "Tickets Kerberos", sous: "de chaque session"}
+    - {id: C1, parent: C, nom: "Pass-the-Ticket", type: cible}
+    - {id: D, parent: R, nom: "Clés AES et DPAPI", sous: "pour déchiffrer"}
+    - {id: D1, parent: D, nom: "Décryptage hors ligne", type: cible}
 sections:
   - titre: Pourquoi ça marche
     texte: >

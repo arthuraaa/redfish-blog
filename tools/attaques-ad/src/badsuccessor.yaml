@@ -4,23 +4,26 @@ accroche: >
   désigne le compte « précédent » lors d'une migration. On crée un dMSA « précédé » par
   l'administrateur du domaine : le KDC rend ses clés. Un droit sur une OU suffit.
 diagramme:
+  kind: flux
+  disposition: grille
   titre: BadSuccessor — hériter des clés d'un admin
   description: >
-    Séquence d'une attaque BadSuccessor : l'attaquant crée un dMSA dans une OU qu'il contrôle, le
-    lie à l'administrateur du domaine via msDS-ManagedAccountPrecededByLink, demande un ticket
-    dMSA au KDC, reçoit les clés de l'administrateur, puis ouvre une session.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "Create Child sur une OU", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "KDC · Server 2025", tag: KDC, type: backend}
-    - {id: SRV, nom: SRV01, sous: "cible · cifs", tag: CIBLE, type: cible}
-  légende:
-    butin: "Les clés de l'admin"
-  etapes:
-    - {etape: 1, de: A, a: DC, message: "LDAP · CRÉER UN dMSA", encart: "Create Child sur une OU suffit", note: "création d'un dMSA dans l'OU contrôlée — aucun droit sur la cible requis"}
-    - {etape: 2, de: A, a: DC, message: "LIEN + ÉTAT 2", encart: "msDS-ManagedAccountPrecededByLink", note: "écriture du lien vers l'administrateur et de msDS-DelegatedMSAState à 2"}
-    - {etape: 3, de: A, a: DC, message: "TGS-REQ · dMSA", encart: "le KDC rend les clés du précédent", note: "demande de ticket dMSA : le KDC répond avec la clé RC4 de l'administrateur"}
-    - {etape: 4, de: DC, a: A, message: "CLÉS DE L'ADMIN", type: butin, rapproche: true, note: "le paquet KERB-DMSA-KEY-PACKAGE contient les clés de l'administrateur"}
-    - {etape: 5, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session en tant qu'administrateur du domaine"}
+    Un droit de création sur une unité d'organisation et des contrôleurs en Server 2025 : on crée
+    un dMSA, on le lie à l'administrateur, et le KDC remet les clés de celui-ci.
+  legende: {chemin: "Parcours", blocage: "Impossible", butin: "Résultat"}
+  noeuds:
+    - {id: D, nom: ["Droit de créer", "des dMSA (OU)"], type: depart, colonne: 0, rang: 0, sous: "objets de classe dMSA"}
+    - {id: Q, nom: ["DC en", "Server 2025 ?"], type: decision, colonne: 1, rang: 0}
+    - {id: X, nom: "Inconnu du KDC", sous: "pas de dMSA ici", type: blocage, colonne: 1, rang: 1}
+    - {id: A, nom: ["Créer le dMSA", "lié à l'admin"], colonne: 2, rang: 0, sous: "State à 2 + lien"}
+    - {id: B, nom: ["Un ticket dMSA", "au KDC"], colonne: 3, rang: 0, sous: "asktgs /dmsa"}
+    - {id: F, nom: "Clés de l'admin", type: butin, colonne: 4, rang: 0, sous: "RC4 comprises"}
+  liaisons:
+    - {de: D, a: Q}
+    - {de: Q, a: A, libelle: "OUI"}
+    - {de: Q, a: X, libelle: "NON"}
+    - {de: A, a: B}
+    - {de: B, a: F}
 sections:
   - titre: Pourquoi ça marche
     texte: >

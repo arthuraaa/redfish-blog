@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>execution-distante · Séquence</title>
+  <title>execution-distante · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -194,13 +194,13 @@
 </head>
 <body>
   <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>PsExec — le modèle de l&#x27;exécution distante</h1>
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
+    <h1>PsExec — la vie brève d&#x27;un service</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="execution-distante-title execution-distante-desc">
-        <title id="execution-distante-title">PsExec — le modèle de l&#x27;exécution distante</title>
-        <desc id="execution-distante-desc">Séquence d&#x27;une exécution distante type PsExec : l&#x27;attaquant copie son binaire dans ADMIN$, crée un service via le gestionnaire de services, le service s&#x27;exécute en SYSTEM, puis il supprime le service pour effacer ses traces.
+<svg viewBox="0 0 960 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="execution-distante-title execution-distante-desc">
+        <title id="execution-distante-title">PsExec — la vie brève d&#x27;un service</title>
+        <desc id="execution-distante-desc">Le cycle de vie du service que crée PsExec, état après état : copié, installé, démarré, exécuté en SYSTEM, puis supprimé pour effacer les traces.
 </desc>
         <defs>
           <pattern id="execution-distante-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,63 +211,53 @@
           <marker id="execution-distante-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#execution-distante-dots)" opacity="0.55"/>
+        <rect width="960" height="604" fill="#212121"/>
+        <rect width="960" height="604" fill="url(#execution-distante-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="336" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="336" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="168" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="168" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : copie du binaire dans le partage ADMIN$ (SMB)">
-  <line x1="716" y1="168" x2="248" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
-  <rect x="421" y="152" width="118" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SMB · ADMIN$ · COPIE</text>
+<circle cx="480" cy="44" r="6" fill="#dadada"/>
+<line x1="480" y1="50" x2="480" y2="72" stroke="#8b949e" stroke-width="1.2"/>
+<line x1="480" y1="464" x2="480" y2="484" stroke="#8b949e" stroke-width="1.2"/>
+<circle cx="480" cy="492" r="8" fill="none" stroke="#dadada" stroke-width="1"/>
+<circle cx="480" cy="492" r="5" fill="#dadada"/>
+<line x1="40" y1="512" x2="920" y2="512" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="539" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="535" x2="176" y2="535" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
+<text x="184" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Transition</text>
+<line x1="273" y1="535" x2="301" y2="535" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#execution-distante-arrow-accent)"/>
+<text x="309" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Le moment critique</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Binaire copié dans ADMIN$ puis par SMB, avec les droits admin locaux">
+  <rect x="280" y="72" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="72" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="95" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Binaire copié dans ADMIN$</text>
+  <text x="480" y="111" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">par SMB, avec les droits admin locaux</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : création d&#x27;un service pointant vers le binaire via le gestionnaire de services">
-  <line x1="716" y1="220" x2="248" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
-  <rect x="416" y="204" width="129" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SCM · CRÉER LE SERVICE</text>
-  <text x="256" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">un service, créé puis supprimé</text>
-  <path d="M 360 192 Q 315 206 270 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="270" cy="220" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Service installé puis une entrée dans le gestionnaire de services">
+  <path d="M 480 128 V 184" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
+  <text x="492" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SC CREATE · 7045 / 4697</text>
+  <rect x="280" y="184" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="184" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="207" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Service installé</text>
+  <text x="480" y="223" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">une entrée dans le gestionnaire de services</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le service démarre : exécution en SYSTEM">
-  <path d="M 244 260 L 312 260 L 312 288 L 244 288" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
-  <rect x="320" y="266" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="324" y="275" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EXÉCUTION · SYSTEM</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : En exécution, en SYSTEM puis sur la machine distante">
+  <path d="M 480 240 V 296" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#execution-distante-arrow-accent)"/>
+  <text x="492" y="274" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SC START</text>
+  <rect x="280" y="296" width="400" height="56" rx="6" fill="#212121"/>
+  <rect x="280" y="296" width="400" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="480" y="319" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">En exécution, en SYSTEM</text>
+  <text x="480" y="335" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sur la machine distante</text>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : suppression du service pour effacer les traces">
-  <line x1="716" y1="328" x2="248" y2="328" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#execution-distante-arrow)"/>
-  <rect x="421" y="312" width="118" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="322" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SUPPRIMER LE SERVICE</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Service arrêté, supprimé puis disque touché, journaux 7045 et 4697 restés">
+  <path d="M 480 352 V 408" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
+  <text x="492" y="386" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SC STOP · SC DELETE</text>
+  <rect x="280" y="408" width="400" height="56" rx="8" fill="#212121"/>
+  <rect x="280" y="408" width="400" height="56" rx="8" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="480" y="431" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Service arrêté, supprimé</text>
+  <text x="480" y="447" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">disque touché, journaux 7045 et 4697 restés</text>
         </g>
-
-<rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="168" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="176" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="197" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="240" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
-<text x="240" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible</text>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="656" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="672" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">admin du poste</text>
-
-<line x1="48" y1="336" x2="912" y2="336" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="352" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="372" x2="76" y2="372" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
-<text x="84" y="375" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="372" x2="186" y2="372" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#execution-distante-arrow)"/>
-<text x="194" y="375" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<path d="M 268 368 L 280 368 L 280 376 L 268 376" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#execution-distante-arrow)"/>
-<text x="288" y="375" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="406" y="362" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="418" y="375" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>

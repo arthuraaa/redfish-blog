@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>wpad · Séquence</title>
+  <title>wpad · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2880ms;
+      --motion-total: 3600ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-mode="step" data-step-count="5" data-step-current="5" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
     <h1>WPAD — le proxy que le poste choisit tout seul</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wpad-title wpad-desc">
+<svg viewBox="0 0 960 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wpad-title wpad-desc">
         <title id="wpad-title">WPAD — le proxy que le poste choisit tout seul</title>
-        <desc id="wpad-desc">Séquence d&#x27;un détournement WPAD : le poste demande le fichier wpad.dat, l&#x27;attaquant sert un PAC qui désigne son propre serveur comme proxy, tout le trafic HTTP du poste passe chez lui, et la réponse 401 récolte son authentification NTLM.
+        <desc id="wpad-desc">La découverte automatique de proxy est active par défaut : qui répond au nom wpad sert son propre fichier PAC, devient le proxy du poste, et récolte son trafic et son NTLM.
 </desc>
         <defs>
           <pattern id="wpad-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,60 +211,71 @@
           <marker id="wpad-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#wpad-dots)" opacity="0.55"/>
+        <rect width="960" height="664" fill="#212121"/>
+        <rect width="960" height="664" fill="url(#wpad-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="272" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="272" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="104" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="104" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : le poste cherche wpad.dat (via LLMNR, DNS, mitm6 ou ADIDNS)">
-  <line x1="244" y1="168" x2="712" y2="168" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wpad-arrow-link)"/>
-  <rect x="440" y="152" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="162" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GET /WPAD.DAT</text>
+<line x1="40" y1="572" x2="920" y2="572" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="599" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="595" x2="176" y2="595" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wpad-arrow)"/>
+<text x="184" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="595" x2="276" y2="595" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wpad-arrow-accent)"/>
+<text x="284" y="599" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Répondre au nom wpad puis LLMNR, mitm6, ADIDNS ou rogue DHCP puis la découverte automatique de proxy est active par défaut sur les postes">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Répondre au nom wpad</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LLMNR, mitm6, ADIDNS ou rogue DHCP</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">la découverte automatique de proxy est active par défaut sur les postes</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : le PAC désigne le serveur de l&#x27;attaquant comme proxy">
-  <line x1="716" y1="196" x2="248" y2="196" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#wpad-arrow)"/>
-  <rect x="413" y="180" width="134" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="190" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PAC · PROXY = ATTAQUANT</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Servir wpad.dat puis un fichier PAC à toi puis le poste demande le fichier au nom qu&#x27;il vient de résoudre">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wpad-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ALORS</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Servir wpad.dat</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">un fichier PAC à toi</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le poste demande le fichier au nom qu&#x27;il vient de résoudre</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : tout le trafic HTTP du poste transite chez l&#x27;attaquant">
-  <line x1="244" y1="236" x2="712" y2="236" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wpad-arrow-accent)"/>
-  <rect x="424" y="220" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="230" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TOUT LE TRAFIC HTTP</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Le PAC te désigne comme proxy puis tout le trafic HTTP passe chez toi puis y compris les secrets envoyés en clair">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wpad-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ET</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Le PAC te désigne comme proxy</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tout le trafic HTTP passe chez toi</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">y compris les secrets envoyés en clair</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : une réponse 401 au bon moment : le poste s&#x27;authentifie en NTLM">
-  <line x1="716" y1="264" x2="248" y2="264" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#wpad-arrow)"/>
-  <rect x="449" y="248" width="63" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="258" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">401 · NTLM</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Ton proxy répond 401 puis authentification requise puis le poste s&#x27;authentifie en NTLM auprès de ce qu&#x27;il croit être son proxy">
+  <path d="M 240 328 V 384" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wpad-arrow)"/>
+  <text x="252" y="362" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PUIS</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ton proxy répond 401</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">authentification requise</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le poste s&#x27;authentifie en NTLM auprès de ce qu&#x27;il croit être son proxy</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-
-<rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="168" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.05)" stroke="#8b949e" stroke-width="1"/>
-<rect x="176" y="80" width="42" height="12" rx="2" fill="transparent" stroke="rgba(139,148,158,0.40)" stroke-width="0.8"/>
-<text x="197" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIBLE</text>
-<text x="240" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Poste</text>
-<text x="240" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">WPAD activé</text>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="656" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="672" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">proxy pirate</text>
-
-<line x1="48" y1="272" x2="912" y2="272" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="288" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="308" x2="76" y2="308" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#wpad-arrow)"/>
-<text x="84" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="158" y1="308" x2="186" y2="308" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wpad-arrow-link)"/>
-<text x="194" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="283" y1="308" x2="311" y2="308" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wpad-arrow-accent)"/>
-<text x="319" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Le trafic HTTP</text>
-<rect x="427" y="298" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="439" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="5" aria-label="Étape 5 : Trafic HTTP et NTLM du poste puis à relayer, ou à casser puis WPAD n&#x27;est pas une attaque isolée : c&#x27;est la cible des quatre techniques">
+  <path d="M 240 440 V 496" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wpad-arrow-accent)"/>
+  <text x="252" y="474" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="496" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="519" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Trafic HTTP et NTLM du poste</text>
+  <text x="240" y="535" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">à relayer, ou à casser</text>
+  <text x="432" y="529" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">WPAD n&#x27;est pas une attaque isolée : c&#x27;est la cible des quatre techniques</text>
+  <circle cx="406" cy="524" r="2" fill="#dadada"/>
+  <path d="M 412 524 Q 418 514 424 524" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -273,7 +284,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>5</span> sur 5</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

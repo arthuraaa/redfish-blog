@@ -4,22 +4,18 @@ accroche: >
   `ntds.dit` compris, `SeDebugPrivilege` lit la mémoire de LSASS, `SeImpersonatePrivilege` mène
   aux Potato. `whoami /priv` vaut mieux qu'un exploit.
 diagramme:
-  titre: Privilèges — trois chemins depuis un compte modeste
+  kind: arbre
+  titre: Privilèges — qui donne quoi
   description: >
-    Séquence d'un abus de privilèges sur un contrôleur de domaine : l'attaquant utilise
-    SeBackupPrivilege pour lire ntds.dit, SeDebugPrivilege pour dumper LSASS, et
-    SeImpersonatePrivilege pour une attaque Potato.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "sur le DC", tag: OPS, type: input}
-    - {id: DC, nom: "Contrôleur AD", sous: "privilèges légués", tag: CIBLE, type: cible}
-  légende:
-    butin: "La base complète"
-    locale: "Privilège"
-  etapes:
-    - {etape: 1, local: A, message: "SEBACKUP · ROBOCOPY /B", encart: "lire ntds.dit sans être Domain Admin", note: "SeBackupPrivilege — lecture de ntds.dit avec robocopy /B"}
-    - {etape: 2, de: DC, a: A, message: NTDS.DIT, type: butin, rapproche: true, note: "la base complète arrive"}
-    - {etape: 3, local: A, message: "SEDEBUG · DUMP LSASS", note: "SeDebugPrivilege — dump de LSASS sur les DC où un admin a une session"}
-    - {etape: 4, local: A, message: "SEIMPERSONATE · POTATO", note: "SeImpersonatePrivilege — attaque Potato, voir la fiche dédiée"}
+    Cinq privilèges qu'on trouve sur des comptes de service, et l'escalade que chacun ouvre ;
+    whoami /priv les liste sur n'importe quel compte.
+  noeuds:
+    - {id: R, nom: "Un compte doté d'un privilège", sous: "whoami /priv les liste", focal: true}
+    - {id: A, parent: R, nom: "SeBackupPrivilege", sous: "lit ntds.dit sur un DC"}
+    - {id: B, parent: R, nom: "SeDebugPrivilege", sous: "dump de LSASS"}
+    - {id: C, parent: R, nom: "SeImpersonate", sous: "Potato, jusqu'à SYSTEM"}
+    - {id: D, parent: R, nom: "SeLoadDriver", sous: "charge un pilote"}
+    - {id: E, parent: R, nom: "SeTakeOwnership", sous: "prend tous les fichiers"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

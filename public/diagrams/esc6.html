@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>esc6 · Séquence</title>
+  <title>esc6 · Organigramme</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -194,13 +194,13 @@
 </head>
 <body>
   <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
-    <h1>ESC6 — le SAN libre pour tous les modèles</h1>
+    <p class="eyebrow">Organigramme · Attaques Active Directory</p>
+    <h1>ESC6 — le réglage global de la CA</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc6-title esc6-desc">
-        <title id="esc6-title">ESC6 — le SAN libre pour tous les modèles</title>
-        <desc id="esc6-desc">Séquence d&#x27;une attaque ESC6 : la CA accepte un SAN fourni par l&#x27;inscrit sur toutes les demandes, l&#x27;attaquant demande un certificat ordinaire avec l&#x27;UPN de l&#x27;administrateur dans le SAN, reçoit le certificat, puis s&#x27;authentifie en PKINIT.
+<svg viewBox="0 0 960 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc6-title esc6-desc">
+        <title id="esc6-title">ESC6 — le réglage global de la CA</title>
+        <desc id="esc6-desc">Le drapeau EDITF_ATTRIBUTESUBJECTALTNAME2 sur l&#x27;autorité de certification, le droit d&#x27;inscription sur un modèle client, et le certificat au nom de n&#x27;importe qui qui en résulte.
 </desc>
         <defs>
           <pattern id="esc6-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,81 +211,60 @@
           <marker id="esc6-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#esc6-dots)" opacity="0.55"/>
+        <rect width="960" height="552" fill="#212121"/>
+        <rect width="960" height="552" fill="url(#esc6-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="352" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="184" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="244" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="312" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : réglage de la CA : EDITF_ATTRIBUTESUBJECTALTNAME2 actif">
-  <path d="M 124 168 L 192 168 L 192 196 L 124 196" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
-  <rect x="200" y="174" width="129" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="183" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">DRAPEAU CA : SAN LIBRE</text>
-  <text x="124" y="154" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">un réglage global, aucun modèle ne compense</text>
-  <path d="M 234 158 Q 195 164 156 166" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="168" r="2" fill="#dadada"/>
+<line x1="40" y1="460" x2="920" y2="460" stroke="rgba(218,218,218,0.12)" stroke-width="0.8"/>
+<text x="40" y="487" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="148" y1="483" x2="176" y2="483" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
+<text x="184" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Étape</text>
+<line x1="248" y1="483" x2="276" y2="483" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc6-arrow-accent)"/>
+<text x="284" y="487" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ce qu&#x27;on obtient</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : EDITF_ATTRIBUTESUBJECTALTNAME2 puis un drapeau sur la CA, hérité de Windows 2000 puis réglage global : aucun modèle ne peut le compenser">
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="#212121"/>
+  <rect x="80" y="48" width="320" height="56" rx="28" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
+  <text x="240" y="71" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">EDITF_ATTRIBUTESUBJECTALTNAME2</text>
+  <text x="240" y="87" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">un drapeau sur la CA, hérité de Windows 2000</text>
+  <text x="432" y="81" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">réglage global : aucun modèle ne peut le compenser</text>
+  <circle cx="406" cy="76" r="2" fill="#dadada"/>
+  <path d="M 412 76 Q 418 66 424 76" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : demande sur un modèle ordinaire, avec l&#x27;UPN de l&#x27;administrateur dans le SAN">
-  <line x1="124" y1="248" x2="472" y2="248" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc6-arrow-accent)"/>
-  <rect x="239" y="232" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="242" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CSR · SAN = UPN ADMIN</text>
-  <text x="464" y="214" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">n&#x27;importe quel modèle</text>
-  <path d="M 360 220 Q 405 234 450 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="248" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Inscription sur un modèle client puis n&#x27;importe lequel, avec un compte ordinaire puis le prérequis : le droit d&#x27;inscrire sur un modèle client">
+  <path d="M 240 104 V 160" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
+  <text x="252" y="138" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">AVEC</text>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="160" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="183" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Inscription sur un modèle client</text>
+  <text x="240" y="199" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">n&#x27;importe lequel, avec un compte ordinaire</text>
+  <text x="432" y="193" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">le prérequis : le droit d&#x27;inscrire sur un modèle client</text>
+  <circle cx="406" cy="188" r="2" fill="#dadada"/>
+  <path d="M 412 188 Q 418 178 424 188" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : la CA émet le certificat : le SAN est accepté">
-  <line x1="476" y1="276" x2="128" y2="276" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc6-arrow)"/>
-  <rect x="252" y="260" width="96" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="270" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERTIFICAT ADMIN</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Le nom vient de la demande puis la CA ne le compare pas à l&#x27;identité puis la recette ESC1, sans besoin de modèle vulnérable">
+  <path d="M 240 216 V 272" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
+  <text x="252" y="250" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">DONNE</text>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="272" width="320" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
+  <text x="240" y="295" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Le nom vient de la demande</text>
+  <text x="240" y="311" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">la CA ne le compare pas à l&#x27;identité</text>
+  <text x="432" y="305" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">la recette ESC1, sans besoin de modèle vulnérable</text>
+  <circle cx="406" cy="300" r="2" fill="#dadada"/>
+  <path d="M 412 300 Q 418 290 424 300" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : PKINIT avec le certificat">
-  <line x1="124" y1="316" x2="832" y2="316" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
-  <rect x="255" y="300" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="310" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REQ · PKINIT</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Certificat au nom de n&#x27;importe qui puis PKINIT ou Schannel puis correspondance forte non appliquée, ou RC4 accepté, ou Schannel">
+  <path d="M 240 328 V 384" fill="none" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc6-arrow-accent)"/>
+  <text x="252" y="362" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">RESULTAT</text>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="#212121"/>
+  <rect x="80" y="384" width="320" height="56" rx="6" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="240" y="407" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Certificat au nom de n&#x27;importe qui</text>
+  <text x="240" y="423" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PKINIT ou Schannel</text>
+  <text x="432" y="417" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">correspondance forte non appliquée, ou RC4 accepté, ou Schannel</text>
+  <circle cx="406" cy="412" r="2" fill="#dadada"/>
+  <path d="M 412 412 Q 418 402 424 412" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
-        <g data-motion-item data-step="4" aria-label="Étape 4 : le TGT de l&#x27;administrateur arrive">
-  <line x1="836" y1="344" x2="128" y2="344" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc6-arrow-accent)"/>
-  <rect x="247" y="328" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="338" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP · TGT ADMIN</text>
-        </g>
-
-<rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="48" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="56" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="72" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="120" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="120" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">droit d&#x27;inscription</text>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="408" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="416" y="80" width="28" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="430" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CA</text>
-<text x="480" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CA d&#x27;entreprise</text>
-<text x="480" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">SAN libre</text>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="768" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="776" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="792" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PKINIT · KDC</text>
-
-<line x1="48" y1="352" x2="912" y2="352" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="368" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="388" x2="76" y2="388" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
-<text x="84" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="388" x2="186" y2="388" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc6-arrow)"/>
-<text x="194" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="388" x2="296" y2="388" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc6-arrow-accent)"/>
-<text x="304" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Certificat admin</text>
-<path d="M 422 384 L 434 384 L 434 392 L 422 392" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc6-arrow)"/>
-<text x="442" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réglage de la CA</text>
-<rect x="560" y="378" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="572" y="391" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>

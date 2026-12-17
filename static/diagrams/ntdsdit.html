@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ntdsdit · Séquence</title>
+  <title>ntdsdit · Étapes</title>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2160ms;
+      --motion-total: 2880ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,14 +193,14 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="3" data-step-current="3" data-frame="static" data-static-frame="complete">
-    <p class="eyebrow">Séquence · Attaques Active Directory</p>
+  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
+    <p class="eyebrow">Étapes · Attaques Active Directory</p>
     <h1>ntds.dit — la base des mots de passe</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ntdsdit-title ntdsdit-desc">
+<svg viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ntdsdit-title ntdsdit-desc">
         <title id="ntdsdit-title">ntds.dit — la base des mots de passe</title>
-        <desc id="ntdsdit-desc">Séquence d&#x27;une extraction de ntds.dit : l&#x27;attaquant administrateur crée un cliché instantané sur le contrôleur de domaine, copie la base et la ruche SYSTEM, puis extrait tous les hashes hors ligne avec secretsdump.
+        <desc id="ntdsdit-desc">Quatre étapes sans toucher au réseau : un accès administrateur au contrôleur, un cliché instantané, deux fichiers, et une extraction hors ligne.
 </desc>
         <defs>
           <pattern id="ntdsdit-dots" width="22" height="22" patternUnits="userSpaceOnUse">
@@ -211,58 +211,50 @@
           <marker id="ntdsdit-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#ntdsdit-dots)" opacity="0.55"/>
+        <rect width="960" height="240" fill="#212121"/>
+        <rect width="960" height="240" fill="url(#ntdsdit-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="284" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="284" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="116" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-        <g data-motion-item data-step="1" aria-label="Étape 1 : création d&#x27;un cliché instantané pour lire la base verrouillée">
-  <line x1="244" y1="168" x2="712" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#ntdsdit-arrow)"/>
-  <rect x="413" y="152" width="134" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VSS · CLICHÉ INSTANTANÉ</text>
+        <g data-motion-item data-step="1" aria-label="Étape 1 : Administrateur d&#x27;un DC — ou accès à une — sauvegarde du contrôleur">
+  <rect x="40" y="72" width="220" height="48" fill="rgba(218,218,218,0.05)"/>
+  <circle cx="150" cy="96" r="36" fill="#212121"/>
+  <circle cx="150" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="150" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">01</text>
+  <text x="150" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Administrateur d&#x27;un DC</text>
+  <text x="150" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ou accès à une</text>
+  <text x="150" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">sauvegarde du contrôleur</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : copie de la base et de la ruche SYSTEM : les deux ensemble suffisent">
-  <line x1="716" y1="196" x2="248" y2="196" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#ntdsdit-arrow-accent)"/>
-  <rect x="408" y="180" width="145" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="190" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">COPIE · NTDS.DIT + SYSTEM</text>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : Cliché instantané — vssadmin, wbadmin, ou — ntdsutil en mode IFM">
+  <rect x="260" y="72" width="220" height="48" fill="rgba(218,218,218,0.09)"/>
+  <circle cx="370" cy="96" r="36" fill="#212121"/>
+  <circle cx="370" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="370" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">02</text>
+  <text x="370" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Cliché instantané</text>
+  <text x="370" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">vssadmin, wbadmin, ou</text>
+  <text x="370" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ntdsutil en mode IFM</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : extraction hors ligne de tous les hashes avec secretsdump en mode LOCAL">
-  <path d="M 244 248 L 312 248 L 312 276 L 244 276" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#ntdsdit-arrow)"/>
-  <rect x="320" y="254" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="324" y="263" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SECRETDUMP HORS LIGNE</text>
-  <text x="244" y="234" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">la clé de chiffrement est dans SYSTEM</text>
-  <path d="M 354 238 Q 315 244 276 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="276" cy="248" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : Deux fichiers — ntds.dit, la base, et — la ruche SYSTEM, sa clé">
+  <rect x="480" y="72" width="220" height="48" fill="rgba(66,165,245,0.10)"/>
+  <line x1="480" y1="72" x2="700" y2="72" stroke="#42a5f5" stroke-width="1"/>
+  <line x1="480" y1="120" x2="700" y2="120" stroke="#42a5f5" stroke-width="1"/>
+  <circle cx="590" cy="96" r="36" fill="#212121"/>
+  <circle cx="590" cy="96" r="36" fill="rgba(66,165,245,0.10)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="590" y="100" fill="#42a5f5" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">03</text>
+  <text x="590" y="168" fill="#42a5f5" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Deux fichiers</text>
+  <text x="590" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ntds.dit, la base, et</text>
+  <text x="590" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">la ruche SYSTEM, sa clé</text>
         </g>
-
-<rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="168" y="72" width="144" height="56" rx="6" fill="rgba(139,148,158,0.10)" stroke="#a3abb5" stroke-width="1"/>
-<rect x="176" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(163,171,181,0.40)" stroke-width="0.8"/>
-<text x="192" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OPS</text>
-<text x="240" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Attaquant</text>
-<text x="240" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">admin du DC</text>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="#212121"/>
-<rect x="648" y="72" width="144" height="56" rx="6" fill="rgba(218,218,218,0.03)" stroke="rgba(218,218,218,0.30)" stroke-width="1"/>
-<rect x="656" y="80" width="32" height="12" rx="2" fill="transparent" stroke="rgba(218,218,218,0.22)" stroke-width="0.8"/>
-<text x="672" y="89" fill="#a3abb5" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KDC</text>
-<text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
-<text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">VSS · ntds.dit</text>
-
-<line x1="48" y1="284" x2="912" y2="284" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="300" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="320" x2="76" y2="320" stroke="#8b949e" stroke-width="1.2" marker-end="url(#ntdsdit-arrow)"/>
-<text x="84" y="323" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="320" x2="186" y2="320" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#ntdsdit-arrow-accent)"/>
-<text x="194" y="323" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La base complète</text>
-<path d="M 312 316 L 324 316 L 324 324 L 312 324" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#ntdsdit-arrow)"/>
-<text x="332" y="323" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Extraction hors ligne</text>
-<rect x="474" y="310" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="486" y="323" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : Hors ligne — secretsdump, sans réseau : — tous les hashes du domaine">
+  <rect x="700" y="72" width="220" height="48" fill="rgba(218,218,218,0.09)"/>
+  <circle cx="810" cy="96" r="36" fill="#212121"/>
+  <circle cx="810" cy="96" r="36" fill="none" stroke="rgba(218,218,218,0.45)" stroke-width="1"/>
+  <text x="810" y="100" fill="#8b949e" font-size="11" font-weight="500" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">04</text>
+  <text x="810" y="168" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Hors ligne</text>
+  <text x="810" y="192" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">secretsdump, sans réseau :</text>
+  <text x="810" y="210" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tous les hashes du domaine</text>
+        </g>
       </svg>
     </div>
-    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir la séquence →</p>
+    <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
 
     <div data-motion-controls role="group" aria-label="Contrôles de lecture du diagramme">
       <button type="button" data-motion-action="prev">Précédent</button>
@@ -271,7 +263,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>3</span> sur 3</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

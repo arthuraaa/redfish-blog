@@ -3,30 +3,18 @@ accroche: >
   Quand un nom ne se résout pas par DNS, Windows demande au voisinage : LLMNR, NBT-NS, mDNS. On
   répond « c'est moi » à la place du vrai serveur, et le poste s'authentifie chez nous de lui-même.
 diagramme:
-  titre: "Empoisonnement LLMNR — « c'est moi, PARTAGE01 »"
+  kind: couches
+  titre: "LLMNR, NBT-NS, mDNS — trois secours qui n'authentifient personne"
   description: >
-    Séquence d'un empoisonnement LLMNR : le poste cherche le nom PARTAGE01, l'attaquant répond en
-    premier, le poste s'authentifie en NTLM chez l'attaquant, puis le NetNTLMv2 est cassé hors
-    ligne ou relayé.
-  acteurs:
-    - {id: P, nom: Poste, sous: "utilisateur connecté", tag: VICTIME, type: cible}
-    - {id: A, nom: Attaquant, sous: "Responder", tag: OPS, type: input}
-  légende:
-    butin: "NetNTLMv2 récolté"
-    locale: "Casser ou relayer"
-  etapes:
-    - {etape: 1, de: P, a: A, message: "LLMNR · QUI EST PARTAGE01", note: "le poste demande au voisinage qui est PARTAGE01, faute de réponse DNS"}
-    - {etape: 2, de: A, a: P, message: "MOI · PARTAGE01", type: reponse, rapproche: true, note: "l'attaquant répond le premier : c'est lui, PARTAGE01"}
-    - {etape: 3, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, encart: "le poste s'authentifie tout seul", note: "le poste tente d'ouvrir le partage et s'authentifie en NTLM chez l'attaquant"}
-    - etape: 4
-      note: "le NetNTLMv2 part au cassage hors ligne, ou au relais vers un autre service"
-      fragment:
-        operateur: ALT
-        acteurs: [P, A]
-        gardes: ["[casser hors ligne]", "[relais · ldap]"]
-        regions:
-          - [{etape: 5, local: A, message: "CRACK V2", note: "cassage hors ligne du NetNTLMv2 avec un dictionnaire"}]
-          - [{etape: 6, local: A, message: RELAIS, note: "relais de la négociation vers LDAP ou une CA — voir les fiches relais"}]
+    Quand un poste cherche un nom, il interroge d'abord son cache puis le DNS ; à défaut, trois
+    protocoles de multidiffusion où le premier à répondre gagne, sans aucune preuve d'identité.
+  sens: "LE POSTE CHERCHE LE NOM · CACHE, PUIS DNS · À DÉFAUT, LA MULTIDIFFUSION"
+  couches:
+    - {index: "01", nom: "Cache et fichier hosts", sous: "une réponse déjà connue suffit"}
+    - {index: "02", nom: "DNS", sous: "le serveur du domaine répond, lui, de façon fiable", focal: true}
+    - {index: "03", nom: "LLMNR", tag: "SANS AUTH", sous: "en multidiffusion : le premier qui répond gagne"}
+    - {index: "04", nom: "NBT-NS", tag: "SANS AUTH", sous: "les anciens noms NetBIOS, mêmes règles"}
+    - {index: "05", nom: "mDNS", tag: "SANS AUTH", sous: "noms en .local, mêmes règles"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

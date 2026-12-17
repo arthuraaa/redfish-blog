@@ -4,21 +4,16 @@ accroche: >
   DPAPI au nom de la machine. Administrateur du poste, on les déchiffre : le compte NAA en sort —
   souvent administrateur local partout.
 diagramme:
+  kind: etapes
   titre: NAA — les secrets du client SCCM
   description: >
-    Séquence d'une extraction de NAA : l'attaquant administrateur local lit la configuration du
-    client SCCM dans WMI, récupère les secrets chiffrés, puis les déchiffre avec DPAPI pour
-    obtenir le compte NAA.
-  acteurs:
-    - {id: A, nom: Attaquant, sous: "admin local", tag: OPS, type: input}
-    - {id: P, nom: Poste, sous: "client SCCM", tag: CIBLE, type: cible}
-  légende:
-    butin: "Compte NAA chiffré"
-    locale: "Déchiffrement"
+    Quatre étapes depuis un client SCCM où l'on est administrateur local : lire la stratégie dans
+    WMI, prendre les secrets chiffrés, les déchiffrer par DPAPI avec la clé de la machine.
   etapes:
-    - {etape: 1, de: A, a: P, message: "WMI · ACTUALCONFIG", encart: "root\\ccm\\policy\\Machine", note: "lecture de la classe CCM_NetworkAccessAccount dans la stratégie résolue du client"}
-    - {etape: 2, de: P, a: A, message: "NAA · DPAPI", type: butin, rapproche: true, note: "les secrets NAA arrivent chiffrés par DPAPI machine"}
-    - {etape: 3, local: A, message: "DÉCHIFFRER · DPAPI", encart: "la clé maîtresse est celle de SYSTEM", note: "déchiffrement avec SharpDPAPI / SharpSCCM : le compte NAA en clair"}
+    - {titre: "Admin local du client", description: ["sur un client SCCM"]}
+    - {titre: "Lire la stratégie WMI", description: ["root\\ccm\\policy : les", "secrets chiffrés"]}
+    - {titre: "Déchiffrer par DPAPI", description: ["la clé est celle de la", "machine : la tienne"], focal: true}
+    - {titre: "Le compte NAA", description: ["blob 00 00 0E 0E :", "le NAA est la machine"]}
 sections:
   - titre: Pourquoi ça marche
     texte: >
