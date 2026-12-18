@@ -367,7 +367,7 @@
           filtres.forEach(function (v) {
             if (ok) return;
             if (v.indexOf('proto:') === 0) ok = (r.proto || []).indexOf(v.slice(6)) !== -1;
-            else ok = (r.outils || []).indexOf(v.slice(7)) !== -1;
+            else ok = (r.outils || []).indexOf(v.slice(6)) !== -1;
           });
           return ok;
         }).slice(0, 30);
