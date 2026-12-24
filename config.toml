@@ -1,7 +1,7 @@
 baseurl = "https://www.axolol.fr/"
 title = "RedFish"
 theme = "hugo-coder"
-languagecode = "fr"
+locale = "fr"
 defaultcontentlanguage = "fr"
 
 [pagination]
