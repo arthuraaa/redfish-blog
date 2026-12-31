@@ -1,8 +1,8 @@
 {{- $d := hugo.Data.attaquesAd -}}
 {{- if $d -}}
 {{- /* Cloudflare réécrit tout nom@domaine (même dans <code>) en lien d'obfuscation d'e-mail ; un <span> vide après l'arobase casse le motif sans changer le rendu ni le copier-coller. */ -}}
-{{- $re := "([A-Za-z0-9._$-]+)@([A-Za-z0-9.-]+\\.[A-Za-z0-9]{2,})" -}}
-{{- $rep := `${1}@<span class="ad-a"></span>${2}` -}}
+{{- $re := "@([A-Za-z0-9][A-Za-z0-9.-]*\\.[A-Za-z0-9]{2,})" -}}
+{{- $rep := `@<span class="ad-a"></span>${1}` -}}
 <style>
   .ad-tabs { --ad-fond: #fff; --ad-fond-2: #f1f3f5; --ad-texte: #212121; --ad-sourd: #5a626b; --ad-bord: #c5ccd3; --ad-accent: #0b6fbd; --ad-accent-fond: rgba(11,111,189,.10); --ad-alerte: #a34e2a; margin: 1.75rem 0 2.5rem; }
   body.colorscheme-dark .ad-tabs { --ad-fond: #212121; --ad-fond-2: #2b2b2b; --ad-texte: #dadada; --ad-sourd: #8b949e; --ad-bord: #454b52; --ad-accent: #42a5f5; --ad-accent-fond: rgba(66,165,245,.13); --ad-alerte: #d08a5f; }
