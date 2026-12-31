@@ -198,7 +198,7 @@
     <h1>ESC8 — relais NTLM jusqu&#x27;au certificat</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc8-title esc8-desc">
+<svg viewBox="0 0 960 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="esc8-title esc8-desc">
         <title id="esc8-title">ESC8 — relais NTLM jusqu&#x27;au certificat</title>
         <desc id="esc8-desc">Séquence d&#x27;une attaque ESC8 : l&#x27;attaquant force SRV02 à s&#x27;authentifier, relaie les messages NTLM vers l&#x27;interface HTTP d&#x27;inscription de la CA, et reçoit un certificat au nom de SRV02.
 </desc>
@@ -211,15 +211,15 @@
           <marker id="esc8-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="560" fill="#212121"/>
-        <rect width="960" height="560" fill="url(#esc8-dots)" opacity="0.55"/>
+        <rect width="960" height="644" fill="#212121"/>
+        <rect width="960" height="644" fill="url(#esc8-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="120" y1="128" x2="120" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
 <rect x="116" y="208" width="8" height="208" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="288" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="288" width="8" height="208" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="324" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="288" width="8" height="244" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : coercition — SRV02 s&#x27;authentifie en NTLM vers l&#x27;attaquant">
   <line x1="476" y1="212" x2="128" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc8-arrow)"/>
   <rect x="279" y="196" width="42" height="12" rx="2" fill="#212121"/>
@@ -257,14 +257,22 @@
   <line x1="484" y1="464" x2="832" y2="464" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc8-arrow)"/>
   <rect x="599" y="448" width="123" height="12" rx="2" fill="#212121"/>
   <text x="660" y="458" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTICATE · RELAYÉ</text>
+  <rect x="597" y="470" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="478.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">réponse NTLMv2 de SRV02</text>
   <text x="824" y="430" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la réponse NTLMv2 part telle quelle</text>
   <path d="M 720 436 Q 765 450 810 462" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="810" cy="464" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : la CA émet un certificat au nom de SRV02 : une identité complète">
-  <line x1="836" y1="492" x2="488" y2="492" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc8-arrow-accent)"/>
-  <rect x="612" y="476" width="96" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="486" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERTIFICAT SRV02</text>
+  <line x1="836" y1="528" x2="488" y2="528" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc8-arrow-accent)"/>
+  <rect x="612" y="512" width="96" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="522" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERTIFICAT SRV02</text>
+  <rect x="617" y="534" width="86" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="542.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">au nom de SRV02</text>
+  <rect x="690" y="550" width="136" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="758" y="564" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">croit parler à SRV02</text>
+  <rect x="494" y="550" width="178" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="583" y="564" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">certificat de SRV02 en main</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -286,16 +294,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">CA d&#x27;entreprise</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">HTTP · certsrv</text>
 
-<line x1="48" y1="500" x2="912" y2="500" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="516" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="536" x2="76" y2="536" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc8-arrow)"/>
-<text x="84" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="536" x2="186" y2="536" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc8-arrow)"/>
-<text x="194" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="536" x2="296" y2="536" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc8-arrow-accent)"/>
-<text x="304" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Certificat de la victime</text>
-<rect x="461" y="526" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="473" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="584" x2="912" y2="584" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="600" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="620" x2="76" y2="620" stroke="#8b949e" stroke-width="1.2" marker-end="url(#esc8-arrow)"/>
+<text x="84" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="620" x2="186" y2="620" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#esc8-arrow)"/>
+<text x="194" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="620" x2="296" y2="620" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#esc8-arrow-accent)"/>
+<text x="304" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Certificat de la victime</text>
+<rect x="461" y="610" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="473" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

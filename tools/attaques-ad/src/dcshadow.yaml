@@ -15,9 +15,9 @@ diagramme:
   légende:
     butin: "Objet modifié en place"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "ENREGISTRER · FAUX DC", encart: "un enregistrement SRV pour le faux DC", note: "enregistrement DNS du faux contrôleur de domaine, pour que la réplication aboutisse"}
-    - {etape: 2, de: A, a: DC, message: "RÉPLIQUER · MODIFICATION", encart: "la modification passe pour une réplication", note: "pousse de la modification choisie (SID History, mot de passe) comme une réplication légitime"}
-    - {etape: 3, de: DC, a: A, message: OBJET MODIFIÉ, type: butin, rapproche: true, note: "l'objet est modifié dans l'annuaire, et se propage aux autres DC"}
+    - {etape: 1, de: A, a: DC, message: "ENREGISTRER · FAUX DC", encart: "un enregistrement SRV pour le faux DC", charge: "un enregistrement SRV", etats: [{"acteur": "DC", "texte": "prend le faux pour un DC"}], note: "enregistrement DNS du faux contrôleur de domaine, pour que la réplication aboutisse"}
+    - {etape: 2, de: A, a: DC, message: "RÉPLIQUER · MODIFICATION", encart: "la modification passe pour une réplication", charge: "modification · déguisée en réplication", note: "pousse de la modification choisie (SID History, mot de passe) comme une réplication légitime"}
+    - {etape: 3, de: DC, a: A, message: OBJET MODIFIÉ, type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "annuaire réécrit", "focal": true}], note: "l'objet est modifié dans l'annuaire, et se propage aux autres DC"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

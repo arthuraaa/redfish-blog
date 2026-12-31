@@ -16,11 +16,11 @@ diagramme:
   légende:
     butin: "Hash de l'enfant"
   etapes:
-    - {etape: 1, de: A, a: DCE, message: DCSYNC, note: "DCSync sur le domaine enfant — l'attaquant en est admin"}
-    - {etape: 2, de: DCE, a: A, message: HASH KRBTGT ENFANT, type: butin, rapproche: true, note: "le hash krbtgt de l'enfant arrive"}
-    - {etape: 3, local: A, message: "FORGE · EXTRA SID", encart: "SID History : un groupe du parent", note: "forge d'un TGT d'enfant avec un SID History pointant sur un groupe privilégié du parent"}
+    - {etape: 1, de: A, a: DCE, message: DCSYNC, charge: "hash krbtgt de l'enfant", note: "DCSync sur le domaine enfant — l'attaquant en est admin"}
+    - {etape: 2, de: DCE, a: A, message: HASH KRBTGT ENFANT, type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "clé de l'enfant en main", "focal": true}], note: "le hash krbtgt de l'enfant arrive"}
+    - {etape: 3, local: A, message: "FORGE · EXTRA SID", encart: "SID History : un groupe du parent", etats: [{"acteur": "A", "texte": "SID du parent dans le PAC"}], note: "forge d'un TGT d'enfant avec un SID History pointant sur un groupe privilégié du parent"}
     - {etape: 4, de: A, a: DCP, message: TGS-REQ, note: "demande de ticket de service au domaine parent avec le TGT forgé"}
-    - {etape: 5, de: DCP, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le parent délivre un ticket : le SID History est accepté"}
+    - {etape: 5, de: DCP, a: A, message: TGS-REP, type: reponse, rapproche: true, etats: [{"acteur": "DCP", "texte": "croit à un groupe du parent"}], note: "le parent délivre un ticket : le SID History est accepté"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

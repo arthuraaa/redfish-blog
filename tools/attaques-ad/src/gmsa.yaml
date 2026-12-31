@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Hash du service"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "MEMBRES ← A", encart: "GenericWrite sur le gMSA", note: "écriture de msDS-GroupMSAMembership : l'attaquant s'ajoute aux comptes autorisés"}
-    - {etape: 2, de: A, a: DC, message: "MSDS-MANAGEDPASSWORD", note: "lecture de l'attribut msDS-ManagedPassword du gMSA"}
-    - {etape: 3, de: DC, a: A, message: "BLOB → HASH NTLM", type: butin, rapproche: true, note: "le blob chiffré arrive : il donne le mot de passe, donc le hash NTLM du service"}
-    - {etape: 4, de: A, a: SQL, message: "MSSQL · SVC-SQL", note: "authentification en tant que compte de service sur SQL01"}
+    - {etape: 1, de: A, a: DC, message: "MEMBRES ← A", encart: "GenericWrite sur le gMSA", charge: "mon compte ajouté aux membres", etats: [{"acteur": "DC", "texte": "gMSA maintenant lisible"}], note: "écriture de msDS-GroupMSAMembership : l'attaquant s'ajoute aux comptes autorisés"}
+    - {etape: 2, de: A, a: DC, message: "MSDS-MANAGEDPASSWORD", charge: "attribut msDS-ManagedPassword", note: "lecture de l'attribut msDS-ManagedPassword du gMSA"}
+    - {etape: 3, de: DC, a: A, message: "BLOB → HASH NTLM", type: butin, rapproche: true, charge: "blob → hash NTLM de svc-sql", etats: [{"acteur": "A", "texte": "hash du gMSA en main", "focal": true}], note: "le blob chiffré arrive : il donne le mot de passe, donc le hash NTLM du service"}
+    - {etape: 4, de: A, a: SQL, message: "MSSQL · SVC-SQL", etats: [{"acteur": "SQL", "texte": "session svc-sql"}], note: "authentification en tant que compte de service sur SQL01"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

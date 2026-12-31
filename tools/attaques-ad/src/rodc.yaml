@@ -14,10 +14,10 @@ diagramme:
   légende:
     butin: "La clé krbtgt du RODC"
   etapes:
-    - {etape: 1, de: A, a: R, message: ADMIN LOCAL, note: "un RODC exposé dans une salle serveur mal gardée, ou un héritage d'admin oublié"}
-    - {etape: 2, de: A, a: R, message: DUMP NTDS, encart: "VSS sur le RODC", note: "la base locale ne contient que les comptes répliqués en mot de passe sur ce RODC"}
-    - {etape: 3, de: R, a: A, message: KRBGTGT N, type: butin, note: "la clé krbtgt numérotée du RODC (msDS-KrbTgtLink) — elle ne forge pas tout le domaine"}
-    - {etape: 4, de: A, a: R, message: TICKETS SITE, note: "tickets forgés pour les comptes dont le mot de passe est caché sur ce site"}
+    - {etape: 1, de: A, a: R, message: ADMIN LOCAL, etats: [{"acteur": "A", "texte": "admin du RODC"}], note: "un RODC exposé dans une salle serveur mal gardée, ou un héritage d'admin oublié"}
+    - {etape: 2, de: A, a: R, message: DUMP NTDS, encart: "VSS sur le RODC", charge: "base partielle du site", note: "la base locale ne contient que les comptes répliqués en mot de passe sur ce RODC"}
+    - {etape: 3, de: R, a: A, message: KRBGTGT N, type: butin, charge: "clé krbtgt numérotée", etats: [{"acteur": "A", "texte": "clé du site en main", "focal": true}], note: "la clé krbtgt numérotée du RODC (msDS-KrbTgtLink) — elle ne forge pas tout le domaine"}
+    - {etape: 4, de: A, a: R, message: TICKETS SITE, charge: "tickets pour les comptes cachés ici", note: "tickets forgés pour les comptes dont le mot de passe est caché sur ce site"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

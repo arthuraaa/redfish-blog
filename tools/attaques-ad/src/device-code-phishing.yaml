@@ -17,11 +17,11 @@ diagramme:
   légende:
     butin: "Jetons de la victime"
   etapes:
-    - {etape: 1, de: A, a: T, message: CODE DEMANDÉ, note: "l'attaquant demande un code d'appareil pour une app first-party, avec offline_access"}
-    - {etape: 2, de: T, a: A, message: CODE ÉMIS, type: reponse, rapproche: true, note: "un code court et l'URL de connexion d'appareil"}
-    - {etape: 3, de: A, a: V, message: LE CODE, encart: "mail, Teams, pièce jointe", note: "« saisissez ce code pour lire votre document » — l'URL est la bonne, c'est le code qui ment"}
-    - {etape: 4, de: V, a: T, message: APPROUVÉ, encart: "MFA validée par la victime", note: "la victime se connecte, répond à sa MFA, et approuve la demande"}
-    - {etape: 5, de: T, a: A, message: JETONS, type: butin, note: "jetons de rafraîchissement et d'accès pour l'app de l'attaquant — durables"}
+    - {etape: 1, de: A, a: T, message: CODE DEMANDÉ, charge: "app first-party · offline_access", note: "l'attaquant demande un code d'appareil pour une app first-party, avec offline_access"}
+    - {etape: 2, de: T, a: A, message: CODE ÉMIS, type: reponse, rapproche: true, charge: "un code court + l'URL officielle", note: "un code court et l'URL de connexion d'appareil"}
+    - {etape: 3, de: A, a: V, message: LE CODE, encart: "mail, Teams, pièce jointe", charge: "le code · par mail ou Teams", note: "« saisissez ce code pour lire votre document » — l'URL est la bonne, c'est le code qui ment"}
+    - {etape: 4, de: V, a: T, message: APPROUVÉ, encart: "MFA validée par la victime", charge: "MFA validée par la victime", etats: [{"acteur": "V", "texte": "a saisi le code de l'attaquant"}], note: "la victime se connecte, répond à sa MFA, et approuve la demande"}
+    - {etape: 5, de: T, a: A, message: JETONS, type: butin, charge: "refresh + access · MFA incluse", etats: [{"acteur": "A", "texte": "jetons de la victime", "focal": true}], note: "jetons de rafraîchissement et d'accès pour l'app de l'attaquant — durables"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -198,7 +198,7 @@
     <h1>Relais NTLM vers LDAP — jusqu&#x27;au RBCD</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 692" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="relais-ldap-rbcd-title relais-ldap-rbcd-desc">
+<svg viewBox="0 0 960 884" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="relais-ldap-rbcd-title relais-ldap-rbcd-desc">
         <title id="relais-ldap-rbcd-title">Relais NTLM vers LDAP — jusqu&#x27;au RBCD</title>
         <desc id="relais-ldap-rbcd-desc">Séquence d&#x27;un relais NTLM vers LDAP : l&#x27;attaquant force SRV02 à s&#x27;authentifier (PetitPotam), relaie les messages NEGOTIATE, CHALLENGE et AUTHENTICATE vers le LDAP du contrôleur de domaine, puis profite de la session ouverte au nom de SRV02 pour écrire un RBCD en sa faveur.
 </desc>
@@ -211,73 +211,85 @@
           <marker id="relais-ldap-rbcd-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="692" fill="#212121"/>
-        <rect width="960" height="692" fill="url(#relais-ldap-rbcd-dots)" opacity="0.55"/>
+        <rect width="960" height="884" fill="#212121"/>
+        <rect width="960" height="884" fill="url(#relais-ldap-rbcd-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="632" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="632" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="632" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="208" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="420" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="288" width="8" height="260" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="824" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="824" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="824" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="280" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="612" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="312" width="8" height="380" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : coercition — PetitPotam force SRV02 à s&#x27;authentifier chez l&#x27;attaquant">
   <line x1="476" y1="212" x2="128" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
   <rect x="244" y="196" width="112" height="12" rx="2" fill="#212121"/>
   <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">COERCE · PETITPOTAM</text>
+  <rect x="220" y="218" width="161" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">SRV02 forcée de s&#x27;authentifier</text>
   <text x="136" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">on force la machine à s&#x27;authentifier chez nous</text>
   <path d="M 240 184 Q 195 198 150 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="150" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : SRV02 entame une authentification NTLM : NEGOTIATE">
-  <line x1="124" y1="252" x2="472" y2="252" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="271" y="236" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="246" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NEGOTIATE</text>
+  <line x1="124" y1="276" x2="472" y2="276" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="271" y="260" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="270" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NEGOTIATE</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : l&#x27;attaquant relaie le NEGOTIATE au LDAP du contrôleur de domaine">
-  <line x1="484" y1="292" x2="832" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="607" y="276" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NEGOTIATE · RELAYÉ</text>
+  <line x1="484" y1="316" x2="832" y2="316" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="607" y="300" width="107" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="310" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NEGOTIATE · RELAYÉ</text>
+  <rect x="690" y="338" width="136" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="758" y="352" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">croit parler à SRV02</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le contrôleur de domaine répond avec un CHALLENGE">
-  <line x1="836" y1="332" x2="488" y2="332" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="631" y="316" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="326" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CHALLENGE</text>
+  <line x1="836" y1="404" x2="488" y2="404" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="631" y="388" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="398" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CHALLENGE</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le CHALLENGE est relayé à SRV02">
-  <line x1="476" y1="372" x2="128" y2="372" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="271" y="356" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="366" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CHALLENGE</text>
+  <line x1="476" y1="444" x2="128" y2="444" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="271" y="428" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="438" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CHALLENGE</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : SRV02 calcule sa réponse : AUTHENTICATE">
-  <line x1="124" y1="412" x2="472" y2="412" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="263" y="396" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="406" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTICATE</text>
+  <line x1="124" y1="484" x2="472" y2="484" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="263" y="468" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="478" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTICATE</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : l&#x27;AUTHENTICATE est relayé au DC : la réponse NTLMv2 de SRV02 part telle quelle">
-  <line x1="484" y1="464" x2="832" y2="464" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="599" y="448" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="458" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTICATE · RELAYÉ</text>
-  <text x="824" y="430" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la réponse NTLMv2 de SRV02 part telle quelle au DC</text>
-  <path d="M 720 436 Q 765 450 810 462" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="464" r="2" fill="#dadada"/>
+  <line x1="484" y1="536" x2="832" y2="536" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="599" y="520" width="123" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="530" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTICATE · RELAYÉ</text>
+  <rect x="597" y="542" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="550.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">réponse NTLMv2 de SRV02</text>
+  <text x="824" y="502" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la réponse NTLMv2 de SRV02 part telle quelle au DC</text>
+  <path d="M 720 508 Q 765 522 810 534" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="810" cy="536" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : le DC valide : la session LDAP de l&#x27;attaquant est authentifiée comme SRV02">
-  <line x1="836" y1="504" x2="488" y2="504" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="623" y="488" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="498" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP BIND OK</text>
+  <line x1="836" y1="600" x2="488" y2="600" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="623" y="584" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="594" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP BIND OK</text>
+  <rect x="494" y="622" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="562" y="636" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">session LDAP en main</text>
         </g>
         <g data-motion-item data-step="6" aria-label="Étape 6 : écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV02 depuis la session relayée">
-  <line x1="484" y1="544" x2="832" y2="544" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#relais-ldap-rbcd-arrow-accent)"/>
-  <rect x="601" y="528" width="118" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="538" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP · ÉCRITURE RBCD</text>
+  <line x1="484" y1="688" x2="832" y2="688" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#relais-ldap-rbcd-arrow-accent)"/>
+  <rect x="601" y="672" width="118" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="682" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP · ÉCRITURE RBCD</text>
+  <rect x="597" y="694" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="702.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">mon SID écrit sur SRV02</text>
+  <rect x="134" y="710" width="76" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="172" y="724" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">m&#x27;autorise</text>
         </g>
         <g data-motion-item data-step="7" aria-label="Étape 7 : suite : S4U2Self puis S4U2Proxy pour obtenir un ticket d&#x27;administrateur sur SRV02">
-  <path d="M 484 596 L 552 596 L 552 624 L 484 624" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-  <rect x="560" y="602" width="69" height="12" rx="2" fill="#212121"/>
-  <text x="564" y="611" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">S4U · ADMIN</text>
-  <text x="484" y="582" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">puis S4U2Self et S4U2Proxy : voir l&#x27;attaque RBCD</text>
-  <path d="M 594 586 Q 555 592 516 594" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="516" cy="596" r="2" fill="#dadada"/>
+  <path d="M 484 788 L 552 788 L 552 816 L 484 816" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+  <rect x="560" y="794" width="69" height="12" rx="2" fill="#212121"/>
+  <text x="564" y="803" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">S4U · ADMIN</text>
+  <text x="484" y="774" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">puis S4U2Self et S4U2Proxy : voir l&#x27;attaque RBCD</text>
+  <path d="M 594 778 Q 555 784 516 786" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="516" cy="788" r="2" fill="#dadada"/>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -299,18 +311,18 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · 389</text>
 
-<line x1="48" y1="632" x2="912" y2="632" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="648" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="668" x2="76" y2="668" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-<text x="84" y="671" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="668" x2="186" y2="668" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-<text x="194" y="671" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="668" x2="296" y2="668" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#relais-ldap-rbcd-arrow-accent)"/>
-<text x="304" y="671" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Écriture dans la session volée</text>
-<path d="M 491 664 L 503 664 L 503 672 L 491 672" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
-<text x="511" y="671" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Suite de l&#x27;attaque</text>
-<rect x="639" y="658" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="651" y="671" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="824" x2="912" y2="824" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="840" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="860" x2="76" y2="860" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+<text x="84" y="863" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="860" x2="186" y2="860" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+<text x="194" y="863" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="860" x2="296" y2="860" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#relais-ldap-rbcd-arrow-accent)"/>
+<text x="304" y="863" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Écriture dans la session volée</text>
+<path d="M 491 856 L 503 856 L 503 864 L 491 864" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#relais-ldap-rbcd-arrow)"/>
+<text x="511" y="863" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Suite de l&#x27;attaque</text>
+<rect x="639" y="850" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="651" y="863" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

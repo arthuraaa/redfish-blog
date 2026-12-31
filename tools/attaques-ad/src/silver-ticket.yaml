@@ -32,14 +32,16 @@ diagramme:
       a: SRV
       message: "CIFS · EN TANT QU'ADMIN"
       type: butin
+      charge: "TGS forgé · sans passer par le KDC"
+      etats: [{acteur: DC, texte: "jamais contacté"}]
       note: "présentation du ticket forgé au service — le contrôleur de domaine n'est jamais contacté, donc aucun log 4768 ou 4769 côté DC"
-      note_lifeline: {acteur: DC, texte: "jamais contacté : aucun log 4768 ou 4769"}
     - etape: 4
       de: SRV
       a: A
       message: ACCÈS ACCORDÉ
       type: reponse
       rapproche: true
+      etats: [{acteur: A, texte: "admin aux yeux de SRV01", focal: true}]
       note: "le service ouvre le ticket avec sa propre clé et accorde l'accès"
 sections:
   - titre: Golden contre Silver

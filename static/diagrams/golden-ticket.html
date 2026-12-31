@@ -198,7 +198,7 @@
     <h1>Golden Ticket — forger le sésame du domaine</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="golden-ticket-title golden-ticket-desc">
+<svg viewBox="0 0 960 652" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="golden-ticket-title golden-ticket-desc">
         <title id="golden-ticket-title">Golden Ticket — forger le sésame du domaine</title>
         <desc id="golden-ticket-desc">Séquence d&#x27;une attaque Golden Ticket : l&#x27;attaquant récupère le hash du compte krbtgt par DCSync, forge un TGT pour un administrateur, le présente au contrôleur de domaine qui accepte de délivrer un ticket de service, puis accède au service en tant qu&#x27;administrateur.
 </desc>
@@ -211,14 +211,14 @@
           <marker id="golden-ticket-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="640" fill="#212121"/>
-        <rect width="960" height="640" fill="url(#golden-ticket-dots)" opacity="0.55"/>
+        <rect width="960" height="652" fill="#212121"/>
+        <rect width="960" height="652" fill="url(#golden-ticket-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="580" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="580" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="580" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="368" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="328" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="592" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="592" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="592" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="380" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="340" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : DCSync — l&#x27;attaquant se fait passer pour un contrôleur de domaine et réplique les hashes">
   <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
   <rect x="252" y="196" width="96" height="12" rx="2" fill="#212121"/>
@@ -228,43 +228,43 @@
   <circle cx="450" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="1" aria-label="Étape 1 : le hash du compte krbtgt arrive : c&#x27;est la clé du domaine">
-  <line x1="476" y1="240" x2="128" y2="240" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#golden-ticket-arrow-accent)"/>
-  <rect x="266" y="224" width="69" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="234" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HASH KRBTGT</text>
-  <rect x="252" y="246" width="96" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
-  <text x="300" y="254.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">la clé du domaine</text>
-  <rect x="134" y="262" width="124" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
-  <text x="196" y="276" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">clé krbtgt en main</text>
+  <line x1="476" y1="252" x2="128" y2="252" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#golden-ticket-arrow-accent)"/>
+  <rect x="266" y="236" width="69" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="246" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HASH KRBTGT</text>
+  <rect x="252" y="258" width="96" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="266.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">la clé du domaine</text>
+  <rect x="134" y="274" width="124" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="196" y="288" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">clé krbtgt en main</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : forge du TGT avec la clé krbtgt — n&#x27;importe quel nom, n&#x27;importe quels groupes, dix ans de validité">
-  <path d="M 124 340 L 192 340 L 192 368 L 124 368" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
-  <rect x="200" y="346" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="355" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">FORGE TGT</text>
-  <text x="124" y="326" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">n&#x27;importe quel nom, n&#x27;importe quels groupes, dix ans de validité</text>
-  <path d="M 234 330 Q 195 336 156 338" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="340" r="2" fill="#dadada"/>
-  <rect x="134" y="388" width="124" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
-  <text x="196" y="402" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">TGT forgé · 10 ans</text>
+  <path d="M 124 352 L 192 352 L 192 380 L 124 380" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
+  <rect x="200" y="358" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="367" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">FORGE TGT</text>
+  <text x="124" y="338" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">n&#x27;importe quel nom, n&#x27;importe quels groupes, dix ans de validité</text>
+  <path d="M 234 342 Q 195 348 156 350" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="156" cy="352" r="2" fill="#dadada"/>
+  <rect x="134" y="400" width="124" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="196" y="414" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">TGT forgé · 10 ans</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : demande de ticket de service avec le TGT forgé — le KDC le valide sans se poser de question">
-  <line x1="124" y1="468" x2="472" y2="468" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
-  <rect x="277" y="452" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="462" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
-  <rect x="230" y="474" width="141" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
-  <text x="300" y="482.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT forgé de toutes pièces</text>
-  <text x="464" y="434" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le KDC déchiffre un TGT qu&#x27;il n&#x27;a jamais émis, et le valide</text>
-  <path d="M 360 440 Q 405 454 450 466" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="468" r="2" fill="#dadada"/>
+  <line x1="124" y1="480" x2="472" y2="480" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
+  <rect x="277" y="464" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="474" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
+  <rect x="230" y="486" width="141" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="494.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT forgé de toutes pièces</text>
+  <text x="464" y="446" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le KDC déchiffre un TGT qu&#x27;il n&#x27;a jamais émis, et le valide</text>
+  <path d="M 360 452 Q 405 466 450 478" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="480" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le contrôleur de domaine délivre un vrai ticket de service">
-  <line x1="476" y1="532" x2="128" y2="532" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#golden-ticket-arrow)"/>
-  <rect x="277" y="516" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="526" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+  <line x1="476" y1="544" x2="128" y2="544" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#golden-ticket-arrow)"/>
+  <rect x="277" y="528" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="538" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : accès au service en tant qu&#x27;administrateur, avec un ticket de service parfaitement valide">
-  <line x1="124" y1="572" x2="838" y2="572" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
-  <rect x="263" y="556" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="566" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+  <line x1="124" y1="584" x2="838" y2="584" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
+  <rect x="263" y="568" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="578" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -286,18 +286,18 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cifs · svc-web</text>
 
-<line x1="48" y1="580" x2="912" y2="580" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="596" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="616" x2="76" y2="616" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
-<text x="84" y="619" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="616" x2="186" y2="616" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#golden-ticket-arrow)"/>
-<text x="194" y="619" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="616" x2="296" y2="616" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#golden-ticket-arrow-accent)"/>
-<text x="304" y="619" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé du domaine</text>
-<path d="M 427 612 L 439 612 L 439 620 L 427 620" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
-<text x="447" y="619" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="565" y="606" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="577" y="619" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="592" x2="912" y2="592" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="608" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="628" x2="76" y2="628" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
+<text x="84" y="631" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="628" x2="186" y2="628" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#golden-ticket-arrow)"/>
+<text x="194" y="631" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="628" x2="296" y2="628" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#golden-ticket-arrow-accent)"/>
+<text x="304" y="631" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé du domaine</text>
+<path d="M 427 624 L 439 624 L 439 632 L 427 632" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#golden-ticket-arrow)"/>
+<text x="447" y="631" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
+<rect x="565" y="618" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="577" y="631" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

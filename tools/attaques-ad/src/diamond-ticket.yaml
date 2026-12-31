@@ -18,11 +18,11 @@ diagramme:
     locale: "Réécriture"
   etapes:
     - {etape: 1, de: A, a: DC, message: AS-REQ, note: "demande d'un TGT parfaitement légitime pour son propre compte"}
-    - {etape: 2, de: DC, a: A, message: AS-REP, type: reponse, rapproche: true, note: "le TGT légitime arrive, scellé avec la clé krbtgt"}
+    - {etape: 2, de: DC, a: A, message: AS-REP, type: reponse, rapproche: true, charge: "TGT légitime", etats: [{"acteur": "A", "texte": "un vrai TGT en main"}], note: "le TGT légitime arrive, scellé avec la clé krbtgt"}
     - {etape: 3, local: A, message: "RÉÉCRIRE LE PAC", encart: "PAC corrigé, puis scellé avec la clé AES", note: "déchiffrement du TGT avec la clé AES de krbtgt, réécriture du PAC, scellage de nouveau"}
-    - {etape: 4, de: A, a: DC, message: TGS-REQ, note: "demande de ticket de service avec le TGT modifié"}
-    - {etape: 5, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, note: "le KDC délivre un ticket de service sans se douter de rien"}
-    - {etape: 6, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, note: "ouverture de session en tant qu'administrateur"}
+    - {etape: 4, de: A, a: DC, message: TGS-REQ, charge: "TGT au PAC réécrit", note: "demande de ticket de service avec le TGT modifié"}
+    - {etape: 5, de: DC, a: A, message: TGS-REP, type: reponse, rapproche: true, etats: [{"acteur": "DC", "texte": "ne voit rien"}], note: "le KDC délivre un ticket de service sans se douter de rien"}
+    - {etape: 6, de: A, a: SRV, message: "CIFS · ADMIN", type: butin, etats: [{"acteur": "A", "texte": "admin du domaine", "focal": true}], note: "ouverture de session en tant qu'administrateur"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -21,6 +21,7 @@ diagramme:
       de: A
       a: V
       message: "COERCE · PETITPOTAM"
+      charge: "SRV02 forcée de s'authentifier"
       encart: "on force la machine à s'authentifier chez nous"
       note: "coercition — PetitPotam force SRV02 à s'authentifier chez l'attaquant"
     - etape: 2
@@ -32,6 +33,7 @@ diagramme:
       de: A
       a: DC
       message: "NEGOTIATE · RELAYÉ"
+      etats: [{"acteur": "DC", "texte": "croit parler à SRV02"}]
       note: "l'attaquant relaie le NEGOTIATE au LDAP du contrôleur de domaine"
     - etape: 3
       de: DC
@@ -54,18 +56,22 @@ diagramme:
       de: A
       a: DC
       message: "AUTHENTICATE · RELAYÉ"
+      charge: "réponse NTLMv2 de SRV02"
       encart: "la réponse NTLMv2 de SRV02 part telle quelle au DC"
       note: "l'AUTHENTICATE est relayé au DC : la réponse NTLMv2 de SRV02 part telle quelle"
     - etape: 5
       de: DC
       a: A
       message: "LDAP BIND OK"
+      etats: [{"acteur": "A", "texte": "session LDAP en main", "focal": true}]
       type: reponse
       note: "le DC valide : la session LDAP de l'attaquant est authentifiée comme SRV02"
     - etape: 6
       de: A
       a: DC
       message: "LDAP · ÉCRITURE RBCD"
+      charge: "mon SID écrit sur SRV02"
+      etats: [{"acteur": "V", "texte": "m'autorise"}]
       type: butin
       note: "écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV02 depuis la session relayée"
     - etape: 7

@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Ticket d'admin pour SRV01"
   etapes:
-    - {etape: 1, local: A, message: "COMPROMETTRE SVC-WEB", encart: "mot de passe ou clé du compte délégataire", note: "compromission du compte de service configuré en délégation contrainte"}
-    - {etape: 2, de: A, a: DC, message: S4U2SELF, encart: "un ticket pour « admin », sans mot de passe", note: "S4U2Self — demande d'un ticket pour l'administrateur vers le compte compromis"}
-    - {etape: 3, de: A, a: DC, message: S4U2PROXY, encart: "le KDC vérifie la liste du compte", note: "S4U2Proxy — le KDC vérifie msDS-AllowedToDelegateTo : le SPN de SRV01 y est"}
-    - {etape: 3, de: DC, a: A, message: "TICKET ADMIN → SRV01", type: butin, rapproche: true, note: "le KDC délivre un ticket de l'administrateur pour SRV01"}
+    - {etape: 1, local: A, message: "COMPROMETTRE SVC-WEB", encart: "mot de passe ou clé du compte délégataire", etats: [{"acteur": "A", "texte": "clé de svc-web en main"}], note: "compromission du compte de service configuré en délégation contrainte"}
+    - {etape: 2, de: A, a: DC, message: S4U2SELF, encart: "un ticket pour « admin », sans mot de passe", charge: "pour admin · sans mot de passe", note: "S4U2Self — demande d'un ticket pour l'administrateur vers le compte compromis"}
+    - {etape: 3, de: A, a: DC, message: S4U2PROXY, encart: "le KDC vérifie la liste du compte", charge: "le KDC vérifie la liste", etats: [{"acteur": "DC", "texte": "svc-web y est autorisé"}], note: "S4U2Proxy — le KDC vérifie msDS-AllowedToDelegateTo : le SPN de SRV01 y est"}
+    - {etape: 3, de: DC, a: A, message: "TICKET ADMIN → SRV01", type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "ticket admin en main", "focal": true}], note: "le KDC délivre un ticket de l'administrateur pour SRV01"}
     - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session sur SRV01 en tant qu'administrateur"}
 sections:
   - titre: Pourquoi ça marche

@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "NTLM du poste"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "LDAP · ENREGISTREMENT", encart: "tout utilisateur peut écrire dans la zone", note: "création d'un objet dNSNode dans la zone DNS via LDAP"}
+    - {etape: 1, de: A, a: DC, message: "LDAP · ENREGISTREMENT", encart: "tout utilisateur peut écrire dans la zone", charge: "wpad → IP de l'attaquant", etats: [{"acteur": "DC", "texte": "zone DNS ouverte à tous"}], note: "création d'un objet dNSNode dans la zone DNS via LDAP"}
     - {etape: 2, de: P, a: DC, message: "DNS · WPAD", note: "le poste résout le nom détourné (ou le joker * attrape tout)"}
-    - {etape: 3, de: DC, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, note: "le DNS officiel répond : le nom pointe chez l'attaquant"}
-    - {etape: 4, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le poste s'authentifie chez l'attaquant comme avec un empoisonnement LLMNR"}
+    - {etape: 3, de: DC, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, charge: "réponse DNS empoisonnée", etats: [{"acteur": "P", "texte": "prend l'attaquant pour proxy"}], note: "le DNS officiel répond : le nom pointe chez l'attaquant"}
+    - {etape: 4, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte du poste · NTLMv2", etats: [{"acteur": "A", "texte": "hash NetNTLMv2 en main", "focal": true}], note: "le poste s'authentifie chez l'attaquant comme avec un empoisonnement LLMNR"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

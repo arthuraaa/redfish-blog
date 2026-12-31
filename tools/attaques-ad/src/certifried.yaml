@@ -17,10 +17,10 @@ diagramme:
     butin: "Certificat du DC"
     locale: "Authentification"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "DNSHOSTNAME ← DC01", encart: "le nom d'hôte n'est pas unique", note: "écriture du nom DNS du DC dans dNSHostName du compte machine contrôlé"}
+    - {etape: 1, de: A, a: DC, message: "DNSHOSTNAME ← DC01", encart: "le nom d'hôte n'est pas unique", charge: "dNSHostName ← DC01.domaine", etats: [{"acteur": "DC", "texte": "ne vérifie pas l'unicité"}], note: "écriture du nom DNS du DC dans dNSHostName du compte machine contrôlé"}
     - {etape: 2, de: A, a: CA, message: "CSR · MODÈLE MACHINE", note: "demande de certificat Machine : le SAN est copié de dNSHostName"}
-    - {etape: 3, de: CA, a: A, message: "CERTIFICAT DC01", type: butin, rapproche: true, note: "le certificat porte le nom du DC : il l'authentifie"}
-    - {etape: 4, local: A, message: "PKINIT · TGT DC01", encart: "certificat du DC = droits du DC", note: "authentification PKINIT en tant que DC : Domain Admin"}
+    - {etape: 3, de: CA, a: A, message: "CERTIFICAT DC01", type: butin, rapproche: true, charge: "un certificat de contrôleur de domaine", etats: [{"acteur": "A", "texte": "certificat DC01 en main", "focal": true}], note: "le certificat porte le nom du DC : il l'authentifie"}
+    - {etape: 4, local: A, message: "PKINIT · TGT DC01", encart: "certificat du DC = droits du DC", etats: [{"acteur": "A", "texte": "agit comme le DC"}], note: "authentification PKINIT en tant que DC : Domain Admin"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

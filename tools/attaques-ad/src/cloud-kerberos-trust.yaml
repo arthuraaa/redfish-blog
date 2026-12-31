@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "La clé partagée"
   etapes:
-    - {etape: 1, local: A, message: "OBJET AZUREADKERBEROS", encart: "clé partagée avec le KDC Entra", note: "l'objet AZUREADKERBEROS est un compte machine ordinaire : sa clé se réplique comme les autres"}
-    - {etape: 2, de: DC, a: A, message: "DCSYNC · CLÉ", type: butin, rapproche: true, note: "la clé du compte arrive : elle scelle les TGT partiels du cloud"}
-    - {etape: 3, de: A, a: CLOUD, message: "TGT PARTIELS FORGÉS", type: http, encart: "SID History dans le PAC", note: "forgé de TGT partiels avec un SID History privilégié, acceptés par le KDC Entra"}
-    - {etape: 4, de: CLOUD, a: A, message: "ADMIN DOMAINE", note: "les accès Kerberos rendus valent administrateur du domaine"}
+    - {etape: 1, local: A, message: "OBJET AZUREADKERBEROS", encart: "clé partagée avec le KDC Entra", etats: [{"acteur": "A", "texte": "clé AD et Entra partagées"}], note: "l'objet AZUREADKERBEROS est un compte machine ordinaire : sa clé se réplique comme les autres"}
+    - {etape: 2, de: DC, a: A, message: "DCSYNC · CLÉ", type: butin, rapproche: true, charge: "clé de l'objet AzureADKerberos", etats: [{"acteur": "A", "texte": "clé du trust en main", "focal": true}], note: "la clé du compte arrive : elle scelle les TGT partiels du cloud"}
+    - {etape: 3, de: A, a: CLOUD, message: "TGT PARTIELS FORGÉS", type: http, encart: "SID History dans le PAC", charge: "TGT partiels · SID History dans le PAC", note: "forgé de TGT partiels avec un SID History privilégié, acceptés par le KDC Entra"}
+    - {etape: 4, de: CLOUD, a: A, message: "ADMIN DOMAINE", etats: [{"acteur": "A", "texte": "admin via le cloud"}], note: "les accès Kerberos rendus valent administrateur du domaine"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -16,12 +16,12 @@ diagramme:
   légende:
     butin: "NTLM du poste"
   etapes:
-    - {etape: 1, de: A, a: P, message: "DHCPV6 · DNS = ATTAQUANT", encart: "DHCPv6 n'est pas signé", note: "annonce DHCPv6 — l'attaquant devient le serveur DNS du poste"}
+    - {etape: 1, de: A, a: P, message: "DHCPV6 · DNS = ATTAQUANT", encart: "DHCPv6 n'est pas signé", charge: "DHCPv6 non signé", etats: [{"acteur": "P", "texte": "change de serveur DNS"}], note: "annonce DHCPv6 — l'attaquant devient le serveur DNS du poste"}
     - {etape: 2, de: P, a: A, message: "DNS · WPAD", note: "le poste demande l'adresse du nom wpad au nouveau DNS"}
-    - {etape: 3, de: A, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, note: "le DNS de l'attaquant répond : wpad est chez lui"}
+    - {etape: 3, de: A, a: P, message: "WPAD = ATTAQUANT", type: reponse, rapproche: true, charge: "réponse DNS empoisonnée", etats: [{"acteur": "P", "texte": "prend l'attaquant pour proxy"}], note: "le DNS de l'attaquant répond : wpad est chez lui"}
     - {etape: 4, de: P, a: A, message: "HTTP GET /WPAD.DAT", type: http, note: "le poste demande le fichier de configuration proxy"}
-    - {etape: 5, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le serveur WPAD de l'attaquant répond 401 : le poste s'authentifie en NTLM"}
-    - {etape: 6, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine, d'où RBCD"}
+    - {etape: 5, de: P, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte du poste · NTLMv2", etats: [{"acteur": "A", "texte": "hash NetNTLMv2 en main", "focal": true}], note: "le serveur WPAD de l'attaquant répond 401 : le poste s'authentifie en NTLM"}
+    - {etape: 6, de: A, a: DC, message: "RELAIS · LDAP", charge: "NTLM du poste · relayé", note: "relais de la négociation vers le LDAP du domaine, d'où RBCD"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

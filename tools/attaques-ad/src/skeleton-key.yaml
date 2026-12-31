@@ -15,9 +15,9 @@ diagramme:
   légende:
     butin: "Session avec le passe-partout"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "INJECTION · LSASS", encart: "il faut être admin du domaine une fois", note: "injection du correctif dans LSASS du contrôleur de domaine"}
-    - {etape: 2, de: A, a: DC, message: "AS-REQ · PASSE-PARTOUT", note: "authentification Kerberos avec n'importe quel compte, mot de passe passe-partout"}
-    - {etape: 3, de: DC, a: A, message: "AS-REP · N'IMPORTE QUI", type: butin, rapproche: true, note: "le KDC valide : la session s'ouvre avec le passe-partout"}
+    - {etape: 1, de: A, a: DC, message: "INJECTION · LSASS", encart: "il faut être admin du domaine une fois", charge: "un passe-partout dans LSASS", etats: [{"acteur": "DC", "texte": "un mot de passe en plus"}], note: "injection du correctif dans LSASS du contrôleur de domaine"}
+    - {etape: 2, de: A, a: DC, message: "AS-REQ · PASSE-PARTOUT", charge: "le mot de passe maître", note: "authentification Kerberos avec n'importe quel compte, mot de passe passe-partout"}
+    - {etape: 3, de: DC, a: A, message: "AS-REP · N'IMPORTE QUI", type: butin, rapproche: true, charge: "TGT pour n'importe quel compte", etats: [{"acteur": "A", "texte": "tout le domaine · sans hash", "focal": true}], note: "le KDC valide : la session s'ouvre avec le passe-partout"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

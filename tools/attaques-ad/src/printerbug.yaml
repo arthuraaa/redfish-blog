@@ -15,9 +15,9 @@ diagramme:
   légende:
     butin: "Authentification du DC"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "MS-RPRN · NOTIFICATION", encart: "le spooler prévient qui on lui dit", note: "appel MS-RPRN — demande de notification de file d'impression vers l'hôte de l'attaquant"}
-    - {etape: 2, de: DC, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "le DC s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
-    - {etape: 3, de: A, a: DC, message: "RELAIS · LDAP", note: "la négociation est relayée vers le LDAP du DC"}
+    - {etape: 1, de: A, a: DC, message: "MS-RPRN · NOTIFICATION", encart: "le spooler prévient qui on lui dit", charge: "le spooler du DC notifié", note: "appel MS-RPRN — demande de notification de file d'impression vers l'hôte de l'attaquant"}
+    - {etape: 2, de: DC, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte du DC · DC01$", etats: [{"acteur": "DC", "texte": "s'authentifie chez toi", "focal": true}], note: "le DC s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
+    - {etape: 3, de: A, a: DC, message: "RELAIS · LDAP", charge: "NTLM du DC · relayé", etats: [{"acteur": "DC", "texte": "session LDAP ouverte"}], note: "la négociation est relayée vers le LDAP du DC"}
     - {etape: 4, local: A, message: PUIS DCSYNC, encart: "le relais LDAP mène au DCSync", note: "suite classique : relais LDAP puis DCSync — voir les fiches dédiées"}
 sections:
   - titre: Pourquoi ça marche

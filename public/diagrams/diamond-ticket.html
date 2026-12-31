@@ -198,7 +198,7 @@
     <h1>Diamond Ticket — un vrai TGT au PAC réécrit</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diamond-ticket-title diamond-ticket-desc">
+<svg viewBox="0 0 960 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diamond-ticket-title diamond-ticket-desc">
         <title id="diamond-ticket-title">Diamond Ticket — un vrai TGT au PAC réécrit</title>
         <desc id="diamond-ticket-desc">Séquence d&#x27;une attaque Diamond Ticket : l&#x27;attaquant obtient un TGT légitime pour son compte, le déchiffre avec la clé AES de krbtgt, réécrit le PAC avec des groupes privilégiés, le scelle de nouveau, puis l&#x27;utilise pour obtenir un ticket de service et ouvrir une session.
 </desc>
@@ -211,46 +211,56 @@
           <marker id="diamond-ticket-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#diamond-ticket-dots)" opacity="0.55"/>
+        <rect width="960" height="644" fill="#212121"/>
+        <rect width="960" height="644" fill="url(#diamond-ticket-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="392" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="392" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="392" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="224" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="164" width="8" height="184" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="584" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="368" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="164" width="8" height="280" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : demande d&#x27;un TGT parfaitement légitime pour son propre compte">
   <line x1="124" y1="168" x2="472" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
   <rect x="279" y="152" width="42" height="12" rx="2" fill="#212121"/>
   <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REQ</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : le TGT légitime arrive, scellé avec la clé krbtgt">
-  <line x1="476" y1="196" x2="128" y2="196" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
-  <rect x="279" y="180" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="190" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP</text>
+  <line x1="476" y1="208" x2="128" y2="208" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
+  <rect x="279" y="192" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="202" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP</text>
+  <rect x="264" y="214" width="72" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="222.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT légitime</text>
+  <rect x="134" y="230" width="130" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="199" y="244" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">un vrai TGT en main</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : déchiffrement du TGT avec la clé AES de krbtgt, réécriture du PAC, scellage de nouveau">
-  <path d="M 124 248 L 192 248 L 192 276 L 124 276" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
-  <rect x="200" y="254" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="263" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">RÉÉCRIRE LE PAC</text>
-  <text x="124" y="234" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">PAC corrigé, puis scellé avec la clé AES</text>
-  <path d="M 234 238 Q 195 244 156 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="248" r="2" fill="#dadada"/>
+  <path d="M 124 308 L 192 308 L 192 336 L 124 336" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
+  <rect x="200" y="314" width="91" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="323" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">RÉÉCRIRE LE PAC</text>
+  <text x="124" y="294" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">PAC corrigé, puis scellé avec la clé AES</text>
+  <path d="M 234 298 Q 195 304 156 306" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="156" cy="308" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : demande de ticket de service avec le TGT modifié">
-  <line x1="124" y1="316" x2="472" y2="316" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
-  <rect x="277" y="300" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="310" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
+  <line x1="124" y1="376" x2="472" y2="376" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
+  <rect x="277" y="360" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="370" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
+  <rect x="250" y="382" width="101" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="390.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT au PAC réécrit</text>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : le KDC délivre un ticket de service sans se douter de rien">
-  <line x1="476" y1="344" x2="128" y2="344" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
-  <rect x="277" y="328" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="338" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+  <line x1="476" y1="440" x2="128" y2="440" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
+  <rect x="277" y="424" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="434" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+  <rect x="494" y="462" width="88" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="538" y="476" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ne voit rien</text>
         </g>
         <g data-motion-item data-step="6" aria-label="Étape 6 : ouverture de session en tant qu&#x27;administrateur">
-  <line x1="124" y1="384" x2="838" y2="384" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#diamond-ticket-arrow-accent)"/>
-  <rect x="263" y="368" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="378" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+  <line x1="124" y1="528" x2="838" y2="528" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#diamond-ticket-arrow-accent)"/>
+  <rect x="263" y="512" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="522" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+  <rect x="134" y="550" width="112" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="190" y="564" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">admin du domaine</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -272,18 +282,18 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
 
-<line x1="48" y1="392" x2="912" y2="392" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="408" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="428" x2="76" y2="428" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
-<text x="84" y="431" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="428" x2="186" y2="428" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
-<text x="194" y="431" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="428" x2="296" y2="428" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#diamond-ticket-arrow-accent)"/>
-<text x="304" y="431" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGT au PAC réécrit</text>
-<path d="M 432 424 L 444 424 L 444 432 L 432 432" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
-<text x="452" y="431" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réécriture</text>
-<rect x="541" y="418" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="553" y="431" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="584" x2="912" y2="584" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="600" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="620" x2="76" y2="620" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
+<text x="84" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="620" x2="186" y2="620" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#diamond-ticket-arrow)"/>
+<text x="194" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="620" x2="296" y2="620" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#diamond-ticket-arrow-accent)"/>
+<text x="304" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGT au PAC réécrit</text>
+<path d="M 432 616 L 444 616 L 444 624 L 432 624" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#diamond-ticket-arrow)"/>
+<text x="452" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réécriture</text>
+<rect x="541" y="610" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="553" y="623" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

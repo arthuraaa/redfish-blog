@@ -17,10 +17,10 @@ diagramme:
     butin: "La clé du SSO"
     locale: "Forge du ticket"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "DCSYNC · AZUREADSSOACC", encart: "le compte du Seamless SSO", note: "DCSync sur le compte machine AZUREADSSOACC"}
-    - {etape: 2, de: DC, a: A, message: "CLÉ AES 256", type: butin, rapproche: true, note: "la clé AES 256 du compte arrive"}
-    - {etape: 3, local: A, message: "TICKET · SPN HTTP", encart: "ticketer : royaume = tenant ID", note: "forge d'un ticket silver pour le SPN HTTP/autologon.microsoftazuread-sso.com"}
-    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SANS MFA", type: http, note: "le ticket est présenté en en-tête Kerberos : connexion sans MFA pour n'importe quel utilisateur"}
+    - {etape: 1, de: A, a: DC, message: "DCSYNC · AZUREADSSOACC", encart: "le compte du Seamless SSO", charge: "hash du compte AzureADSSOAcc", note: "DCSync sur le compte machine AZUREADSSOACC"}
+    - {etape: 2, de: DC, a: A, message: "CLÉ AES 256", type: butin, rapproche: true, charge: "la clé qui signe les tickets SSO", etats: [{"acteur": "A", "texte": "clé AES-256 en main", "focal": true}], note: "la clé AES 256 du compte arrive"}
+    - {etape: 3, local: A, message: "TICKET · SPN HTTP", encart: "ticketer : royaume = tenant ID", etats: [{"acteur": "A", "texte": "ticket Kerberos forgé"}], note: "forge d'un ticket silver pour le SPN HTTP/autologon.microsoftazuread-sso.com"}
+    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SANS MFA", type: http, charge: "ticket forgé · MFA jamais demandée", etats: [{"acteur": "CLOUD", "texte": "accepte le ticket"}], note: "le ticket est présenté en en-tête Kerberos : connexion sans MFA pour n'importe quel utilisateur"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -198,7 +198,7 @@
     <h1>Code d&#x27;appareil — la victime approuve pour vous</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="device-code-phishing-title device-code-phishing-desc">
+<svg viewBox="0 0 960 588" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="device-code-phishing-title device-code-phishing-desc">
         <title id="device-code-phishing-title">Code d&#x27;appareil — la victime approuve pour vous</title>
         <desc id="device-code-phishing-desc">Séquence du phishing par code d&#x27;appareil : demande de code OAuth pour une app first-party, envoi du code à la victime, saisie et approbation sur la page officielle, jetons récupérés par l&#x27;attaquant.
 </desc>
@@ -211,45 +211,59 @@
           <marker id="device-code-phishing-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#device-code-phishing-dots)" opacity="0.55"/>
+        <rect width="960" height="588" fill="#212121"/>
+        <rect width="960" height="588" fill="url(#device-code-phishing-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="244" width="8" height="60" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="528" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="528" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="528" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="312" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="304" width="8" height="84" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="164" width="8" height="312" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : l&#x27;attaquant demande un code d&#x27;appareil pour une app first-party, avec offline_access">
   <line x1="124" y1="168" x2="832" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
   <rect x="263" y="152" width="74" height="12" rx="2" fill="#212121"/>
   <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CODE DEMANDÉ</text>
+  <rect x="215" y="174" width="171" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="182.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">app first-party · offline_access</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : un code court et l&#x27;URL de connexion d&#x27;appareil">
-  <line x1="836" y1="196" x2="128" y2="196" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#device-code-phishing-arrow)"/>
-  <rect x="271" y="180" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="190" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CODE ÉMIS</text>
+  <line x1="836" y1="232" x2="128" y2="232" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#device-code-phishing-arrow)"/>
+  <rect x="271" y="216" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="226" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CODE ÉMIS</text>
+  <rect x="215" y="238" width="171" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="246.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">un code court + l&#x27;URL officielle</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : « saisissez ce code pour lire votre document » — l&#x27;URL est la bonne, c&#x27;est le code qui ment">
-  <line x1="124" y1="248" x2="472" y2="248" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
-  <rect x="277" y="232" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="242" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LE CODE</text>
-  <text x="464" y="214" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">mail, Teams, pièce jointe</text>
-  <path d="M 360 220 Q 405 234 450 246" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="248" r="2" fill="#dadada"/>
+  <line x1="124" y1="308" x2="472" y2="308" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
+  <rect x="277" y="292" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="302" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LE CODE</text>
+  <rect x="227" y="314" width="146" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="322.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">le code · par mail ou Teams</text>
+  <text x="464" y="274" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">mail, Teams, pièce jointe</text>
+  <path d="M 360 280 Q 405 294 450 306" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="308" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : la victime se connecte, répond à sa MFA, et approuve la demande">
-  <line x1="484" y1="300" x2="832" y2="300" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
-  <rect x="634" y="284" width="53" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="294" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">APPROUVÉ</text>
-  <text x="824" y="266" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">MFA validée par la victime</text>
-  <path d="M 720 272 Q 765 286 810 298" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="300" r="2" fill="#dadada"/>
+  <line x1="484" y1="384" x2="832" y2="384" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
+  <rect x="634" y="368" width="53" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="378" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">APPROUVÉ</text>
+  <rect x="590" y="390" width="141" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="398.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">MFA validée par la victime</text>
+  <rect x="494" y="406" width="196" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="592" y="420" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">a saisi le code de l&#x27;attaquant</text>
+  <text x="824" y="350" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">MFA validée par la victime</text>
+  <path d="M 720 356 Q 765 370 810 382" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="810" cy="384" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : jetons de rafraîchissement et d&#x27;accès pour l&#x27;app de l&#x27;attaquant — durables">
-  <line x1="836" y1="340" x2="128" y2="340" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#device-code-phishing-arrow-accent)"/>
-  <rect x="279" y="324" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="334" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JETONS</text>
+  <line x1="836" y1="472" x2="128" y2="472" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#device-code-phishing-arrow-accent)"/>
+  <rect x="279" y="456" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="466" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JETONS</text>
+  <rect x="220" y="478" width="161" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="486.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">refresh + access · MFA incluse</text>
+  <rect x="134" y="494" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="202" y="508" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">jetons de la victime</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -271,16 +285,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Entra ID</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">OAuth · device flow</text>
 
-<line x1="48" y1="348" x2="912" y2="348" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="364" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="384" x2="76" y2="384" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
-<text x="84" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="384" x2="186" y2="384" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#device-code-phishing-arrow)"/>
-<text x="194" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="384" x2="296" y2="384" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#device-code-phishing-arrow-accent)"/>
-<text x="304" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Jetons de la victime</text>
-<rect x="442" y="374" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="454" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="528" x2="912" y2="528" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="544" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="564" x2="76" y2="564" stroke="#8b949e" stroke-width="1.2" marker-end="url(#device-code-phishing-arrow)"/>
+<text x="84" y="567" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="564" x2="186" y2="564" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#device-code-phishing-arrow)"/>
+<text x="194" y="567" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="564" x2="296" y2="564" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#device-code-phishing-arrow-accent)"/>
+<text x="304" y="567" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Jetons de la victime</text>
+<rect x="442" y="554" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="454" y="567" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

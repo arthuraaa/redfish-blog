@@ -198,7 +198,7 @@
     <h1>SPN-jacking — la CA signe un certificat de DC</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="spn-jacking-title spn-jacking-desc">
+<svg viewBox="0 0 960 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="spn-jacking-title spn-jacking-desc">
         <title id="spn-jacking-title">SPN-jacking — la CA signe un certificat de DC</title>
         <desc id="spn-jacking-desc">Séquence du SPN-jacking : écriture du dNSHostName de sa machine vers le nom du DC, demande de certificat sur un modèle Machine, certificat signé au nom du DC, PKINIT puis S4U2Self et DCSync.
 </desc>
@@ -211,47 +211,57 @@
           <marker id="spn-jacking-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#spn-jacking-dots)" opacity="0.55"/>
+        <rect width="960" height="592" fill="#212121"/>
+        <rect width="960" height="592" fill="url(#spn-jacking-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="388" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="388" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="388" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="220" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="164" width="8" height="220" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="216" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="532" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="532" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="532" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="340" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="164" width="8" height="340" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="264" width="8" height="72" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : dNSHostName de sa propre machine : on le pointe vers le contrôleur de domaine">
   <line x1="124" y1="168" x2="472" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
   <rect x="266" y="152" width="69" height="12" rx="2" fill="#212121"/>
   <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DNSHOSTNAME</text>
+  <rect x="230" y="174" width="141" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="182.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">dNSHostName ← DC01.domaine</text>
+  <rect x="494" y="190" width="130" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="559" y="204" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">objet machine à moi</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : demande d&#x27;inscription — le SAN portera le nom du DC">
-  <line x1="124" y1="220" x2="832" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
-  <rect x="274" y="204" width="53" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERT-REQ</text>
-  <text x="824" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">modèle Machine : le SAN copie dNSHostName</text>
-  <path d="M 720 192 Q 765 206 810 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="220" r="2" fill="#dadada"/>
+  <line x1="124" y1="268" x2="832" y2="268" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
+  <rect x="274" y="252" width="53" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="262" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERT-REQ</text>
+  <rect x="230" y="274" width="141" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="282.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">modèle Machine · SAN copié</text>
+  <text x="824" y="234" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">modèle Machine : le SAN copie dNSHostName</text>
+  <path d="M 720 240 Q 765 254 810 266" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="810" cy="268" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : la CA signe : un certificat qui authentifie comme le DC">
-  <line x1="836" y1="260" x2="128" y2="260" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
-  <rect x="277" y="244" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="254" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERT DC</text>
+  <line x1="836" y1="332" x2="128" y2="332" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
+  <rect x="277" y="316" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="326" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CERT DC</text>
+  <rect x="134" y="354" width="160" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="214" y="368" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">certificat du DC en main</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : TGT avec l&#x27;identité du DC — ou Schannel si la correspondance forte s&#x27;applique">
-  <line x1="124" y1="300" x2="472" y2="300" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
-  <rect x="279" y="284" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="294" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PKINIT</text>
+  <line x1="124" y1="420" x2="472" y2="420" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
+  <rect x="279" y="404" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="414" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PKINIT</text>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : le KDC émet un ticket de service en tant que n&#x27;importe quel utilisateur">
-  <line x1="124" y1="340" x2="472" y2="340" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
-  <rect x="274" y="324" width="53" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="334" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">S4U2SELF</text>
+  <line x1="124" y1="460" x2="472" y2="460" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
+  <rect x="274" y="444" width="53" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="454" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">S4U2SELF</text>
         </g>
         <g data-motion-item data-step="6" aria-label="Étape 6 : réplication des secrets du domaine">
-  <line x1="124" y1="380" x2="472" y2="380" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
-  <rect x="279" y="364" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="374" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC</text>
+  <line x1="124" y1="500" x2="472" y2="500" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
+  <rect x="279" y="484" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="494" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC</text>
+  <rect x="245" y="506" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="514.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">réplication complète</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -273,14 +283,14 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Autorité CA</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ADCS · HTTP</text>
 
-<line x1="48" y1="388" x2="912" y2="388" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="404" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="424" x2="76" y2="424" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
-<text x="84" y="427" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="424" x2="186" y2="424" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
-<text x="194" y="427" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Certificat au nom du DC</text>
-<rect x="346" y="414" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="358" y="427" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="532" x2="912" y2="532" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="548" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="568" x2="76" y2="568" stroke="#8b949e" stroke-width="1.2" marker-end="url(#spn-jacking-arrow)"/>
+<text x="84" y="571" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="568" x2="186" y2="568" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#spn-jacking-arrow-accent)"/>
+<text x="194" y="571" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Certificat au nom du DC</text>
+<rect x="346" y="558" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="358" y="571" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

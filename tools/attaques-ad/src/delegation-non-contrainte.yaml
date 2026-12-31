@@ -17,10 +17,10 @@ diagramme:
     butin: "Le TGT du DC"
     locale: "Capture"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "PRINTERBUG", note: "coercition : le DC doit notifier SRV-DEL d'un changement d'impression"}
-    - {etape: 2, de: DC, a: SRVD, message: "AP-REQ · TGT JOINT", encart: "le TGT du DC voyage en clair", note: "pour pouvoir redéléguer, le DC joint son TGT à la demande Kerberos"}
-    - {etape: 3, local: SRVD, message: "DUMP LSASS", encart: "Rubeus monitor, puis dump", note: "le TGT du DC est mis en cache dans LSASS de SRV-DEL : l'attaquant le dump"}
-    - {etape: 4, de: A, a: DC, message: "TGS-REQ · TGT DU DC", type: butin, note: "le TGT du DC sert à demander des tickets : DCSync, et tout le domaine"}
+    - {etape: 1, de: A, a: DC, message: "PRINTERBUG", charge: "le DC forcé de s'authentifier", note: "coercition : le DC doit notifier SRV-DEL d'un changement d'impression"}
+    - {etape: 2, de: DC, a: SRVD, message: "AP-REQ · TGT JOINT", encart: "le TGT du DC voyage en clair", charge: "TGT du DC · en clair", etats: [{"acteur": "SRVD", "texte": "délégation non contrainte"}], note: "pour pouvoir redéléguer, le DC joint son TGT à la demande Kerberos"}
+    - {etape: 3, local: SRVD, message: "DUMP LSASS", encart: "Rubeus monitor, puis dump", etats: [{"acteur": "SRVD", "texte": "TGT du DC en mémoire"}], note: "le TGT du DC est mis en cache dans LSASS de SRV-DEL : l'attaquant le dump"}
+    - {etape: 4, de: A, a: DC, message: "TGS-REQ · TGT DU DC", type: butin, charge: "TGT du DC rejoué", etats: [{"acteur": "A", "texte": "agit comme le DC", "focal": true}], note: "le TGT du DC sert à demander des tickets : DCSync, et tout le domaine"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

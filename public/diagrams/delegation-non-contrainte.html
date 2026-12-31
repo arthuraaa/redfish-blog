@@ -198,7 +198,7 @@
     <h1>Délégation non contrainte — les TGT qui s&#x27;empilent</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="delegation-non-contrainte-title delegation-non-contrainte-desc">
+<svg viewBox="0 0 960 576" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="delegation-non-contrainte-title delegation-non-contrainte-desc">
         <title id="delegation-non-contrainte-title">Délégation non contrainte — les TGT qui s&#x27;empilent</title>
         <desc id="delegation-non-contrainte-desc">Séquence d&#x27;un abus de délégation non contrainte : l&#x27;attaquant force le DC à s&#x27;authentifier vers le serveur en délégation via PrinterBug, le TGT du DC est mis en cache dans LSASS du serveur, l&#x27;attaquant le dump, puis l&#x27;utilise pour un DCSync.
 </desc>
@@ -211,40 +211,52 @@
           <marker id="delegation-non-contrainte-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#delegation-non-contrainte-dots)" opacity="0.55"/>
+        <rect width="960" height="576" fill="#212121"/>
+        <rect width="960" height="576" fill="url(#delegation-non-contrainte-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="216" width="8" height="88" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="516" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="516" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="516" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="240" width="8" height="184" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="164" width="8" height="300" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="164" width="8" height="300" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : coercition : le DC doit notifier SRV-DEL d&#x27;un changement d&#x27;impression">
   <line x1="484" y1="168" x2="832" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
   <rect x="629" y="152" width="63" height="12" rx="2" fill="#212121"/>
   <text x="660" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PRINTERBUG</text>
+  <rect x="582" y="174" width="156" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="182.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">le DC forcé de s&#x27;authentifier</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : pour pouvoir redéléguer, le DC joint son TGT à la demande Kerberos">
-  <line x1="836" y1="220" x2="128" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
-  <rect x="247" y="204" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AP-REQ · TGT JOINT</text>
-  <text x="136" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">le TGT du DC voyage en clair</text>
-  <path d="M 240 192 Q 195 206 150 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="150" cy="220" r="2" fill="#dadada"/>
+  <line x1="836" y1="244" x2="128" y2="244" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
+  <rect x="247" y="228" width="107" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="238" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AP-REQ · TGT JOINT</text>
+  <rect x="245" y="250" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="258.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT du DC · en clair</text>
+  <rect x="134" y="266" width="166" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="217" y="280" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">délégation non contrainte</text>
+  <text x="136" y="210" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">le TGT du DC voyage en clair</text>
+  <path d="M 240 216 Q 195 230 150 242" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="150" cy="244" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le TGT du DC est mis en cache dans LSASS de SRV-DEL : l&#x27;attaquant le dump">
-  <path d="M 124 272 L 192 272 L 192 300 L 124 300" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
-  <rect x="200" y="278" width="63" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="287" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">DUMP LSASS</text>
-  <text x="124" y="258" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">Rubeus monitor, puis dump</text>
-  <path d="M 199 262 Q 178 268 156 270" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="156" cy="272" r="2" fill="#dadada"/>
+  <path d="M 124 344 L 192 344 L 192 372 L 124 372" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
+  <rect x="200" y="350" width="63" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="359" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">DUMP LSASS</text>
+  <text x="124" y="330" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">Rubeus monitor, puis dump</text>
+  <path d="M 199 334 Q 178 340 156 342" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="156" cy="344" r="2" fill="#dadada"/>
+  <rect x="134" y="392" width="136" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="202" y="406" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">TGT du DC en mémoire</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : le TGT du DC sert à demander des tickets : DCSync, et tout le domaine">
-  <line x1="484" y1="340" x2="832" y2="340" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#delegation-non-contrainte-arrow-accent)"/>
-  <rect x="604" y="324" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="334" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ · TGT DU DC</text>
+  <line x1="484" y1="460" x2="832" y2="460" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#delegation-non-contrainte-arrow-accent)"/>
+  <rect x="604" y="444" width="112" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="454" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ · TGT DU DC</text>
+  <rect x="615" y="466" width="91" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="474.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT du DC rejoué</text>
+  <rect x="494" y="482" width="112" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="550" y="496" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">agit comme le DC</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -266,16 +278,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">spooler actif</text>
 
-<line x1="48" y1="348" x2="912" y2="348" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="364" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="384" x2="76" y2="384" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
-<text x="84" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="384" x2="186" y2="384" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#delegation-non-contrainte-arrow-accent)"/>
-<text x="194" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Le TGT du DC</text>
-<path d="M 292 380 L 304 380 L 304 388 L 292 388" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
-<text x="312" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Capture</text>
-<rect x="386" y="374" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="398" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="516" x2="912" y2="516" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="532" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="552" x2="76" y2="552" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
+<text x="84" y="555" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="552" x2="186" y2="552" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#delegation-non-contrainte-arrow-accent)"/>
+<text x="194" y="555" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Le TGT du DC</text>
+<path d="M 292 548 L 304 548 L 304 556 L 292 556" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#delegation-non-contrainte-arrow)"/>
+<text x="312" y="555" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Capture</text>
+<rect x="386" y="542" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="398" y="555" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

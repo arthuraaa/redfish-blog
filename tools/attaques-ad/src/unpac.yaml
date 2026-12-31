@@ -14,10 +14,10 @@ diagramme:
   légende:
     butin: "Le hash NT du compte"
   etapes:
-    - {etape: 1, de: A, a: DC, message: AS-REQ CERT, note: "PKINIT avec le certificat obtenu par ailleurs (ESC1, shadow credentials...)"}
-    - {etape: 2, de: DC, a: A, message: TGT + PAC, type: reponse, rapproche: true, note: "le PAC contient PAC_CREDENTIAL_INFO : le hash NT du compte"}
-    - {etape: 3, de: A, a: DC, message: U2U, encart: "pré-novembre 2022 : clé DES-CRC", note: "demande de son propre ticket — le bloc d'identifiants revient avec la clé faible"}
-    - {etape: 4, de: DC, a: A, message: HASH NT, type: butin, note: "décryptage hors ligne : le hash NT sans toucher la machine du compte"}
+    - {etape: 1, de: A, a: DC, message: AS-REQ CERT, charge: "PKINIT · avec le certificat", note: "PKINIT avec le certificat obtenu par ailleurs (ESC1, shadow credentials...)"}
+    - {etape: 2, de: DC, a: A, message: TGT + PAC, type: reponse, rapproche: true, charge: "PAC_CREDENTIAL_INFO dedans", etats: [{"acteur": "A", "texte": "le hash est dans le PAC"}], note: "le PAC contient PAC_CREDENTIAL_INFO : le hash NT du compte"}
+    - {etape: 3, de: A, a: DC, message: U2U, encart: "pré-novembre 2022 : clé DES-CRC", charge: "à soi-même · clé DES-CRC", note: "demande de son propre ticket — le bloc d'identifiants revient avec la clé faible"}
+    - {etape: 4, de: DC, a: A, message: HASH NT, type: butin, etats: [{"acteur": "A", "texte": "hash NT sans toucher au poste", "focal": true}], note: "décryptage hors ligne : le hash NT sans toucher la machine du compte"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

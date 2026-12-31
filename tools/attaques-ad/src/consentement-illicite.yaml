@@ -17,11 +17,11 @@ diagramme:
   légende:
     butin: "Graph : boîte et fichiers"
   etapes:
-    - {etape: 1, de: A, a: T, message: APP CRÉÉE, note: "application multi-tenant crédible (« Office Antispam »), scopes : Mail, Files, offline_access"}
-    - {etape: 2, de: A, a: V, message: LIEN, encart: "page de consentement Microsoft", note: "le lien mène à la page officielle : rien à imiter, tout est authentique"}
-    - {etape: 3, de: V, a: T, message: ACCEPTÉ, note: "l'utilisateur consent — ou un admin consent pour tout le tenant"}
-    - {etape: 4, de: T, a: A, message: REFRESH, type: butin, note: "jeton de rafraîchissement durable pour l'application de l'attaquant"}
-    - {etape: 5, de: A, a: T, message: GRAPH, type: butin, note: "extraction continue : boîte, fichiers, équipes — jusqu'à révocation de l'app"}
+    - {etape: 1, de: A, a: T, message: APP CRÉÉE, charge: "app multi-tenant · scopes Mail/Files", note: "application multi-tenant crédible (« Office Antispam »), scopes : Mail, Files, offline_access"}
+    - {etape: 2, de: A, a: V, message: LIEN, encart: "page de consentement Microsoft", charge: "lien de consentement Microsoft", note: "le lien mène à la page officielle : rien à imiter, tout est authentique"}
+    - {etape: 3, de: V, a: T, message: ACCEPTÉ, charge: "l'utilisateur dit oui", etats: [{"acteur": "V", "texte": "a consenti sans savoir"}], note: "l'utilisateur consent — ou un admin consent pour tout le tenant"}
+    - {etape: 4, de: T, a: A, message: REFRESH, type: butin, charge: "jeton de rafraîchissement durable", etats: [{"acteur": "A", "texte": "jeton durable en main", "focal": true}], note: "jeton de rafraîchissement durable pour l'application de l'attaquant"}
+    - {etape: 5, de: A, a: T, message: GRAPH, type: butin, charge: "Mail · Files · Teams", etats: [{"acteur": "T", "texte": "sert les données de la victime"}], note: "extraction continue : boîte, fichiers, équipes — jusqu'à révocation de l'app"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

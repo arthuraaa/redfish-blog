@@ -16,12 +16,12 @@ diagramme:
   légende:
     butin: "Certificat au nom du DC"
   etapes:
-    - {etape: 1, de: A, a: AD, message: DNSHOSTNAME, note: "dNSHostName de sa propre machine : on le pointe vers le contrôleur de domaine"}
-    - {etape: 2, de: A, a: CA, message: CERT-REQ, encart: "modèle Machine : le SAN copie dNSHostName", note: "demande d'inscription — le SAN portera le nom du DC"}
-    - {etape: 3, de: CA, a: A, message: CERT DC, type: butin, note: "la CA signe : un certificat qui authentifie comme le DC"}
+    - {etape: 1, de: A, a: AD, message: DNSHOSTNAME, charge: "dNSHostName ← DC01.domaine", etats: [{"acteur": "AD", "texte": "objet machine à moi"}], note: "dNSHostName de sa propre machine : on le pointe vers le contrôleur de domaine"}
+    - {etape: 2, de: A, a: CA, message: CERT-REQ, encart: "modèle Machine : le SAN copie dNSHostName", charge: "modèle Machine · SAN copié", note: "demande d'inscription — le SAN portera le nom du DC"}
+    - {etape: 3, de: CA, a: A, message: CERT DC, type: butin, etats: [{"acteur": "A", "texte": "certificat du DC en main", "focal": true}], note: "la CA signe : un certificat qui authentifie comme le DC"}
     - {etape: 4, de: A, a: AD, message: PKINIT, note: "TGT avec l'identité du DC — ou Schannel si la correspondance forte s'applique"}
     - {etape: 5, de: A, a: AD, message: S4U2SELF, note: "le KDC émet un ticket de service en tant que n'importe quel utilisateur"}
-    - {etape: 6, de: A, a: AD, message: DCSYNC, type: butin, note: "réplication des secrets du domaine"}
+    - {etape: 6, de: A, a: AD, message: DCSYNC, type: butin, charge: "réplication complète", note: "réplication des secrets du domaine"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

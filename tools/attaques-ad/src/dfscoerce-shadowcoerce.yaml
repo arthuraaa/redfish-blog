@@ -24,7 +24,7 @@ diagramme:
         regions:
           - [{etape: 2, de: A, a: SRV, message: "NETRDFSREMOVESTDROOT", note: "appel MS-DFSNM avec un chemin UNC chez l'attaquant"}]
           - [{etape: 3, de: A, a: SRV, message: "ISSHADOWCOPIED", note: "appel FSSRPC avec un chemin UNC chez l'attaquant"}]
-    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "la cible s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
+    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte machine · SRV02$", etats: [{"acteur": "SRV", "texte": "s'authentifie chez toi", "focal": true}], note: "la cible s'authentifie en NTLM chez l'attaquant, avec son compte machine"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

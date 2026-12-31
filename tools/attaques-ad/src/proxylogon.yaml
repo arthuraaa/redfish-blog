@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Shell web sur Exchange"
   etapes:
-    - {etape: 1, de: A, a: EXCH, message: "HTTP · SSRF", type: http, encart: "CVE-2021-26855 : requête au nom du serveur", note: "la SSRF fait s'authentifier Exchange comme le serveur lui-même (BackendServerProxyAuth)"}
-    - {etape: 2, local: EXCH, message: "EWS · BOÎTE ADMIN", note: "accès à la boîte de l'administrateur via EWS, avec les droits du serveur"}
-    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", type: butin, encart: "CVE-2021-27065 : écriture disque", note: "écriture d'un shell web dans les répertoires IIS d'Exchange"}
-    - {etape: 4, local: EXCH, message: "EXÉCUTION · SYSTEM", note: "le shell web s'exécute en SYSTEM sur le serveur Exchange"}
+    - {etape: 1, de: A, a: EXCH, message: "HTTP · SSRF", type: http, encart: "CVE-2021-26855 : requête au nom du serveur", charge: "requête au nom du serveur", note: "la SSRF fait s'authentifier Exchange comme le serveur lui-même (BackendServerProxyAuth)"}
+    - {etape: 2, local: EXCH, message: "EWS · BOÎTE ADMIN", etats: [{"acteur": "EXCH", "texte": "boîte admin lue à sa place"}], note: "accès à la boîte de l'administrateur via EWS, avec les droits du serveur"}
+    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", type: butin, encart: "CVE-2021-27065 : écriture disque", charge: "fichier .aspx écrit sur disque", etats: [{"acteur": "A", "texte": "webshell en place", "focal": true}], note: "écriture d'un shell web dans les répertoires IIS d'Exchange"}
+    - {etape: 4, local: EXCH, message: "EXÉCUTION · SYSTEM", etats: [{"acteur": "EXCH", "texte": "code en SYSTEM"}], note: "le shell web s'exécute en SYSTEM sur le serveur Exchange"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -198,7 +198,7 @@
     <h1>Consentement — le oui qui ouvre la boîte</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="consentement-illicite-title consentement-illicite-desc">
+<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="consentement-illicite-title consentement-illicite-desc">
         <title id="consentement-illicite-title">Consentement — le oui qui ouvre la boîte</title>
         <desc id="consentement-illicite-desc">Séquence du consentement illicite : application enregistrée avec scopes larges, lien de consentement envoyé, l&#x27;utilisateur accepte sur la page Microsoft, jetons durables pour l&#x27;attaquant, extraction continue via Graph.
 </desc>
@@ -211,42 +211,58 @@
           <marker id="consentement-illicite-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#consentement-illicite-dots)" opacity="0.55"/>
+        <rect width="960" height="600" fill="#212121"/>
+        <rect width="960" height="600" fill="url(#consentement-illicite-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="216" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="324" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="240" width="8" height="72" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="164" width="8" height="324" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : application multi-tenant crédible (« Office Antispam »), scopes : Mail, Files, offline_access">
   <line x1="124" y1="168" x2="832" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
   <rect x="271" y="152" width="58" height="12" rx="2" fill="#212121"/>
   <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">APP CRÉÉE</text>
+  <rect x="205" y="174" width="191" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="182.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">app multi-tenant · scopes Mail/Files</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : le lien mène à la page officielle : rien à imiter, tout est authentique">
-  <line x1="124" y1="220" x2="472" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
-  <rect x="285" y="204" width="31" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIEN</text>
-  <text x="464" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">page de consentement Microsoft</text>
-  <path d="M 360 192 Q 405 206 450 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="220" r="2" fill="#dadada"/>
+  <line x1="124" y1="244" x2="472" y2="244" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
+  <rect x="285" y="228" width="31" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="238" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LIEN</text>
+  <rect x="220" y="250" width="161" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="258.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">lien de consentement Microsoft</text>
+  <text x="464" y="210" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">page de consentement Microsoft</text>
+  <path d="M 360 216 Q 405 230 450 242" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="244" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : l&#x27;utilisateur consent — ou un admin consent pour tout le tenant">
-  <line x1="484" y1="260" x2="832" y2="260" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
-  <rect x="637" y="244" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="254" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ACCEPTÉ</text>
+  <line x1="484" y1="308" x2="832" y2="308" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
+  <rect x="637" y="292" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="302" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ACCEPTÉ</text>
+  <rect x="602" y="314" width="116" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="322.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">l&#x27;utilisateur dit oui</text>
+  <rect x="494" y="330" width="148" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="568" y="344" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">a consenti sans savoir</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : jeton de rafraîchissement durable pour l&#x27;application de l&#x27;attaquant">
-  <line x1="836" y1="300" x2="128" y2="300" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
-  <rect x="277" y="284" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="294" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REFRESH</text>
+  <line x1="836" y1="396" x2="128" y2="396" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
+  <rect x="277" y="380" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="390" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">REFRESH</text>
+  <rect x="212" y="402" width="176" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="410.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">jeton de rafraîchissement durable</text>
+  <rect x="134" y="418" width="142" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="205" y="432" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">jeton durable en main</text>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : extraction continue : boîte, fichiers, équipes — jusqu&#x27;à révocation de l&#x27;app">
-  <line x1="124" y1="340" x2="832" y2="340" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
-  <rect x="282" y="324" width="36" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="334" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GRAPH</text>
+  <line x1="124" y1="484" x2="832" y2="484" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
+  <rect x="282" y="468" width="36" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="478" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GRAPH</text>
+  <rect x="245" y="490" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="498.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">Mail · Files · Teams</text>
+  <rect x="630" y="506" width="196" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="728" y="520" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">sert les données de la victime</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -268,14 +284,14 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Entra ID</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">OAuth · consentement</text>
 
-<line x1="48" y1="348" x2="912" y2="348" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="364" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="384" x2="76" y2="384" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
-<text x="84" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="384" x2="186" y2="384" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
-<text x="194" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Graph : boîte et fichiers</text>
-<rect x="356" y="374" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="368" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="540" x2="912" y2="540" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="556" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="576" x2="76" y2="576" stroke="#8b949e" stroke-width="1.2" marker-end="url(#consentement-illicite-arrow)"/>
+<text x="84" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="576" x2="186" y2="576" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#consentement-illicite-arrow-accent)"/>
+<text x="194" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Graph : boîte et fichiers</text>
+<rect x="356" y="566" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="368" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

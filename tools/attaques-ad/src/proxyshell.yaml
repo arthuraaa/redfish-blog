@@ -16,9 +16,9 @@ diagramme:
   légende:
     butin: "Exécution SYSTEM"
   etapes:
-    - {etape: 1, de: A, a: EXCH, message: "HTTP · URL CONFUSE", type: http, encart: "CVE-2021-34473 : la requête change de sens", note: "la normalisation d'URL diverge entre autodiscover et le backend : accès non autorisé"}
-    - {etape: 2, de: EXCH, a: A, message: "POWERSHELL · SYSTÈME", type: butin, encart: "CVE-2021-34523 : credentials en clair", note: "exécution PowerShell en tant que SYSTEM grâce aux credentials du pool d'applications"}
-    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", encart: "CVE-2021-31207 : export vers wwwroot", note: "export d'un message contenant le shell vers le répertoire web"}
+    - {etape: 1, de: A, a: EXCH, message: "HTTP · URL CONFUSE", type: http, encart: "CVE-2021-34473 : la requête change de sens", charge: "URL à double lecture", note: "la normalisation d'URL diverge entre autodiscover et le backend : accès non autorisé"}
+    - {etape: 2, de: EXCH, a: A, message: "POWERSHELL · SYSTÈME", type: butin, encart: "CVE-2021-34523 : credentials en clair", charge: "identifiants en clair", etats: [{"acteur": "A", "texte": "exécution PowerShell en SYSTEM", "focal": true}], note: "exécution PowerShell en tant que SYSTEM grâce aux credentials du pool d'applications"}
+    - {etape: 3, de: A, a: EXCH, message: "EXPORT · WEBSHELL", encart: "CVE-2021-31207 : export vers wwwroot", charge: "export vers wwwroot", etats: [{"acteur": "A", "texte": "webshell en place"}], note: "export d'un message contenant le shell vers le répertoire web"}
     - {etape: 4, local: EXCH, message: "EXÉCUTION · SHELL", note: "le shell est accessible et s'exécute sur le serveur"}
 sections:
   - titre: Pourquoi ça marche

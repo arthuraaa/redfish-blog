@@ -33,7 +33,10 @@ def etat(x, y, texte, focal=False, cote="droite"):
     """
     couleur = ACCENT if focal else ENCRE
     l = int(round(len(texte) * 6.0 + 16))
-    gx = x + 14 if cote == "droite" else x - 14 - l
+    if cote == "centre":
+        gx = x - l // 2
+    else:
+        gx = x + 14 if cote == "droite" else x - 14 - l
     fond = "rgba(66,165,245,0.12)" if focal else "rgba(218,218,218,0.07)"
     return [
         f'<rect x="{gx}" y="{y}" width="{l}" height="22" rx="4" fill="{fond}" stroke="{couleur}" stroke-width="1"/>',

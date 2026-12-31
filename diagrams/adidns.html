@@ -198,7 +198,7 @@
     <h1>ADIDNS — détourner le DNS depuis LDAP</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="adidns-title adidns-desc">
+<svg viewBox="0 0 960 544" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="adidns-title adidns-desc">
         <title id="adidns-title">ADIDNS — détourner le DNS depuis LDAP</title>
         <desc id="adidns-desc">Séquence d&#x27;un empoisonnement ADIDNS : l&#x27;attaquant crée un enregistrement DNS dans la zone du domaine via LDAP, le poste résout le nom détourné vers l&#x27;attaquant, et son authentification NTLM finit chez lui.
 </desc>
@@ -211,37 +211,49 @@
           <marker id="adidns-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#adidns-dots)" opacity="0.55"/>
+        <rect width="960" height="544" fill="#212121"/>
+        <rect width="960" height="544" fill="url(#adidns-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="328" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="116" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="76" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="248" width="8" height="76" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="484" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="484" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="484" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="224" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="136" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="296" width="8" height="136" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : création d&#x27;un objet dNSNode dans la zone DNS via LDAP">
   <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#adidns-arrow)"/>
   <rect x="239" y="196" width="123" height="12" rx="2" fill="#212121"/>
   <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP · ENREGISTREMENT</text>
+  <rect x="235" y="218" width="131" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">wpad → IP de l&#x27;attaquant</text>
+  <rect x="494" y="234" width="154" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="571" y="248" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">zone DNS ouverte à tous</text>
   <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">tout utilisateur peut écrire dans la zone</text>
   <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="450" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : le poste résout le nom détourné (ou le joker * attrape tout)">
-  <line x1="836" y1="252" x2="488" y2="252" stroke="#8b949e" stroke-width="1.2" marker-end="url(#adidns-arrow)"/>
-  <rect x="629" y="236" width="63" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="246" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DNS · WPAD</text>
+  <line x1="836" y1="300" x2="488" y2="300" stroke="#8b949e" stroke-width="1.2" marker-end="url(#adidns-arrow)"/>
+  <rect x="629" y="284" width="63" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="294" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DNS · WPAD</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le DNS officiel répond : le nom pointe chez l&#x27;attaquant">
-  <line x1="484" y1="280" x2="832" y2="280" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#adidns-arrow)"/>
-  <rect x="612" y="264" width="96" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="274" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WPAD = ATTAQUANT</text>
+  <line x1="484" y1="340" x2="832" y2="340" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#adidns-arrow)"/>
+  <rect x="612" y="324" width="96" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="334" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WPAD = ATTAQUANT</text>
+  <rect x="597" y="346" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="354.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">réponse DNS empoisonnée</text>
+  <rect x="642" y="362" width="184" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="734" y="376" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">prend l&#x27;attaquant pour proxy</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : le poste s&#x27;authentifie chez l&#x27;attaquant comme avec un empoisonnement LLMNR">
-  <line x1="836" y1="320" x2="128" y2="320" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#adidns-arrow-accent)"/>
-  <rect x="239" y="304" width="123" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="314" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTIFICATION NTLM</text>
+  <line x1="836" y1="428" x2="128" y2="428" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#adidns-arrow-accent)"/>
+  <rect x="239" y="412" width="123" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="422" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTHENTIFICATION NTLM</text>
+  <rect x="235" y="434" width="131" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="442.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">compte du poste · NTLMv2</text>
+  <rect x="134" y="450" width="148" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="208" y="464" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">hash NetNTLMv2 en main</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -263,16 +275,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Poste</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">client DNS</text>
 
-<line x1="48" y1="328" x2="912" y2="328" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="344" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="364" x2="76" y2="364" stroke="#8b949e" stroke-width="1.2" marker-end="url(#adidns-arrow)"/>
-<text x="84" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="364" x2="186" y2="364" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#adidns-arrow)"/>
-<text x="194" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="364" x2="296" y2="364" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#adidns-arrow-accent)"/>
-<text x="304" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">NTLM du poste</text>
-<rect x="407" y="354" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="419" y="367" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="484" x2="912" y2="484" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="500" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="520" x2="76" y2="520" stroke="#8b949e" stroke-width="1.2" marker-end="url(#adidns-arrow)"/>
+<text x="84" y="523" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="520" x2="186" y2="520" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#adidns-arrow)"/>
+<text x="194" y="523" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="520" x2="296" y2="520" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#adidns-arrow-accent)"/>
+<text x="304" y="523" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">NTLM du poste</text>
+<rect x="407" y="510" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="419" y="523" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

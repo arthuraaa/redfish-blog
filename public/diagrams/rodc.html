@@ -198,7 +198,7 @@
     <h1>RODC — la clé numérotée du site</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rodc-title rodc-desc">
+<svg viewBox="0 0 960 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rodc-title rodc-desc">
         <title id="rodc-title">RODC — la clé numérotée du site</title>
         <desc id="rodc-desc">Séquence de la compromission d&#x27;un RODC : admin local du contrôleur en lecture seule, extraction de sa base locale, clé krbtgt numérotée, et tickets forgés pour les comptes cachés sur le site.
 </desc>
@@ -211,35 +211,45 @@
           <marker id="rodc-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#rodc-dots)" opacity="0.55"/>
+        <rect width="960" height="512" fill="#212121"/>
+        <rect width="960" height="512" fill="url(#rodc-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="308" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="308" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="140" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="140" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="240" y1="128" x2="240" y2="452" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="720" y1="128" x2="720" y2="452" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="236" y="164" width="8" height="260" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="716" y="164" width="8" height="260" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : un RODC exposé dans une salle serveur mal gardée, ou un héritage d&#x27;admin oublié">
   <line x1="244" y1="168" x2="712" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
   <rect x="446" y="152" width="69" height="12" rx="2" fill="#212121"/>
   <text x="480" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ADMIN LOCAL</text>
+  <rect x="254" y="190" width="94" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="301" y="204" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">admin du RODC</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : la base locale ne contient que les comptes répliqués en mot de passe sur ce RODC">
-  <line x1="244" y1="220" x2="712" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
-  <rect x="451" y="204" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DUMP NTDS</text>
-  <text x="704" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">VSS sur le RODC</text>
-  <path d="M 600 192 Q 645 206 690 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="220" r="2" fill="#dadada"/>
+  <line x1="244" y1="268" x2="712" y2="268" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
+  <rect x="451" y="252" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="262" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DUMP NTDS</text>
+  <rect x="420" y="274" width="121" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="282.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">base partielle du site</text>
+  <text x="704" y="234" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">VSS sur le RODC</text>
+  <path d="M 600 240 Q 645 254 690 266" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="268" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : la clé krbtgt numérotée du RODC (msDS-KrbTgtLink) — elle ne forge pas tout le domaine">
-  <line x1="716" y1="260" x2="248" y2="260" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rodc-arrow-accent)"/>
-  <rect x="451" y="244" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="254" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KRBGTGT N</text>
+  <line x1="716" y1="332" x2="248" y2="332" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rodc-arrow-accent)"/>
+  <rect x="451" y="316" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="326" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KRBGTGT N</text>
+  <rect x="425" y="338" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="346.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">clé krbtgt numérotée</text>
+  <rect x="254" y="354" width="130" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="319" y="368" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">clé du site en main</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : tickets forgés pour les comptes dont le mot de passe est caché sur ce site">
-  <line x1="244" y1="300" x2="712" y2="300" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
-  <rect x="443" y="284" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="294" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TICKETS SITE</text>
+  <line x1="244" y1="420" x2="712" y2="420" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
+  <rect x="443" y="404" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="414" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TICKETS SITE</text>
+  <rect x="387" y="426" width="186" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="434.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">tickets pour les comptes cachés ici</text>
         </g>
 
 <rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -255,14 +265,14 @@
 <text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">RODC</text>
 <text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">lecture seule · site</text>
 
-<line x1="48" y1="308" x2="912" y2="308" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="324" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="344" x2="76" y2="344" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
-<text x="84" y="347" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="344" x2="186" y2="344" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rodc-arrow-accent)"/>
-<text x="194" y="347" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé krbtgt du RODC</text>
-<rect x="336" y="334" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="348" y="347" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="452" x2="912" y2="452" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="468" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="488" x2="76" y2="488" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rodc-arrow)"/>
+<text x="84" y="491" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="488" x2="186" y2="488" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rodc-arrow-accent)"/>
+<text x="194" y="491" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé krbtgt du RODC</text>
+<rect x="336" y="478" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="348" y="491" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

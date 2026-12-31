@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "NTLM du poste"
   etapes:
-    - {etape: 1, de: A, a: SRV, message: "COERCE · CHEMIN HTTP", encart: "un UNC en HTTP réveille WebClient", note: "coercition avec un chemin UNC http:// : le service WebClient démarre à la demande"}
-    - {etape: 2, de: SRV, a: A, message: PROPFIND, type: http, note: "WebClient interroge le serveur WebDAV de l'attaquant"}
-    - {etape: 3, de: A, a: SRV, message: "401 · NTLM", type: reponse, rapproche: true, note: "le faux WebDAV répond 401 avec une négociation NTLM"}
-    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "SRV02 s'authentifie en NTLM vers le faux serveur"}
+    - {etape: 1, de: A, a: SRV, message: "COERCE · CHEMIN HTTP", encart: "un UNC en HTTP réveille WebClient", charge: "UNC en http:// · WebClient réveillé", note: "coercition avec un chemin UNC http:// : le service WebClient démarre à la demande"}
+    - {etape: 2, de: SRV, a: A, message: PROPFIND, type: http, etats: [{"acteur": "SRV", "texte": "WebClient à l'écoute"}], note: "WebClient interroge le serveur WebDAV de l'attaquant"}
+    - {etape: 3, de: A, a: SRV, message: "401 · NTLM", type: reponse, rapproche: true, charge: "WWW-Authenticate · NTLM", note: "le faux WebDAV répond 401 avec une négociation NTLM"}
+    - {etape: 4, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte machine · SRV02$", etats: [{"acteur": "SRV", "texte": "s'authentifie chez toi", "focal": true}], note: "SRV02 s'authentifie en NTLM vers le faux serveur"}
     - {etape: 5, de: A, a: DC, message: "RELAIS · LDAP", note: "relais de la négociation vers le LDAP du domaine"}
 sections:
   - titre: Pourquoi ça marche

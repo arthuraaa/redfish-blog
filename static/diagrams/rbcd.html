@@ -198,7 +198,7 @@
     <h1>RBCD — la délégation s&#x27;écrit sur la cible</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rbcd-title rbcd-desc">
+<svg viewBox="0 0 960 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rbcd-title rbcd-desc">
         <title id="rbcd-title">RBCD — la délégation s&#x27;écrit sur la cible</title>
         <desc id="rbcd-desc">Séquence d&#x27;une attaque RBCD : l&#x27;attaquant ayant un droit d&#x27;écriture sur SRV01 modifie l&#x27;attribut msDS-AllowedToActOnBehalfOfOtherIdentity via LDAP, demande avec son propre compte un ticket pour un administrateur par S4U2Self puis S4U2Proxy, et accède au serveur en tant qu&#x27;administrateur.
 </desc>
@@ -211,14 +211,14 @@
           <marker id="rbcd-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="592" fill="#212121"/>
-        <rect width="960" height="592" fill="url(#rbcd-dots)" opacity="0.55"/>
+        <rect width="960" height="604" fill="#212121"/>
+        <rect width="960" height="604" fill="url(#rbcd-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="530" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="530" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="530" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="222" width="8" height="304" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="222" width="8" height="216" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="542" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="542" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="542" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="222" width="8" height="316" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="222" width="8" height="228" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV01 — prérequis : un droit d&#x27;écriture sur SRV01 et un compte à SPN">
   <line x1="124" y1="226" x2="472" y2="226" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rbcd-arrow)"/>
   <rect x="241" y="210" width="118" height="12" rx="2" fill="#212121"/>
@@ -254,18 +254,18 @@
   <circle cx="450" cy="406" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le KDC délivre un ticket de l&#x27;administrateur pour SRV01">
-  <line x1="476" y1="434" x2="128" y2="434" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rbcd-arrow-accent)"/>
-  <rect x="241" y="418" width="118" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="428" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TICKET ADMIN → SRV01</text>
-  <rect x="237" y="440" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
-  <text x="300" y="448.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ticket admin pour SRV01</text>
-  <rect x="134" y="456" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
-  <text x="202" y="470" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ticket admin en main</text>
+  <line x1="476" y1="446" x2="128" y2="446" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rbcd-arrow-accent)"/>
+  <rect x="241" y="430" width="118" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="440" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TICKET ADMIN → SRV01</text>
+  <rect x="237" y="452" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="460.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ticket admin pour SRV01</text>
+  <rect x="134" y="468" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="202" y="482" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ticket admin en main</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : accès au partage de SRV01 en tant qu&#x27;administrateur">
-  <line x1="124" y1="522" x2="838" y2="522" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rbcd-arrow)"/>
-  <rect x="263" y="506" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="516" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
+  <line x1="124" y1="534" x2="838" y2="534" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rbcd-arrow)"/>
+  <rect x="263" y="518" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="528" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS · ADMIN</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -287,16 +287,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
 
-<line x1="48" y1="530" x2="912" y2="530" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="546" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="566" x2="76" y2="566" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rbcd-arrow)"/>
-<text x="84" y="569" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="566" x2="186" y2="566" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#rbcd-arrow)"/>
-<text x="194" y="569" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="566" x2="296" y2="566" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rbcd-arrow-accent)"/>
-<text x="304" y="569" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ticket d&#x27;admin pour la cible</text>
-<rect x="481" y="556" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="493" y="569" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="542" x2="912" y2="542" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="558" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="578" x2="76" y2="578" stroke="#8b949e" stroke-width="1.2" marker-end="url(#rbcd-arrow)"/>
+<text x="84" y="581" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="578" x2="186" y2="578" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#rbcd-arrow)"/>
+<text x="194" y="581" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="578" x2="296" y2="578" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#rbcd-arrow-accent)"/>
+<text x="304" y="581" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Ticket d&#x27;admin pour la cible</text>
+<rect x="481" y="568" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="493" y="581" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

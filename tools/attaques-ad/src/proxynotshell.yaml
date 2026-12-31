@@ -15,10 +15,10 @@ diagramme:
   légende:
     butin: "Webshell, puis le domaine"
   etapes:
-    - {etape: 1, de: A, a: E, message: SSRF AUTH, encart: "CVE-2022-41040", note: "une requête authentifiée est réécrite vers le backend PowerShell"}
-    - {etape: 2, de: A, a: E, message: PS SÉRIALISÉ, encart: "CVE-2022-41082", note: "désérialisation dangereuse : code exécuté en SYSTEM sur IIS"}
-    - {etape: 3, de: E, a: A, message: SHELL ASPX, type: butin, note: "webshell déposé dans FrontEnd\\HttpProxy — accès persistant"}
-    - {etape: 4, de: A, a: E, message: PIVOT ACL, encart: "rôle EWP", note: "le rôle Exchange Windows Permissions ouvre la voie vers l'annuaire (voir fiche dédiée)"}
+    - {etape: 1, de: A, a: E, message: SSRF AUTH, encart: "CVE-2022-41040", charge: "un compte de boîte suffit", note: "une requête authentifiée est réécrite vers le backend PowerShell"}
+    - {etape: 2, de: A, a: E, message: PS SÉRIALISÉ, encart: "CVE-2022-41082", charge: "code exécuté en SYSTEM", note: "désérialisation dangereuse : code exécuté en SYSTEM sur IIS"}
+    - {etape: 3, de: E, a: A, message: SHELL ASPX, type: butin, etats: [{"acteur": "A", "texte": "webshell persistant", "focal": true}], note: "webshell déposé dans FrontEnd\\HttpProxy — accès persistant"}
+    - {etape: 4, de: A, a: E, message: PIVOT ACL, encart: "rôle EWP", charge: "vers Exchange Windows Permissions", etats: [{"acteur": "E", "texte": "tremplin vers l'annuaire"}], note: "le rôle Exchange Windows Permissions ouvre la voie vers l'annuaire (voir fiche dédiée)"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

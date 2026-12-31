@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Session MFA-validée"
   etapes:
-    - {etape: 1, de: A, a: T, message: MOT DE PASSE, encart: "fuite ou spraying", note: "la première barrière tombe : le mot de passe est correct"}
-    - {etape: 2, de: A, a: V, message: PUSH EN RAFALE, note: "notifications Authenticator répétées — jusqu'à 30 fois, souvent entre 2 h et 5 h"}
-    - {etape: 3, de: V, a: T, message: APPROUVÉ, encart: "pour que ça s'arrête", note: "la victime valide par lassitude, ou croit à une erreur de sa part"}
-    - {etape: 4, de: T, a: A, message: JETONS, type: butin, note: "session MFA-validée : l'attaquant entre comme la victime"}
+    - {etape: 1, de: A, a: T, message: MOT DE PASSE, encart: "fuite ou spraying", charge: "mot de passe valide", note: "la première barrière tombe : le mot de passe est correct"}
+    - {etape: 2, de: A, a: V, message: PUSH EN RAFALE, charge: "notifications Authenticator", delai: "×30 · nuit", etats: [{"acteur": "V", "texte": "harcelé de notifications"}], note: "notifications Authenticator répétées — jusqu'à 30 fois, souvent entre 2 h et 5 h"}
+    - {etape: 3, de: V, a: T, message: APPROUVÉ, encart: "pour que ça s'arrête", charge: "pour que ça s'arrête", etats: [{"acteur": "V", "texte": "cède par lassitude"}], note: "la victime valide par lassitude, ou croit à une erreur de sa part"}
+    - {etape: 4, de: T, a: A, message: JETONS, type: butin, etats: [{"acteur": "A", "texte": "session MFA-validée", "focal": true}], note: "session MFA-validée : l'attaquant entre comme la victime"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

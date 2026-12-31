@@ -15,8 +15,8 @@ diagramme:
     butin: "Authentification NTLM volée"
     locale: "Casser ou relayer"
   etapes:
-    - {etape: 1, de: A, a: SRV, message: "EFSRPC · CHEMIN DE L'ATTAQUANT", encart: "la cible ouvre le chemin toute seule", note: "appel EFSRPC — la cible ouvre un chemin UNC chez l'attaquant, avec son compte machine"}
-    - {etape: 2, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, note: "la cible s'authentifie en NTLM chez l'attaquant"}
+    - {etape: 1, de: A, a: SRV, message: "EFSRPC · CHEMIN DE L'ATTAQUANT", encart: "la cible ouvre le chemin toute seule", charge: "un chemin UNC chez l'attaquant", note: "appel EFSRPC — la cible ouvre un chemin UNC chez l'attaquant, avec son compte machine"}
+    - {etape: 2, de: SRV, a: A, message: AUTHENTIFICATION NTLM, type: butin, charge: "compte machine · SRV02$", etats: [{"acteur": "SRV", "texte": "s'authentifie chez toi", "focal": true}], note: "la cible s'authentifie en NTLM chez l'attaquant"}
     - etape: 3
       note: "le NetNTLMv2 part au cassage hors ligne, ou au relais vers un autre service"
       fragment:

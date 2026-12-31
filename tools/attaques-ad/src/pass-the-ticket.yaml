@@ -16,9 +16,9 @@ diagramme:
   légende:
     butin: "Accès avec le ticket volé"
   etapes:
-    - {etape: 1, local: A, message: INJECTER LE TICKET, encart: "ticket exporté d'une autre machine", note: "injection du ticket exporté dans la mémoire Kerberos de l'attaquant"}
-    - {etape: 2, de: A, a: SRV, message: "AP-REQ · TICKET DE L'ADMIN", type: butin, note_lifeline: {acteur: DC, texte: "pas sollicité pour un ticket de service"}, note: "présentation du ticket de service au serveur — le DC n'est pas consulté pour un ticket de service"}
-    - {etape: 3, de: SRV, a: A, message: ACCÈS ACCORDÉ, type: reponse, rapproche: true, note: "SRV01 déchiffre le ticket avec sa propre clé et accorde l'accès"}
+    - {etape: 1, local: A, message: INJECTER LE TICKET, encart: "ticket exporté d'une autre machine", etats: [{"acteur": "A", "texte": "ticket de l'admin injecté"}], note: "injection du ticket exporté dans la mémoire Kerberos de l'attaquant"}
+    - {etape: 2, de: A, a: SRV, message: "AP-REQ · TICKET DE L'ADMIN", type: butin, note_lifeline: {acteur: DC, texte: "pas sollicité pour un ticket de service"}, charge: "ticket volé ailleurs", etats: [{"acteur": "DC", "texte": "pas sollicité"}], note: "présentation du ticket de service au serveur — le DC n'est pas consulté pour un ticket de service"}
+    - {etape: 3, de: SRV, a: A, message: ACCÈS ACCORDÉ, type: reponse, rapproche: true, etats: [{"acteur": "A", "texte": "admin sans mot de passe", "focal": true}], note: "SRV01 déchiffre le ticket avec sa propre clé et accorde l'accès"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

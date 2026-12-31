@@ -19,8 +19,8 @@ diagramme:
     - {etape: 2, de: SRV, a: A, message: NEGOTIATE, note: "SRV02 entame l'authentification NTLM"}
     - {etape: 2, de: A, a: CA, message: "NEGOTIATE · RELAYÉ", note: "le NEGOTIATE est relayé vers l'interface RPC d'inscription"}
     - {etape: 3, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
-    - {etape: 3, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse part telle quelle", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
-    - {etape: 4, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, note: "la CA émet un certificat au nom de SRV02"}
+    - {etape: 3, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse part telle quelle", charge: "réponse NTLMv2 de SRV02", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
+    - {etape: 4, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, charge: "via RPC · au nom de SRV02", etats: [{"acteur": "CA", "texte": "croit parler à SRV02"}, {"acteur": "A", "texte": "certificat de SRV02 en main", "focal": true}], note: "la CA émet un certificat au nom de SRV02"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

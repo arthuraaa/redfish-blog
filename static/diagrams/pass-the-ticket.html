@@ -198,7 +198,7 @@
     <h1>Pass-the-Ticket — injecter un ticket volé</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pass-the-ticket-title pass-the-ticket-desc">
+<svg viewBox="0 0 960 488" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pass-the-ticket-title pass-the-ticket-desc">
         <title id="pass-the-ticket-title">Pass-the-Ticket — injecter un ticket volé</title>
         <desc id="pass-the-ticket-desc">Séquence d&#x27;un Pass-the-Ticket : l&#x27;attaquant injecte un ticket de service exporté d&#x27;une autre machine, le présente directement au serveur SRV01 sans passer par le contrôleur de domaine, et obtient l&#x27;accès.
 </desc>
@@ -211,14 +211,14 @@
           <marker id="pass-the-ticket-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#pass-the-ticket-dots)" opacity="0.55"/>
+        <rect width="960" height="488" fill="#212121"/>
+        <rect width="960" height="488" fill="url(#pass-the-ticket-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="272" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="272" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="272" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="104" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="232" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="428" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="428" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="428" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="212" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="280" width="8" height="96" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : injection du ticket exporté dans la mémoire Kerberos de l&#x27;attaquant">
   <path d="M 124 168 L 192 168 L 192 196 L 124 196" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#pass-the-ticket-arrow)"/>
   <rect x="200" y="174" width="107" height="12" rx="2" fill="#212121"/>
@@ -226,19 +226,27 @@
   <text x="124" y="154" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">ticket exporté d&#x27;une autre machine</text>
   <path d="M 226 158 Q 191 164 156 166" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="156" cy="168" r="2" fill="#dadada"/>
+  <rect x="134" y="216" width="166" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="217" y="230" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ticket de l&#x27;admin injecté</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : présentation du ticket de service au serveur — le DC n&#x27;est pas consulté pour un ticket de service">
-  <line x1="124" y1="236" x2="832" y2="236" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#pass-the-ticket-arrow-accent)"/>
-  <rect x="225" y="220" width="150" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="230" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AP-REQ · TICKET DE L&#x27;ADMIN</text>
-  <text x="464" y="202" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">pas sollicité pour un ticket de service</text>
-  <path d="M 298 206 Q 389 212 478 226" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="480" cy="228" r="2" fill="#dadada"/>
+  <line x1="124" y1="284" x2="832" y2="284" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#pass-the-ticket-arrow-accent)"/>
+  <rect x="225" y="268" width="150" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="278" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AP-REQ · TICKET DE L&#x27;ADMIN</text>
+  <rect x="245" y="290" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="298.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">ticket volé ailleurs</text>
+  <rect x="494" y="306" width="94" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="541" y="320" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">pas sollicité</text>
+  <text x="464" y="250" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">pas sollicité pour un ticket de service</text>
+  <path d="M 298 254 Q 389 260 478 274" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="480" cy="276" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : SRV01 déchiffre le ticket avec sa propre clé et accorde l&#x27;accès">
-  <line x1="836" y1="264" x2="128" y2="264" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pass-the-ticket-arrow)"/>
-  <rect x="260" y="248" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="258" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ACCÈS ACCORDÉ</text>
+  <line x1="836" y1="372" x2="128" y2="372" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pass-the-ticket-arrow)"/>
+  <rect x="260" y="356" width="80" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="366" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ACCÈS ACCORDÉ</text>
+  <rect x="134" y="394" width="154" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="211" y="408" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">admin sans mot de passe</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -260,16 +268,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cifs · admin$</text>
 
-<line x1="48" y1="272" x2="912" y2="272" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="288" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="308" x2="76" y2="308" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pass-the-ticket-arrow)"/>
-<text x="84" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="158" y1="308" x2="186" y2="308" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#pass-the-ticket-arrow-accent)"/>
-<text x="194" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Accès avec le ticket volé</text>
-<path d="M 356 304 L 368 304 L 368 312 L 356 312" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#pass-the-ticket-arrow)"/>
-<text x="376" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="494" y="298" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="506" y="311" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="428" x2="912" y2="428" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="444" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="464" x2="76" y2="464" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#pass-the-ticket-arrow)"/>
+<text x="84" y="467" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="158" y1="464" x2="186" y2="464" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#pass-the-ticket-arrow-accent)"/>
+<text x="194" y="467" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Accès avec le ticket volé</text>
+<path d="M 356 460 L 368 460 L 368 468 L 356 468" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#pass-the-ticket-arrow)"/>
+<text x="376" y="467" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
+<rect x="494" y="454" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="506" y="467" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

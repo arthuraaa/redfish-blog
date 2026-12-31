@@ -198,7 +198,7 @@
     <h1>Cloud Kerberos trust — la clé partagée des deux mondes</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cloud-kerberos-trust-title cloud-kerberos-trust-desc">
+<svg viewBox="0 0 960 564" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cloud-kerberos-trust-title cloud-kerberos-trust-desc">
         <title id="cloud-kerberos-trust-title">Cloud Kerberos trust — la clé partagée des deux mondes</title>
         <desc id="cloud-kerberos-trust-desc">Séquence d&#x27;un abus du Cloud Kerberos trust : l&#x27;attaquant récupère la clé du compte AZUREADKERBEROS depuis l&#x27;annuaire local, forge des TGT partiels acceptés par Entra ID avec un SID History privilégié, et obtient les droits d&#x27;administrateur du domaine côté cloud.
 </desc>
@@ -211,14 +211,14 @@
           <marker id="cloud-kerberos-trust-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#cloud-kerberos-trust-dots)" opacity="0.55"/>
+        <rect width="960" height="564" fill="#212121"/>
+        <rect width="960" height="564" fill="url(#cloud-kerberos-trust-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="324" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="156" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="272" width="8" height="48" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="504" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="504" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="504" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="288" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="380" width="8" height="72" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : l&#x27;objet AZUREADKERBEROS est un compte machine ordinaire : sa clé se réplique comme les autres">
   <path d="M 124 168 L 192 168 L 192 196 L 124 196" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
   <rect x="200" y="174" width="123" height="12" rx="2" fill="#212121"/>
@@ -226,24 +226,34 @@
   <text x="124" y="154" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif">clé partagée avec le KDC Entra</text>
   <path d="M 214 158 Q 185 164 156 166" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="156" cy="168" r="2" fill="#dadada"/>
+  <rect x="134" y="216" width="166" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="217" y="230" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">clé AD et Entra partagées</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : la clé du compte arrive : elle scelle les TGT partiels du cloud">
-  <line x1="480" y1="224" x2="128" y2="224" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#cloud-kerberos-trust-arrow-accent)"/>
-  <rect x="263" y="208" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="218" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC · CLÉ</text>
+  <line x1="480" y1="284" x2="128" y2="284" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#cloud-kerberos-trust-arrow-accent)"/>
+  <rect x="263" y="268" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="278" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC · CLÉ</text>
+  <rect x="220" y="290" width="161" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="298.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">clé de l&#x27;objet AzureADKerberos</text>
+  <rect x="134" y="306" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="202" y="320" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">clé du trust en main</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : forgé de TGT partiels avec un SID History privilégié, acceptés par le KDC Entra">
-  <line x1="124" y1="276" x2="832" y2="276" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow-link)"/>
-  <rect x="244" y="260" width="112" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="270" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGT PARTIELS FORGÉS</text>
-  <text x="824" y="242" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">SID History dans le PAC</text>
-  <path d="M 720 248 Q 765 262 810 274" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="276" r="2" fill="#dadada"/>
+  <line x1="124" y1="384" x2="832" y2="384" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow-link)"/>
+  <rect x="244" y="368" width="112" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="378" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGT PARTIELS FORGÉS</text>
+  <rect x="200" y="390" width="200" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="398.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">TGT partiels · SID History dans le PAC</text>
+  <text x="824" y="350" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">SID History dans le PAC</text>
+  <path d="M 720 356 Q 765 370 810 382" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="810" cy="384" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : les accès Kerberos rendus valent administrateur du domaine">
-  <line x1="836" y1="316" x2="128" y2="316" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
-  <rect x="260" y="300" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="310" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ADMIN DOMAINE</text>
+  <line x1="836" y1="448" x2="128" y2="448" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
+  <rect x="260" y="432" width="80" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="442" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ADMIN DOMAINE</text>
+  <rect x="134" y="470" width="124" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="196" y="484" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">admin via le cloud</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -265,18 +275,18 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Entra ID</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">KDC cloud</text>
 
-<line x1="48" y1="324" x2="912" y2="324" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="340" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="360" x2="76" y2="360" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
-<text x="84" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="360" x2="186" y2="360" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow-link)"/>
-<text x="194" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="283" y1="360" x2="311" y2="360" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#cloud-kerberos-trust-arrow-accent)"/>
-<text x="319" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé partagée</text>
-<path d="M 432 356 L 444 356 L 444 364 L 432 364" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
-<text x="452" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="570" y="350" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="582" y="363" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="504" x2="912" y2="504" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="520" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="540" x2="76" y2="540" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
+<text x="84" y="543" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="540" x2="186" y2="540" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow-link)"/>
+<text x="194" y="543" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
+<line x1="283" y1="540" x2="311" y2="540" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#cloud-kerberos-trust-arrow-accent)"/>
+<text x="319" y="543" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">La clé partagée</text>
+<path d="M 432 536 L 444 536 L 444 544 L 432 544" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#cloud-kerberos-trust-arrow)"/>
+<text x="452" y="543" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
+<rect x="570" y="530" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="582" y="543" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

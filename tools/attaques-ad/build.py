@@ -310,7 +310,8 @@ def construire(slug, spec):
         encart = op.get("encart")
         if el["kind"] == "msg":
             if op.get("rapproche"):
-                y -= 0 if (elts.index(el) > 0 and elts[elts.index(el) - 1]["kind"] == "msg" and elts[elts.index(el) - 1]["op"].get("charge")) else 12
+                precedent_a_charge = elts.index(el) > 0 and elts[elts.index(el) - 1]["kind"] == "msg" and elts[elts.index(el) - 1]["op"].get("charge")
+                y -= 0 if (precedent_a_charge or op.get("charge") or op.get("etats")) else 12
             if encart:
                 y += (44 if premier else 12) + 14 * (len(lignes_de(encart)) - 1)
                 if not premier and elts.index(el) > 0 and elts[elts.index(el) - 1]["kind"] == "msg" and elts[elts.index(el) - 1]["op"].get("refus"):
@@ -434,6 +435,8 @@ def construire(slug, spec):
         droite_ok = xs[v] + 14 + l <= 912 and all(not (xs[v] + 10 < xv < xs[v] + 14 + l + 4) for xv in voisins)
         if v == max(xs, key=xs.get) and not droite_ok:
             cote = "gauche" if gauche_ok else "droite"
+        elif not droite_ok and not gauche_ok:
+            cote = "centre"
         else:
             cote = "droite" if droite_ok else "gauche"
         if not (gauche_ok or droite_ok):

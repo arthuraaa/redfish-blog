@@ -16,10 +16,10 @@ diagramme:
     butin: "Authentification du site"
     locale: "Relais et admin"
   etapes:
-    - {etape: 1, de: A, a: SC, message: "DÉCLENCHER · FAUX DDR", encart: "SharpSCCM : invoke client-push", note: "un faux enregistrement de découverte force le push automatique vers l'attaquant"}
-    - {etape: 2, de: SC, a: A, message: "AUTH NTLM DU SITE", type: butin, rapproche: true, note: "le compte machine du serveur de site s'authentifie en NTLM chez l'attaquant"}
-    - {etape: 3, de: A, a: SC, message: "RELAIS · MSSQL", encart: "relais vers la base du site", note: "relais NTLM vers la base MSSQL du site (signing off)"}
-    - {etape: 4, local: A, message: "RBAC_ADMINS ← A", encart: "admin complet du site", note: "insertion dans RBAC_Admins avec SMS0001R : Full Admin SCCM"}
+    - {etape: 1, de: A, a: SC, message: "DÉCLENCHER · FAUX DDR", encart: "SharpSCCM : invoke client-push", charge: "un faux enregistrement de client", note: "un faux enregistrement de découverte force le push automatique vers l'attaquant"}
+    - {etape: 2, de: SC, a: A, message: "AUTH NTLM DU SITE", type: butin, rapproche: true, charge: "compte machine du site", etats: [{"acteur": "SC", "texte": "s'authentifie chez l'attaquant", "focal": true}], note: "le compte machine du serveur de site s'authentifie en NTLM chez l'attaquant"}
+    - {etape: 3, de: A, a: SC, message: "RELAIS · MSSQL", encart: "relais vers la base du site", charge: "NTLM du site · relayé", note: "relais NTLM vers la base MSSQL du site (signing off)"}
+    - {etape: 4, local: A, message: "RBAC_ADMINS ← A", encart: "admin complet du site", etats: [{"acteur": "A", "texte": "admin complet du site"}], note: "insertion dans RBAC_Admins avec SMS0001R : Full Admin SCCM"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

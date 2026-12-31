@@ -19,8 +19,8 @@ diagramme:
     - {etape: 2, de: SRV, a: A, message: NEGOTIATE, note: "SRV02 entame l'authentification NTLM"}
     - {etape: 2, de: A, a: EXCH, message: "NEGOTIATE · RELAYÉ", note: "le NEGOTIATE est relayé vers EWS"}
     - {etape: 3, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
-    - {etape: 3, de: A, a: EXCH, message: "AUTHENTICATE · RELAYÉ", encart: "EWS sans protection étendue", note: "l'AUTHENTICATE est relayé : Exchange croit parler à SRV02"}
-    - {etape: 4, de: EXCH, a: A, message: "ACCÈS À LA BOÎTE", type: butin, rapproche: true, note: "la session ouvre la boîte de SRV02 : courriers, attachments, secrets"}
+    - {etape: 3, de: A, a: EXCH, message: "AUTHENTICATE · RELAYÉ", encart: "EWS sans protection étendue", charge: "réponse NTLMv2 de SRV02", note: "l'AUTHENTICATE est relayé : Exchange croit parler à SRV02"}
+    - {etape: 4, de: EXCH, a: A, message: "ACCÈS À LA BOÎTE", type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "boîte aux lettres ouverte", "focal": true}], note: "la session ouvre la boîte de SRV02 : courriers, attachments, secrets"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

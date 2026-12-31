@@ -198,7 +198,7 @@
     <h1>DCShadow — modifier l&#x27;annuaire comme un DC</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dcshadow-title dcshadow-desc">
+<svg viewBox="0 0 960 492" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dcshadow-title dcshadow-desc">
         <title id="dcshadow-title">DCShadow — modifier l&#x27;annuaire comme un DC</title>
         <desc id="dcshadow-desc">Séquence d&#x27;une attaque DCShadow : l&#x27;attaquant enregistre une machine comme contrôleur de domaine, pousse une modification dans l&#x27;annuaire via une réplication de son cru, et l&#x27;objet modifié se propage ensuite au reste du domaine.
 </desc>
@@ -211,33 +211,41 @@
           <marker id="dcshadow-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#dcshadow-dots)" opacity="0.55"/>
+        <rect width="960" height="492" fill="#212121"/>
+        <rect width="960" height="492" fill="url(#dcshadow-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="300" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="300" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="208" width="8" height="88" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="208" width="8" height="88" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="240" y1="128" x2="240" y2="432" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="720" y1="128" x2="720" y2="432" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="236" y="208" width="8" height="172" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="716" y="208" width="8" height="172" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : enregistrement DNS du faux contrôleur de domaine, pour que la réplication aboutisse">
   <line x1="244" y1="212" x2="712" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#dcshadow-arrow)"/>
   <rect x="419" y="196" width="123" height="12" rx="2" fill="#212121"/>
   <text x="480" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ENREGISTRER · FAUX DC</text>
+  <rect x="422" y="218" width="116" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">un enregistrement SRV</text>
+  <rect x="734" y="234" width="160" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="814" y="248" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">prend le faux pour un DC</text>
   <text x="704" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">un enregistrement SRV pour le faux DC</text>
   <path d="M 600 184 Q 645 198 690 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="690" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : pousse de la modification choisie (SID History, mot de passe) comme une réplication légitime">
-  <line x1="244" y1="264" x2="712" y2="264" stroke="#8b949e" stroke-width="1.2" marker-end="url(#dcshadow-arrow)"/>
-  <rect x="410" y="248" width="140" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="258" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RÉPLIQUER · MODIFICATION</text>
-  <text x="704" y="230" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la modification passe pour une réplication</text>
-  <path d="M 600 236 Q 645 250 690 262" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="264" r="2" fill="#dadada"/>
+  <line x1="244" y1="312" x2="712" y2="312" stroke="#8b949e" stroke-width="1.2" marker-end="url(#dcshadow-arrow)"/>
+  <rect x="410" y="296" width="140" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="306" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RÉPLIQUER · MODIFICATION</text>
+  <rect x="380" y="318" width="200" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="326.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">modification · déguisée en réplication</text>
+  <text x="704" y="278" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">la modification passe pour une réplication</text>
+  <path d="M 600 284 Q 645 298 690 310" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="312" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : l&#x27;objet est modifié dans l&#x27;annuaire, et se propage aux autres DC">
-  <line x1="716" y1="292" x2="248" y2="292" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#dcshadow-arrow-accent)"/>
-  <rect x="440" y="276" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="286" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OBJET MODIFIÉ</text>
+  <line x1="716" y1="376" x2="248" y2="376" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#dcshadow-arrow-accent)"/>
+  <rect x="440" y="360" width="80" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="370" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">OBJET MODIFIÉ</text>
+  <rect x="254" y="398" width="112" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="310" y="412" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">annuaire réécrit</text>
         </g>
 
 <rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -253,14 +261,14 @@
 <text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">réplication</text>
 
-<line x1="48" y1="300" x2="912" y2="300" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="316" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="336" x2="76" y2="336" stroke="#8b949e" stroke-width="1.2" marker-end="url(#dcshadow-arrow)"/>
-<text x="84" y="339" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="336" x2="186" y2="336" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#dcshadow-arrow-accent)"/>
-<text x="194" y="339" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Objet modifié en place</text>
-<rect x="341" y="326" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="353" y="339" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="432" x2="912" y2="432" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="448" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="468" x2="76" y2="468" stroke="#8b949e" stroke-width="1.2" marker-end="url(#dcshadow-arrow)"/>
+<text x="84" y="471" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="468" x2="186" y2="468" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#dcshadow-arrow-accent)"/>
+<text x="194" y="471" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Objet modifié en place</text>
+<rect x="341" y="458" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="353" y="471" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

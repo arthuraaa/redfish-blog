@@ -198,7 +198,7 @@
     <h1>Overpass-the-Hash — le hash devient un ticket</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="overpass-the-hash-title overpass-the-hash-desc">
+<svg viewBox="0 0 960 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="overpass-the-hash-title overpass-the-hash-desc">
         <title id="overpass-the-hash-title">Overpass-the-Hash — le hash devient un ticket</title>
         <desc id="overpass-the-hash-desc">Séquence d&#x27;un Overpass-the-Hash : l&#x27;attaquant scelle la pré-authentification AS-REQ avec le hash NTLM du compte au lieu du mot de passe, obtient un TGT légitime, l&#x27;échange contre un ticket de service, puis ouvre une session sur SRV01.
 </desc>
@@ -211,41 +211,47 @@
           <marker id="overpass-the-hash-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#overpass-the-hash-dots)" opacity="0.55"/>
+        <rect width="960" height="548" fill="#212121"/>
+        <rect width="960" height="548" fill="url(#overpass-the-hash-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="356" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="356" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="356" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="144" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="104" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="488" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="228" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="188" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : pré-authentification scellée avec le hash NTLM — aucun mot de passe nécessaire">
   <line x1="124" y1="212" x2="472" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
   <rect x="260" y="196" width="80" height="12" rx="2" fill="#212121"/>
   <text x="300" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REQ · HASH</text>
+  <rect x="215" y="218" width="171" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">le hash · jamais le mot de passe</text>
   <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">l&#x27;horodatage est scellé avec le hash</text>
   <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="450" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : le KDC délivre un TGT légitime">
-  <line x1="476" y1="240" x2="128" y2="240" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#overpass-the-hash-arrow-accent)"/>
-  <rect x="263" y="224" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="234" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP · TGT</text>
+  <line x1="476" y1="276" x2="128" y2="276" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#overpass-the-hash-arrow-accent)"/>
+  <rect x="263" y="260" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="270" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP · TGT</text>
+  <rect x="134" y="298" width="94" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="181" y="312" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">hash → ticket</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : échange du TGT contre un ticket de service">
-  <line x1="124" y1="280" x2="472" y2="280" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
-  <rect x="277" y="264" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="274" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
+  <line x1="124" y1="364" x2="472" y2="364" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
+  <rect x="277" y="348" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="358" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REQ</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le ticket de service arrive">
-  <line x1="476" y1="308" x2="128" y2="308" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#overpass-the-hash-arrow)"/>
-  <rect x="277" y="292" width="47" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="302" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+  <line x1="476" y1="392" x2="128" y2="392" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#overpass-the-hash-arrow)"/>
+  <rect x="277" y="376" width="47" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="386" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : ouverture de session avec les droits du compte">
-  <line x1="124" y1="348" x2="838" y2="348" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
-  <rect x="285" y="332" width="31" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="342" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS</text>
+  <line x1="124" y1="432" x2="838" y2="432" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
+  <rect x="285" y="416" width="31" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="426" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CIFS</text>
+  <rect x="720" y="454" width="106" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="773" y="468" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">session ouverte</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -267,16 +273,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cible · cifs</text>
 
-<line x1="48" y1="356" x2="912" y2="356" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="372" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="392" x2="76" y2="392" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
-<text x="84" y="395" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="392" x2="186" y2="392" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#overpass-the-hash-arrow)"/>
-<text x="194" y="395" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="392" x2="296" y2="392" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#overpass-the-hash-arrow-accent)"/>
-<text x="304" y="395" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGT légitime</text>
-<rect x="402" y="382" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="414" y="395" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="488" x2="912" y2="488" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="504" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="524" x2="76" y2="524" stroke="#8b949e" stroke-width="1.2" marker-end="url(#overpass-the-hash-arrow)"/>
+<text x="84" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="524" x2="186" y2="524" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#overpass-the-hash-arrow)"/>
+<text x="194" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="524" x2="296" y2="524" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#overpass-the-hash-arrow-accent)"/>
+<text x="304" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGT légitime</text>
+<rect x="402" y="514" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="414" y="527" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

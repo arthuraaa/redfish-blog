@@ -17,10 +17,10 @@ diagramme:
     butin: "Certificat serveur"
     locale: "Exécution"
   etapes:
-    - {etape: 1, de: A, a: CA, message: "CSR · SAN = FQDN WSUS", type: http, encart: "EKU Server Auth · SAN libre", note: "demande d'un certificat serveur pour le FQDN légitime du serveur WSUS"}
-    - {etape: 2, de: CA, a: A, message: "CERTIFICAT SERVEUR", type: butin, rapproche: true, note: "le certificat arrive : il est parfaitement valide pour ce nom"}
-    - {etape: 3, local: A, message: "MITM · FAUX WSUS", encart: "ARP, DNS ou mitm6", note: "le trafic WSUS des clients est détourné vers le faux serveur TLS de l'attaquant"}
-    - {etape: 4, de: A, a: P, message: "MISE À JOUR FORGÉE", type: butin, note: "le client installe la « mise à jour » : exécution en SYSTEM sur le poste"}
+    - {etape: 1, de: A, a: CA, message: "CSR · SAN = FQDN WSUS", type: http, encart: "EKU Server Auth · SAN libre", charge: "SAN libre · le nom du WSUS", note: "demande d'un certificat serveur pour le FQDN légitime du serveur WSUS"}
+    - {etape: 2, de: CA, a: A, message: "CERTIFICAT SERVEUR", type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "certificat du WSUS en main", "focal": true}], note: "le certificat arrive : il est parfaitement valide pour ce nom"}
+    - {etape: 3, local: A, message: "MITM · FAUX WSUS", encart: "ARP, DNS ou mitm6", etats: [{"acteur": "A", "texte": "se fait passer pour le WSUS"}], note: "le trafic WSUS des clients est détourné vers le faux serveur TLS de l'attaquant"}
+    - {etape: 4, de: A, a: P, message: "MISE À JOUR FORGÉE", type: butin, charge: "signée par un certificat valide", etats: [{"acteur": "P", "texte": "exécute en SYSTEM"}], note: "le client installe la « mise à jour » : exécution en SYSTEM sur le poste"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

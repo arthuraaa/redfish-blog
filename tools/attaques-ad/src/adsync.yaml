@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Identifiants de synchro"
   etapes:
-    - {etape: 1, de: A, a: SYNC, message: "ADMIN · SERVEUR", encart: "le serveur de synchro est Tier 0", note: "compromission du serveur Entra Connect — rarement traité comme Tier 0"}
-    - {etape: 2, local: SYNC, message: "EXTRAIRE LES SECRETS", encart: "base SQL locale, chiffrée en DPAPI", note: "extraction des identifiants du compte de synchronisation depuis la base SQL locale"}
-    - {etape: 3, de: SYNC, a: A, message: "COMPTE DE SYNCHRO", type: butin, rapproche: true, note: "les identifiants arrivent : le compte a des droits étendus dans le tenant"}
-    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SYNCHRO", type: http, note: "authentification à Entra ID en tant que compte de synchronisation"}
+    - {etape: 1, de: A, a: SYNC, message: "ADMIN · SERVEUR", encart: "le serveur de synchro est Tier 0", etats: [{"acteur": "A", "texte": "admin du serveur de synchro"}], note: "compromission du serveur Entra Connect — rarement traité comme Tier 0"}
+    - {etape: 2, local: SYNC, message: "EXTRAIRE LES SECRETS", encart: "base SQL locale, chiffrée en DPAPI", etats: [{"acteur": "SYNC", "texte": "base SQL locale vidée"}], note: "extraction des identifiants du compte de synchronisation depuis la base SQL locale"}
+    - {etape: 3, de: SYNC, a: A, message: "COMPTE DE SYNCHRO", type: butin, rapproche: true, charge: "compte avec droits cloud", etats: [{"acteur": "A", "texte": "compte ADSync en main", "focal": true}], note: "les identifiants arrivent : le compte a des droits étendus dans le tenant"}
+    - {etape: 4, de: A, a: CLOUD, message: "CONNEXION · SYNCHRO", type: http, charge: "jeton du compte de synchro", etats: [{"acteur": "CLOUD", "texte": "croit parler à la synchro"}], note: "authentification à Entra ID en tant que compte de synchronisation"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

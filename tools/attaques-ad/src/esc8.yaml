@@ -21,8 +21,8 @@ diagramme:
     - {etape: 3, de: CA, a: A, message: CHALLENGE, type: reponse, note: "la CA répond avec un CHALLENGE"}
     - {etape: 3, de: A, a: SRV, message: CHALLENGE, type: reponse, note: "le CHALLENGE est relayé à SRV02"}
     - {etape: 4, de: SRV, a: A, message: AUTHENTICATE, note: "SRV02 scille sa réponse NTLMv2"}
-    - {etape: 4, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse NTLMv2 part telle quelle", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
-    - {etape: 5, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, note: "la CA émet un certificat au nom de SRV02 : une identité complète"}
+    - {etape: 4, de: A, a: CA, message: "AUTHENTICATE · RELAYÉ", encart: "la réponse NTLMv2 part telle quelle", charge: "réponse NTLMv2 de SRV02", note: "l'AUTHENTICATE est relayé : la CA croit parler à SRV02"}
+    - {etape: 5, de: CA, a: A, message: "CERTIFICAT SRV02", type: butin, rapproche: true, charge: "au nom de SRV02", etats: [{"acteur": "CA", "texte": "croit parler à SRV02"}, {"acteur": "A", "texte": "certificat de SRV02 en main", "focal": true}], note: "la CA émet un certificat au nom de SRV02 : une identité complète"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

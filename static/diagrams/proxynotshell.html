@@ -198,7 +198,7 @@
     <h1>ProxyNotShell — d&#x27;OWA au domaine</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="proxynotshell-title proxynotshell-desc">
+<svg viewBox="0 0 960 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="proxynotshell-title proxynotshell-desc">
         <title id="proxynotshell-title">ProxyNotShell — d&#x27;OWA au domaine</title>
         <desc id="proxynotshell-desc">Séquence ProxyNotShell/OWASSRF : SSRF authentifiée vers le backend PowerShell, désérialisation dangereuse, webshell dans le proxy IIS, puis pivot vers l&#x27;annuaire via le rôle Exchange Windows Permissions.
 </desc>
@@ -211,41 +211,51 @@
           <marker id="proxynotshell-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#proxynotshell-dots)" opacity="0.55"/>
+        <rect width="960" height="568" fill="#212121"/>
+        <rect width="960" height="568" fill="url(#proxynotshell-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="364" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="364" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="208" width="8" height="152" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="208" width="8" height="152" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="240" y1="128" x2="240" y2="508" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="720" y1="128" x2="720" y2="508" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="236" y="208" width="8" height="248" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="716" y="208" width="8" height="248" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : une requête authentifiée est réécrite vers le backend PowerShell">
   <line x1="244" y1="212" x2="712" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
   <rect x="451" y="196" width="58" height="12" rx="2" fill="#212121"/>
   <text x="480" y="206" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SSRF AUTH</text>
+  <rect x="412" y="218" width="136" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">un compte de boîte suffit</text>
   <text x="704" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2022-41040</text>
   <path d="M 600 184 Q 645 198 690 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="690" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : désérialisation dangereuse : code exécuté en SYSTEM sur IIS">
-  <line x1="244" y1="264" x2="712" y2="264" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
-  <rect x="443" y="248" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="258" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PS SÉRIALISÉ</text>
-  <text x="704" y="230" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2022-41082</text>
-  <path d="M 600 236 Q 645 250 690 262" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="264" r="2" fill="#dadada"/>
+  <line x1="244" y1="288" x2="712" y2="288" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
+  <rect x="443" y="272" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="282" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PS SÉRIALISÉ</text>
+  <rect x="420" y="294" width="121" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="302.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">code exécuté en SYSTEM</text>
+  <text x="704" y="254" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2022-41082</text>
+  <path d="M 600 260 Q 645 274 690 286" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="288" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : webshell déposé dans FrontEnd\HttpProxy — accès persistant">
-  <line x1="716" y1="304" x2="248" y2="304" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxynotshell-arrow-accent)"/>
-  <rect x="449" y="288" width="63" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="298" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SHELL ASPX</text>
+  <line x1="716" y1="352" x2="248" y2="352" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxynotshell-arrow-accent)"/>
+  <rect x="449" y="336" width="63" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="346" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SHELL ASPX</text>
+  <rect x="254" y="374" width="130" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="319" y="388" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">webshell persistant</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : le rôle Exchange Windows Permissions ouvre la voie vers l&#x27;annuaire (voir fiche dédiée)">
-  <line x1="244" y1="356" x2="712" y2="356" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
-  <rect x="451" y="340" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="350" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PIVOT ACL</text>
-  <text x="704" y="322" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">rôle EWP</text>
-  <path d="M 600 328 Q 645 342 690 354" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="356" r="2" fill="#dadada"/>
+  <line x1="244" y1="452" x2="712" y2="452" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
+  <rect x="451" y="436" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="446" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PIVOT ACL</text>
+  <rect x="392" y="458" width="176" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="466.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">vers Exchange Windows Permissions</text>
+  <rect x="734" y="474" width="160" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="814" y="488" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">tremplin vers l&#x27;annuaire</text>
+  <text x="704" y="418" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">rôle EWP</text>
+  <path d="M 600 424 Q 645 438 690 450" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="452" r="2" fill="#dadada"/>
         </g>
 
 <rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -261,14 +271,14 @@
 <text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Exchange</text>
 <text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">IIS · Autodiscover</text>
 
-<line x1="48" y1="364" x2="912" y2="364" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="380" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="400" x2="76" y2="400" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
-<text x="84" y="403" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="400" x2="186" y2="400" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxynotshell-arrow-accent)"/>
-<text x="194" y="403" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Webshell, puis le domaine</text>
-<rect x="356" y="390" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="368" y="403" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="508" x2="912" y2="508" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="524" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="544" x2="76" y2="544" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxynotshell-arrow)"/>
+<text x="84" y="547" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="544" x2="186" y2="544" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxynotshell-arrow-accent)"/>
+<text x="194" y="547" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Webshell, puis le domaine</text>
+<rect x="356" y="534" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="368" y="547" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

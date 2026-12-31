@@ -198,7 +198,7 @@
     <h1>ProxyLogon — le serveur fait la requête pour nous</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="proxylogon-title proxylogon-desc">
+<svg viewBox="0 0 960 636" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="proxylogon-title proxylogon-desc">
         <title id="proxylogon-title">ProxyLogon — le serveur fait la requête pour nous</title>
         <desc id="proxylogon-desc">Séquence d&#x27;une attaque ProxyLogon : l&#x27;attaquant déclenche la SSRF d&#x27;Exchange pour s&#x27;authentifier comme le serveur, lit la boîte de l&#x27;administrateur via EWS, puis pose un shell web et exécute du code en SYSTEM.
 </desc>
@@ -211,39 +211,49 @@
           <marker id="proxylogon-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#proxylogon-dots)" opacity="0.55"/>
+        <rect width="960" height="636" fill="#212121"/>
+        <rect width="960" height="636" fill="url(#proxylogon-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="408" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="128" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="196" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="576" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="576" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="576" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="200" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="364" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : la SSRF fait s&#x27;authentifier Exchange comme le serveur lui-même (BackendServerProxyAuth)">
   <line x1="124" y1="212" x2="472" y2="212" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#proxylogon-arrow-link)"/>
   <rect x="266" y="196" width="69" height="12" rx="2" fill="#212121"/>
   <text x="300" y="206" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HTTP · SSRF</text>
+  <rect x="232" y="218" width="136" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">requête au nom du serveur</text>
   <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2021-26855 : requête au nom du serveur</text>
   <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="450" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : accès à la boîte de l&#x27;administrateur via EWS, avec les droits du serveur">
-  <path d="M 484 252 L 552 252 L 552 280 L 484 280" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
-  <rect x="560" y="258" width="101" height="12" rx="2" fill="#212121"/>
-  <text x="564" y="267" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EWS · BOÎTE ADMIN</text>
+  <path d="M 484 276 L 552 276 L 552 304 L 484 304" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
+  <rect x="560" y="282" width="101" height="12" rx="2" fill="#212121"/>
+  <text x="564" y="291" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EWS · BOÎTE ADMIN</text>
+  <rect x="494" y="324" width="172" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="580" y="338" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">boîte admin lue à sa place</text>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : écriture d&#x27;un shell web dans les répertoires IIS d&#x27;Exchange">
-  <line x1="124" y1="332" x2="472" y2="332" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxylogon-arrow-accent)"/>
-  <rect x="250" y="316" width="101" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="326" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXPORT · WEBSHELL</text>
-  <text x="464" y="298" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2021-27065 : écriture disque</text>
-  <path d="M 360 304 Q 405 318 450 330" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="450" cy="332" r="2" fill="#dadada"/>
+  <line x1="124" y1="404" x2="472" y2="404" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxylogon-arrow-accent)"/>
+  <rect x="250" y="388" width="101" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="398" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXPORT · WEBSHELL</text>
+  <rect x="220" y="410" width="161" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="418.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">fichier .aspx écrit sur disque</text>
+  <rect x="134" y="426" width="118" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="193" y="440" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">webshell en place</text>
+  <text x="464" y="370" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">CVE-2021-27065 : écriture disque</text>
+  <path d="M 360 376 Q 405 390 450 402" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="450" cy="404" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : le shell web s&#x27;exécute en SYSTEM sur le serveur Exchange">
-  <path d="M 484 372 L 552 372 L 552 400 L 484 400" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
-  <rect x="560" y="378" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="564" y="387" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EXÉCUTION · SYSTEM</text>
+  <path d="M 484 492 L 552 492 L 552 520 L 484 520" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
+  <rect x="560" y="498" width="107" height="12" rx="2" fill="#212121"/>
+  <text x="564" y="507" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">EXÉCUTION · SYSTEM</text>
+  <rect x="494" y="540" width="100" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="544" y="554" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">code en SYSTEM</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -265,16 +275,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Tier 0</text>
 
-<line x1="48" y1="408" x2="912" y2="408" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="424" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="444" x2="76" y2="444" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#proxylogon-arrow-link)"/>
-<text x="84" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="173" y1="444" x2="201" y2="444" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxylogon-arrow-accent)"/>
-<text x="209" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Shell web sur Exchange</text>
-<path d="M 356 440 L 368 440 L 368 448 L 356 448" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
-<text x="376" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="494" y="434" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="506" y="447" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="576" x2="912" y2="576" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="592" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="612" x2="76" y2="612" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#proxylogon-arrow-link)"/>
+<text x="84" y="615" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
+<line x1="173" y1="612" x2="201" y2="612" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#proxylogon-arrow-accent)"/>
+<text x="209" y="615" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Shell web sur Exchange</text>
+<path d="M 356 608 L 368 608 L 368 616 L 356 616" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#proxylogon-arrow)"/>
+<text x="376" y="615" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
+<rect x="494" y="602" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="506" y="615" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
