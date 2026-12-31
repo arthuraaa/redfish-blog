@@ -36,4 +36,4 @@ sections:
   - titre: Outils
     points:
       - "`secretsdump.py -system system.save -security security.save LOCAL`."
-      - "mimikatz `lsadump::cache` ; `hashcat -m 2100 dcc2.txt dico.txt`."
+      - "Les hash DCC2 sortent du dump dans `*.cached.txt` ; `hashcat -m 2100 dcc2.txt dico.txt -r rules/best64.rule`. Sur le poste en SYSTEM : mimikatz `lsadump::cache`."

@@ -53,5 +53,7 @@ sections:
       - "**Parade** : PIM sur les rôles sensibles, alertes sur l'enregistrement d'agent, revoir les agents après tout incident d'admin."
   - titre: Outils
     points:
-      - "`AADInternals` : `Get-AADIntAccessTokenForPTA` puis installation d'un agent pirate."
-      - "Audit : portail Entra → « Authentification pass-through » → agents."
+
+      - "AADInternals : `Get-AADIntAccessTokenForPTA -SaveToCache` (admin global), puis `Register-AADIntPTAAgent -MachineName 'serveur.domaine.lab'` — l'agent fantôme approuvé valide ensuite n'importe quel mot de passe pour n'importe quel utilisateur."
+      - "PTASpy, sur un vrai serveur d'agent (en SYSTEM) : `Export-AADIntProxyAgentCertificates`, `Export-AADIntProxyAgentBootstraps`, `Install-AADIntPTASpy`, puis `Get-AADIntPTASpyLog` — les mots de passe en clair qui transitent."
+      - "Audit : portail Entra → « Authentification directe » → agents, ou `Get-AADIntProxyAgents` (AADInternals) ; alerte sur tout serveur d'agent inconnu."

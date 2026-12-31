@@ -51,5 +51,5 @@ sections:
       - "**Parade** : règles sur des attributs admin-only (extensionAttribute on-prem), PIM sur les rôles, revue des groupes dynamiques."
   - titre: Outils
     points:
-      - "`Get-MgGroup -Filter \"membershipRuleProcessingState eq 'On'\"` — les groupes dynamiques."
-      - "Modification : Graph Explorer ou `Update-MgUser` sur l'attribut ciblé."
+      - "`Get-MgGroup -Filter \"membershipRuleProcessingState eq 'On'\" -All -Property MembershipRule` — la règle dit quel attribut place un utilisateur dans le groupe."
+      - "Modification : `Update-MgUser -UserId utilisateur -Department 'Direction'` sur l'attribut ciblé ; l'appartenance se recalcule seule (quelques minutes)."

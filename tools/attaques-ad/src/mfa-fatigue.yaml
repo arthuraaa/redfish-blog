@@ -37,5 +37,7 @@ sections:
       - "**Parade** : number matching (le numéro à saisir casse le réflexe « approuver tout »), MFA résistante au phishing, verrouillage après N échecs."
   - titre: Outils
     points:
-      - "Déclenchement par simple connexion répétée (OWA, Teams) — le push part à chaque tentative."
-      - "Scripts publics de « MFA push bombing » automatisent la rafale."
+
+      - "Chaque authentification interactive avec un mot de passe valide déclenche un push (portail de connexion, Outlook, Teams) : les scripts de « push bombing » rejouent la requête de connexion en boucle — jamais le flux ROPC, qui ne déclenche pas de push."
+      - "Préparatifs : `Invoke-MSOLSpray` valide le mot de passe, `Invoke-MFASweep -Identity utilisateur@domaine.lab` montre où l'MFA s'applique ; le nombre de pushes et les délais sont bornés par les limitations de Microsoft Authenticator (paramètre « App enforce limitations »)."
+      - "Après acceptation, l'attaquant tient la session de son navigateur (cookie `ESTSAUTHPERSISTENT`) : `roadtx browserprtinject -u utilisateur@domaine.lab -r msgraph -c msteams` en tire un PRT (fiche Vol de PRT)."

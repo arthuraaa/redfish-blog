@@ -39,5 +39,6 @@ sections:
       - "**Parade** : UAC au maximum ne bloque pas tout — traiter les admins locaux comme des admins, restreindre les comptes."
   - titre: Outils
     points:
-      - "Répertoire **UACME** — référence des méthodes par version de Windows"
-      - "PowerUp (`Invoke-AllChecks`) signale les pistes locales"
+
+      - "Répertoire **UACME** (hfiref0x) : `akagi64.exe <numéro_de_méthode> [commande]`, par exemple `akagi64.exe 61 c:\\windows\\system32\\cmd.exe` — la table des méthodes par version de Windows est dans le README ; les binaires ne sont pas fournis, à compiler soi-même."
+      - "PowerUp `Invoke-PrivescAudit` signale les pistes locales ; `whoami /groups | findstr Mandatory` lit le niveau d'intégrité (`High` = déjà élevé, `Medium` = contournable)."

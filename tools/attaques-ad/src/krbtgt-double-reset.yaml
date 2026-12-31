@@ -37,4 +37,4 @@ sections:
       - "Oublier les DC en lecture seule (RODC) et les sites déconnectés : la réplication doit être complète."
   - titre: Outils
     points:
-      - "`Reset-KrbtgtKey.ps1` (Microsoft), `Get-ADReplicationPartnerMetadata` pour vérifier la réplication."
+      - "`Reset-KrbtgtKey.ps1` (script Microsoft « Reset the krbtgt password ») — deux passes avec attente de réplication ; vérifier avec `Get-ADReplicationPartnerMetadata -Target * -Scope Forest -Server dc01.domaine.lab | Select-Object Server,LastReplicationSuccess` ou `repadmin /showrepl dc01.domaine.lab`."

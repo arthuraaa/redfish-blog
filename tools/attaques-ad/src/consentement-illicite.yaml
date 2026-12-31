@@ -39,5 +39,7 @@ sections:
       - "**Parade** : consentement utilisateur désactivé (ou limité aux éditeurs vérifiés, scopes bas), flux d'admin consent, revue des apps enterprise."
   - titre: Outils
     points:
-      - "Enregistrement d'app (portail ou Graph), génération du lien de consentement, puis `ROADtools` pour l'extraction."
-      - "Audit : `Get-MgServicePrincipal` et journaux d'audit de consentement."
+
+      - "Portail Entra → Inscriptions d'applications (ou `New-MgApplication -DisplayName 'Office Antispam' -SignInAudience AzureADMultipleOrgs`), scopes `Mail.Read`, `Files.ReadWrite.All`, `offline_access` ; lien utilisateur : `https://login.microsoftonline.com/<tenant>/oauth2/v2.0/authorize?client_id=<appId>&scope=Mail.Read%20Files.ReadWrite.All%20offline_access&response_type=code&redirect_uri=<uri>` ; lien admin : `https://login.microsoftonline.com/<tenant>/adminconsent?client_id=<appId>`."
+      - "Échanger le code : `POST https://login.microsoftonline.com/<tenant>/oauth2/v2.0/token` (`grant_type=authorization_code`, `client_id`, `code`, `redirect_uri`, `client_secret` pour une web app) → refresh token durable ; puis `roadtx gettokens --refresh-token <RT> -c <appId> -r https://graph.microsoft.com`."
+      - "Extraction : `Get-MgUserMessage -UserId cible@domaine.lab -Top 50` avec `Connect-MgGraph -TenantId <tenant> -ClientSecretCredential (Get-Credential -Credential <appId>)` (permission applicative `Mail.Read`), ou `ROADtools` pour l'exploration large."

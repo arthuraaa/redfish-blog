@@ -39,4 +39,4 @@ sections:
   - titre: Outils
     points:
       - "`can-i-take-over-xyz` (référence des services vulnérables), `subjack`, `nuclei -t takeover`."
-      - "Entra : `Get-MgDomain` sur le domaine suspect."
+      - "Entra : `Get-MgDomain` liste les domaines vérifiés ; `New-MgDomain -DomainId 'sous-domaine.lab'` tente d'ajouter un domaine non vérifié dans **notre** tenant, puis `Get-MgDomainVerificationDnsRecord -DomainId 'sous-domaine.lab'` donne la preuve TXT/MX à produire."

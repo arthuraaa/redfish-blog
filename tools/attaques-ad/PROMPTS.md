@@ -138,8 +138,13 @@ diagramme:
 ### Règles de rédaction
 
 - Français, ton factuel, phrases courtes. Le « on » narratif, pas de tutoiement.
-- **Interdit : toute chaîne de la forme `nom@domaine`** (Cloudflare la réécrit en lien d'obfuscation d'e-mail et casse
-  l'affichage). Écrire « l'UPN de l'admin », `domaine/utilisateur`, `administrateur`.
+- **`nom@domaine` : autorisé dans les commandes d'une fiche** (UPN Certipy `administrateur@domaine.lab`, cible
+  Impacket `utilisateur@10.0.0.10`), car le rendu du shortcode est encadré par `<!--email_off-->` /
+  `<!--/email_off-->` (Cloudflare ne réécrit rien entre ces marqueurs). Rester interdit dans le contenu markdown
+  Hugo (articles) : là, Cloudflare le réécrit en lien d'obfuscation d'e-mail et casse l'affichage.
+- **Commandes** : vérifier chaque drapeau dans la source officielle (wiki Certipy, README de l'outil, argparse
+  Impacket) avant d'écrire ; ne jamais inventer une option. Placeholders : `domaine.lab`, `10.0.0.10` (DC),
+  `utilisateur`/`motdepasse`, `administrateur`, `<hash>` ; CrackMapExec s'écrit `nxc` (NetExec).
 - YAML : indentation en espaces uniquement ; dans un bloc `>` ou `|` toutes les lignes ont la même indentation (2 de plus
   que la clé) ; guillemets autour de toute valeur contenant `: ` ; pas de tabulation.
 - Exactitude : si le prompt marque un point « à vérifier », consulte la référence avant d'écrire. N'invente aucun numéro

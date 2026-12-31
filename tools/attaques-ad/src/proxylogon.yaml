@@ -35,4 +35,6 @@ sections:
       - "**Parade** : patcher, ne pas exposer Exchange directement, proxy filtrant."
   - titre: Outils
     points:
-      - "PoC publics multiples depuis mars 2021 — citer des PoC vérifiés uniquement ; fiche de compréhension."
+
+      - "`python proxylogon.py primary administrateur@domaine.lab` (hausec/ProxyLogon, d'après le PoC de testanull) — SSRF (CVE-2021-26855), écriture de fichier (26858), RCE (27065) ; Metasploit `exploit/windows/http/exchange_proxylogon_rce` et `auxiliary/gather/exchange_proxylogon_collector`."
+      - "Cible : Exchange 2013/2016/2019 sans les correctifs de mars 2021 ; n'importe quelle boîte sert de relais SSRF, l'admin n'est pas requis."

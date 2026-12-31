@@ -34,5 +34,5 @@ sections:
       - "**Parade** : ACL de partages revues, secrets déplacés dans un gestionnaire, purge des scripts historiques."
   - titre: Outils
     points:
-      - "`Snaffler.exe -s -d domaine.local` — cherche les secrets dans les partages accessibles."
-      - "`crackmapexec smb IP --shares` pour l'énumération, `net share` en local."
+      - "`Snaffler.exe -s -d domaine.lab -o C:\\temp\\snaffler.log -v info` (lancé avec un compte du domaine) cherche les secrets dans les partages accessibles ; `Snaffler.exe -s -i \\\\srv01.domaine.lab\\partage` pour un partage précis, `-n hotes.txt` pour une liste de serveurs."
+      - "`nxc smb 10.0.0.0/24 -u utilisateur -p motdepasse --shares` liste les partages accessibles ; PowerView `Find-DomainShare -CheckShareAccess` ne garde que ceux où l'on peut lire ; `net view \\\\srv01 /all` en local."

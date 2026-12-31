@@ -49,5 +49,5 @@ sections:
       - "**Parade** : droits SQL minimaux, liens configurés avec des comptes dédiés, `xp_cmdshell` désactivé."
   - titre: Outils
     points:
-      - "`impacket-mssqlclient domaine/utilisateur:motdepasse@` — connecteur MSSQL d'Impacket"
+      - "`impacket-mssqlclient -windows-auth domaine.lab/utilisateur:motdepasse@10.0.0.30` — puis `enable_xp_cmdshell` et `xp_cmdshell whoami` ; `-port` pour une instance nommée, `-db` pour la base, `-show` pour lister les bases, `-file` pour exécuter un batch."
       - "SQLRecon"

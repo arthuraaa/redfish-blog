@@ -35,4 +35,6 @@ sections:
       - "**Parade** : patcher, surveiller les répertoires web."
   - titre: Outils
     points:
-      - "PoC publics depuis juillet 2021 — fiche de compréhension."
+
+      - "`python3 exchange_proxyshell.py -u https://exchange01.domaine.lab` (horizon3ai/proxyshell) — énumération des boîtes (CVE-2021-34473), préparation de la boîte (34523), exécution via PowerShell (31207) ; Metasploit `exploit/windows/http/exchange_proxyshell_rce`."
+      - "Cible : Exchange sans les correctifs d'avril et juillet 2021 ; le jeton `LegacyDN`/SID d'une boîte quelconque suffit pour démarrer."

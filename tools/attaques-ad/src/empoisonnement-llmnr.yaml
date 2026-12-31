@@ -30,5 +30,5 @@ sections:
       - "**Parade** : désactiver LLMNR et NBT-NS par GPO, bloquer mDNS à la frontière, mots de passe solides."
   - titre: Outils
     points:
-      - "`responder -I eth0` — récolte les NetNTLMv2 ; `-wd` sert en plus un WPAD."
+      - "`responder -I eth0` — récolte les NetNTLMv2 (`-wd` sert en plus un WPAD, `-F` force l'authentification WPAD, `-P` force NTLM) ; quand `ntlmrelayx.py` sert SMB et HTTP, désactiver `SMB` et `HTTP` dans `Responder.conf`."
       - "`inveigh` côté Windows."

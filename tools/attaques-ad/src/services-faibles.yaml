@@ -34,5 +34,7 @@ sections:
       - "**Parade** : ACL par défaut Windows (ne pas desserrer), chemins quotés, audit des services tiers."
   - titre: Outils
     points:
-      - "`accesschk.exe -uwcqv user *` (Sysinternals) — droits sur les services."
-      - "`powerup.bat` / `Invoke-AllChecks` — les trois faiblesses d'un coup."
+
+      - "`accesschk.exe -uwcqv utilisateur *` (Sysinternals) — droits sur les services ; `sc qc <service>` et `sc sdshow <service>` pour le descripteur brut."
+      - "PowerUp `Invoke-PrivescAudit` (alias `Invoke-AllChecks`) signale les trois faiblesses ; puis `Get-UnquotedService`, `Get-ModifiableServiceFile`, `Get-ModifiableService` et `Invoke-ServiceAbuse -Name <service> -UserName utilisateur -Password 'MotDePasse1!' -LocalGroup Administrators` (ou `-Command`)."
+      - "Réparer le binaire tracé : `Invoke-ServiceAbuse` remet le service en état après exécution ; sans PowerUp, remplacer le binaire du chemin non quoté puis `sc stop <service>` et `sc start <service>`."

