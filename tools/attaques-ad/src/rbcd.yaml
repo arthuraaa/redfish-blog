@@ -23,6 +23,8 @@ diagramme:
       encart:
         - "prérequis : un droit d'écriture sur SRV01"
         - "et un compte à SPN (ex. MachineAccountQuota)"
+      charge: "mon SID écrit dans SRV01"
+      etats: [{acteur: SRV, texte: "SRV01 m'autorise"}]
       note: "écriture dans msDS-AllowedToActOnBehalfOfOtherIdentity de SRV01 — prérequis : un droit d'écriture sur SRV01 et un compte à SPN"
     - etape: 2
       de: A
@@ -49,6 +51,8 @@ diagramme:
       message: "TICKET ADMIN → SRV01"
       type: butin
       rapproche: true
+      charge: "ticket admin pour SRV01"
+      etats: [{acteur: A, texte: "ticket admin en main", focal: true}]
       note: "le KDC délivre un ticket de l'administrateur pour SRV01"
     - etape: 4
       de: A

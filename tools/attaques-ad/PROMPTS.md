@@ -72,6 +72,20 @@ Clés d'une étape : `etape` (1 à N, sans trou) et `note` (toujours) ; puis **s
 Facultatif : `encart` (texte en italique au-dessus, ou liste de 2 lignes), `rapproche: true` (colle la réponse à sa
 demande), `note_lifeline: {acteur: DC, texte: "…"}` (remarque pointant une ligne de vie muette).
 
+**Personnaliser une étape** (quatre primitives qui racontent autre chose que des flèches — à utiliser dès que le
+mécanisme le justifie, c'est ce qui rend un schéma unique) :
+
+| Clé | Ce qu'elle montre | Exemple | Limite |
+|---|---|---|---|
+| `charge` | **ce qui voyage** sur la flèche, un cadre sous l'étiquette | `charge: "scellé : clé du service"` | 40 caractères, doit tenir sous sa flèche |
+| `etats` | **qui devient quoi** à cette étape, un cadre nommé sur la ligne de vie | `etats: [{acteur: DC, texte: "croit parler à un DC", focal: true}]` | 2 max par étape, 30 caractères, un seul `focal` |
+| `refus: true` | le message est **rejeté** : trait interrompu, croix ✕, pas de flèche | le relais naïf avant la ruse | `requete` ou `reponse` seulement, pas de `charge` |
+| `delai` | une **marque de temps** au-dessus du message | `delai: "×256"`, `"+10 ans"` | 12 caractères, chiffres et `+ × ≈ ~` |
+
+`refus` s'accompagne de `légende.refus` (libellé de la croix, ex. `"Rejeté : signature SMB"`). Pour montrer *pourquoi*
+une ruse est nécessaire, poser d'abord l'étape refusée (« RELAIS · MIC INTACT » ✕) puis la ruse qui passe.
+Exemples complets : `kerberoasting` (charge + états), `dcsync`, `cve-2025-33073` (refus), `zerologon` (délai).
+
 Types d'acteur : `input` (attaquant), `backend` (DC, CA, service), `cible`, `focal` (encadré accent), `option` (pointillé :
 présent mais muet).
 

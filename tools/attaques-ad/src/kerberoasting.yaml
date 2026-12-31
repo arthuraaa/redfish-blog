@@ -20,7 +20,7 @@ diagramme:
     - {etape: 1, de: A, a: DC, message: ENUM SPN, note: "énumération des comptes à SPN via LDAP"}
     - {etape: 1, de: DC, a: A, message: LISTE SPN, type: reponse, rapproche: true, note: "la liste des comptes de service revient"}
     - {etape: 2, de: A, a: DC, message: TGS-REQ, encart: "un compte lambda du domaine suffit", note: "demande d'un TGS pour le SPN ciblé — un compte lambda du domaine suffit"}
-    - {etape: 3, de: DC, a: A, message: TGS-REP, type: butin, note: "le TGS arrive, chiffré avec le hash NTLM du compte de service"}
+    - {etape: 3, de: DC, a: A, message: TGS-REP, type: butin, charge: "scellé : clé du service", etats: [{acteur: A, texte: "TGS en main", focal: true}], note: "le TGS arrive, chiffré avec le hash NTLM du compte de service"}
     - etape: 4
       note: "la vitesse du crack dépend du chiffrement du ticket"
       fragment:
@@ -29,7 +29,7 @@ diagramme:
         regions:
           - [{etape: 5, local: A, message: CRACK RC4, note: "RC4 se craque très vite hors ligne"}]
           - [{etape: 6, local: A, message: CRACK AES, note: "AES-256 résiste beaucoup mieux"}]
-    - {etape: 7, de: A, a: SRV, message: LOGON SVC-WEB, note: "connexion au serveur cible avec le mot de passe retrouvé"}
+    - {etape: 7, de: A, a: SRV, message: LOGON SVC-WEB, charge: "mot de passe cassé", etats: [{acteur: SRV, texte: "svc-web compromis", focal: true}], note: "connexion au serveur cible avec le mot de passe retrouvé"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -20,7 +20,7 @@
       --motion-fast: 160ms;
       --motion-step: 480ms;
       --motion-hold: 720ms;
-      --motion-total: 2160ms;
+      --motion-total: 2880ms;
       --motion-ease: cubic-bezier(.2,.8,.2,1);
     }
     body {
@@ -193,12 +193,12 @@
   </style>
 </head>
 <body>
-  <main data-motion-root data-motion-mode="step" data-step-count="3" data-step-current="3" data-frame="static" data-static-frame="complete">
+  <main data-motion-root data-motion-mode="step" data-step-count="4" data-step-current="4" data-frame="static" data-static-frame="complete">
     <p class="eyebrow">Séquence · Attaques Active Directory</p>
     <h1>Drop the MIC — relayer malgré la signature</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="drop-the-mic-title drop-the-mic-desc">
+<svg viewBox="0 0 960 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="drop-the-mic-title drop-the-mic-desc">
         <title id="drop-the-mic-title">Drop the MIC — relayer malgré la signature</title>
         <desc id="drop-the-mic-desc">Séquence d&#x27;une attaque Drop the MIC : SRV02 envoie son AUTHENTICATE avec MIC à l&#x27;attaquant, qui retire le MIC et rétrograde les drapeaux avant de relayer vers le LDAP du domaine, et la session est acceptée malgré la signature exigée.
 </desc>
@@ -211,31 +211,47 @@
           <marker id="drop-the-mic-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#drop-the-mic-dots)" opacity="0.55"/>
+        <rect width="960" height="496" fill="#212121"/>
+        <rect width="960" height="496" fill="url(#drop-the-mic-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="256" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="256" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="256" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="476" y="164" width="8" height="88" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="836" y="216" width="8" height="36" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="436" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="436" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="436" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="476" y="164" width="8" height="220" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="836" y="228" width="8" height="156" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : SRV02 envoie son AUTHENTICATE, porteur du code d&#x27;intégrité">
   <line x1="120" y1="168" x2="472" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#drop-the-mic-arrow)"/>
   <rect x="255" y="152" width="91" height="12" rx="2" fill="#212121"/>
   <text x="300" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTH · AVEC MIC</text>
+  <rect x="255" y="174" width="91" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="182.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">code d&#x27;intégrité</text>
         </g>
-        <g data-motion-item data-step="2" aria-label="Étape 2 : l&#x27;attaquant retire le MIC et rétrograde les drapeaux avant de relayer (CVE-2019-1040)">
-  <line x1="484" y1="220" x2="832" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#drop-the-mic-arrow)"/>
-  <rect x="615" y="204" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTH · SANS MIC</text>
-  <text x="824" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">MIC et drapeaux réécrits</text>
-  <path d="M 720 192 Q 765 206 810 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="810" cy="220" r="2" fill="#dadada"/>
+        <g data-motion-item data-step="2" aria-label="Étape 2 : tel quel, le relais échoue : le DC vérifie le MIC et refuse la session">
+  <line x1="484" y1="232" x2="804" y2="232" stroke="#8b949e" stroke-width="1.2"/>
+  <circle cx="790" cy="232" r="7" fill="#212121"/>
+  <line x1="787" y1="229" x2="793" y2="235" stroke="#42a5f5" stroke-width="1.4"/>
+  <line x1="787" y1="235" x2="793" y2="229" stroke="#42a5f5" stroke-width="1.4"/>
+  <rect x="604" y="216" width="112" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="226" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RELAIS · MIC INTACT</text>
         </g>
-        <g data-motion-item data-step="3" aria-label="Étape 3 : le DC accepte la session : la signature exigée n&#x27;a pas été appliquée">
-  <line x1="836" y1="248" x2="488" y2="248" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#drop-the-mic-arrow-accent)"/>
-  <rect x="623" y="232" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="242" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP BIND OK</text>
+        <g data-motion-item data-step="3" aria-label="Étape 3 : l&#x27;attaquant retire le MIC et rétrograde les drapeaux avant de relayer (CVE-2019-1040)">
+  <line x1="484" y1="292" x2="832" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#drop-the-mic-arrow)"/>
+  <rect x="615" y="276" width="91" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTH · SANS MIC</text>
+  <rect x="629" y="298" width="62" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="660" y="306.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">MIC retiré</text>
+  <rect x="660" y="314" width="166" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="743" y="328" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ne voit pas la réécriture</text>
+  <text x="824" y="258" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">MIC et drapeaux réécrits</text>
+  <path d="M 720 264 Q 765 278 810 290" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="810" cy="292" r="2" fill="#dadada"/>
+        </g>
+        <g data-motion-item data-step="4" aria-label="Étape 4 : le DC accepte la session : la signature exigée n&#x27;a pas été appliquée">
+  <line x1="836" y1="380" x2="488" y2="380" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#drop-the-mic-arrow-accent)"/>
+  <rect x="623" y="364" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="374" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LDAP BIND OK</text>
+  <rect x="494" y="402" width="136" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="562" y="416" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">session LDAP ouverte</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -257,14 +273,18 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP signé</text>
 
-<line x1="48" y1="256" x2="912" y2="256" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="272" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="292" x2="76" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#drop-the-mic-arrow)"/>
-<text x="84" y="295" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="292" x2="186" y2="292" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#drop-the-mic-arrow-accent)"/>
-<text x="194" y="295" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Session LDAP acceptée</text>
-<rect x="336" y="282" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="348" y="295" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="436" x2="912" y2="436" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="452" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="472" x2="76" y2="472" stroke="#8b949e" stroke-width="1.2" marker-end="url(#drop-the-mic-arrow)"/>
+<text x="84" y="475" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="472" x2="176" y2="472" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="179" y1="469" x2="185" y2="475" stroke="#42a5f5" stroke-width="1.4"/>
+<line x1="179" y1="475" x2="185" y2="469" stroke="#42a5f5" stroke-width="1.4"/>
+<text x="194" y="475" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Rejeté : signature exigée</text>
+<line x1="356" y1="472" x2="384" y2="472" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#drop-the-mic-arrow-accent)"/>
+<text x="392" y="475" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Session LDAP acceptée</text>
+<rect x="534" y="462" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="546" y="475" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>
@@ -276,7 +296,7 @@
       <button type="button" data-motion-action="next">Suivant</button>
       <button type="button" data-motion-action="replay">Rejouer</button>
       <span class="keyboard-help">←/→ étape · Espace lecture/pause · R rejouer · Début/Fin saut</span>
-      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>3</span> sur 3</span>
+      <span data-motion-status-visible aria-hidden="true">Étape <span data-motion-step-label>4</span> sur 4</span>
     </div>
     <p class="sr-only" data-motion-status role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p>Les contrôles d'animation nécessitent JavaScript. Le diagramme complet est affiché ci-dessus.</p></noscript>

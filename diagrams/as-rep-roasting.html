@@ -198,7 +198,7 @@
     <h1>AS-REP Roasting — la pré-authentification en option</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="as-rep-roasting-title as-rep-roasting-desc">
+<svg viewBox="0 0 960 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="as-rep-roasting-title as-rep-roasting-desc">
         <title id="as-rep-roasting-title">AS-REP Roasting — la pré-authentification en option</title>
         <desc id="as-rep-roasting-desc">Séquence d&#x27;une attaque AS-REP Roasting : l&#x27;attaquant repère un compte sans pré-authentification, envoie un AS-REQ, reçoit un AS-REP chiffré avec la clé du compte, le craque hors ligne selon RC4 ou AES, puis se connecte avec le mot de passe retrouvé.
 </desc>
@@ -211,13 +211,13 @@
           <marker id="as-rep-roasting-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="656" fill="#212121"/>
-        <rect width="960" height="656" fill="url(#as-rep-roasting-dots)" opacity="0.55"/>
+        <rect width="960" height="740" fill="#212121"/>
+        <rect width="960" height="740" fill="url(#as-rep-roasting-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="596" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="596" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="208" width="8" height="384" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="208" width="8" height="384" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="240" y1="128" x2="240" y2="680" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="720" y1="128" x2="720" y2="680" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="236" y="208" width="8" height="468" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="716" y="208" width="8" height="468" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : repérage, via LDAP, d&#x27;un compte dont la pré-authentification est désactivée">
   <line x1="244" y1="212" x2="712" y2="212" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
   <rect x="443" y="196" width="74" height="12" rx="2" fill="#212121"/>
@@ -235,40 +235,46 @@
   <line x1="244" y1="292" x2="712" y2="292" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
   <rect x="459" y="276" width="42" height="12" rx="2" fill="#212121"/>
   <text x="480" y="286" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REQ</text>
+  <rect x="427" y="298" width="106" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="306.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">aucun secret envoyé</text>
   <text x="704" y="258" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">le KDC ne vérifie aucun secret avant de répondre</text>
   <path d="M 600 264 Q 645 278 690 290" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="690" cy="292" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : AS-REP — la réponse est scellée avec la clé du compte visé">
-  <line x1="716" y1="344" x2="248" y2="344" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#as-rep-roasting-arrow-accent)"/>
-  <rect x="459" y="328" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="338" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP</text>
-  <text x="256" y="310" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">scellé avec la clé du compte visé</text>
-  <path d="M 360 316 Q 315 330 270 342" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="270" cy="344" r="2" fill="#dadada"/>
+  <line x1="716" y1="368" x2="248" y2="368" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#as-rep-roasting-arrow-accent)"/>
+  <rect x="459" y="352" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="362" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AS-REP</text>
+  <rect x="420" y="374" width="121" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="382.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">scellé : clé du compte</text>
+  <rect x="254" y="390" width="88" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="298" y="404" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">hash en main</text>
+  <text x="256" y="334" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">scellé avec la clé du compte visé</text>
+  <path d="M 360 340 Q 315 354 270 366" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="270" cy="368" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : la vitesse du crack dépend du chiffrement du ticket">
-  <rect x="176" y="368" width="240" height="192" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <rect x="176" y="368" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <text x="196" y="379" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
-  <text x="188" y="396" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[RC4 · etype 23]</text>
-  <text x="188" y="496" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[AES-256 · KDF]</text>
-  <line x1="184" y1="472" x2="408" y2="472" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="176" y="452" width="240" height="192" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+  <rect x="176" y="452" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+  <text x="196" y="463" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+  <text x="188" y="480" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[RC4 · etype 23]</text>
+  <text x="188" y="580" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[AES-256 · KDF]</text>
+  <line x1="184" y1="556" x2="408" y2="556" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : RC4 se craque très vite hors ligne">
-  <path d="M 244 420 L 312 420 L 312 448 L 244 448" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
-  <rect x="320" y="426" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="324" y="435" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK RC4</text>
+  <path d="M 244 504 L 312 504 L 312 532 L 244 532" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
+  <rect x="320" y="510" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="324" y="519" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK RC4</text>
         </g>
         <g data-motion-item data-step="6" aria-label="Étape 6 : AES-256 résiste beaucoup mieux">
-  <path d="M 244 520 L 312 520 L 312 548 L 244 548" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
-  <rect x="320" y="526" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="324" y="535" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK AES</text>
+  <path d="M 244 604 L 312 604 L 312 632 L 244 632" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
+  <rect x="320" y="610" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="324" y="619" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK AES</text>
         </g>
         <g data-motion-item data-step="7" aria-label="Étape 7 : connexion avec le mot de passe retrouvé, comme le ferait le vrai propriétaire">
-  <line x1="244" y1="588" x2="712" y2="588" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
-  <rect x="443" y="572" width="74" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="582" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOGON COMPTE</text>
+  <line x1="244" y1="672" x2="712" y2="672" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
+  <rect x="443" y="656" width="74" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="666" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOGON COMPTE</text>
         </g>
 
 <rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -284,19 +290,19 @@
 <text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">LDAP · Kerberos</text>
 
-<line x1="48" y1="596" x2="912" y2="596" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="612" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="632" x2="76" y2="632" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
-<text x="84" y="635" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="632" x2="186" y2="632" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#as-rep-roasting-arrow)"/>
-<text x="194" y="635" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="632" x2="296" y2="632" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#as-rep-roasting-arrow-accent)"/>
-<text x="304" y="635" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">AS-REP = hash chiffré</text>
-<rect x="446" y="622" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-<text x="458" y="634" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
-<text x="480" y="635" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
-<rect x="578" y="622" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="590" y="635" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="680" x2="912" y2="680" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="696" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="716" x2="76" y2="716" stroke="#8b949e" stroke-width="1.2" marker-end="url(#as-rep-roasting-arrow)"/>
+<text x="84" y="719" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="716" x2="186" y2="716" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#as-rep-roasting-arrow)"/>
+<text x="194" y="719" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="716" x2="296" y2="716" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#as-rep-roasting-arrow-accent)"/>
+<text x="304" y="719" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">AS-REP = hash chiffré</text>
+<rect x="446" y="706" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+<text x="458" y="718" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
+<text x="480" y="719" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
+<rect x="578" y="706" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="590" y="719" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

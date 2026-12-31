@@ -198,7 +198,7 @@
     <h1>ZeroLogon — vider le mot de passe du DC</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="zerologon-title zerologon-desc">
+<svg viewBox="0 0 960 608" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="zerologon-title zerologon-desc">
         <title id="zerologon-title">ZeroLogon — vider le mot de passe du DC</title>
         <desc id="zerologon-desc">Séquence de ZeroLogon : négociation Netlogon, authentification avec un credential nul répétée jusqu&#x27;à la validation, réinitialisation du mot de passe machine du DC, puis réplication des secrets du domaine via DCSync.
 </desc>
@@ -211,43 +211,58 @@
           <marker id="zerologon-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#zerologon-dots)" opacity="0.55"/>
+        <rect width="960" height="608" fill="#212121"/>
+        <rect width="960" height="608" fill="url(#zerologon-dots)" opacity="0.55"/>
 
-<line x1="240" y1="128" x2="240" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="720" y1="128" x2="720" y2="348" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="236" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="716" y="164" width="8" height="180" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="240" y1="128" x2="240" y2="548" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="720" y1="128" x2="720" y2="548" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="236" y="164" width="8" height="332" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="716" y="164" width="8" height="332" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : session Netlogon négociée en AES-CFB8 — la faille tient dans l&#x27;IV fixé à zéro">
   <line x1="244" y1="168" x2="712" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
   <rect x="451" y="152" width="58" height="12" rx="2" fill="#212121"/>
   <text x="480" y="162" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NEGOCIATE</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : l&#x27;attaquant renvoie un credential de zéros ; la clé de session vaut alors zéro">
-  <line x1="244" y1="220" x2="712" y2="220" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
-  <rect x="449" y="204" width="63" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="214" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTH NULLE</text>
-  <text x="704" y="186" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">256 essais : 1 chance sur 256</text>
-  <path d="M 600 192 Q 645 206 690 218" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="220" r="2" fill="#dadada"/>
+  <line x1="244" y1="240" x2="712" y2="240" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
+  <rect x="449" y="224" width="63" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="234" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AUTH NULLE</text>
+  <rect x="427" y="246" width="106" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="254.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">credential de zéros</text>
+  <line x1="248" y1="213" x2="248" y2="223" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="298" y1="213" x2="298" y2="223" stroke="#8b949e" stroke-width="1.2"/>
+  <line x1="248" y1="218" x2="298" y2="218" stroke="#8b949e" stroke-width="0.8" stroke-dasharray="2,3"/>
+  <rect x="256" y="212" width="34" height="12" rx="2" fill="#212121"/>
+  <text x="273" y="220.5" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">×256</text>
+  <text x="704" y="206" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">256 essais : 1 chance sur 256</text>
+  <path d="M 600 212 Q 645 226 690 238" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="240" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le DC compare et accepte : la session est « authentifiée » sans secret">
-  <line x1="716" y1="248" x2="248" y2="248" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#zerologon-arrow)"/>
-  <rect x="459" y="232" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="242" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VALIDÉ</text>
+  <line x1="716" y1="304" x2="248" y2="304" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#zerologon-arrow)"/>
+  <rect x="459" y="288" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="298" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VALIDÉ</text>
+  <rect x="734" y="326" width="160" height="22" rx="4" fill="rgba(218,218,218,0.07)" stroke="#dadada" stroke-width="1"/>
+  <text x="814" y="340" fill="#dadada" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">session « authentifiée »</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : le mot de passe machine du contrôleur est réinitialisé à vide">
-  <line x1="244" y1="300" x2="712" y2="300" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
-  <rect x="454" y="284" width="53" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="294" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PWD VIDE</text>
-  <text x="704" y="266" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">NetrServerPasswordSet2</text>
-  <path d="M 600 272 Q 645 286 690 298" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="690" cy="300" r="2" fill="#dadada"/>
+  <line x1="244" y1="404" x2="712" y2="404" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
+  <rect x="454" y="388" width="53" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="398" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PWD VIDE</text>
+  <rect x="407" y="410" width="146" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="480" y="418.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">nouveau mot de passe : vide</text>
+  <rect x="734" y="426" width="154" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="811" y="440" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">mot de passe du DC vide</text>
+  <text x="704" y="370" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">NetrServerPasswordSet2</text>
+  <path d="M 600 376 Q 645 390 690 402" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="690" cy="404" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : on se réplique comme un DC : ntds.dit logique, hash krbtgt compris">
-  <line x1="244" y1="340" x2="712" y2="340" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#zerologon-arrow-accent)"/>
-  <rect x="459" y="324" width="42" height="12" rx="2" fill="#212121"/>
-  <text x="480" y="334" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC</text>
+  <line x1="244" y1="492" x2="712" y2="492" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#zerologon-arrow-accent)"/>
+  <rect x="459" y="476" width="42" height="12" rx="2" fill="#212121"/>
+  <text x="480" y="486" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DCSYNC</text>
+  <rect x="254" y="514" width="106" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="307" y="528" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">tout le domaine</text>
         </g>
 
 <rect x="168" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -263,16 +278,16 @@
 <text x="720" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Contrôleur AD</text>
 <text x="720" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Netlogon · MS-NRPC</text>
 
-<line x1="48" y1="348" x2="912" y2="348" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="364" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="384" x2="76" y2="384" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
-<text x="84" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="384" x2="186" y2="384" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#zerologon-arrow)"/>
-<text x="194" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="384" x2="296" y2="384" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#zerologon-arrow-accent)"/>
-<text x="304" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Tous les secrets du domaine</text>
-<rect x="476" y="374" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="488" y="387" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="548" x2="912" y2="548" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="564" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="584" x2="76" y2="584" stroke="#8b949e" stroke-width="1.2" marker-end="url(#zerologon-arrow)"/>
+<text x="84" y="587" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="584" x2="186" y2="584" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#zerologon-arrow)"/>
+<text x="194" y="587" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="584" x2="296" y2="584" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#zerologon-arrow-accent)"/>
+<text x="304" y="587" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Tous les secrets du domaine</text>
+<rect x="476" y="574" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="488" y="587" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

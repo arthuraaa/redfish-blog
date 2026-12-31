@@ -16,10 +16,10 @@ diagramme:
   légende:
     butin: "Exécution SYSTEM"
   etapes:
-    - {etape: 1, de: P, a: A, message: "SYNC · HTTP", type: http, encart: "NAT du port 8530", note: "le client synchronise en HTTP : l'attaquant intercepte (ARP/DNS + redirection 8530)"}
+    - {etape: 1, de: P, a: A, message: "SYNC · HTTP", type: http, encart: "NAT du port 8530", charge: "port 8530 · sans TLS", note: "le client synchronise en HTTP : l'attaquant intercepte (ARP/DNS + redirection 8530)"}
     - {etape: 1, de: A, a: WS, message: "SYNC · HTTP", type: http, note: "la synchronisation continue vers le vrai WSUS"}
-    - {etape: 2, de: A, a: P, message: "CORRECTIF FORGÉ", type: butin, encart: "signé par le faux serveur, pas par Microsoft", note: "l'attaquant répond à la place de WSUS : une « mise à jour » qui exécute son binaire"}
-    - {etape: 3, local: P, message: "INSTALLER · SYSTEM", note: "le client installe : exécution en SYSTEM"}
+    - {etape: 2, de: A, a: P, message: "CORRECTIF FORGÉ", type: butin, encart: "signé par le faux serveur, pas par Microsoft", charge: "signé par l'attaquant", etats: [{"acteur": "P", "texte": "fait confiance", "focal": true}], note: "l'attaquant répond à la place de WSUS : une « mise à jour » qui exécute son binaire"}
+    - {etape: 3, local: P, message: "INSTALLER · SYSTEM", etats: [{"acteur": "P", "texte": "code exécuté", "focal": true}], note: "le client installe : exécution en SYSTEM"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -25,6 +25,7 @@ import yaml
 
 from commun import ACCENT, DOUX, ENCRE, ETIQUETTE, FLECHES, FOND_VIE, LARGEUR, LIEN, MONO, PAPIER, SANS, SERIF, SOURD, arrondi4, echappe, largeur_mono, texte_svg, verifier_budget
 import formes
+import primitives as prim
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -60,6 +61,8 @@ TYPES_MESSAGE = {
     "reponse": (SOURD, 1.2, ' stroke-dasharray="5,4"', SOURD, "arrow"),
     "http": (LIEN, 1.2, "", LIEN, "arrow-link"),
     "butin": (ACCENT, 1.4, "", ACCENT, "arrow-accent"),
+    # refus : le trait s'arrête court et une croix marque l'échec (rendu sans flèche, voir rendu_message)
+    "refus": (SOURD, 1.2, ' stroke-dasharray="3,3"', SOURD, None),
 }
 
 
@@ -142,8 +145,49 @@ def construire(slug, spec):
             err(f"Message « {libelle} » : « encart » et « note_lifeline » en même temps — choisir l'un des deux.")
         if op.get("encart") and op.get("rapproche"):
             err(f"Message « {libelle} » : « rapproche: true » est incompatible avec un « encart » (il faut de la place au-dessus).")
+        lire_annotations(op, libelle, xs)
         op.update(de=de, a=a, libelle=libelle)
         return libelle
+
+    def lire_annotations(op, libelle, emplacements):
+        """Champs optionnels qui personnalisent une étape : charge (ce qui voyage), etats (qui change), refus, delai."""
+        charge = op.get("charge")
+        if charge is not None:
+            charge = str(charge).strip()
+            if not ETIQUETTE.match(charge) or len(charge) > 40:
+                err(f"Message « {libelle} » : « charge » invalide ({charge!r}) : 40 caractères max, lettres, chiffres et .·:/_+-[]→←%#*.")
+            if op.get("refus"):
+                err(f"Message « {libelle} » : un message refusé ne porte pas de « charge ».")
+            op["charge"] = charge
+        if "refus" in op and not isinstance(op["refus"], bool):
+            err(f"Message « {libelle} » : « refus » vaut true ou false.")
+        if op.get("refus") and op.get("type", "requete") not in ("requete", "reponse"):
+            err(f"Message « {libelle} » : « refus: true » s'applique à un message « requete » ou « reponse ».")
+        etats = op.get("etats") or []
+        if not isinstance(etats, list) or len(etats) > 2:
+            err(f"Message « {libelle} » : « etats » est une liste de 2 maximum (un par acteur concerné).")
+            etats = []
+        lus = []
+        for e in etats:
+            if not isinstance(e, dict) or not e.get("acteur") or not str(e.get("texte") or "").strip():
+                err(f"Message « {libelle} » : chaque état a besoin d'un « acteur » et d'un « texte ».")
+                continue
+            if str(e["acteur"]) not in emplacements:
+                err(f"Message « {libelle} » : état sur l'acteur inconnu {e['acteur']!r}.")
+                continue
+            texte = str(e["texte"]).strip()
+            if len(texte) > 30:
+                err(f"Message « {libelle} » : état « {texte} » trop long (30 caractères maximum).")
+            lus.append({"acteur": str(e["acteur"]), "texte": texte, "focal": bool(e.get("focal"))})
+        if len({e["acteur"] for e in lus}) != len(lus):
+            err(f"Message « {libelle} » : deux états portent sur le même acteur.")
+        op["etats"] = lus
+        delai = op.get("delai")
+        if delai is not None:
+            delai = str(delai).strip()
+            if not re.match(r"^[A-Za-zÀ-ÖØ-öø-ÿ0-9 .·:/_+\-×≈~]+$", delai) or len(delai) > 12:
+                err(f"Message « {libelle} » : « delai » invalide ({delai!r}) : 12 caractères max, chiffres, +, ×, ≈, unités.")
+            op["delai"] = delai
 
     def lire_boucle(op):
         libelle = str(op.get("message") or "").strip()
@@ -152,6 +196,9 @@ def construire(slug, spec):
             err(f"Boucle « {libelle} » : « message » manquant ou caractères non autorisés.")
         if qui not in xs:
             err(f"Boucle « {libelle} » : « local » inconnu ({qui!r}).")
+        if op.get("charge"):
+            err(f"Boucle « {libelle} » : pas de « charge » sur une boucle (utiliser « etats » ou « encart »).")
+        lire_annotations(op, libelle, xs)
         op.update(local=qui, libelle=libelle)
         return libelle
 
@@ -233,7 +280,10 @@ def construire(slug, spec):
             continue
         fleches += 1
         if el["kind"] == "msg":
-            utilises.add(op.get("type", "requete"))
+            if op.get("refus"):
+                utilises.add("refus")
+            else:
+                utilises.add(op.get("type", "requete"))
             if op.get("type") == "butin":
                 butins += 1
         else:
@@ -252,7 +302,7 @@ def construire(slug, spec):
     for el in elts:
         op = el["op"]
         if el["kind"] == "frame":
-            el["haut"] = PREMIER_Y if premier else y - 16
+            el["haut"] = PREMIER_Y if premier else y - 4
             el["baseline_gardes"] = [el["haut"] + 28]
             el["diviseurs"] = []
             y = el["haut"] + 52
@@ -260,12 +310,18 @@ def construire(slug, spec):
         encart = op.get("encart")
         if el["kind"] == "msg":
             if op.get("rapproche"):
-                y -= 12
+                y -= 0 if (elts.index(el) > 0 and elts[elts.index(el) - 1]["kind"] == "msg" and elts[elts.index(el) - 1]["op"].get("charge")) else 12
             if encart:
                 y += (44 if premier else 12) + 14 * (len(lignes_de(encart)) - 1)
+                if not premier and elts.index(el) > 0 and elts[elts.index(el) - 1]["kind"] == "msg" and elts[elts.index(el) - 1]["op"].get("refus"):
+                    y += 8
         elif encart and not premier:
             y += 12
-        el["y"], el["bas"] = y, (y if el["kind"] == "msg" else y + 28)
+        # une marque de temps occupe sa propre ligne au-dessus du message
+        if op.get("delai"):
+            y += 20
+        el["reserve"] = (48 if op.get("etats") else 0) + (24 if op.get("charge") and not op.get("etats") else 0)
+        el["y"], el["bas"] = y, (y + el["reserve"] if el["kind"] == "msg" else y + 28 + el["reserve"])
         premier = False
         cadre = el["frag"]
         index = next((i for i, g in enumerate(cadre["regions"]) if el in g), 0) if cadre else 0
@@ -369,6 +425,22 @@ def construire(slug, spec):
             f'<circle cx="{xs[v]}" cy="{ym - 8}" r="2" fill="{ENCRE}"/>',
         ]
 
+    def rendu_etat(e, ye):
+        """Un cadre d'état à côté de sa ligne de vie, dans l'espace libre sous le message."""
+        v, texte = e["acteur"], e["texte"]
+        l = int(round(len(texte) * 6.0 + 16))
+        voisins = sorted(xs[w] for w in ids if w != v)
+        gauche_ok = xs[v] - 14 - l >= 48 and all(not (xs[v] - 14 - l - 4 < xv < xs[v] - 10) for xv in voisins)
+        droite_ok = xs[v] + 14 + l <= 912 and all(not (xs[v] + 10 < xv < xs[v] + 14 + l + 4) for xv in voisins)
+        if v == max(xs, key=xs.get) and not droite_ok:
+            cote = "gauche" if gauche_ok else "droite"
+        else:
+            cote = "droite" if droite_ok else "gauche"
+        if not (gauche_ok or droite_ok):
+            err(f"État « {texte} » : pas de place à côté de la ligne de vie de {v}. Le raccourcir.")
+        lignes, _, (ex0, ex1) = prim.etat(xs[v], ye, texte, focal=e.get("focal"), cote=cote)
+        return lignes
+
     def rendu_message(el):
         op, ym = el["op"], el["y"]
         de, a, libelle = op["de"], op["a"], op["libelle"]
@@ -376,10 +448,19 @@ def construire(slug, spec):
         sens = 1 if xs[a] > xs[de] else -1
         x1 = xs[de] + sens * (4 if de in barres else 0)
         x2 = xs[a] - sens * (8 if a in barres else 2)
-        sorties = [
-            f'<line x1="{x1}" y1="{ym}" x2="{x2}" y2="{ym}" stroke="{couleur}" stroke-width="{epaisseur}"'
-            f'{pointille} marker-end="url(#{p}-{marqueur})"/>'
-        ]
+        refus = bool(op.get("refus"))
+        sorties = []
+        if refus:
+            # le trait s'arrête 28 px avant l'arrivée : la croix dit l'échec, sans tête de flèche
+            xr = x2 - sens * 28
+            sorties.append(f'<line x1="{x1}" y1="{ym}" x2="{xr}" y2="{ym}" stroke="{couleur}" stroke-width="{epaisseur}"{pointille}/>')
+            sorties.append(f'<circle cx="{xr - sens * 14}" cy="{ym}" r="7" fill="{PAPIER}"/>')
+            sorties += prim.croix(xr - sens * 14, ym, t=3)
+        else:
+            sorties.append(
+                f'<line x1="{x1}" y1="{ym}" x2="{x2}" y2="{ym}" stroke="{couleur}" stroke-width="{epaisseur}"'
+                f'{pointille} marker-end="url(#{p}-{marqueur})"/>'
+            )
         masque = largeur_mono(libelle)
         bornes = sorted({xs[de], xs[a]} | {xs[v] for v in ids if min(xs[de], xs[a]) < xs[v] < max(xs[de], xs[a])})
         candidats = [(bornes[i], bornes[i + 1]) for i in range(len(bornes) - 1) if bornes[i + 1] - bornes[i] >= masque + 24]
@@ -391,6 +472,18 @@ def construire(slug, spec):
             milieu = round((b0 + b1) / 2)
         sorties.append(f'<rect x="{milieu - masque // 2}" y="{ym - 16}" width="{masque}" height="12" rx="2" fill="{PAPIER}"/>')
         sorties.append(texte_svg(milieu, ym - 6, libelle, 8, MONO, couleur_texte, "middle", espacement="0.08em"))
+        # la charge voyage sous la flèche, centrée comme l'étiquette
+        if op.get("charge"):
+            largeur_c = int(round(len(op["charge"]) * 4.96 + 12))
+            if largeur_c > (b1 - b0 if candidats else abs(xs[a] - xs[de])) - 8 or largeur_c > 200:
+                err(f"Charge « {op['charge']} » : trop longue pour la flèche. La raccourcir.")
+
+            sorties += prim.charge(milieu, ym + 12, op["charge"])
+        if op.get("delai"):
+            xd = xs[de] + sens * 16
+            sorties += prim.delai(xd, ym - 22, op["delai"], ancre="start" if sens > 0 else "end")[0]
+        for e in op.get("etats") or []:
+            sorties += rendu_etat(e, ym + 22)
         if op.get("encart"):
             sorties += rendu_encart(op, ym)
         if op.get("note_lifeline"):
@@ -422,6 +515,10 @@ def construire(slug, spec):
                 'stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>',
                 f'<circle cx="{cx + 36}" cy="{yt}" r="2" fill="{ENCRE}"/>',
             ]
+        if op.get("delai"):
+            sorties += prim.delai(48, yt - 22, op["delai"])[0]
+        for e in op.get("etats") or []:
+            sorties += rendu_etat(e, yt + 48)
         groupe(op.get("etape"), op.get("note"), sorties)
 
     def rendu_cadre(el):
@@ -487,6 +584,8 @@ def construire(slug, spec):
     for cle, libelle in (("requete", "Requête"), ("reponse", "Réponse"), ("http", "Appel HTTP")):
         if cle in utilises:
             elements.append(("ligne", libelle, TYPES_MESSAGE[cle]))
+    if "refus" in utilises:
+        elements.append(("refus", str(legendes.get("refus") or "Refusé"), TYPES_MESSAGE["refus"]))
     if "butin" in utilises:
         elements.append(("ligne", str(legendes.get("butin") or "Message clé"), TYPES_MESSAGE["butin"]))
     if "boucle" in utilises:
@@ -506,6 +605,10 @@ def construire(slug, spec):
             legende.append(
                 f'<line x1="{x}" y1="{yl}" x2="{x + 28}" y2="{yl}" stroke="{couleur}" stroke-width="{epaisseur}"{pointille} marker-end="url(#{p}-{marqueur})"/>'
             )
+            debut = x + 36
+        elif kind == "refus":
+            legende.append(f'<line x1="{x}" y1="{yl}" x2="{x + 18}" y2="{yl}" stroke="{couleur}" stroke-width="{epaisseur}"{pointille}/>')
+            legende += prim.croix(x + 24, yl, t=3)
             debut = x + 36
         elif kind == "boucle":
             legende.append(

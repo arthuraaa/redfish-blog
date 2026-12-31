@@ -28,17 +28,21 @@ diagramme:
       message: HASH KRBTGT
       type: butin
       rapproche: true
+      charge: "la clé du domaine"
+      etats: [{acteur: A, texte: "clé krbtgt en main", focal: true}]
       note: "le hash du compte krbtgt arrive : c'est la clé du domaine"
     - etape: 2
       local: A
       message: FORGE TGT
       encart: "n'importe quel nom, n'importe quels groupes, dix ans de validité"
+      etats: [{acteur: A, texte: "TGT forgé · 10 ans"}]
       note: "forge du TGT avec la clé krbtgt — n'importe quel nom, n'importe quels groupes, dix ans de validité"
     - etape: 3
       de: A
       a: DC
       message: TGS-REQ
       encart: "le KDC déchiffre un TGT qu'il n'a jamais émis, et le valide"
+      charge: "TGT forgé de toutes pièces"
       note: "demande de ticket de service avec le TGT forgé — le KDC le valide sans se poser de question"
     - etape: 3
       de: DC

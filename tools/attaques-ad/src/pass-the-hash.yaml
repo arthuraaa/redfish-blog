@@ -14,9 +14,9 @@ diagramme:
     butin: "Session ouverte avec le hash"
   etapes:
     - {etape: 1, de: A, a: SRV, message: NEGOTIATE, note: "l'attaquant entame une authentification NTLM vers SRV01"}
-    - {etape: 2, de: SRV, a: A, message: CHALLENGE, type: reponse, rapproche: true, note: "SRV01 répond avec un défi"}
-    - {etape: 3, de: A, a: SRV, message: AUTHENTICATE, encart: "réponse scellée avec le hash, pas le mot de passe", note: "AUTHENTICATE — la réponse est calculée avec le hash NTLM : aucun mot de passe n'a été tapé"}
-    - {etape: 4, de: SRV, a: A, message: SESSION OUVERTE, type: reponse, rapproche: true, note: "SRV01 valide : la session est ouverte comme si le mot de passe était connu"}
+    - {etape: 2, de: SRV, a: A, message: CHALLENGE, type: reponse, rapproche: true, charge: "nonce", note: "SRV01 répond avec un défi"}
+    - {etape: 3, de: A, a: SRV, message: AUTHENTICATE, encart: "réponse scellée avec le hash, pas le mot de passe", charge: "hash NT seulement", note: "AUTHENTICATE — la réponse est calculée avec le hash NTLM : aucun mot de passe n'a été tapé"}
+    - {etape: 4, de: SRV, a: A, message: SESSION OUVERTE, type: reponse, rapproche: true, etats: [{"acteur": "SRV", "texte": "session ouverte", "focal": true}], note: "SRV01 valide : la session est ouverte comme si le mot de passe était connu"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

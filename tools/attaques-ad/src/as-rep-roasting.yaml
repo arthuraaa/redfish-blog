@@ -34,6 +34,7 @@ diagramme:
       a: DC
       message: AS-REQ
       encart: "le KDC ne vérifie aucun secret avant de répondre"
+      charge: "aucun secret envoyé"
       note: "AS-REQ pour le compte visé — le KDC ne vérifie aucun secret avant de répondre"
     - etape: 3
       de: DC
@@ -41,6 +42,8 @@ diagramme:
       message: AS-REP
       type: butin
       encart: "scellé avec la clé du compte visé"
+      charge: "scellé : clé du compte"
+      etats: [{acteur: A, texte: "hash en main", focal: true}]
       note: "AS-REP — la réponse est scellée avec la clé du compte visé"
     - etape: 4
       note: "la vitesse du crack dépend du chiffrement du ticket"

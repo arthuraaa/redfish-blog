@@ -16,9 +16,9 @@ diagramme:
     butin: "Exécution SYSTEM"
     locale: "Chargement"
   etapes:
-    - {etape: 1, de: A, a: SP, message: "ADDPRINTERDRIVER · DLL", encart: "pilote depuis un chemin contrôlé", note: "demande de chargement d'un pilote depuis un partage contrôlé par l'attaquant (CVE-2021-34527)"}
-    - {etape: 2, local: SP, message: "CHARGER · SYSTEM", encart: "le spooler tourne en SYSTEM", note: "le spooler charge la DLL en SYSTEM sur le serveur"}
-    - {etape: 3, de: SP, a: A, message: EXÉCUTION, type: butin, note: "l'attaquant récupère l'exécution sur le serveur"}
+    - {etape: 1, de: A, a: SP, message: "ADDPRINTERDRIVER · DLL", encart: "pilote depuis un chemin contrôlé", charge: "chemin UNC contrôlé", note: "demande de chargement d'un pilote depuis un partage contrôlé par l'attaquant (CVE-2021-34527)"}
+    - {etape: 2, local: SP, message: "CHARGER · SYSTEM", encart: "le spooler tourne en SYSTEM", etats: [{"acteur": "SP", "texte": "DLL en SYSTEM"}], note: "le spooler charge la DLL en SYSTEM sur le serveur"}
+    - {etape: 3, de: SP, a: A, message: EXÉCUTION, type: butin, etats: [{"acteur": "A", "texte": "code exécuté", "focal": true}], note: "l'attaquant récupère l'exécution sur le serveur"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

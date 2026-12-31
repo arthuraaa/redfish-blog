@@ -16,9 +16,9 @@ diagramme:
   légende:
     butin: "Mot de passe local en clair"
   etapes:
-    - {etape: 1, de: A, a: DC, message: "LDAP · ATTRIBUT LAPS", encart: "qui peut lire cet attribut ?", note: "lecture de l'attribut ms-Mcs-AdmPwd (LAPS hérité) ou msLAPS-Password (Windows LAPS)"}
-    - {etape: 2, de: DC, a: A, message: "MOT DE PASSE ADMIN LOCAL", type: butin, rapproche: true, note: "le mot de passe arrive en clair, avec sa date d'expiration"}
-    - {etape: 3, de: A, a: SRV, message: "SMB · ADMIN$", note: "ouverture de session administrateur local sur le poste"}
+    - {etape: 1, de: A, a: DC, message: "LDAP · ATTRIBUT LAPS", encart: "qui peut lire cet attribut ?", charge: "ms-Mcs-AdmPwd", note: "lecture de l'attribut ms-Mcs-AdmPwd (LAPS hérité) ou msLAPS-Password (Windows LAPS)"}
+    - {etape: 2, de: DC, a: A, message: "MOT DE PASSE ADMIN LOCAL", type: butin, rapproche: true, etats: [{"acteur": "A", "texte": "mdp admin de SRV01", "focal": true}], note: "le mot de passe arrive en clair, avec sa date d'expiration"}
+    - {etape: 3, de: A, a: SRV, message: "SMB · ADMIN$", etats: [{"acteur": "SRV", "texte": "admin local", "focal": true}], note: "ouverture de session administrateur local sur le poste"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

@@ -198,7 +198,7 @@
     <h1>WSUS — la mise à jour forgée</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wsus-title wsus-desc">
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wsus-title wsus-desc">
         <title id="wsus-title">WSUS — la mise à jour forgée</title>
         <desc id="wsus-desc">Séquence d&#x27;une attaque WSUS : l&#x27;attaquant en position d&#x27;homme du milieu intercepte la synchronisation HTTP des clients, leur sert une mise à jour forgée, et les clients l&#x27;installent en SYSTEM.
 </desc>
@@ -211,39 +211,47 @@
           <marker id="wsus-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="480" fill="#212121"/>
-        <rect width="960" height="480" fill="url(#wsus-dots)" opacity="0.55"/>
+        <rect width="960" height="560" fill="#212121"/>
+        <rect width="960" height="560" fill="url(#wsus-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="380" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="208" width="8" height="168" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<rect x="476" y="208" width="8" height="100" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="500" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="208" width="8" height="288" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<rect x="476" y="208" width="8" height="124" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : le client synchronise en HTTP : l&#x27;attaquant intercepte (ARP/DNS + redirection 8530)">
   <line x1="124" y1="212" x2="472" y2="212" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wsus-arrow-link)"/>
   <rect x="266" y="196" width="69" height="12" rx="2" fill="#212121"/>
   <text x="300" y="206" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SYNC · HTTP</text>
+  <rect x="245" y="218" width="111" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="226.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">port 8530 · sans TLS</text>
   <text x="464" y="178" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="end">NAT du port 8530</text>
   <path d="M 360 184 Q 405 198 450 210" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
   <circle cx="450" cy="212" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="1" aria-label="Étape 1 : la synchronisation continue vers le vrai WSUS">
-  <line x1="484" y1="252" x2="838" y2="252" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wsus-arrow-link)"/>
-  <rect x="626" y="236" width="69" height="12" rx="2" fill="#212121"/>
-  <text x="660" y="246" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SYNC · HTTP</text>
+  <line x1="484" y1="276" x2="838" y2="276" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wsus-arrow-link)"/>
+  <rect x="626" y="260" width="69" height="12" rx="2" fill="#212121"/>
+  <text x="660" y="270" fill="#79c0ff" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SYNC · HTTP</text>
         </g>
         <g data-motion-item data-step="2" aria-label="Étape 2 : l&#x27;attaquant répond à la place de WSUS : une « mise à jour » qui exécute son binaire">
-  <line x1="476" y1="304" x2="128" y2="304" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wsus-arrow-accent)"/>
-  <rect x="255" y="288" width="91" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="298" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORRECTIF FORGÉ</text>
-  <text x="136" y="270" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">signé par le faux serveur, pas par Microsoft</text>
-  <path d="M 240 276 Q 195 290 150 302" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
-  <circle cx="150" cy="304" r="2" fill="#dadada"/>
+  <line x1="476" y1="328" x2="128" y2="328" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wsus-arrow-accent)"/>
+  <rect x="255" y="312" width="91" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="322" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CORRECTIF FORGÉ</text>
+  <rect x="242" y="334" width="116" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="342.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">signé par l&#x27;attaquant</text>
+  <rect x="134" y="350" width="100" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="184" y="364" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">fait confiance</text>
+  <text x="136" y="294" fill="#dadada" font-size="14" font-style="italic" font-family="'Instrument Serif', serif" text-anchor="start">signé par le faux serveur, pas par Microsoft</text>
+  <path d="M 240 300 Q 195 314 150 326" fill="none" stroke="rgba(218,218,218,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+  <circle cx="150" cy="328" r="2" fill="#dadada"/>
         </g>
         <g data-motion-item data-step="3" aria-label="Étape 3 : le client installe : exécution en SYSTEM">
-  <path d="M 124 344 L 192 344 L 192 372 L 124 372" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wsus-arrow)"/>
-  <rect x="200" y="350" width="107" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="359" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">INSTALLER · SYSTEM</text>
+  <path d="M 124 416 L 192 416 L 192 444 L 124 444" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wsus-arrow)"/>
+  <rect x="200" y="422" width="107" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="431" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">INSTALLER · SYSTEM</text>
+  <rect x="134" y="464" width="88" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="178" y="478" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">code exécuté</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -265,16 +273,16 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">WSUS</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">HTTP · 8530</text>
 
-<line x1="48" y1="380" x2="912" y2="380" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="396" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="416" x2="76" y2="416" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wsus-arrow-link)"/>
-<text x="84" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
-<line x1="173" y1="416" x2="201" y2="416" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wsus-arrow-accent)"/>
-<text x="209" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Exécution SYSTEM</text>
-<path d="M 327 412 L 339 412 L 339 420 L 327 420" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wsus-arrow)"/>
-<text x="347" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
-<rect x="465" y="406" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="477" y="419" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="500" x2="912" y2="500" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="516" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="536" x2="76" y2="536" stroke="#79c0ff" stroke-width="1.2" marker-end="url(#wsus-arrow-link)"/>
+<text x="84" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Appel HTTP</text>
+<line x1="173" y1="536" x2="201" y2="536" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#wsus-arrow-accent)"/>
+<text x="209" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Exécution SYSTEM</text>
+<path d="M 327 532 L 339 532 L 339 540 L 327 540" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#wsus-arrow)"/>
+<text x="347" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Traitement local</text>
+<rect x="465" y="526" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="477" y="539" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

@@ -198,7 +198,7 @@
     <h1>Kerberoasting — le TGS comme butin</h1>
 
     <div class="diagram-container">
-<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="kerberoasting-title kerberoasting-desc">
+<svg viewBox="0 0 960 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="kerberoasting-title kerberoasting-desc">
         <title id="kerberoasting-title">Kerberoasting — le TGS comme butin</title>
         <desc id="kerberoasting-desc">Séquence d&#x27;une attaque Kerberoasting : l&#x27;attaquant énumère les SPN, demande un TGS au contrôleur de domaine avec un compte lambda, craque le ticket hors ligne selon RC4 ou AES, puis se connecte avec le mot de passe du compte de service.
 </desc>
@@ -211,13 +211,13 @@
           <marker id="kerberoasting-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#79c0ff"/></marker>
         </defs>
 
-        <rect width="960" height="600" fill="#212121"/>
-        <rect width="960" height="600" fill="url(#kerberoasting-dots)" opacity="0.55"/>
+        <rect width="960" height="708" fill="#212121"/>
+        <rect width="960" height="708" fill="url(#kerberoasting-dots)" opacity="0.55"/>
 
-<line x1="120" y1="128" x2="120" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="480" y1="128" x2="480" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<line x1="840" y1="128" x2="840" y2="540" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
-<rect x="116" y="164" width="8" height="372" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<line x1="120" y1="128" x2="120" y2="648" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="480" y1="128" x2="480" y2="648" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="840" y1="128" x2="840" y2="648" stroke="rgba(218,218,218,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="116" y="164" width="8" height="432" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
 <rect x="476" y="164" width="8" height="128" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
         <g data-motion-item data-step="1" aria-label="Étape 1 : énumération des comptes à SPN via LDAP">
   <line x1="124" y1="168" x2="472" y2="168" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
@@ -241,29 +241,37 @@
   <line x1="476" y1="288" x2="128" y2="288" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#kerberoasting-arrow-accent)"/>
   <rect x="277" y="272" width="47" height="12" rx="2" fill="#212121"/>
   <text x="300" y="282" fill="#42a5f5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">TGS-REP</text>
+  <rect x="237" y="294" width="126" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="302.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">scellé : clé du service</text>
+  <rect x="134" y="310" width="82" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="175" y="324" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">TGS en main</text>
         </g>
         <g data-motion-item data-step="4" aria-label="Étape 4 : la vitesse du crack dépend du chiffrement du ticket">
-  <rect x="56" y="312" width="240" height="192" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <rect x="56" y="312" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-  <text x="76" y="323" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
-  <text x="68" y="340" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[RC4 · etype 23]</text>
-  <text x="68" y="440" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[AES-256 · KDF]</text>
-  <line x1="64" y1="416" x2="288" y2="416" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+  <rect x="56" y="372" width="240" height="192" rx="4" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+  <rect x="56" y="372" width="40" height="16" rx="2" fill="#212121" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+  <text x="76" y="383" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+  <text x="68" y="400" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[RC4 · etype 23]</text>
+  <text x="68" y="500" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.04em">[AES-256 · KDF]</text>
+  <line x1="64" y1="476" x2="288" y2="476" stroke="rgba(218,218,218,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
         </g>
         <g data-motion-item data-step="5" aria-label="Étape 5 : RC4 se craque très vite hors ligne">
-  <path d="M 124 364 L 192 364 L 192 392 L 124 392" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
-  <rect x="200" y="370" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="379" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK RC4</text>
+  <path d="M 124 424 L 192 424 L 192 452 L 124 452" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
+  <rect x="200" y="430" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="439" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK RC4</text>
         </g>
         <g data-motion-item data-step="6" aria-label="Étape 6 : AES-256 résiste beaucoup mieux">
-  <path d="M 124 464 L 192 464 L 192 492 L 124 492" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
-  <rect x="200" y="470" width="58" height="12" rx="2" fill="#212121"/>
-  <text x="204" y="479" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK AES</text>
+  <path d="M 124 524 L 192 524 L 192 552 L 124 552" fill="none" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
+  <rect x="200" y="530" width="58" height="12" rx="2" fill="#212121"/>
+  <text x="204" y="539" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.08em">CRACK AES</text>
         </g>
         <g data-motion-item data-step="7" aria-label="Étape 7 : connexion au serveur cible avec le mot de passe retrouvé">
-  <line x1="124" y1="532" x2="838" y2="532" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
-  <rect x="260" y="516" width="80" height="12" rx="2" fill="#212121"/>
-  <text x="300" y="526" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOGON SVC-WEB</text>
+  <line x1="124" y1="592" x2="838" y2="592" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
+  <rect x="260" y="576" width="80" height="12" rx="2" fill="#212121"/>
+  <text x="300" y="586" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LOGON SVC-WEB</text>
+  <rect x="250" y="598" width="101" height="12" rx="2" fill="#212121" stroke="#a3abb5" stroke-width="0.8"/>
+  <text x="300" y="606.5" fill="#a3abb5" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.04em">mot de passe cassé</text>
+  <rect x="708" y="614" width="118" height="22" rx="4" fill="rgba(66,165,245,0.12)" stroke="#42a5f5" stroke-width="1"/>
+  <text x="767" y="628" fill="#42a5f5" font-size="9" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">svc-web compromis</text>
         </g>
 
 <rect x="48" y="72" width="144" height="56" rx="6" fill="#212121"/>
@@ -285,19 +293,19 @@
 <text x="840" y="104" fill="#dadada" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">SRV01</text>
 <text x="840" y="119" fill="#8b949e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">cifs · svc-web</text>
 
-<line x1="48" y1="540" x2="912" y2="540" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
-<text x="48" y="556" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
-<line x1="48" y1="576" x2="76" y2="576" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
-<text x="84" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
-<line x1="158" y1="576" x2="186" y2="576" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#kerberoasting-arrow)"/>
-<text x="194" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
-<line x1="268" y1="576" x2="296" y2="576" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#kerberoasting-arrow-accent)"/>
-<text x="304" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGS = hash chiffré</text>
-<rect x="432" y="566" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
-<text x="444" y="578" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
-<text x="466" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
-<rect x="564" y="566" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
-<text x="576" y="579" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
+<line x1="48" y1="648" x2="912" y2="648" stroke="rgba(218,218,218,0.10)" stroke-width="0.8"/>
+<text x="48" y="664" fill="#8b949e" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE</text>
+<line x1="48" y1="684" x2="76" y2="684" stroke="#8b949e" stroke-width="1.2" marker-end="url(#kerberoasting-arrow)"/>
+<text x="84" y="687" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Requête</text>
+<line x1="158" y1="684" x2="186" y2="684" stroke="#8b949e" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#kerberoasting-arrow)"/>
+<text x="194" y="687" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Réponse</text>
+<line x1="268" y1="684" x2="296" y2="684" stroke="#42a5f5" stroke-width="1.4" marker-end="url(#kerberoasting-arrow-accent)"/>
+<text x="304" y="687" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">TGS = hash chiffré</text>
+<rect x="432" y="674" width="24" height="18" rx="3" fill="rgba(218,218,218,0.04)" stroke="rgba(218,218,218,0.22)" stroke-width="1"/>
+<text x="444" y="686" fill="#8b949e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ALT</text>
+<text x="466" y="687" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Fragment ALT</text>
+<rect x="564" y="674" width="4" height="18" fill="rgba(218,218,218,0.06)" stroke="#8b949e" stroke-width="0.8"/>
+<text x="576" y="687" fill="#8b949e" font-size="8.5" font-family="'Geist', sans-serif">Activation</text>
       </svg>
     </div>
     <p class="scroll-hint" aria-hidden="true">← glisse pour parcourir le schéma →</p>

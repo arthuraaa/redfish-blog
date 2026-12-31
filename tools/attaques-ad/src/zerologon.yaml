@@ -16,10 +16,10 @@ diagramme:
     butin: "Tous les secrets du domaine"
   etapes:
     - {etape: 1, de: A, a: DC, message: NEGOCIATE, note: "session Netlogon négociée en AES-CFB8 — la faille tient dans l'IV fixé à zéro"}
-    - {etape: 2, de: A, a: DC, message: AUTH NULLE, encart: "256 essais : 1 chance sur 256", note: "l'attaquant renvoie un credential de zéros ; la clé de session vaut alors zéro"}
-    - {etape: 3, de: DC, a: A, message: VALIDÉ, type: reponse, rapproche: true, note: "le DC compare et accepte : la session est « authentifiée » sans secret"}
-    - {etape: 4, de: A, a: DC, message: PWD VIDE, encart: "NetrServerPasswordSet2", note: "le mot de passe machine du contrôleur est réinitialisé à vide"}
-    - {etape: 5, de: A, a: DC, message: DCSYNC, type: butin, note: "on se réplique comme un DC : ntds.dit logique, hash krbtgt compris"}
+    - {etape: 2, de: A, a: DC, message: AUTH NULLE, encart: "256 essais : 1 chance sur 256", delai: "×256", charge: "credential de zéros", note: "l'attaquant renvoie un credential de zéros ; la clé de session vaut alors zéro"}
+    - {etape: 3, de: DC, a: A, message: VALIDÉ, type: reponse, rapproche: true, etats: [{acteur: DC, texte: "session « authentifiée »"}], note: "le DC compare et accepte : la session est « authentifiée » sans secret"}
+    - {etape: 4, de: A, a: DC, message: PWD VIDE, encart: "NetrServerPasswordSet2", charge: "nouveau mot de passe : vide", etats: [{acteur: DC, texte: "mot de passe du DC vide", focal: true}], note: "le mot de passe machine du contrôleur est réinitialisé à vide"}
+    - {etape: 5, de: A, a: DC, message: DCSYNC, type: butin, etats: [{acteur: A, texte: "tout le domaine", focal: true}], note: "on se réplique comme un DC : ntds.dit logique, hash krbtgt compris"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

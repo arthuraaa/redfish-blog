@@ -17,9 +17,9 @@ diagramme:
     butin: "Les hashes du domaine"
   etapes:
     - {etape: 1, de: A, a: DC, message: DRSBIND, encart: "un droit de réplication suffit", note: "DRSBind — l'attaquant se lie au service de réplication du contrôleur de domaine"}
-    - {etape: 2, de: A, a: DC, message: DRSGETNCCHANGES, note: "DRSGetNCChanges — demande de réplication, comme le ferait un autre DC"}
-    - {etape: 3, de: DC, a: A, message: TOUS LES HASHES, type: butin, rapproche: true, note: "le DC répond avec les hashes de tous les comptes, krbtgt compris"}
-    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", note: "ouverture de session avec le hash de l'administrateur récupéré dans la réplication"}
+    - {etape: 2, de: A, a: DC, message: DRSGETNCCHANGES, charge: "demande de réplication", etats: [{"acteur": "DC", "texte": "croit parler à un DC"}], note: "DRSGetNCChanges — demande de réplication, comme le ferait un autre DC"}
+    - {etape: 3, de: DC, a: A, message: TOUS LES HASHES, type: butin, rapproche: true, charge: "krbtgt compris", etats: [{"acteur": "A", "texte": "tout l'annuaire", "focal": true}], note: "le DC répond avec les hashes de tous les comptes, krbtgt compris"}
+    - {etape: 4, de: A, a: SRV, message: "CIFS · ADMIN", etats: [{"acteur": "SRV", "texte": "admin du domaine", "focal": true}], note: "ouverture de session avec le hash de l'administrateur récupéré dans la réplication"}
 sections:
   - titre: Pourquoi ça marche
     texte: >

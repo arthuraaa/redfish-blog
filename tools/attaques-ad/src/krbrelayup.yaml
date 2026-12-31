@@ -17,10 +17,10 @@ diagramme:
     butin: "Admin local du poste"
   etapes:
     - {etape: 1, de: A, a: M, message: COERCITION, encart: "COM ou WebDAV en local", note: "le contexte SYSTEM s'authentifie en Kerberos vers le relais lancé sur la même machine"}
-    - {etape: 2, de: A, a: DC, message: AP-REQ RELAY, note: "l'AP-REQ est relayé tel quel vers LDAPS : le LDAP croit parler au compte machine"}
-    - {etape: 3, de: A, a: DC, message: ADD RBCD, note: "msDS-AllowedToActOnBehalfOfOtherIdentity pointe vers votre compte"}
-    - {etape: 4, de: A, a: DC, message: S4U2SELF, note: "ticket de service pour n'importe quel utilisateur du poste, signé par le KDC"}
-    - {etape: 5, de: A, a: M, message: SESSION ADMIN, type: butin, note: "ouverture de session administrateur local sur le poste"}
+    - {etape: 2, de: A, a: DC, message: AP-REQ RELAY, charge: "AP-REQ du compte machine", etats: [{acteur: DC, texte: "croit parler au poste"}], note: "l'AP-REQ est relayé tel quel vers LDAPS : le LDAP croit parler au compte machine"}
+    - {etape: 3, de: A, a: DC, message: ADD RBCD, charge: "mon SID écrit sur le poste", etats: [{acteur: M, texte: "m'autorise"}], note: "msDS-AllowedToActOnBehalfOfOtherIdentity pointe vers votre compte"}
+    - {etape: 4, de: A, a: DC, message: S4U2SELF, charge: "ticket pour admin · vers moi", note: "ticket de service pour n'importe quel utilisateur du poste, signé par le KDC"}
+    - {etape: 5, de: A, a: M, message: SESSION ADMIN, type: butin, etats: [{acteur: A, texte: "admin du poste", focal: true}], note: "ouverture de session administrateur local sur le poste"}
 sections:
   - titre: Pourquoi ça marche
     texte: >
